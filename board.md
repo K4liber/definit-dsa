@@ -1,8 +1,8 @@
-# Definit-DB TODOs
+# Definit-DB BOARD
 
 As much as possible, the items should be prioritized in order of importance. We split the items into 4 categories:
 - IN PROGRESS: Items that are currently being worked on.
-- TODO: Items that are planned to be implemented in the future.
+- BACKLOG: Items that are planned to be implemented in the future.
 - DONE: Items that have been completed.
 - ABANDONED: Items that are no longer being pursued, but are kept for historical purposes.
 
@@ -10,7 +10,9 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## IN PROGRESS
 
-## TODO
+### 19. [FEATURE] Add a script for generating a top-bottom DAG visualization for a specific definition and its dependencies 
+
+## BACKLOG
 
 ### 15. [FEATURE] Update "Progress" tab
 
