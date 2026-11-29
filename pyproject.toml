@@ -31,3 +31,8 @@ default = true
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["test"]
+
+[dependency-groups]
+dev = [
+    "networkx>=3.7",
+]
