@@ -6,6 +6,7 @@ from definit.db.md import DatabaseMd
 from definit.definition.definition_key import DefinitionKey
 
 
+# TODO: should be rather a part of definit itself as a script, to be moved there
 @pytest.mark.skip(
     reason="Manual test: generates and displays the DAG of a single definition ('directed_acyclic_graph')."
 )

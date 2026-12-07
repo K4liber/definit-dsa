@@ -10,8 +10,6 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## IN PROGRESS
 
-### 19. [FEATURE] Add a script for generating a top-bottom DAG visualization for a specific definition and its dependencies 
-
 ## BACKLOG
 
 ### 15. [FEATURE] Update "Progress" tab
@@ -36,6 +34,8 @@ We could go for 200 most low-level (according to topological sorting) definition
 ### 7. [FEATURE] Asking question instead of "Mark as learned"
 
 ## DONE
+
+### 19. [FEATURE] Add a script for generating a top-bottom DAG visualization for a specific definition and its dependencies 
 
 ### 18. [FEATURE] Analyze all words in the definitions that are not definitions
 
