@@ -1,0 +1,36 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.text_generation import (
+    TEXT_GENERATION,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+
+
+class _MaxTokens(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Max tokens is a setting that limits the {NUMBER.key.get_reference(phrase="number")} of
+{TOKEN.key.get_reference(phrase="tokens")} that a {COMPLETION.key.get_reference()} may contain. The
+{TEXT_GENERATION.key.get_reference(phrase="text generation")} stops when the limit is reached, even if the text
+is not finished. A completion that reaches the limit is cut in the middle of a sentence. The limit keeps the
+output shorter, and it keeps a request from using more tokens than planned.
+
+---
+
+A model is asked to `Write a story about a dragon`, and max tokens is set to 20. The generation stops after
+20 tokens, and the completion ends with an unfinished sentence, such as `The dragon opened its`. With a
+higher limit, the story can be completed.
+"""
+
+
+MAX_TOKENS = _MaxTokens(
+    key=DefinitionKey(
+        name="max tokens",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("maximum tokens", "max completion tokens"),
+)

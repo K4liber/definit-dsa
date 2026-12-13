@@ -1,0 +1,46 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.model_parameter import (
+    MODEL_PARAMETER,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training_data import (
+    TRAINING_DATA,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.few_shot_prompting import (
+    FEW_SHOT_PROMPTING,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+
+
+class _InContextLearning(Definition):
+    def _get_content(self) -> str:
+        return f"""
+In-context learning is the ability of a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} to learn a new task from the examples that are given
+in its {PROMPT.key.get_reference()}, without any change of its
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")}. The model treats the examples as a part of the
+{CONTEXT.key.get_reference()} and follows the pattern that they show.
+{FEW_SHOT_PROMPTING.key.get_reference(phrase="Few-shot prompting")} is the usual way of using in-context learning.
+
+---
+
+A prompt contains 20 pairs of a question and an answer, all written in a made-up style, followed by a new
+question. The model answers in the same style, although this style is not in its
+{TRAINING_DATA.key.get_reference(phrase="training data")} and its parameters were not changed. Everything that the
+model uses to solve the task is in the context.
+"""
+
+
+IN_CONTEXT_LEARNING = _InContextLearning(
+    key=DefinitionKey(
+        name="in-context learning",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("ICL",),
+)

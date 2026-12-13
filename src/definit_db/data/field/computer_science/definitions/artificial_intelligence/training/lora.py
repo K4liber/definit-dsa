@@ -1,0 +1,43 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.model_parameter import (
+    MODEL_PARAMETER,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.training.fine_tuning import FINE_TUNING
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.training.pretrained_model import (
+    PRETRAINED_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
+from definit_db.data.field.mathematics.definitions.fundamental.matrix import MATRIX
+from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
+
+
+class _Lora(Definition):
+    def _get_content(self) -> str:
+        return f"""
+LoRA (low-rank adaptation) is a method of {FINE_TUNING.key.get_reference(phrase="fine-tuning")} that leaves
+the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the
+{PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} unchanged and trains only a small number of
+new parameters. The new parameters are organized as pairs of small {MATRIX.key.get_reference(phrase="matrices")}. One
+pair is added to each part of the model that is adapted, and the {PRODUCT.key.get_reference()} of the two matrices
+changes the result of that part. LoRA needs much less {COMPUTER_MEMORY.key.get_reference(phrase="memory")} for
+training than a fine-tuning that changes all parameters. It produces a small file that can be attached to the
+base model or exchanged for another one.
+
+---
+
+A base model has 7 billion parameters. A LoRA fine-tuning of it adds a small number of new values, often
+less than one percent of the original count, and only these values are trained. The result is a small file.
+The base model stays unchanged, and it can be combined with many such files, one for each task.
+"""
+
+
+LORA = _Lora(
+    key=DefinitionKey(
+        name="LoRA",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("low-rank adaptation",),
+)

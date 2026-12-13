@@ -14,9 +14,9 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 - [x] Create a "LLM-based systems" definition group
 - [x] Create a list of definitions that are related to LLM-based systems
-- [ ] Start creating definitions for the "LLM-based systems" group
+- [x] Start creating definitions for the "LLM-based systems" group
 
-The list of definitions is tracked in `llm_based_systems_index.md` (42 of 109 created). The definitions live in the `artificial_intelligence` category of the `computer_science` field (`src/definit_db/data/field/computer_science/definitions/artificial_intelligence/`), and the category `index.py` is the content of the group (`src/definit_db/data/group.py`).
+The list of definitions is tracked in `llm_based_systems_index.md` (108 of 108 created). The definitions live in the `artificial_intelligence` category of the `computer_science` field (`src/definit_db/data/field/computer_science/definitions/artificial_intelligence/`), and the category `index.py` is the content of the group (`src/definit_db/data/group.py`).
 
 ## BACKLOG
 

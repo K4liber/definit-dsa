@@ -20,4 +20,4 @@ def test_groups_content() -> None:
 
     assert set(groups) == {"Data Structures and Algorithms", "LLM-based systems"}
     assert len(groups["Data Structures and Algorithms"].definitions) == 380
-    assert len(groups["LLM-based systems"].definitions) == 42
+    assert len(groups["LLM-based systems"].definitions) == 108

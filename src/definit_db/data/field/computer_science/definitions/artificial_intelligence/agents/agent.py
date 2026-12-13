@@ -1,0 +1,43 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.tool import TOOL
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.tool_calling import TOOL_CALLING
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
+from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
+from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+
+
+class _Agent(Definition):
+    def _get_content(self) -> str:
+        return f"""
+An agent is a {SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} in which a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} decides, step by step, what to do next to reach a
+goal. The agent acts through {TOOL_CALLING.key.get_reference(phrase="tool calling")}: it chooses a
+{TOOL.key.get_reference()}, the {PROGRAM.key.get_reference()} runs it, and the model looks at the result before
+it chooses the next action. In contrast to a single {COMPLETION.key.get_reference()}, an agent works in a
+{LOOP.key.get_reference()}, and the {SEQUENCE.key.get_reference()} of its actions is not fixed by the programmer.
+The model decides it while the agent works.
+
+---
+
+A user asks an agent `Find the cheapest flight to Paris next Monday and book it.`. The agent calls a
+search tool and reads the results. When no flight is found, it changes the search. It compares the offers,
+and in the end it calls the booking tool. Which steps the agent takes, and how many, is decided by the
+model while it works.
+"""
+
+
+AGENT = _Agent(
+    key=DefinitionKey(
+        name="agent",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("AI agent", "LLM agent", "agentic system"),
+)

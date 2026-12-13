@@ -1,0 +1,43 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.tool import TOOL
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.structured_output import (
+    STRUCTURED_OUTPUT,
+)
+from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+
+
+class _ToolCalling(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Tool calling is the process in which a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} asks for a {TOOL.key.get_reference()} to be used. In
+its {COMPLETION.key.get_reference()}, the model names the tool and gives the values for it in a
+{STRUCTURED_OUTPUT.key.get_reference(phrase="structured output")}. The {PROGRAM.key.get_reference()} that runs the model
+executes the tool and returns the result to the model, which then continues with the result. The model
+decides which tool to use based on the descriptions of the tools and on the {CONTEXT.key.get_reference()}.
+The model itself does not execute anything.
+
+---
+
+A user writes `What is the weather in Berlin?`. The model returns a request with the tool name
+`get_weather` and the value `Berlin`. The application runs the weather service, which returns
+`12 degrees, rain`, and gives this result back to the model. The model then answers `It is 12 degrees and
+raining in Berlin.`
+"""
+
+
+TOOL_CALLING = _ToolCalling(
+    key=DefinitionKey(
+        name="tool calling",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("function calling", "tool use"),
+)

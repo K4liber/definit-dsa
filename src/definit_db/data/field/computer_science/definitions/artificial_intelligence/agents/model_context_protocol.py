@@ -1,0 +1,39 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.tool import TOOL
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
+from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+
+
+class _ModelContextProtocol(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Model Context Protocol (MCP) is an open standard that describes how an application connects a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} to external {TOOL.key.get_reference(phrase="tools")}
+and sources of {DATA.key.get_reference()}. An application that supports MCP is the client. A service that
+implements MCP is the server. It provides tools, data, and {PROMPT.key.get_reference(phrase="prompts")} in a
+standard format. Because the format is the same for all services, a {PROGRAM.key.get_reference()} that
+provides a tool has to be written only once. Every application that supports the standard can use it.
+
+---
+
+A company writes an MCP server for its internal calendar. From then on, every application that supports
+MCP can use the calendar: a coding assistant in an editor as well as a chat application. The company does
+not have to adapt the calendar to each application, because the calendar is described once, in the format
+of the protocol.
+"""
+
+
+MODEL_CONTEXT_PROTOCOL = _ModelContextProtocol(
+    key=DefinitionKey(
+        name="Model Context Protocol",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("MCP",),
+)

@@ -11,7 +11,7 @@ Each new definition has to be added to the `index.py` of that category, which is
 content of the group (`src/definit_db/data/group.py`), and the definition counts in
 `test/test_index.py` and `test/test_group.py` have to be updated.
 
-Progress: 42 of 109 definitions created.
+Progress: 108 of 108 definitions created.
 
 ## Machine learning foundations
 
@@ -23,11 +23,11 @@ Progress: 42 of 109 definitions created.
 - [x] model parameter
 - [x] neural network
 - [x] training
-- [ ] overfitting
-- [ ] reinforcement learning
-- [ ] supervised learning
-- [ ] training data
-- [ ] unsupervised learning
+- [x] overfitting
+- [x] reinforcement learning
+- [x] supervised learning
+- [x] training data
+- [x] unsupervised learning
 
 ## Language models and tokens
 
@@ -35,14 +35,14 @@ Progress: 42 of 109 definitions created.
 - [x] context
 - [x] context window
 - [x] embedding
-- [ ] foundation model
-- [ ] generative AI
+- [x] foundation model
+- [x] generative AI
 - [x] large language model
 - [x] language model
-- [ ] multimodal model
-- [ ] open-weight model
-- [ ] special token
-- [ ] subword tokenization
+- [x] multimodal model
+- [x] open-weight model
+- [x] special token
+- [x] subword tokenization
 - [x] token
 - [x] tokenization
 - [x] tokenizer
@@ -51,15 +51,15 @@ Progress: 42 of 109 definitions created.
 
 ## Text generation
 
-- [ ] chain-of-thought
+- [x] chain-of-thought
 - [x] completion
 - [x] decoding
 - [x] greedy decoding
 - [x] hallucination
 - [x] logit
-- [ ] max tokens
+- [x] max tokens
 - [x] next-token prediction
-- [ ] reasoning model
+- [x] reasoning model
 - [x] sampling
 - [x] softmax
 - [x] stop sequence
@@ -71,82 +71,82 @@ Progress: 42 of 109 definitions created.
 
 ## Prompting
 
-- [ ] context engineering
+- [x] context engineering
 - [x] conversation history
 - [x] few-shot prompting
-- [ ] in-context learning
+- [x] in-context learning
 - [x] message
 - [x] prompt
-- [ ] prompt chaining
+- [x] prompt chaining
 - [x] prompt engineering
 - [x] prompt template
 - [x] role
-- [ ] structured output
+- [x] structured output
 - [x] system prompt
 - [x] zero-shot prompting
 
 ## Adapting models
 
-- [ ] fine-tuning
-- [ ] instruction tuning
-- [ ] knowledge distillation
-- [ ] LoRA
-- [ ] pretraining
-- [ ] pretrained model
-- [ ] quantization
-- [ ] reinforcement learning from human feedback
+- [x] fine-tuning
+- [x] instruction tuning
+- [x] knowledge distillation
+- [x] LoRA
+- [x] pretraining
+- [x] pretrained model
+- [x] quantization
+- [x] reinforcement learning from human feedback
 
 ## Retrieval and RAG
 
-- [ ] chunking
-- [ ] cosine similarity
-- [ ] grounding
-- [ ] hybrid search
-- [ ] knowledge base
-- [ ] nearest neighbor search
-- [ ] reranking
-- [ ] retrieval
-- [ ] retrieval-augmented generation
-- [ ] semantic search
-- [ ] text embedding
-- [ ] vector database
+- [x] chunking
+- [x] cosine similarity
+- [x] grounding
+- [x] hybrid search
+- [x] knowledge base
+- [x] nearest neighbor search
+- [x] reranking
+- [x] retrieval
+- [x] retrieval-augmented generation
+- [x] semantic search
+- [x] text embedding
+- [x] vector database
 
 ## Agents and tool use
 
-- [ ] agent
-- [ ] agent loop
-- [ ] agent memory
-- [ ] human-in-the-loop
-- [ ] Model Context Protocol
-- [ ] multi-agent system
-- [ ] orchestration
-- [ ] planning
-- [ ] tool
-- [ ] tool calling
+- [x] agent
+- [x] agent loop
+- [x] agent memory
+- [x] human-in-the-loop
+- [x] Model Context Protocol
+- [x] multi-agent system
+- [x] orchestration
+- [x] planning
+- [x] tool
+- [x] tool calling
 
 ## Running in production
 
-- [ ] KV cache
-- [ ] latency
-- [ ] model provider
-- [ ] prompt caching
-- [ ] rate limit
-- [ ] throughput
-- [ ] time to first token
-- [ ] token budget
+- [x] KV cache
+- [x] latency
+- [x] model provider
+- [x] prompt caching
+- [x] rate limit
+- [x] throughput
+- [x] time to first token
+- [x] token budget
 
 ## Safety and reliability
 
-- [ ] guardrails
-- [ ] jailbreak
-- [ ] prompt injection
-- [ ] red teaming
+- [x] guardrails
+- [x] jailbreak
+- [x] prompt injection
+- [x] red teaming
 
 ## Evaluation
 
-- [ ] benchmark
-- [ ] eval dataset
-- [ ] evaluation
-- [ ] human evaluation
-- [ ] LLM-as-a-judge
-- [ ] tracing
+- [x] benchmark
+- [x] eval dataset
+- [x] evaluation
+- [x] human evaluation
+- [x] LLM-as-a-judge
+- [x] tracing
