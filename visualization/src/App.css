@@ -445,6 +445,37 @@ input[type="text"] {
   border-color: #35518f;
 }
 
+/* ============================== */
+/*  Progress bar (Progress button) */
+/* ============================== */
+
+/* The bar is the button background; the label is painted on top of it. */
+.tabBtnProgress {
+  position: relative;
+  overflow: hidden;
+}
+
+.tabBtnProgress:hover .progressBar,
+.tabBtnProgress.active .progressBar {
+  filter: brightness(1.35);
+}
+
+.progressBar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* Each segment grows with its definition count (inline flex-grow). */
+.progressSegment {
+  flex: 0 1 0;
+  min-width: 0;
+}
+
+.tabBtnLabel {
+  position: relative;
+}
+
 .tabPage {
   display: none;
   min-height: 0;

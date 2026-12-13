@@ -20,10 +20,6 @@ The list of definitions is tracked in `llm_based_systems_index.md` (42 of 109 cr
 
 ## BACKLOG
 
-### 15. [FEATURE] Update "Progress" tab
-
-For sure, we should display a progress bar. It should show stats for the currently filtered definitions (based on new filitering options: groups and definitions). The progress bar should show the percentage of learned definitions out of the total number of filtered definitions. It should be yellow originally, but it should turn green proportionally when the percentage of learned definitions increases.
-
 ### 8. [FEATURE] Create a json serializer compatible with the definit-visualization package
 
 - [ ] Remove the JS-based serializer.
@@ -42,6 +38,14 @@ We could go for 200 most low-level (according to topological sorting) definition
 ### 7. [FEATURE] Asking question instead of "Mark as learned"
 
 ## DONE
+
+### 15. [FEATURE] Update "Progress" button to show a progress bar
+
+"Progress" button should show a progress bar indicating the percentage of definitions in each state out of all currently filtered definitions. We should have three colors, the same as the colors used in the visualization for the three states: learned, ready-to-learn, and not-ready. So starting from left, the "Progress" button should be dark green, dark yellow, dark grey and black. The width of each color should be proportional to the number of definitions in that state out of all currently filtered definitions. The progress bar should be updated whenever the user changes the filters or marks a definition as learned.
+
+- [x] The "Progress" button shows a segmented bar: from the left, learned, ready-to-learn, pre-ready and not-ready. Each segment is as wide as its share of the definitions and uses a dark variant of the color of its nodes (dark green, dark yellow, dark grey, black). Hovering the button lists the count and percentage of every state.
+- [x] The bar shows the learning track (groups, definitions and references), like the Progress tab: it updates when the track filters change or a definition is marked as learned, and it is not affected by the visualization checkboxes. An empty track shows the plain button.
+- [x] Tests: unit tests of `computeStateShares` (`visualization/tests/unit/graph.test.ts`), integration tests of the bar (`visualization/tests/integration/app.test.tsx`), an e2e test of the rendered segments (`visualization/tests/e2e/app.spec.ts`) and manual test scenario #16.
 
 ### 19. [FEATURE] Add a script for generating a top-bottom DAG visualization for a specific definition and its dependencies 
 
