@@ -1,0 +1,44 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.logit import LOGIT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.sampling import SAMPLING
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.softmax import SOFTMAX
+from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
+from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
+
+
+class _Temperature(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Temperature is a setting that controls how random {SAMPLING.key.get_reference()} is. Before the
+{LOGIT.key.get_reference(phrase="logits")} are turned into
+{PROBABILITY.key.get_reference(phrase="probabilities")}, they are divided by the temperature, and the
+{SOFTMAX.key.get_reference()} is applied to the result. A low temperature sharpens the
+{DISTRIBUTION.key.get_reference()}: almost all probability goes to the tokens with the highest logits. A high
+temperature flattens the distribution: the probabilities of less likely tokens grow. A temperature of 1
+leaves the probabilities of the model unchanged.
+
+---
+
+For the scores (2, 1, 0), the probabilities are approximately:
+
+Temperature 0.5: scores (4, 2, 0), probabilities (0.87, 0.12, 0.02)
+
+Temperature 1: scores (2, 1, 0), probabilities (0.67, 0.24, 0.09)
+
+Temperature 2: scores (1, 0.5, 0), probabilities (0.51, 0.31, 0.19)
+
+At a low temperature, sampling almost always selects the first token; at a high temperature, the other
+tokens are selected much more often.
+"""
+
+
+TEMPERATURE = _Temperature(
+    key=DefinitionKey(
+        name="temperature",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("sampling temperature",),
+)

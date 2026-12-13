@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import defs from '../../../docs/defs.json';
 import App from '../../src/App';
-import { buildRaw, prerequisiteClosure } from '../../src/lib/graph';
+import { buildRaw, prerequisiteClosure, referencesClosure } from '../../src/lib/graph';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/components/GraphCanvas', () => {
@@ -187,6 +187,29 @@ describe('App integration scenarios', () => {
     await waitFor(() => {
       expect(graphCount()).toBe(expectedCount);
     });
+  }, 20000);
+
+  it('adds the "LLM-based systems" group to the track with its references', async () => {
+    const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems');
+    expect(llmGroup?.definitions.length).toBeGreaterThan(0);
+    // Every definition of the group plus all of its references.
+    const expectedCount = referencesClosure(buildRaw(defs), llmGroup!.definitions).size;
+    await renderApp();
+
+    openFilters();
+    // Replace the default group with the "LLM-based systems" group, enable
+    // references and show not-ready nodes (with nothing learned, the whole
+    // track is not-ready).
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    fireEvent.click(screen.getByLabelText('Include references'));
+    fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
+
+    await waitFor(() => {
+      expect(graphCount()).toBe(expectedCount);
+    });
+
+    expect(getGraphNodeButtonByTitle('temperature')).toBeTruthy();
   }, 20000);
 
   it('marks a definition as learned and restores progress from localStorage', async () => {

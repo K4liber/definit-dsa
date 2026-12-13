@@ -1,0 +1,36 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+
+
+class _Inference(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Inference is the process of running a trained
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} on new
+{INPUT_DATA.key.get_reference(phrase="input")} to produce its output. Unlike {TRAINING.key.get_reference()},
+inference does not change the model: its parameters stay fixed, and the model only applies what it has learned.
+Inference is a {COMPUTATION.key.get_reference()} that is repeated for every new input the model is given.
+
+---
+
+After training, the house price model is used for inference. Given a new house of 80 square meters, running the model
+with its fixed parameters `a` and `b` returns one predicted price. No examples and no error measurement are involved:
+the model is simply evaluated on the input.
+"""
+
+
+INFERENCE = _Inference(
+    key=DefinitionKey(
+        name="inference",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("model inference",),
+)

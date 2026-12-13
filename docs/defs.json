@@ -5754,6 +5754,650 @@
         "computer_science/worker"
       ],
       "level": 27
+    },
+    {
+      "id": "computer_science/artificial_intelligence",
+      "title": "artificial_intelligence",
+      "content": "# artificial intelligence (AI)\n\n\nArtificial intelligence (AI) is the ability of a [machine](computer_science/machine) to perform tasks that are typically\nassociated with intelligent beings, such as understanding language, recognizing images, reasoning, or making\ndecisions. It is also the name of the field of computer science that creates such\n[programs](computer_science/program). An AI system is not given an explicit rule for every possible\nsituation; instead, it is designed to act based on the [data](computer_science/data) it receives.\n\n---\n\nA spam filter is an example of AI: it examines each incoming email and decides whether the email is unwanted.\nInstead of relying only on a fixed list of banned words written by a person, the filter can notice patterns in\nthe emails that users have marked as spam, and use these patterns to judge new messages it has never seen before.\n\n",
+      "aliases": [
+        "AI"
+      ],
+      "deps": [
+        "computer_science/machine",
+        "computer_science/program",
+        "computer_science/data"
+      ],
+      "level": 25
+    },
+    {
+      "id": "computer_science/machine_learning",
+      "title": "machine_learning",
+      "content": "# machine learning (ML)\n\n\nMachine learning (ML) is the part of [artificial intelligence](computer_science/artificial_intelligence) in\nwhich computer [programs](computer_science/program) improve at a task by learning patterns from\n[data](computer_science/data), instead of following only rules that a programmer wrote for every case. A machine\nlearning [algorithm](mathematics/algorithm) is run on a [dataset](computer_science/dataset) of examples, and it produces a\nmodel that uses the patterns found in these examples to make predictions or decisions on new, unseen data.\n\n---\n\nTo recognize spam, a machine learning algorithm is given a dataset of 10,000 emails, each\n[labeled](mathematics/label) \"spam\" or \"not spam\". The algorithm learns which words and patterns are\nmore common in spam emails. When a new email arrives, the model uses the learned patterns to predict the label of the\nemail, although nobody wrote explicit rules for it.\n\n",
+      "aliases": [
+        "ML"
+      ],
+      "deps": [
+        "computer_science/artificial_intelligence",
+        "computer_science/program",
+        "computer_science/data",
+        "mathematics/algorithm",
+        "computer_science/dataset",
+        "mathematics/label"
+      ],
+      "level": 26
+    },
+    {
+      "id": "computer_science/machine_learning_model",
+      "title": "machine_learning_model",
+      "content": "# machine learning model (model, ML model)\n\n\nA machine learning model is a [function](mathematics/function) that turns [input](mathematics/input_data)\n[data](computer_science/data) into a prediction, and whose behavior comes from examples instead of being written by hand.\nIt is what a [machine learning](computer_science/machine_learning) algorithm produces from a\n[dataset](computer_science/dataset): the patterns found in the examples are stored inside the model as numbers, and running\nthe model on new input is a [computation](mathematics/computation) that returns its prediction.\n\n---\n\nA model that predicts house prices takes as input the size of a house and returns a price. The numbers inside the\nmodel are not written by a programmer; they come from examples of previously sold houses. The finished model can then\nbe run on a house that was not among the examples, to get a prediction for it.\n\n",
+      "aliases": [
+        "model",
+        "ML model"
+      ],
+      "deps": [
+        "mathematics/function",
+        "mathematics/input_data",
+        "computer_science/data",
+        "computer_science/machine_learning",
+        "computer_science/dataset",
+        "mathematics/computation"
+      ],
+      "level": 27
+    },
+    {
+      "id": "computer_science/model_parameter",
+      "title": "model_parameter",
+      "content": "# model parameter (parameter, weight)\n\n\nA model parameter is one of the [numerical values](mathematics/number) stored inside a\n[machine learning model](computer_science/machine_learning_model). Parameters are adjusted during training\nand stay fixed when the trained model is used. Together, the parameters encode what the model has learned: they\ndetermine exactly how each [input](mathematics/input_data) is turned into an output. The number of\nparameters of a model is called its size.\n\n---\n\nA simple model that predicts a house price as `price = a * size + b` has two parameters: `a` and `b`. Training finds\nthe values of `a` and `b` for which the predictions fit the known example prices best. Once training is finished, `a`\nand `b` are fixed, and every prediction is computed with the same values.\n\n",
+      "aliases": [
+        "parameter",
+        "weight"
+      ],
+      "deps": [
+        "mathematics/number",
+        "computer_science/machine_learning_model",
+        "mathematics/input_data"
+      ],
+      "level": 28
+    },
+    {
+      "id": "computer_science/training",
+      "title": "training",
+      "content": "# training (model training, machine learning training)\n\n\nTraining is the process of adjusting the [parameters](computer_science/model_parameter) of a\n[machine learning model](computer_science/machine_learning_model) using a [dataset](computer_science/dataset), so\nthat the outputs of the model get closer to the desired ones. The model makes predictions for examples from the\ndataset, the error of the predictions is measured with a function to be minimized (an\n[objective function](mathematics/objective_function) called a loss function), and the parameters are\nchanged step by step in the direction that reduces this error.\n\n---\n\nTraining the house price model `price = a * size + b` starts with arbitrary values of `a` and `b`. The model predicts\na price for each house in the dataset, the predictions are compared with the real prices, and `a` and `b` are adjusted\na little to reduce the total error. After many such steps, the parameters settle on values that fit the examples well.\n\n",
+      "aliases": [
+        "model training",
+        "machine learning training"
+      ],
+      "deps": [
+        "computer_science/model_parameter",
+        "computer_science/machine_learning_model",
+        "computer_science/dataset",
+        "mathematics/objective_function"
+      ],
+      "level": 29
+    },
+    {
+      "id": "computer_science/inference",
+      "title": "inference",
+      "content": "# inference (model inference)\n\n\nInference is the process of running a trained\n[machine learning model](computer_science/machine_learning_model) on new\n[input](mathematics/input_data) to produce its output. Unlike [training](computer_science/training),\ninference does not change the model: its parameters stay fixed, and the model only applies what it has learned.\nInference is a [computation](mathematics/computation) that is repeated for every new input the model is given.\n\n---\n\nAfter training, the house price model is used for inference. Given a new house of 80 square meters, running the model\nwith its fixed parameters `a` and `b` returns one predicted price. No examples and no error measurement are involved:\nthe model is simply evaluated on the input.\n\n",
+      "aliases": [
+        "model inference"
+      ],
+      "deps": [
+        "computer_science/machine_learning_model",
+        "mathematics/input_data",
+        "computer_science/training",
+        "mathematics/computation"
+      ],
+      "level": 30
+    },
+    {
+      "id": "computer_science/neural_network",
+      "title": "neural_network",
+      "content": "# neural network (artificial neural network, ANN)\n\n\nA neural network is a [machine learning model](computer_science/machine_learning_model) built from many\nsimple units organized in layers. Each unit computes a [function](mathematics/function) of the values it receives from\nthe units of the previous layer, and every connection between two units has a\n[parameter](computer_science/model_parameter) (a weight) that scales the value passing through it. The\n[input](mathematics/input_data) is passed through all the layers, and the values of the weights\ndetermine what the network computes.\n\n---\n\nA small neural network that predicts a house price has one input unit (the size of the house), two units in a hidden\nlayer, and one output unit (the price). The input is multiplied by the weights of the connections leading to the\nhidden units, each hidden unit transforms the value it receives and passes the result on, and the output unit combines\nthem into the predicted price. Changing any weight changes the prediction.\n\n",
+      "aliases": [
+        "artificial neural network",
+        "ANN"
+      ],
+      "deps": [
+        "computer_science/machine_learning_model",
+        "mathematics/function",
+        "computer_science/model_parameter",
+        "mathematics/input_data"
+      ],
+      "level": 29
+    },
+    {
+      "id": "computer_science/deep_learning",
+      "title": "deep_learning",
+      "content": "# deep learning (DL)\n\n\nDeep learning is the part of [machine learning](computer_science/machine_learning) that uses\n[neural networks](computer_science/neural_network) with many layers. Each layer transforms the\nrepresentation it receives from the previous layer, so the network builds increasingly abstract representations of its\n[input](mathematics/input_data): early layers capture simple patterns, and deeper layers combine them\ninto more complex ones. The representations are learned from data instead of being designed by hand.\n\n---\n\nIn a network that recognizes objects in images, the first layers may detect edges and changes in color, the middle\nlayers may combine them into shapes such as eyes or wheels, and the deepest layers combine the shapes into whole\nobjects such as a face or a car. Nobody defines these features in advance; they emerge during training on a large\n[dataset](computer_science/dataset) of [labeled](mathematics/label) images.\n\n",
+      "aliases": [
+        "DL"
+      ],
+      "deps": [
+        "computer_science/machine_learning",
+        "computer_science/neural_network",
+        "mathematics/input_data",
+        "computer_science/dataset",
+        "mathematics/label"
+      ],
+      "level": 30
+    },
+    {
+      "id": "computer_science/token",
+      "title": "token",
+      "content": "# token\n\n\nA token is the basic unit of text that a language model works with. It is a short piece of a\n[string](computer_science/string), such as a whole word, a part of a word, a punctuation mark, or a space followed by\na word. A token can be a single [character](computer_science/character) or several of them, and a text\nis given to the model as a [sequence](mathematics/sequence) of tokens.\n\n---\n\nThe text `I like apples` can be split into the tokens `I`, ` like` and ` apples`: each token is a word, and the\nspace belongs to the token that follows it. A rare word is usually split into smaller pieces, for example\n`unbelievable` may become the tokens `un`, `believ` and `able`.\n\n",
+      "aliases": [],
+      "deps": [
+        "computer_science/string",
+        "computer_science/character",
+        "mathematics/sequence"
+      ],
+      "level": 19
+    },
+    {
+      "id": "computer_science/tokenization",
+      "title": "tokenization",
+      "content": "# tokenization (tokenisation)\n\n\nTokenization is the process of splitting a [string](computer_science/string) into\n[tokens](computer_science/token). It follows fixed rules, so the same text is always split into the\nsame tokens, and joining the tokens gives back the original text. Tokenization is needed because a language\nmodel does not read text directly: it receives a [sequence](mathematics/sequence) of tokens.\n\n---\n\nWith one tokenizer, the text `Don't stop!` may be split into the tokens `Don`, `'t`, ` stop` and `!`. With\nanother tokenizer, the same text may be split differently, for example into `Do`, `n't`, ` stop` and `!`. How a\ntext is split depends only on the text and on the tokenizer, not on the language model that reads the tokens.\n\n",
+      "aliases": [
+        "tokenisation"
+      ],
+      "deps": [
+        "computer_science/string",
+        "computer_science/token",
+        "mathematics/sequence"
+      ],
+      "level": 20
+    },
+    {
+      "id": "computer_science/vocabulary",
+      "title": "vocabulary",
+      "content": "# vocabulary (token vocabulary)\n\n\nA vocabulary is the fixed [set](mathematics/set) of all\n[tokens](computer_science/token) that a language model can read or produce. Each token in the\nvocabulary has its own number, called its token id, so every text is given to the model as a\n[sequence](mathematics/sequence) of these numbers. A text can only be represented if all of its tokens are in the\nvocabulary.\n\n---\n\nA vocabulary may contain the 50,000 most common tokens of a language, including `the`, `cat`, `ing` and `,`. The\ntext `the cat` is then represented by the token ids of its two tokens, for example `18` and `2344`. A word that\nis not in the vocabulary, such as a rare name, cannot be passed to the model as one piece; it has to be split\ninto smaller tokens that are in the vocabulary.\n\n",
+      "aliases": [
+        "token vocabulary"
+      ],
+      "deps": [
+        "mathematics/set",
+        "computer_science/token",
+        "mathematics/sequence"
+      ],
+      "level": 20
+    },
+    {
+      "id": "computer_science/tokenizer",
+      "title": "tokenizer",
+      "content": "# tokenizer (tokeniser)\n\n\nA tokenizer is the [program](computer_science/program) that performs [tokenization](computer_science/tokenization): it splits a\ntext into [tokens](computer_science/token) and maps each token to its number. A tokenizer is created\ntogether with its [vocabulary](computer_science/vocabulary) before a language model is trained, and the same tokenizer has\nto be used whenever the model is used.\n\n---\n\nGiven the text `cat nap`, a tokenizer may return the token ids `6849` and `5528`, the numbers of `cat` and\n` nap` in its vocabulary. The model that was trained with this tokenizer expects exactly these numbers for\nthis text. Using the token ids of a different tokenizer would give the model numbers that do not match the\ntext.\n\n",
+      "aliases": [
+        "tokeniser"
+      ],
+      "deps": [
+        "computer_science/program",
+        "computer_science/tokenization",
+        "computer_science/token",
+        "computer_science/vocabulary"
+      ],
+      "level": 21
+    },
+    {
+      "id": "computer_science/embedding",
+      "title": "embedding",
+      "content": "# embedding (vector embedding, embedding vector)\n\n\nAn embedding is a [vector](mathematics/vector) of [numbers](mathematics/number) that represents an\n[object](mathematics/object), such as a [token](computer_science/token) or a piece of text, in a form that a\n[machine learning model](computer_science/machine_learning_model) can process. The values are not chosen by\nhand: they are learned, so that objects with a similar meaning get similar vectors. The similarity of meaning can then\nbe measured by comparing numbers.\n\n---\n\nThe words `cat` and `kitten` can be represented by the vectors (0.9, 0.8, 0.1) and (0.85, 0.75, 0.2), which are close\nto each other, while `car` may be represented by (0.1, 0.2, 0.9), far away from both. Comparing the vectors shows that\n`kitten` is more similar to `cat` than to `car`, although the vectors are only numbers.\n\n",
+      "aliases": [
+        "vector embedding",
+        "embedding vector"
+      ],
+      "deps": [
+        "mathematics/vector",
+        "mathematics/number",
+        "mathematics/object",
+        "computer_science/token",
+        "computer_science/machine_learning_model"
+      ],
+      "level": 28
+    },
+    {
+      "id": "computer_science/context",
+      "title": "context",
+      "content": "# context (model context)\n\n\nThe context is the [sequence](mathematics/sequence) of\n[tokens](computer_science/token) that a language model takes into account when it produces its output.\nIt is the entire view that the model has of a conversation: every token in the context can influence the\noutput, and nothing outside the context can. The context starts with the prompt and grows with every token the\nmodel generates.\n\n---\n\nA model is given the prompt `Translate to French: hello`, and the tokens of this prompt form the context. After\nthe model generates `Bonjour`, the context consists of the prompt followed by `Bonjour`, and the next token is\nchosen based on this longer context.\n\n",
+      "aliases": [
+        "model context"
+      ],
+      "deps": [
+        "mathematics/sequence",
+        "computer_science/token"
+      ],
+      "level": 20
+    },
+    {
+      "id": "computer_science/context_window",
+      "title": "context_window",
+      "content": "# context window (context length, context size)\n\n\nThe context window is the maximum [number](mathematics/number) of\n[tokens](computer_science/token) that fit in the [context](computer_science/context) of a language model.\nThe [input](mathematics/input_data) and the generated output share this limit: a longer prompt\nleaves less room for the output. Content that does not fit in the context window is not seen by the model at\nall. The size of the context window is a fixed property of the model.\n\n---\n\nA model with a context window of 8,000 tokens that receives a prompt of 6,000 tokens can generate at most about\n2,000 tokens before the context is full. To process a book of 100,000 tokens with such a model, the book has to\nbe split into parts that each fit in the context window.\n\n",
+      "aliases": [
+        "context length",
+        "context size"
+      ],
+      "deps": [
+        "mathematics/number",
+        "computer_science/token",
+        "computer_science/context",
+        "mathematics/input_data"
+      ],
+      "level": 21
+    },
+    {
+      "id": "computer_science/attention",
+      "title": "attention",
+      "content": "# attention (self-attention, attention mechanism)\n\n\nAttention is a mechanism that lets a model decide, for each [token](computer_science/token), which other tokens in\nthe [context](computer_science/context) are relevant to it. The [embedding](computer_science/embedding) of the token is compared\nwith the embeddings of all the other tokens, the comparisons are turned into positive scores that add up to 1\n(the attention weights), and the new representation of the token is a weighted average of all the embeddings,\ncomputed with these weights. Tokens that are relevant to the token get high weights and influence it strongly;\nthe others hardly influence it at all.\n\n---\n\nIn the sentence `The cat sat on the mat because it was tired`, the token `it` is related to `cat`. When `it`\nis processed, attention assigns a high weight to `cat` and low weights to tokens such as `the`. The new\nrepresentation of `it` is therefore dominated by the meaning of `cat`, which helps the model to resolve what\n`it` refers to.\n\n",
+      "aliases": [
+        "self-attention",
+        "attention mechanism"
+      ],
+      "deps": [
+        "computer_science/token",
+        "computer_science/context",
+        "computer_science/embedding"
+      ],
+      "level": 29
+    },
+    {
+      "id": "computer_science/transformer",
+      "title": "transformer",
+      "content": "# transformer (transformer architecture, transformer model)\n\n\nA transformer is a [neural network](computer_science/neural_network) architecture that processes a\n[sequence](mathematics/sequence) of [tokens](computer_science/token) using [attention](computer_science/attention) as\nits main mechanism. In each layer, every token is related directly to every other token of the sequence, so the tokens\nare processed in parallel, and a relationship between distant tokens is captured in a single layer. Because attention\ndoes not take the order of the tokens into account, the position of each token is added to its representation before\nthe first layer.\n\n---\n\nA transformer that reads `The capital of France is` processes all these tokens at once. In every layer, each token can\nattend to every other token, so `capital` and `France` directly influence each other, and the representation of the\nlast token gathers information from the whole sentence. Stacking many such layers is what lets a large model capture\ncomplex relationships in a text.\n\n",
+      "aliases": [
+        "transformer architecture",
+        "transformer model"
+      ],
+      "deps": [
+        "computer_science/neural_network",
+        "mathematics/sequence",
+        "computer_science/token",
+        "computer_science/attention"
+      ],
+      "level": 30
+    },
+    {
+      "id": "computer_science/language_model",
+      "title": "language_model",
+      "content": "# language model (LM)\n\n\nA language model is a [machine learning model](computer_science/machine_learning_model) that assigns a\n[probability](mathematics/probability) to a [sequence](mathematics/sequence) of [tokens](computer_science/token).\nGiven the beginning of a text, it produces a [distribution](mathematics/distribution) over the tokens that may come next. A\nlanguage model learns the regularities of a language and of the knowledge expressed in texts, which lets it judge how\nlikely a piece of text is and to continue a text in a plausible way.\n\n---\n\nGiven the text `The capital of France is`, a language model assigns a high probability to ` Paris` as the next token,\nand a very low probability to tokens such as ` banana`. For a complete sentence, it can score how natural the sentence\nis: `I ate an apple` gets a higher probability than `I ate a song`.\n\n",
+      "aliases": [
+        "LM"
+      ],
+      "deps": [
+        "computer_science/machine_learning_model",
+        "mathematics/probability",
+        "mathematics/sequence",
+        "computer_science/token",
+        "mathematics/distribution"
+      ],
+      "level": 28
+    },
+    {
+      "id": "computer_science/large_language_model",
+      "title": "large_language_model",
+      "content": "# large language model (LLM)\n\n\nA large language model (LLM) is a [language model](computer_science/language_model) that has a very large\nnumber of [parameters](computer_science/model_parameter) and was\n[trained](computer_science/training) on a massive [dataset](computer_science/dataset) of text. An LLM is usually a\n[deep learning](computer_science/deep_learning) model based on the [transformer](computer_science/transformer)\narchitecture. Because of its scale, a single LLM can perform many different language tasks, and it can be given a new\ntask with an [instruction](mathematics/instruction) written in natural language, instead of being built for one fixed task.\n\n---\n\nThe same LLM can be asked to `Summarize this article`, to `Translate this email into German`, or to\n`Write a poem about the sea`, and it produces a suitable answer for each of these tasks. No part of the model was\nchanged between the tasks; only the instruction in the prompt differs.\n\n",
+      "aliases": [
+        "LLM"
+      ],
+      "deps": [
+        "computer_science/language_model",
+        "computer_science/model_parameter",
+        "computer_science/training",
+        "computer_science/dataset",
+        "computer_science/deep_learning",
+        "computer_science/transformer",
+        "mathematics/instruction"
+      ],
+      "level": 31
+    },
+    {
+      "id": "computer_science/logit",
+      "title": "logit",
+      "content": "# logit (logit score)\n\n\nA logit is the raw score that a model gives to one possible output before the scores are turned into probabilities.\nFor a [language model](computer_science/language_model), there is one logit for every\n[token](computer_science/token) in the [vocabulary](computer_science/vocabulary): a higher logit means that the model considers\nthe token more likely to come next. Logits are plain [numbers](mathematics/number), positive or\nnegative, and on their own they are not probabilities.\n\n---\n\nAfter the text `The capital of France is`, a model may compute the logits 9.2 for ` Paris`, 6.1 for ` France` and -3.4\nfor ` banana`. The scores only tell which token is more likely than which other token; they are turned into\nprobabilities that add up to 1 afterwards.\n\n",
+      "aliases": [
+        "logit score"
+      ],
+      "deps": [
+        "computer_science/language_model",
+        "computer_science/token",
+        "computer_science/vocabulary",
+        "mathematics/number"
+      ],
+      "level": 29
+    },
+    {
+      "id": "computer_science/softmax",
+      "title": "softmax",
+      "content": "# softmax (softmax function)\n\n\nThe softmax is a [function](mathematics/function) that turns a [vector](mathematics/vector) of scores into a\n[distribution](mathematics/distribution). Each score is replaced by the exponential of the score, divided by the sum\nof the exponentials of all the scores. The results are positive values between 0 and 1 that add up to 1, in\nthe same order as the scores. A language model applies the softmax to its\n[logits](computer_science/logit) to get the [probabilities](mathematics/probability) of\nthe next token.\n\n---\n\nFor the scores (2, 1, 0), the exponentials are approximately (7.39, 2.72, 1.00), and their sum is 11.11.\n\nThe softmax is therefore approximately (0.67, 0.24, 0.09).\n\nThe highest score gets the largest probability, and the three probabilities add up to 1.\n\n",
+      "aliases": [
+        "softmax function"
+      ],
+      "deps": [
+        "mathematics/function",
+        "mathematics/vector",
+        "mathematics/distribution",
+        "computer_science/logit",
+        "mathematics/probability"
+      ],
+      "level": 30
+    },
+    {
+      "id": "computer_science/next_token_prediction",
+      "title": "next_token_prediction",
+      "content": "# next-token prediction\n\n\nNext-token prediction is the task of predicting which [token](computer_science/token) follows a given\n[context](computer_science/context). A [language model](computer_science/language_model) solves it by computing a\n[probability](mathematics/probability) for every token in the [vocabulary](computer_science/vocabulary), using only the tokens that\ncome before. It is the task a language model is trained on: during [training](computer_science/training), the model is shown\ntexts and learns to give a high probability to the token that actually comes next.\n\n---\n\nFor the context `The cat sat on the`, the model may give the token ` mat` a probability of 0.4, ` floor` 0.2 and\n` roof` 0.05, with the rest spread over other tokens. The model does not see what actually follows; it estimates the\nprobabilities from the preceding tokens alone.\n\n",
+      "aliases": [],
+      "deps": [
+        "computer_science/token",
+        "computer_science/context",
+        "computer_science/language_model",
+        "mathematics/probability",
+        "computer_science/vocabulary",
+        "computer_science/training"
+      ],
+      "level": 30
+    },
+    {
+      "id": "computer_science/decoding",
+      "title": "decoding",
+      "content": "# decoding (decoding strategy, decoding method)\n\n\nDecoding is the process of choosing the output [tokens](computer_science/token) of a\n[language model](computer_science/language_model) one at a time. At each step, the model performs\n[next-token prediction](computer_science/next_token_prediction) and returns a\n[distribution](mathematics/distribution) over the [vocabulary](computer_science/vocabulary), and a decoding rule decides which token\nis actually selected: the most probable one, or one drawn at random. The selected token is added to the\n[context](computer_science/context), and the step is repeated until a stopping condition is met.\n\n---\n\nAfter the context `The capital of France is`, the model returns a distribution in which ` Paris` has probability 0.6\nand ` a` has probability 0.1. One decoding rule always selects ` Paris`, the most probable token; another rule may\noccasionally select a different token. After the selection, ` Paris` is part of the context, and the model predicts\nthe token that follows it.\n\n",
+      "aliases": [
+        "decoding strategy",
+        "decoding method"
+      ],
+      "deps": [
+        "computer_science/token",
+        "computer_science/language_model",
+        "computer_science/next_token_prediction",
+        "mathematics/distribution",
+        "computer_science/vocabulary",
+        "computer_science/context"
+      ],
+      "level": 31
+    },
+    {
+      "id": "computer_science/greedy_decoding",
+      "title": "greedy_decoding",
+      "content": "# greedy decoding (greedy search)\n\n\nGreedy decoding is a [decoding](computer_science/decoding) rule that selects, at every step, the [token](computer_science/token)\nwith the highest [probability](mathematics/probability). Like a\n[greedy algorithm](mathematics/greedy_algorithm), it builds the output piece by piece and always takes\nthe option with the most immediate benefit. A less likely token is never selected, so the output is fully determined\nby the model and the context: greedy decoding is [deterministic](mathematics/determinism), and the\nsame prompt always leads to the same completion. Greedy decoding can get stuck in a poor continuation, because the\nmost probable token at one step does not guarantee the best text as a whole.\n\n---\n\nWith the probabilities ` Paris` = 0.6, ` a` = 0.1 and ` not` = 0.05, greedy decoding selects ` Paris`. Repeating the\nsame request always gives ` Paris`, and the less likely tokens can never be selected, although one of them might have\nled to a better text.\n\n",
+      "aliases": [
+        "greedy search"
+      ],
+      "deps": [
+        "computer_science/decoding",
+        "computer_science/token",
+        "mathematics/probability",
+        "mathematics/greedy_algorithm",
+        "mathematics/determinism"
+      ],
+      "level": 32
+    },
+    {
+      "id": "computer_science/sampling",
+      "title": "sampling",
+      "content": "# sampling (random sampling, stochastic decoding)\n\n\nSampling is a [decoding](computer_science/decoding) rule that selects the next [token](computer_science/token) at\nrandom according to the [distribution](mathematics/distribution) of the model: a token with probability 0.3 is\nselected in about 3 runs out of 10. Because of this [randomness](mathematics/randomness), the same prompt can lead\nto different outputs, and less likely tokens are sometimes selected, which makes the output more varied.\n\n---\n\nWith the probabilities ` Paris` = 0.6, ` a` = 0.1 and ` not` = 0.05, sampling selects ` Paris` most of the\ntime, but about one run in ten gives ` a`. Running the same prompt several times therefore leads to different\ncontinuations, whereas always taking the most probable token would give the same continuation each time.\n\n",
+      "aliases": [
+        "random sampling",
+        "stochastic decoding"
+      ],
+      "deps": [
+        "computer_science/decoding",
+        "computer_science/token",
+        "mathematics/distribution",
+        "mathematics/randomness"
+      ],
+      "level": 32
+    },
+    {
+      "id": "computer_science/temperature",
+      "title": "temperature",
+      "content": "# temperature (sampling temperature)\n\n\nTemperature is a setting that controls how random [sampling](computer_science/sampling) is. Before the\n[logits](computer_science/logit) are turned into\n[probabilities](mathematics/probability), they are divided by the temperature, and the\n[softmax](computer_science/softmax) is applied to the result. A low temperature sharpens the\n[distribution](mathematics/distribution): almost all probability goes to the tokens with the highest logits. A high\ntemperature flattens the distribution: the probabilities of less likely tokens grow. A temperature of 1\nleaves the probabilities of the model unchanged.\n\n---\n\nFor the scores (2, 1, 0), the probabilities are approximately:\n\nTemperature 0.5: scores (4, 2, 0), probabilities (0.87, 0.12, 0.02)\n\nTemperature 1: scores (2, 1, 0), probabilities (0.67, 0.24, 0.09)\n\nTemperature 2: scores (1, 0.5, 0), probabilities (0.51, 0.31, 0.19)\n\nAt a low temperature, sampling almost always selects the first token; at a high temperature, the other\ntokens are selected much more often.\n\n",
+      "aliases": [
+        "sampling temperature"
+      ],
+      "deps": [
+        "computer_science/sampling",
+        "computer_science/logit",
+        "mathematics/probability",
+        "computer_science/softmax",
+        "mathematics/distribution"
+      ],
+      "level": 33
+    },
+    {
+      "id": "computer_science/top_k_sampling",
+      "title": "top_k_sampling",
+      "content": "# top-k sampling (top-k)\n\n\nTop-k sampling is a [sampling](computer_science/sampling) rule in which only the k most probable\n[tokens](computer_science/token) can be selected. At each step, all the other tokens are discarded,\nand the [probabilities](mathematics/probability) of the remaining k tokens are scaled up so\nthat they add up to 1 again. A small k makes the output safer and more focused, because only the most likely\ntokens can appear in it; a large k leaves more room for variety.\n\n---\n\nWith the probabilities ` Paris` = 0.6, ` a` = 0.1, ` not` = 0.05 and ` banana` = 0.001, top-k sampling with\nk = 2 keeps only ` Paris` and ` a`. Their probabilities are scaled to 0.6 / 0.7, which is about 0.86, and\n0.1 / 0.7, which is about 0.14. ` Paris` is still the most likely choice, and ` banana` can never be selected.\n\n",
+      "aliases": [
+        "top-k"
+      ],
+      "deps": [
+        "computer_science/sampling",
+        "computer_science/token",
+        "mathematics/probability"
+      ],
+      "level": 33
+    },
+    {
+      "id": "computer_science/top_p_sampling",
+      "title": "top_p_sampling",
+      "content": "# top-p sampling (nucleus sampling, top-p)\n\n\nTop-p sampling (also called nucleus sampling) is a [sampling](computer_science/sampling) rule in which only the\nsmallest group of most probable [tokens](computer_science/token) whose\n[probabilities](mathematics/probability) add up to at least p can be selected. Unlike top-k\nsampling, the number of tokens that are kept changes from step to step: when one token is clearly the most\nlikely, the group is small, and when the probability is spread over many tokens, the group is large. The\nprobabilities of the kept tokens are scaled up so that they add up to 1 again.\n\n---\n\nWith the probabilities ` Paris` = 0.6, ` a` = 0.1, ` not` = 0.05 and ` banana` = 0.001, top-p sampling\nwith p = 0.7 keeps ` Paris` and ` a`, because together they reach 0.7. Their probabilities are scaled to\nabout 0.86 and 0.14. At a step where the most probable token already has probability 0.9, the same value\np = 0.7 keeps this token alone.\n\n",
+      "aliases": [
+        "nucleus sampling",
+        "top-p"
+      ],
+      "deps": [
+        "computer_science/sampling",
+        "computer_science/token",
+        "mathematics/probability"
+      ],
+      "level": 33
+    },
+    {
+      "id": "computer_science/text_generation",
+      "title": "text_generation",
+      "content": "# text generation (generation)\n\n\nText generation is the process in which a [language model](computer_science/language_model) produces new\ntext one [token](computer_science/token) at a time. Starting from a given [context](computer_science/context), the model\nperforms [next-token prediction](computer_science/next_token_prediction), one token is selected, and the\nselected token is added to the context. This step is repeated until a stopping condition is met, so each token is\nproduced with all the previously produced tokens in the context, and the output is built up as a growing\n[sequence](mathematics/sequence).\n\n---\n\nGiven the prompt `Once upon a time`, the model first predicts and selects ` there`. The context is now\n`Once upon a time there`, from which the model selects ` was`, then ` a`, then ` little`. After a few more steps, the\ngenerated text reads ` there was a little girl who lived in a village`.\n\n",
+      "aliases": [
+        "generation"
+      ],
+      "deps": [
+        "computer_science/language_model",
+        "computer_science/token",
+        "computer_science/context",
+        "computer_science/next_token_prediction",
+        "mathematics/sequence"
+      ],
+      "level": 31
+    },
+    {
+      "id": "computer_science/prompt",
+      "title": "prompt",
+      "content": "# prompt (LLM prompt)\n\n\nA prompt is the [input](mathematics/input_data) text that is given to a language model to get\na completion. It forms the beginning of the [context](computer_science/context): the model reads the\n[tokens](computer_science/token) of the prompt and continues from there. A prompt can be a\nquestion, an [instruction](mathematics/instruction), a piece of text to process, or a combination of them, and it\nlargely determines what the model writes.\n\n---\n\nGiven the prompt `Write a one-sentence description of a rainy day.`, a model generates a sentence about rain.\nGiven the prompt `Write a one-sentence description of a rainy day. Answer in the style of a pirate.`, the same\nmodel generates a very different sentence. The model did not change; only the prompt did.\n\n",
+      "aliases": [
+        "LLM prompt"
+      ],
+      "deps": [
+        "mathematics/input_data",
+        "computer_science/context",
+        "computer_science/token",
+        "mathematics/instruction"
+      ],
+      "level": 21
+    },
+    {
+      "id": "computer_science/completion",
+      "title": "completion",
+      "content": "# completion (text completion)\n\n\nA completion is the output text that [text generation](computer_science/text_generation) produces for a\ngiven [prompt](computer_science/prompt). It is the part of the context that was written by the language model, as opposed\nto the part that was given as [input](mathematics/input_data). The length of a completion is measured\nin [tokens](computer_science/token).\n\n---\n\nFor the prompt `The capital of France is`, the completion may be ` Paris, a city known for the Eiffel Tower`.\nEverything after the prompt is the completion. The same prompt can lead to different completions, depending on the\nmodel and on how each next token is selected.\n\n",
+      "aliases": [
+        "text completion"
+      ],
+      "deps": [
+        "computer_science/text_generation",
+        "computer_science/prompt",
+        "mathematics/input_data",
+        "computer_science/token"
+      ],
+      "level": 32
+    },
+    {
+      "id": "computer_science/stop_sequence",
+      "title": "stop_sequence",
+      "content": "# stop sequence (stop token, stop string)\n\n\nA stop sequence is a [token](computer_science/token) or a [string](computer_science/string) that ends\n[text generation](computer_science/text_generation) as soon as the model produces it. Generation stops at\nthat point, and the stop sequence itself is not part of the output. Stop sequences are used to keep a completion\ninside the expected format or length, for example to end an answer at a given line, or before the model starts writing\na new question.\n\n---\n\nA model is asked to list three fruits, one per line, but it tends to continue with more lines after the third one.\nSetting the stop sequence to `4.` makes the generation stop before the fourth item is written, so the completion\ncontains only the three requested lines.\n\n",
+      "aliases": [
+        "stop token",
+        "stop string"
+      ],
+      "deps": [
+        "computer_science/token",
+        "computer_science/string",
+        "computer_science/text_generation"
+      ],
+      "level": 32
+    },
+    {
+      "id": "computer_science/streaming",
+      "title": "streaming",
+      "content": "# streaming (token streaming, streaming response)\n\n\nStreaming is a way of delivering the [completion](computer_science/completion) of a language model while it is still being\ngenerated. Instead of waiting for the whole [text generation](computer_science/text_generation) to finish,\nthe application receives the text piece by piece, usually a few [tokens](computer_science/token) at a time,\nand can display each piece as soon as it arrives. Streaming does not change the completion; it only changes when its\nparts become available.\n\n---\n\nWithout streaming, an application shows nothing for two seconds and then displays a whole paragraph. With streaming,\nthe first words appear after a fraction of a second, and the rest of the paragraph follows gradually. The final text\nis the same in both cases.\n\n",
+      "aliases": [
+        "token streaming",
+        "streaming response"
+      ],
+      "deps": [
+        "computer_science/completion",
+        "computer_science/text_generation",
+        "computer_science/token"
+      ],
+      "level": 33
+    },
+    {
+      "id": "computer_science/hallucination",
+      "title": "hallucination",
+      "content": "# hallucination (AI hallucination, model hallucination)\n\n\nA hallucination is a [completion](computer_science/completion) in which a language model states something untrue or\nmade up, presented as confidently as a correct statement. It occurs because a language model chooses its\ntokens based on [probability](mathematics/probability), not on a check of facts: it does not\nlook up facts and cannot tell whether a statement is true. Typical hallucinations are invented facts,\ndates, names, or references to things that do not exist.\n\n---\n\nAsked `Who wrote the novel The Silent Marsh?`, a model may answer `The Silent Marsh was written by the\nnovelist Anna Kovic in 1987`. Neither the book nor the author exists: the answer is only a plausible\ncontinuation of the question, written in the same confident tone as a correct answer.\n\n",
+      "aliases": [
+        "AI hallucination",
+        "model hallucination"
+      ],
+      "deps": [
+        "computer_science/completion",
+        "mathematics/probability"
+      ],
+      "level": 33
+    },
+    {
+      "id": "computer_science/message",
+      "title": "message",
+      "content": "# message (chat message)\n\n\nA message is a single unit of a conversation with a language model: a piece of content, usually a\n[string](computer_science/string) of text, together with the role of its author. The role states who the message\ncomes from, for example the user who writes a request, or the model that answers it. The messages exchanged\nso far form the [prompt](computer_science/prompt) that the model receives; the model has no memory of anything\nthat is not in the messages.\n\n---\n\nA chat starts with the message `Name a color.` from the user, and the model answers with `Blue`. When the\nuser then sends `Another one.`, the model receives all three messages, so it knows that it should name a\ndifferent color.\n\n",
+      "aliases": [
+        "chat message"
+      ],
+      "deps": [
+        "computer_science/string",
+        "computer_science/prompt"
+      ],
+      "level": 22
+    },
+    {
+      "id": "computer_science/role",
+      "title": "role",
+      "content": "# role (message role)\n\n\nA role is the [label](mathematics/label) that says who is the author of a [message](computer_science/message) in\na conversation with a language model. Common roles are `system` for\n[instructions](mathematics/instruction) that define how the model should behave, `user` for\nrequests written by the user, and `assistant` for the answers of the model. The model uses the roles to tell\ninstructions and questions from its own earlier answers.\n\n---\n\nIn a conversation, the message `You are a concise assistant.` has the role `system`, the message `What is\nthe capital of France?` has the role `user`, and the message `Paris.` has the role `assistant`. The same\ntext would be treated differently with another role: as a user message, `What is the capital of France?` is\na request to answer, not something the model wrote.\n\n",
+      "aliases": [
+        "message role"
+      ],
+      "deps": [
+        "mathematics/label",
+        "computer_science/message",
+        "mathematics/instruction"
+      ],
+      "level": 23
+    },
+    {
+      "id": "computer_science/system_prompt",
+      "title": "system_prompt",
+      "content": "# system prompt (system message, system instruction)\n\n\nA system prompt is a [message](computer_science/message) that gives a language model the\n[instructions](mathematics/instruction) for a whole conversation, such as its role, the\nformat of its answers, or what it should refuse to do. It is placed before the messages of the user, it\nstays the same while the conversation continues, and it is meant to take precedence over them. In this\nway, one [prompt](computer_science/prompt) guides every completion of the conversation.\n\n---\n\nA translation application starts every conversation with the system prompt `Translate every user message\ninto German. Reply with the translation only.` The user then sends plain English sentences, and the model\nanswers each of them with its German translation. Without the system prompt, the same messages would be\ntreated as ordinary requests and answered in English.\n\n",
+      "aliases": [
+        "system message",
+        "system instruction"
+      ],
+      "deps": [
+        "computer_science/message",
+        "mathematics/instruction",
+        "computer_science/prompt"
+      ],
+      "level": 23
+    },
+    {
+      "id": "computer_science/conversation_history",
+      "title": "conversation_history",
+      "content": "# conversation history (chat history, message history)\n\n\nThe conversation history is the [sequence](mathematics/sequence) of all [messages](computer_science/message)\nexchanged so far in a conversation with a language model. A language model keeps no state between requests, so the\nhistory has to be sent together with every new message; it is only through the history that the model knows what was\nsaid before. The history occupies [tokens](computer_science/token) in the [context](computer_science/context), so\na long conversation eventually no longer fits in the [context window](computer_science/context_window).\n\n---\n\nA user asks `Who wrote Hamlet?` and the model answers `William Shakespeare`. When the user then asks\n`When was he born?`, the application sends the two earlier messages together with the new question. From the history,\nthe model knows that `he` refers to William Shakespeare, and it answers `In 1564`. If only the last question were\nsent, the model would not know who `he` is.\n\n",
+      "aliases": [
+        "chat history",
+        "message history"
+      ],
+      "deps": [
+        "mathematics/sequence",
+        "computer_science/message",
+        "computer_science/token",
+        "computer_science/context",
+        "computer_science/context_window"
+      ],
+      "level": 23
+    },
+    {
+      "id": "computer_science/prompt_template",
+      "title": "prompt_template",
+      "content": "# prompt template (prompt templating)\n\n\nA prompt template is a reusable [prompt](computer_science/prompt) with placeholders that are filled with\nconcrete values each time it is used. The template fixes the wording and the order of the\n[instructions](mathematics/instruction), while the placeholders are the\n[variables](computer_science/variable) whose values change between requests. A template makes it\npossible to use the same prompt design for many different\n[inputs](mathematics/input_data), without rewriting the prompt each time.\n\n---\n\nThe template `Classify this review as positive or negative: {review}` contains the placeholder\n`{review}`. For a new review, the application replaces the placeholder with the text of the review:\n`Classify this review as positive or negative: The battery lasts forever.` The instruction is the same for\nevery review; only the inserted text changes.\n\n",
+      "aliases": [
+        "prompt templating"
+      ],
+      "deps": [
+        "computer_science/prompt",
+        "mathematics/instruction",
+        "computer_science/variable",
+        "mathematics/input_data"
+      ],
+      "level": 24
+    },
+    {
+      "id": "computer_science/zero_shot_prompting",
+      "title": "zero_shot_prompting",
+      "content": "# zero-shot prompting (zero-shot)\n\n\nZero-shot prompting is asking a language model to perform a task without giving it any example of the\ntask. The [prompt](computer_science/prompt) contains only the [instruction](mathematics/instruction), and the model\nhas to work out from this instruction alone what a good completion looks like. It is the simplest way to\nuse a model for a new task: it needs no preparation besides writing the instruction, and the model is\nnot changed.\n\n---\n\nThe prompt `Classify this review as positive or negative: The battery lasts forever.` asks for the\nsentiment of a review without showing a single classified review. The model answers `positive`, relying\nonly on the instruction and on what it learned during [training](computer_science/training). No examples were\nadded to the prompt, and the model was not adapted to the task.\n\n",
+      "aliases": [
+        "zero-shot"
+      ],
+      "deps": [
+        "computer_science/prompt",
+        "mathematics/instruction",
+        "computer_science/training"
+      ],
+      "level": 30
+    },
+    {
+      "id": "computer_science/few_shot_prompting",
+      "title": "few_shot_prompting",
+      "content": "# few-shot prompting (few-shot)\n\n\nFew-shot prompting is asking a language model to perform a task by including in the\n[prompt](computer_science/prompt) a small number of examples of the task, each with its correct completion. The\nexamples show the model the expected format and the way of reasoning, and the model follows their pattern\nfor the new [input](mathematics/input_data). As in\n[zero-shot prompting](computer_science/zero_shot_prompting), no training is needed, but every\nexample occupies [tokens](computer_science/token) in the context.\n\n---\n\nThe prompt contains two completed examples: `Review: I love it. Sentiment: positive` and `Review: It broke\non day one. Sentiment: negative`. It ends with the new input `Review: The best purchase I have ever made.\nSentiment:`. The model continues with `positive`, copying the format of the examples, a sentiment after\nthe word `Sentiment:`, instead of answering in a full sentence.\n\n",
+      "aliases": [
+        "few-shot"
+      ],
+      "deps": [
+        "computer_science/prompt",
+        "mathematics/input_data",
+        "computer_science/zero_shot_prompting",
+        "computer_science/token"
+      ],
+      "level": 31
+    },
+    {
+      "id": "computer_science/prompt_engineering",
+      "title": "prompt_engineering",
+      "content": "# prompt engineering (prompt design)\n\n\nPrompt engineering is the practice of designing and improving\n[prompts](computer_science/prompt) so that a language model produces the output that is wanted\nfor a task. It covers the wording and the order of the\n[instructions](mathematics/instruction), the use of a\n[prompt template](computer_science/prompt_template) with placeholders, and the addition of examples\nas in [few-shot prompting](computer_science/few_shot_prompting). Prompt engineering does not change\nthe model: improvements come from trying the prompt on real\n[inputs](mathematics/input_data), looking at the results, and adjusting the prompt.\n\n---\n\nA team wants a model to extract the names of people from emails. The first prompt, `Find names.`, returns\nwhole sentences. After [testing](computer_science/test) it on real emails, the team changes it to\nthe template `List every name of a person found in the email below, one name per line. If there is none,\nwrite None. Email: {email}`. The wording is adjusted until the output has the expected format for all the\ntest emails.\n\n",
+      "aliases": [
+        "prompt design"
+      ],
+      "deps": [
+        "computer_science/prompt",
+        "mathematics/instruction",
+        "computer_science/prompt_template",
+        "computer_science/few_shot_prompting",
+        "mathematics/input_data",
+        "computer_science/test"
+      ],
+      "level": 32
     }
   ],
   "edges": [
@@ -12888,6 +13532,686 @@
     {
       "source": "computer_science/mapreduce",
       "target": "computer_science/worker"
+    },
+    {
+      "source": "computer_science/artificial_intelligence",
+      "target": "computer_science/machine"
+    },
+    {
+      "source": "computer_science/artificial_intelligence",
+      "target": "computer_science/program"
+    },
+    {
+      "source": "computer_science/artificial_intelligence",
+      "target": "computer_science/data"
+    },
+    {
+      "source": "computer_science/machine_learning",
+      "target": "computer_science/artificial_intelligence"
+    },
+    {
+      "source": "computer_science/machine_learning",
+      "target": "computer_science/program"
+    },
+    {
+      "source": "computer_science/machine_learning",
+      "target": "computer_science/data"
+    },
+    {
+      "source": "computer_science/machine_learning",
+      "target": "mathematics/algorithm"
+    },
+    {
+      "source": "computer_science/machine_learning",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/machine_learning",
+      "target": "mathematics/label"
+    },
+    {
+      "source": "computer_science/machine_learning_model",
+      "target": "mathematics/function"
+    },
+    {
+      "source": "computer_science/machine_learning_model",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/machine_learning_model",
+      "target": "computer_science/data"
+    },
+    {
+      "source": "computer_science/machine_learning_model",
+      "target": "computer_science/machine_learning"
+    },
+    {
+      "source": "computer_science/machine_learning_model",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/machine_learning_model",
+      "target": "mathematics/computation"
+    },
+    {
+      "source": "computer_science/model_parameter",
+      "target": "mathematics/number"
+    },
+    {
+      "source": "computer_science/model_parameter",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/model_parameter",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "computer_science/model_parameter"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "mathematics/objective_function"
+    },
+    {
+      "source": "computer_science/inference",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/inference",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/inference",
+      "target": "computer_science/training"
+    },
+    {
+      "source": "computer_science/inference",
+      "target": "mathematics/computation"
+    },
+    {
+      "source": "computer_science/neural_network",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/neural_network",
+      "target": "mathematics/function"
+    },
+    {
+      "source": "computer_science/neural_network",
+      "target": "computer_science/model_parameter"
+    },
+    {
+      "source": "computer_science/neural_network",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/deep_learning",
+      "target": "computer_science/machine_learning"
+    },
+    {
+      "source": "computer_science/deep_learning",
+      "target": "computer_science/neural_network"
+    },
+    {
+      "source": "computer_science/deep_learning",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/deep_learning",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/deep_learning",
+      "target": "mathematics/label"
+    },
+    {
+      "source": "computer_science/token",
+      "target": "computer_science/string"
+    },
+    {
+      "source": "computer_science/token",
+      "target": "computer_science/character"
+    },
+    {
+      "source": "computer_science/token",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/tokenization",
+      "target": "computer_science/string"
+    },
+    {
+      "source": "computer_science/tokenization",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/tokenization",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/vocabulary",
+      "target": "mathematics/set"
+    },
+    {
+      "source": "computer_science/vocabulary",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/vocabulary",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/tokenizer",
+      "target": "computer_science/program"
+    },
+    {
+      "source": "computer_science/tokenizer",
+      "target": "computer_science/tokenization"
+    },
+    {
+      "source": "computer_science/tokenizer",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/tokenizer",
+      "target": "computer_science/vocabulary"
+    },
+    {
+      "source": "computer_science/embedding",
+      "target": "mathematics/vector"
+    },
+    {
+      "source": "computer_science/embedding",
+      "target": "mathematics/number"
+    },
+    {
+      "source": "computer_science/embedding",
+      "target": "mathematics/object"
+    },
+    {
+      "source": "computer_science/embedding",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/embedding",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/context",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/context",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/context_window",
+      "target": "mathematics/number"
+    },
+    {
+      "source": "computer_science/context_window",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/context_window",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/context_window",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/attention",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/attention",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/attention",
+      "target": "computer_science/embedding"
+    },
+    {
+      "source": "computer_science/transformer",
+      "target": "computer_science/neural_network"
+    },
+    {
+      "source": "computer_science/transformer",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/transformer",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/transformer",
+      "target": "computer_science/attention"
+    },
+    {
+      "source": "computer_science/language_model",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/language_model",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/language_model",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/language_model",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/language_model",
+      "target": "mathematics/distribution"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "computer_science/language_model"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "computer_science/model_parameter"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "computer_science/training"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "computer_science/deep_learning"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "computer_science/transformer"
+    },
+    {
+      "source": "computer_science/large_language_model",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/logit",
+      "target": "computer_science/language_model"
+    },
+    {
+      "source": "computer_science/logit",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/logit",
+      "target": "computer_science/vocabulary"
+    },
+    {
+      "source": "computer_science/logit",
+      "target": "mathematics/number"
+    },
+    {
+      "source": "computer_science/softmax",
+      "target": "mathematics/function"
+    },
+    {
+      "source": "computer_science/softmax",
+      "target": "mathematics/vector"
+    },
+    {
+      "source": "computer_science/softmax",
+      "target": "mathematics/distribution"
+    },
+    {
+      "source": "computer_science/softmax",
+      "target": "computer_science/logit"
+    },
+    {
+      "source": "computer_science/softmax",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/next_token_prediction",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/next_token_prediction",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/next_token_prediction",
+      "target": "computer_science/language_model"
+    },
+    {
+      "source": "computer_science/next_token_prediction",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/next_token_prediction",
+      "target": "computer_science/vocabulary"
+    },
+    {
+      "source": "computer_science/next_token_prediction",
+      "target": "computer_science/training"
+    },
+    {
+      "source": "computer_science/decoding",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/decoding",
+      "target": "computer_science/language_model"
+    },
+    {
+      "source": "computer_science/decoding",
+      "target": "computer_science/next_token_prediction"
+    },
+    {
+      "source": "computer_science/decoding",
+      "target": "mathematics/distribution"
+    },
+    {
+      "source": "computer_science/decoding",
+      "target": "computer_science/vocabulary"
+    },
+    {
+      "source": "computer_science/decoding",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/greedy_decoding",
+      "target": "computer_science/decoding"
+    },
+    {
+      "source": "computer_science/greedy_decoding",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/greedy_decoding",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/greedy_decoding",
+      "target": "mathematics/greedy_algorithm"
+    },
+    {
+      "source": "computer_science/greedy_decoding",
+      "target": "mathematics/determinism"
+    },
+    {
+      "source": "computer_science/sampling",
+      "target": "computer_science/decoding"
+    },
+    {
+      "source": "computer_science/sampling",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/sampling",
+      "target": "mathematics/distribution"
+    },
+    {
+      "source": "computer_science/sampling",
+      "target": "mathematics/randomness"
+    },
+    {
+      "source": "computer_science/temperature",
+      "target": "computer_science/sampling"
+    },
+    {
+      "source": "computer_science/temperature",
+      "target": "computer_science/logit"
+    },
+    {
+      "source": "computer_science/temperature",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/temperature",
+      "target": "computer_science/softmax"
+    },
+    {
+      "source": "computer_science/temperature",
+      "target": "mathematics/distribution"
+    },
+    {
+      "source": "computer_science/top_k_sampling",
+      "target": "computer_science/sampling"
+    },
+    {
+      "source": "computer_science/top_k_sampling",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/top_k_sampling",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/top_p_sampling",
+      "target": "computer_science/sampling"
+    },
+    {
+      "source": "computer_science/top_p_sampling",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/top_p_sampling",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/text_generation",
+      "target": "computer_science/language_model"
+    },
+    {
+      "source": "computer_science/text_generation",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/text_generation",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/text_generation",
+      "target": "computer_science/next_token_prediction"
+    },
+    {
+      "source": "computer_science/text_generation",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/prompt",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/prompt",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/prompt",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/prompt",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/completion",
+      "target": "computer_science/text_generation"
+    },
+    {
+      "source": "computer_science/completion",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/completion",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/completion",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/stop_sequence",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/stop_sequence",
+      "target": "computer_science/string"
+    },
+    {
+      "source": "computer_science/stop_sequence",
+      "target": "computer_science/text_generation"
+    },
+    {
+      "source": "computer_science/streaming",
+      "target": "computer_science/completion"
+    },
+    {
+      "source": "computer_science/streaming",
+      "target": "computer_science/text_generation"
+    },
+    {
+      "source": "computer_science/streaming",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/hallucination",
+      "target": "computer_science/completion"
+    },
+    {
+      "source": "computer_science/hallucination",
+      "target": "mathematics/probability"
+    },
+    {
+      "source": "computer_science/message",
+      "target": "computer_science/string"
+    },
+    {
+      "source": "computer_science/message",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/role",
+      "target": "mathematics/label"
+    },
+    {
+      "source": "computer_science/role",
+      "target": "computer_science/message"
+    },
+    {
+      "source": "computer_science/role",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/system_prompt",
+      "target": "computer_science/message"
+    },
+    {
+      "source": "computer_science/system_prompt",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/system_prompt",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/conversation_history",
+      "target": "mathematics/sequence"
+    },
+    {
+      "source": "computer_science/conversation_history",
+      "target": "computer_science/message"
+    },
+    {
+      "source": "computer_science/conversation_history",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/conversation_history",
+      "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/conversation_history",
+      "target": "computer_science/context_window"
+    },
+    {
+      "source": "computer_science/prompt_template",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/prompt_template",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/prompt_template",
+      "target": "computer_science/variable"
+    },
+    {
+      "source": "computer_science/prompt_template",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/zero_shot_prompting",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/zero_shot_prompting",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/zero_shot_prompting",
+      "target": "computer_science/training"
+    },
+    {
+      "source": "computer_science/few_shot_prompting",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/few_shot_prompting",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/few_shot_prompting",
+      "target": "computer_science/zero_shot_prompting"
+    },
+    {
+      "source": "computer_science/few_shot_prompting",
+      "target": "computer_science/token"
+    },
+    {
+      "source": "computer_science/prompt_engineering",
+      "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/prompt_engineering",
+      "target": "mathematics/instruction"
+    },
+    {
+      "source": "computer_science/prompt_engineering",
+      "target": "computer_science/prompt_template"
+    },
+    {
+      "source": "computer_science/prompt_engineering",
+      "target": "computer_science/few_shot_prompting"
+    },
+    {
+      "source": "computer_science/prompt_engineering",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/prompt_engineering",
+      "target": "computer_science/test"
     }
   ],
   "groups": [
@@ -13275,6 +14599,54 @@
         "mathematics/window",
         "mathematics/worst_case",
         "mathematics/xor"
+      ]
+    },
+    {
+      "id": "llm_based_systems",
+      "name": "LLM-based systems",
+      "definitions": [
+        "computer_science/artificial_intelligence",
+        "computer_science/attention",
+        "computer_science/completion",
+        "computer_science/context",
+        "computer_science/context_window",
+        "computer_science/conversation_history",
+        "computer_science/decoding",
+        "computer_science/deep_learning",
+        "computer_science/embedding",
+        "computer_science/few_shot_prompting",
+        "computer_science/greedy_decoding",
+        "computer_science/hallucination",
+        "computer_science/inference",
+        "computer_science/language_model",
+        "computer_science/large_language_model",
+        "computer_science/logit",
+        "computer_science/machine_learning",
+        "computer_science/machine_learning_model",
+        "computer_science/message",
+        "computer_science/model_parameter",
+        "computer_science/neural_network",
+        "computer_science/next_token_prediction",
+        "computer_science/prompt",
+        "computer_science/prompt_engineering",
+        "computer_science/prompt_template",
+        "computer_science/role",
+        "computer_science/sampling",
+        "computer_science/softmax",
+        "computer_science/stop_sequence",
+        "computer_science/streaming",
+        "computer_science/system_prompt",
+        "computer_science/temperature",
+        "computer_science/text_generation",
+        "computer_science/token",
+        "computer_science/tokenization",
+        "computer_science/tokenizer",
+        "computer_science/top_k_sampling",
+        "computer_science/top_p_sampling",
+        "computer_science/training",
+        "computer_science/transformer",
+        "computer_science/vocabulary",
+        "computer_science/zero_shot_prompting"
       ]
     }
   ]

@@ -1,0 +1,35 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.text_generation import (
+    TEXT_GENERATION,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+
+
+class _Completion(Definition):
+    def _get_content(self) -> str:
+        return f"""
+A completion is the output text that {TEXT_GENERATION.key.get_reference(phrase="text generation")} produces for a
+given {PROMPT.key.get_reference()}. It is the part of the context that was written by the language model, as opposed
+to the part that was given as {INPUT_DATA.key.get_reference(phrase="input")}. The length of a completion is measured
+in {TOKEN.key.get_reference(phrase="tokens")}.
+
+---
+
+For the prompt `The capital of France is`, the completion may be ` Paris, a city known for the Eiffel Tower`.
+Everything after the prompt is the completion. The same prompt can lead to different completions, depending on the
+model and on how each next token is selected.
+"""
+
+
+COMPLETION = _Completion(
+    key=DefinitionKey(
+        name="completion",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("text completion",),
+)

@@ -1,0 +1,38 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.logit import LOGIT
+from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
+from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
+from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
+from definit_db.data.field.mathematics.definitions.fundamental.vector import VECTOR
+
+
+class _Softmax(Definition):
+    def _get_content(self) -> str:
+        return f"""
+The softmax is a {FUNCTION.key.get_reference()} that turns a {VECTOR.key.get_reference()} of scores into a
+{DISTRIBUTION.key.get_reference()}. Each score is replaced by the exponential of the score, divided by the sum
+of the exponentials of all the scores. The results are positive values between 0 and 1 that add up to 1, in
+the same order as the scores. A language model applies the softmax to its
+{LOGIT.key.get_reference(phrase="logits")} to get the {PROBABILITY.key.get_reference(phrase="probabilities")} of
+the next token.
+
+---
+
+For the scores (2, 1, 0), the exponentials are approximately (7.39, 2.72, 1.00), and their sum is 11.11.
+
+The softmax is therefore approximately (0.67, 0.24, 0.09).
+
+The highest score gets the largest probability, and the three probabilities add up to 1.
+"""
+
+
+SOFTMAX = _Softmax(
+    key=DefinitionKey(
+        name="softmax",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("softmax function",),
+)

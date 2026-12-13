@@ -1,0 +1,40 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.next_token_prediction import (
+    NEXT_TOKEN_PREDICTION,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+
+
+class _TextGeneration(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Text generation is the process in which a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} produces new
+text one {TOKEN.key.get_reference()} at a time. Starting from a given {CONTEXT.key.get_reference()}, the model
+performs {NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next-token prediction")}, one token is selected, and the
+selected token is added to the context. This step is repeated until a stopping condition is met, so each token is
+produced with all the previously produced tokens in the context, and the output is built up as a growing
+{SEQUENCE.key.get_reference()}.
+
+---
+
+Given the prompt `Once upon a time`, the model first predicts and selects ` there`. The context is now
+`Once upon a time there`, from which the model selects ` was`, then ` a`, then ` little`. After a few more steps, the
+generated text reads ` there was a little girl who lived in a village`.
+"""
+
+
+TEXT_GENERATION = _TextGeneration(
+    key=DefinitionKey(
+        name="text generation",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("generation",),
+)
