@@ -20,6 +20,10 @@ The list of definitions is tracked in `llm_based_systems_index.md` (108 of 108 c
 
 ## BACKLOG
 
+### 21. Add duplicated references
+
+If in a definition content there are multiple references to the same definition, we should add duplicated references to the definition content. For example, if in a definition content there are 3 references to the definition "element", we should add 3 duplicated references to the definition content. We should not ommit any references, even if they are duplicated. This will allow us to easier modify the definition content in the future, without having to worry about missing any references.
+
 ### 8. [FEATURE] Create a json serializer compatible with the definit-visualization package
 
 - [ ] Remove the JS-based serializer.

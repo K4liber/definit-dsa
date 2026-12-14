@@ -1,0 +1,17 @@
+FIFO -> element
+FIFO -> order
+metric -> scale
+scientific_notation -> coefficient
+scientific_notation -> digit
+scientific_notation -> exponent
+cosine_similarity -> angle
+cosine_similarity -> cosine
+cosine_similarity -> perpendicular
+pi -> mathematical_constant
+computation -> output
+computation -> number
+determinism -> output
+determinism -> sequence
+determinism -> randomness
+determinism -> variation
+determinism -> call
