@@ -15,3 +15,12 @@ determinism -> sequence
 determinism -> randomness
 determinism -> variation
 determinism -> call
+binary_representation -> symbol
+binary_representation -> symbol
+binary_representation -> digit
+data_type -> sequence
+data_type -> integer
+mantisa -> digit
+mantisa -> exponent
+asymptotic_behavior -> constant_factors
+asymptotic_behavior -> lower_order_terms
