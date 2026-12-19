@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _ModelParameter(Definition):
@@ -16,7 +17,8 @@ A model parameter is one of the {NUMBER.key.get_reference(phrase="numerical valu
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}. Parameters are adjusted during training and
 stay fixed when the trained {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used. Together, the parameters
 encode what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has learned: they determine exactly how each
-{INPUT_DATA.key.get_reference(phrase="input")} is turned into an output. The {NUMBER.key.get_reference(phrase="number")}
+{INPUT_DATA.key.get_reference(phrase="input")} is turned into an {OUTPUT.key.get_reference(phrase="output")}. The
+{NUMBER.key.get_reference(phrase="number")}
 of parameters of a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is called its size.
 
 ---

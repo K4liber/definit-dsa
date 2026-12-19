@@ -3,6 +3,9 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.agent import AGENT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context_window import (
     CONTEXT_WINDOW,
@@ -16,8 +19,11 @@ class _AgentMemory(Definition):
         return f"""
 Agent memory is the {INFORMATION.key.get_reference()} that an {AGENT.key.get_reference()} keeps between the
 steps of a task and between separate tasks, so that it can use it later. The
-{CONTEXT_WINDOW.key.get_reference(phrase="context window")} of the model is limited, and the model keeps no
-state between requests. Therefore, the memory is kept outside the model, in a file or in a database, which is
+{CONTEXT_WINDOW.key.get_reference(phrase="context window")} of the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is limited, and the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} keeps no
+state between requests. Therefore, the memory is kept outside the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, in a file or in a database, which is
 its {STORAGE.key.get_reference()}, and the relevant parts of it are put into the {CONTEXT.key.get_reference()}
 when they are needed. Short-term memory holds the current conversation. Long-term memory holds facts and
 earlier experiences that may be useful again.
@@ -27,8 +33,9 @@ earlier experiences that may be useful again.
 A user tells a personal assistant {AGENT.key.get_reference(phrase="agent")} `I am vegetarian`. The
 {AGENT.key.get_reference(phrase="agent")} stores this fact in its long-term memory. A week later, the user
 asks `Suggest a restaurant`. The application puts the stored fact into the {CONTEXT.key.get_reference(phrase="context")}
-before the model answers, so the {AGENT.key.get_reference(phrase="agent")} suggests only vegetarian restaurants. The
-model itself does not remember anything. The application does.
+before the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers, so the
+{AGENT.key.get_reference(phrase="agent")} suggests only vegetarian restaurants. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself does not remember anything. The application does.
 """
 
 

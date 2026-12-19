@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.data_type import DATA_TYPE
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
@@ -17,7 +18,8 @@ foundation from which all other {DATA_TYPE.key.get_reference(phrase="data types"
 ---
 
 For example, a primitive data type might represent truth values (with only two possible values), individual characters,
-or whole {NUMBER.key.get_reference(phrase="numbers")} within a fixed range. Each value of such a
+or whole {NUMBER.key.get_reference(phrase="numbers")} within a fixed {INTERVAL.key.get_reference(phrase="range")}.
+Each value of such a
 {DATA_TYPE.key.get_reference(phrase="type")} is treated as an indivisible unit: unlike a composite
 {DATA_TYPE.key.get_reference(phrase="type")}, it cannot be broken down into smaller named components.
 """

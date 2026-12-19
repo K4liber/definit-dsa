@@ -3,6 +3,8 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Exponential(Definition):
@@ -13,7 +15,8 @@ exponential when it follows a pattern such as 2^n, 3^n, or more generally a*b^n.
 
 ---
 
-The sequence 1, 2, 4, 8, 16 is exponential because each term is obtained by multiplying the previous one by the
+The {SEQUENCE.key.get_reference(phrase="sequence")} 1, 2, 4, 8, 16 is exponential because each
+{TERM.key.get_reference(phrase="term")} is obtained by multiplying the previous one by the
 same {NUMBER.key.get_reference()}: 2.
 """
 

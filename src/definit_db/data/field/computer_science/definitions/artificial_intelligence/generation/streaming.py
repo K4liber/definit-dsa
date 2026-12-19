@@ -5,6 +5,9 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.text_generation import (
     TEXT_GENERATION,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 
@@ -12,7 +15,8 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 class _Streaming(Definition):
     def _get_content(self) -> str:
         return f"""
-Streaming is a way of delivering the {COMPLETION.key.get_reference()} of a language model while it is still being
+Streaming is a way of delivering the {COMPLETION.key.get_reference()} of a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} while it is still being
 generated. Instead of waiting for the whole {TEXT_GENERATION.key.get_reference(phrase="text generation")} to finish, the
 application receives the text piece by piece, usually a few {TOKEN.key.get_reference(phrase="tokens")} at a time, and
 can display each piece as soon as it arrives. Streaming does not change the

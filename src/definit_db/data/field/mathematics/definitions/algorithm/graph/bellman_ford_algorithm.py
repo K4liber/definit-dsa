@@ -5,10 +5,14 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.graph.dijkstras_algorithm import DIJKSTRAS_ALGORITHM
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
+from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
@@ -25,7 +29,7 @@ A {ALGORITHM.key.get_reference()} that {COMPUTATION.key.get_reference("computes"
 {EDGE.key.get_reference(phrase="edge")}-relaxation {OPERATION.key.get_reference("operations")} on
 {EDGE.key.get_reference("edges")} by updating {GRAPH_DISTANCE.key.get_reference("distances")} if a shorter
 {PATH.key.get_reference(phrase="path")} is found, repeating this process for each
-{NODE.key.get_reference(phrase="node")} in the graph. Unlike
+{NODE.key.get_reference(phrase="node")} in the {GRAPH.key.get_reference(phrase="graph")}. Unlike
 {DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")}, Bellman-Ford can handle negative
 {EDGE.key.get_reference(phrase="edge")} weights and can detect negative-weight {CYCLE.key.get_reference("cycles")},
 making it more versatile
@@ -34,7 +38,7 @@ for certain applications.
 ---
 
 We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and directed weighted {EDGE.key.get_reference("edges")}
-(listed in the order they are relaxed each {ITERATION.key.get_reference()}):
+(listed in the {ORDER.key.get_reference(phrase="order")} they are relaxed each {ITERATION.key.get_reference()}):
 
 (B, C) = -4
 
@@ -52,11 +56,12 @@ Goal: find the shortest {PATH.key.get_reference("paths")} from source A to all {
 
 dist[x] means the current shortest {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from A to x.
 
-V (number of {NODE.key.get_reference(phrase="nodes")}) = 5, so the {ALGORITHM.key.get_reference(phrase="algorithm")}
+V ({NUMBER.key.get_reference(phrase="number")} of {NODE.key.get_reference(phrase="nodes")}) = 5, so the
+{ALGORITHM.key.get_reference(phrase="algorithm")}
 performs at most V-1 = 4 {ITERATION.key.get_reference("iterations")}.
 
 {ITERATION.key.get_reference(phrase="Iteration")} 1 applies relaxations in the listed
-{EDGE.key.get_reference(phrase="edge")} order.
+{EDGE.key.get_reference(phrase="edge")} {ORDER.key.get_reference(phrase="order")}.
 
 Relax B->C with weight -4: dist[C] = min(∞, ∞ + (-4)) = ∞, because dist[B] is still unknown.
 
@@ -70,7 +75,8 @@ Relax D->E with weight 1: dist[E] = min(∞, 10 + 1) = 11.
 
 After {ITERATION.key.get_reference(phrase="iteration")} 1: (A: 0, B: 3, C: ∞, D: 10, E: 11).
 
-{ITERATION.key.get_reference(phrase="Iteration")} 2 repeats the same relaxation order.
+{ITERATION.key.get_reference(phrase="Iteration")} 2 repeats the same relaxation
+{ORDER.key.get_reference(phrase="order")}.
 
 Relax B->C: dist[C] = min(∞, 3 + (-4)) = -1, so {PATH.key.get_reference(phrase="path")} A->B->C is discovered.
 
@@ -112,11 +118,12 @@ A to D: -3 via A->B->C->D (better than direct A->D = 10).
 
 A to E: -2 via A->B->C->D->E.
 
-This {EDGE.key.get_reference(phrase="edge")} order explains why multiple
+This {EDGE.key.get_reference(phrase="edge")} {ORDER.key.get_reference(phrase="order")} explains why multiple
 {ITERATION.key.get_reference(phrase="iterations")} are needed: B->C and C->D are processed before A->B, so dist[B] is
 still ∞ when B->C is first relaxed in {ITERATION.key.get_reference(phrase="iteration")} 1. Only after A->B sets
 dist[B] = 3 can improvements propagate in {ITERATION.key.get_reference(phrase="iteration")} 2. In general, a chain of k
-hops may need up to k {ITERATION.key.get_reference(phrase="iterations")} to fully propagate, which is why the V-1 bound
+hops may need up to k {ITERATION.key.get_reference(phrase="iterations")} to fully propagate, which is why the V-1
+{BOUND.key.get_reference(phrase="bound")}
 appears.
 """
 

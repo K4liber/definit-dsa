@@ -39,6 +39,19 @@ We could go for 200 most low-level (according to topological sorting) definition
 
 ## DONE
 
+### 22. [BUG] References are missing
+
+In a lot of definitions, there are references to other definitions that are not included in the definition content. We should add those missing references to the definition content. For example, if in a definition content there is a reference to the definition "element", we should add a reference to the definition "element" in the definition content. We should not omit any references. The 31 reported examples are kept in `missing-references.md`.
+
+If we miss a definition for something that deserve to be a definition, we should create a new definition for that and add the reference.
+
+- [x] All 31 reported references are linked. `element` (alias of `item`), `number`, `sequence`, `integer`, `randomness` and `efficiency` already existed; the other 17 targets had no definition and got one.
+- [x] 19 new definitions in `mathematics` (the 17 missing concepts plus `constant` and `term`, which three of them build on): `order`, `symbol`, `output`, `variation`, `constant`, `mathematical constant`, `digit`, `exponent`, `coefficient`, `scale`, `angle`, `perpendicular`, `cosine`, `call`, `condition`, `term`, `resources`, `constant factor`, `lower-order term`.
+- [x] `efficiency` sat above `complexity` (it referenced time and space complexity), so `complexity -> efficiency` would have been a cycle. `efficiency` is now defined only in terms of `resources`, and time and space complexity reference it from above.
+- [x] The whole database was scanned for unlinked mentions of definition names, aliases and plural forms: 1,064 references added (4,757 → 5,821 links, 2,348 → 2,971 edges, still acyclic), including 167 more mentions of "model" in the "LLM-based systems" group.
+- [x] What is still plain text is deliberate: a different sense of the word (verb "set", "means", phone "number", "base model"), a higher-level definition that would create a cycle (e.g. "parent" in `tree`) or a computer_science definition used by a mathematics one (e.g. "key" in `binary search tree`).
+- [x] Tests updated: mathematics index has 271 definitions, the "Data Structures and Algorithms" group 399, DAG level histogram regenerated.
+
 ### 21. [CONTENT] Add duplicated references
 
 If in a definition content there are multiple references to the same definition, we should add duplicated references to the definition content. For example, if in a definition content there are 3 references to the definition "element", we should add 3 duplicated references to the definition content. We should not ommit any references, even if they are duplicated. This will allow us to easier modify the definition content in the future, without having to worry about missing any references.

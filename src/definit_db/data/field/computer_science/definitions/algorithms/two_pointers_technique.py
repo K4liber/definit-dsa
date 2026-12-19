@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_n
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
@@ -29,7 +30,7 @@ traverse the {DATA.key.get_reference(phrase="data")} simultaneously. The {POINTE
 commonly start at opposite ends and move toward each other, or move in the same direction at different speeds (a "fast"
 and "slow" {POINTER.key.get_reference(phrase="pointer")}). Each {ITERATION.key.get_reference(phrase="iteration")} of the
 {LOOP.key.get_reference(phrase="loop")} advances one or both {POINTER.key.get_reference(phrase="pointers")} based on a
-condition until they meet or the target configuration is found. It is an
+{CONDITION.key.get_reference(phrase="condition")} until they meet or the target configuration is found. It is an
 {IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place algorithm")} that typically
 {REDUCTION.key.get_reference(phrase="reduces")} a {PROBLEM.key.get_reference(phrase="problem")} requiring nested
 {ITERATION.key.get_reference(phrase="iteration")} from a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")}

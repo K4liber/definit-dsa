@@ -10,6 +10,8 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.objective_function import OBJECTIVE_FUNCTION
+from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _Training(Definition):
@@ -17,10 +19,13 @@ class _Training(Definition):
         return f"""
 Training is the process of adjusting the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} using a {DATASET.key.get_reference()}, so
-that the outputs of the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} get closer to the desired ones. The
+that the {OUTPUT.key.get_reference(phrase="outputs")} of the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} get closer to the desired ones. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} makes predictions for examples from the
-{DATASET.key.get_reference(phrase="dataset")}, the error of the predictions is measured with a function to be minimized
-(an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} called a loss function), and the
+{DATASET.key.get_reference(phrase="dataset")}, the error of the predictions is measured with a
+{FUNCTION.key.get_reference(phrase="function")} to be minimized
+(an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} called a loss
+{FUNCTION.key.get_reference(phrase="function")}), and the
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} are changed step by step in the direction that reduces this
 error.
 

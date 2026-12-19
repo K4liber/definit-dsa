@@ -8,6 +8,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.operation im
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _ProgrammingModel(Definition):
@@ -22,9 +24,11 @@ across many {MACHINE.key.get_reference(phrase="machines")}.
 ---
 
 A programming model might express every {COMPUTATION.key.get_reference(phrase="computation")} as a series of stages,
-where each stage takes the output of the previous one as its {INPUT_DATA.key.get_reference(phrase="input")}. A
+where each stage takes the {OUTPUT.key.get_reference(phrase="output")} of the previous one as its
+{INPUT_DATA.key.get_reference(phrase="input")}. A
 programmer writes each stage as a small {PROGRAM.key.get_reference(phrase="program")}, and the model guarantees that the
-stages are connected and scheduled in the right order. This lets the programmer focus on what each stage does without
+stages are connected and scheduled in the right {ORDER.key.get_reference(phrase="order")}. This lets the programmer
+focus on what each stage does without
 managing the details of how {DATA.key.get_reference(phrase="data")} moves between them.
 """
 

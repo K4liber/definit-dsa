@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _NeuralNetwork(Definition):
@@ -26,10 +27,11 @@ determine what the network computes.
 ---
 
 A small neural network that predicts a house price has one {INPUT_DATA.key.get_reference(phrase="input")} unit (the size
-of the house), two units in a hidden layer, and one output unit (the price). The
+of the house), two units in a hidden layer, and one {OUTPUT.key.get_reference(phrase="output")} unit (the price). The
 {INPUT_DATA.key.get_reference(phrase="input")} is multiplied by the
 {MODEL_PARAMETER.key.get_reference(phrase="weights")} of the connections leading to the hidden units, each hidden unit
-transforms the value it receives and passes the result on, and the output unit combines them into the predicted price.
+transforms the value it receives and passes the result on, and the {OUTPUT.key.get_reference(phrase="output")} unit
+combines them into the predicted price.
 Changing any {MODEL_PARAMETER.key.get_reference(phrase="weight")} changes the prediction.
 """
 

@@ -6,9 +6,11 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.fundamental.auxiliary_space import AUXILIARY_SPACE
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 
@@ -17,7 +19,8 @@ class _InPlaceAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference(phrase="algorithm")} that transforms a 
-{DATA_STRUCTURE.key.get_reference(phrase="data structure")} using only a constant amount of 
+{DATA_STRUCTURE.key.get_reference(phrase="data structure")} using only a
+{CONSTANT.key.get_reference(phrase="constant")} amount of 
 {AUXILIARY_SPACE.key.get_reference(phrase="auxiliary space")}, meaning it 
 {OPERATION.key.get_reference(phrase="operates")} directly on the {INPUT_DATA.key.get_reference(phrase="input data")} 
 rather than creating a separate copy. An in-place algorithm typically has a 
@@ -28,8 +31,10 @@ not counting the space used by the {INPUT_DATA.key.get_reference(phrase="input")
 
 Reversing an {ARRAY.key.get_reference(phrase="array")} in place is done by swapping the first and last
 {ITEM.key.get_reference(phrase="elements")}, then the second and second-to-last, and so on, moving toward the middle.
-The {ARRAY.key.get_reference(phrase="array")} is modified directly, using only a single temporary variable to hold one
-value during each swap, so the {AUXILIARY_SPACE.key.get_reference(phrase="auxiliary space")} stays constant regardless
+The {ARRAY.key.get_reference(phrase="array")} is modified directly, using only a single temporary
+{VARIABLE.key.get_reference(phrase="variable")} to hold one
+value during each swap, so the {AUXILIARY_SPACE.key.get_reference(phrase="auxiliary space")} stays
+{CONSTANT.key.get_reference(phrase="constant")} regardless
 of the {ARRAY.key.get_reference(phrase="array")}'s length.
 """
 

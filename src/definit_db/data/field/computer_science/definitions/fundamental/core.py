@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.operation im
 from definit_db.data.field.computer_science.definitions.fundamental.parallelism import PARALLELISM
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 
 
@@ -22,7 +23,8 @@ execute multiple tasks simultaneously, which is essential for
 
 A quad-core {PROCESSOR.key.get_reference(phrase="processor")} has four cores, each running its own stream of
 {INSTRUCTION.key.get_reference(phrase="instructions")}. While one core renders video frames for a
-{PROGRAM.key.get_reference()}, the other three can handle audio decoding, network input, and user interface updates —
+{PROGRAM.key.get_reference()}, the other three can handle audio decoding, network
+{INPUT_DATA.key.get_reference(phrase="input")}, and user interface updates —
 all at the same time, with each core unaware of the others' work.
 """
 

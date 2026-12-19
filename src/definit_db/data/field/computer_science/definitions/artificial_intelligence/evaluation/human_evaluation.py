@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.agent import AGENT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.evaluation.evaluation import EVALUATION
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
@@ -24,7 +25,8 @@ different people do not always agree.
 
 ---
 
-Two versions of a support agent answer the same 100 customer questions. Three support employees
+Two versions of a support {AGENT.key.get_reference(phrase="agent")} answer the same 100 customer questions. Three
+support employees
 read each pair of answers without knowing which version wrote which answer, and they pick the better
 one. Version A wins 68 of the pairs. The team decides to release version A, although an automatic
 {EVALUATION.key.get_reference(phrase="evaluation")} did not show a difference between the two versions.

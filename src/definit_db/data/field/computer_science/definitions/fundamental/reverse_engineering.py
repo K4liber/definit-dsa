@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.square import SQUARE
 
 
 class _ReverseEngineering(Definition):
@@ -26,7 +27,8 @@ Given a {PROGRAM.key.get_reference(phrase="program")} whose {CODE.key.get_refere
 unavailable, an engineer studies what it does for many different {INPUT_DATA.key.get_reference(phrase="inputs")}:
 "{INPUT_DATA.key.get_reference(phrase="input")} 5 gives 25, {INPUT_DATA.key.get_reference(phrase="input")} 6 gives 36,
 {INPUT_DATA.key.get_reference(phrase="input")} 7 gives 49." From these observations the engineer infers that the
-underlying {ALGORITHM.key.get_reference()} squares the {INPUT_DATA.key.get_reference(phrase="input")} — reconstructing
+underlying {ALGORITHM.key.get_reference()} {SQUARE.key.get_reference(phrase="squares")} the
+{INPUT_DATA.key.get_reference(phrase="input")} — reconstructing
 the logic from behavior alone, without ever reading the original {CODE.key.get_reference(phrase="code")}.
 """
 

@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
@@ -22,15 +25,18 @@ Next-token prediction is the task of predicting which {TOKEN.key.get_reference()
 {PROBABILITY.key.get_reference()} for every {TOKEN.key.get_reference(phrase="token")} in the
 {VOCABULARY.key.get_reference()}, using only the {TOKEN.key.get_reference(phrase="tokens")} that come before. It is the
 task a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is trained on: during {TRAINING.key.get_reference()},
-the model is shown texts and learns to give a high {PROBABILITY.key.get_reference(phrase="probability")} to the
+the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is shown texts and learns to give a high
+{PROBABILITY.key.get_reference(phrase="probability")} to the
 {TOKEN.key.get_reference(phrase="token")} that actually comes next.
 
 ---
 
-For the {CONTEXT.key.get_reference(phrase="context")} `The cat sat on the`, the model may give the
+For the {CONTEXT.key.get_reference(phrase="context")} `The cat sat on the`, the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} may give the
 {TOKEN.key.get_reference(phrase="token")} ` mat` a {PROBABILITY.key.get_reference(phrase="probability")}
 of 0.4, ` floor` 0.2 and ` roof` 0.05, with the rest spread over other {TOKEN.key.get_reference(phrase="tokens")}. The
-model does not see what actually follows; it estimates the {PROBABILITY.key.get_reference(phrase="probabilities")} from
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} does not see what actually follows; it estimates the
+{PROBABILITY.key.get_reference(phrase="probabilities")} from
 the preceding {TOKEN.key.get_reference(phrase="tokens")} alone.
 """
 

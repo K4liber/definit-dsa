@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.relation import R
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
+from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _WeightedGraph(Definition):
@@ -23,7 +24,7 @@ or cost.
 ---
 
 Take a {GRAPH.key.get_reference()} of cities "A", "B", and "C" with the 
-{EDGE.key.get_reference(phrase="edges")} "A-B" and "B-C". Label "A-B" with the 
+{EDGE.key.get_reference(phrase="edges")} "A-B" and "B-C". {LABEL.key.get_reference(phrase="Label")} "A-B" with the 
 {NUMBER.key.get_reference(phrase="number")} 5 and "B-C" with 3 to represent the kilometers between the 
 {NODE.key.get_reference(phrase="nodes")}. These weights make it a weighted graph, so traveling A-B-C costs 
 5 + 3 = 8 kilometers.

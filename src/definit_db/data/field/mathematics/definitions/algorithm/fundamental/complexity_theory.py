@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
 from definit_db.data.field.mathematics.definitions.fundamental.boolean_expression import BOOLEAN_EXPRESSION
 from definit_db.data.field.mathematics.definitions.fundamental.relation import RELATION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
@@ -12,7 +13,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 class _ComplexityTheory(Definition):
     def _get_content(self) -> str:
         return f"""
-The branch of study that analyzes the resources (such as time and space) required to solve
+The branch of study that analyzes the {RESOURCES.key.get_reference(phrase="resources")} (such as time and space)
+required to solve
 {PROBLEM.key.get_reference(phrase="problems")} by {COMPLEXITY.key.get_reference(phrase="complexity")} classes. It groups
 {PROBLEM.key.get_reference(phrase="problems")} by their intrinsic difficulty and studies
 {RELATION.key.get_reference(phrase="relationships")} between those classes, such as which

@@ -6,15 +6,18 @@ from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import 
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Recurrence(Definition):
     def _get_content(self) -> str:
         return f"""
-A recurrence is an equation that defines each term of a {SEQUENCE.key.get_reference(phrase="sequence")} as a
-{FUNCTION.key.get_reference(phrase="function")} of one or more earlier terms, together with one or more starting
+A recurrence is an equation that defines each {TERM.key.get_reference(phrase="term")} of a
+{SEQUENCE.key.get_reference(phrase="sequence")} as a
+{FUNCTION.key.get_reference(phrase="function")} of one or more earlier {TERM.key.get_reference(phrase="terms")},
+together with one or more starting
 values. It specifies a {SEQUENCE.key.get_reference()} indirectly: rather than giving a closed formula for every
-term, it gives a rule that must be applied repeatedly to obtain successive values.
+{TERM.key.get_reference(phrase="term")}, it gives a rule that must be applied repeatedly to obtain successive values.
 
 ---
 

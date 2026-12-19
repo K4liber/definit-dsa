@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.computer_science.definitions.fundamental.bitwise_operation import BITWISE_OPERATION
+from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.computer_science.definitions.fundamental.right_shift import RIGHT_SHIFT
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
@@ -24,7 +25,7 @@ making it suitable for unsigned {INTEGER.key.get_reference(phrase="integer")} di
 
 The 8-{BIT.key.get_reference(phrase="bit")} value 10000000 (128 as unsigned) shifted right by two with logical shift
 gives 00100000 (32): two zeros enter from the left, and the original sign {BIT.key.get_reference(phrase="bit")} is
-treated as ordinary data.
+treated as ordinary {DATA.key.get_reference(phrase="data")}.
 """
 
 

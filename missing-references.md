@@ -1,3 +1,7 @@
+# Missing references
+
+The entries below were reported for #22 and are all resolved (see `BOARD.md`). New findings can be appended at the end.
+
 FIFO -> element
 FIFO -> order
 metric -> scale
@@ -27,3 +31,5 @@ asymptotic_behavior -> lower_order_terms
 complexity -> resources
 complexity -> efficiency
 complexity -> sequence
+loop -> condition
+loop -> number

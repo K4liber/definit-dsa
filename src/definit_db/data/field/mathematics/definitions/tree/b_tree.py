@@ -2,10 +2,14 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.leaf import LEAF
+from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 from definit_db.data.field.mathematics.definitions.tree.subtree import SUBTREE
 from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
@@ -15,16 +19,19 @@ class _BTree(Definition):
         return f"""
 A self-balancing {TREE.key.get_reference(phrase="tree")} data structure 
 in which each 
-{NODE.key.get_reference(phrase="node")} can hold multiple keys, kept in sorted order, and have multiple
+{NODE.key.get_reference(phrase="node")} can hold multiple keys, kept in {SORTING.key.get_reference(phrase="sorted")}
+{ORDER.key.get_reference(phrase="order")}, and have multiple
 {CHILD.key.get_reference(phrase="children")}. The keys of a {NODE.key.get_reference(phrase="node")}
 {PARTITIONING.key.get_reference(phrase="partition")} the values stored in its {CHILD.key.get_reference(phrase="child")}
 {SUBTREE.key.get_reference(phrase="subtrees")}, so that every key in a given
-{SUBTREE.key.get_reference(phrase="subtree")} falls within the range marked by the surrounding keys. All
+{SUBTREE.key.get_reference(phrase="subtree")} falls within the {INTERVAL.key.get_reference(phrase="range")} marked
+by the surrounding keys. All
 {LEAF.key.get_reference(phrase="leaves")} are kept at the same depth.
 
 ---
 
-Consider a B-tree whose root {NODE.key.get_reference(phrase="node")} holds the two keys "10" and "20" and has three
+Consider a B-tree whose {ROOT.key.get_reference(phrase="root")} {NODE.key.get_reference(phrase="node")} holds the
+two keys "10" and "20" and has three
 {CHILD.key.get_reference(phrase="children")}. Its left {CHILD.key.get_reference(phrase="child")}
 {SUBTREE.key.get_reference(phrase="subtree")} holds keys less than "10" (such as "5"), its middle
 {CHILD.key.get_reference(phrase="child")} holds keys between "10" and "20" (such as "15"), and its right

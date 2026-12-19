@@ -9,7 +9,9 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.real_wo
     REAL_WORLD_PERFORMANCE,
 )
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
+from definit_db.data.field.mathematics.definitions.fundamental.square_root import SQUARE_ROOT
 from definit_db.data.field.mathematics.definitions.fundamental.table import TABLE
 
 
@@ -26,9 +28,11 @@ future use.
 
 ---
 
-A common {TABLE.key.get_reference(phrase="table")} of square roots can be kept in a cache so that a 
+A common {TABLE.key.get_reference(phrase="table")} of {SQUARE_ROOT.key.get_reference(phrase="square roots")} can be
+kept in a cache so that a 
 {INFORMATION.key.get_reference()} request for the
-root of 2 is a hit on every call after the first. The first lookup computes the value and stores it (a miss); each
+{SQUARE_ROOT.key.get_reference(phrase="root")} of 2 is a hit on every {CALL.key.get_reference(phrase="call")} after
+the first. The first lookup computes the value and stores it (a miss); each
 later lookup returns the cached value immediately instead of {COMPUTATION.key.get_reference(phrase="recomputing")} it.
 """
 

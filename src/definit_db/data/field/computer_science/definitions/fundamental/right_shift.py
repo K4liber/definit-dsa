@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.binary_repre
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.computer_science.definitions.fundamental.bitwise_operation import BITWISE_OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _RightShift(Definition):
@@ -14,7 +15,7 @@ class _RightShift(Definition):
 A {BITWISE_OPERATION.key.get_reference("bitwise operation")} 
 that shifts all {BIT.key.get_reference("bits")} in a 
 {BINARY_REPRESENTATION.key.get_reference("binary representation")} to the right by a 
-specified number of positions. Right shift by one position is equivalent to 
+specified {NUMBER.key.get_reference(phrase="number")} of positions. Right shift by one position is equivalent to 
 {INTEGER.key.get_reference()} division by 2.
 
 ---

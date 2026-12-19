@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
@@ -24,7 +27,8 @@ class _Retrieval(Definition):
 Retrieval is the process of finding the pieces of {DATA.key.get_reference()} that are relevant to a
 query and returning them from a larger {COLLECTION.key.get_reference()}. In a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} system, retrieval selects the content that
-is given to the model in its {CONTEXT.key.get_reference()}, for example with a
+is given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in its {CONTEXT.key.get_reference()}, for
+example with a
 {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")} over a
 {KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")}. The result of the retrieval is a
 {LIST.key.get_reference()} of pieces, usually ranked by relevance, and only the first few of them are

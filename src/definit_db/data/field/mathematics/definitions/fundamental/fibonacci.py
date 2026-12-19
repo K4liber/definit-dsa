@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Fibonacci(Definition):
@@ -18,11 +19,11 @@ Fibonacci commonly refers to the Fibonacci
 
 - Fn = Fn-1 + Fn-2 for n ≥ 2
 
-Each term is an {INTEGER.key.get_reference("integer")}.
+Each {TERM.key.get_reference(phrase="term")} is an {INTEGER.key.get_reference("integer")}.
 
 ---
 
-First few terms of the Fibonacci {SEQUENCE.key.get_reference("sequence")}:
+First few {TERM.key.get_reference(phrase="terms")} of the Fibonacci {SEQUENCE.key.get_reference("sequence")}:
 
   F0 = 0
 

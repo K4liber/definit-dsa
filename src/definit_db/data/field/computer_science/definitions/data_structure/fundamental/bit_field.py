@@ -4,13 +4,15 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
+from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 
 
 class _BitField(Definition):
     def _get_content(self) -> str:
         return f"""
-A {DATA_STRUCTURE.key.get_reference(phrase="data structure")} that consists of one or more adjacent
+A {DATA_STRUCTURE.key.get_reference(phrase="data structure")} that consists of one or more
+{ADJACENT.key.get_reference(phrase="adjacent")}
 {BIT.key.get_reference(phrase="bits")} which have been allocated for specific purposes, so that any single
 {BIT.key.get_reference(phrase="bit")} or group of {BIT.key.get_reference(phrase="bits")} within the structure can be set
 or inspected.

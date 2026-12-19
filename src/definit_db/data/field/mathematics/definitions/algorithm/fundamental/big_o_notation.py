@@ -3,17 +3,21 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.lower_order_term import LOWER_ORDER_TERM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.worst_case import WORST_CASE
 from definit_db.data.field.mathematics.definitions.analysis.asymptotic_behavior import ASYMPTOTIC_BEHAVIOR
 from definit_db.data.field.mathematics.definitions.analysis.upper_bound import UPPER_BOUND
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _BigONotation(Definition):
@@ -31,15 +35,18 @@ implementation details.
 
 Example Big O classes:
 
-O(1) — constant: accessing an {ITEM.key.get_reference(phrase="element")} by {INDEX.key.get_reference(phrase="index")} 
+O(1) — {CONSTANT.key.get_reference(phrase="constant")}: accessing an {ITEM.key.get_reference(phrase="element")} by
+{INDEX.key.get_reference(phrase="index")} 
 in an array
 
 O(n) — linear: scanning every {ITEM.key.get_reference(phrase="element")} once (e.g. linear search)
 
 
-Big O drops constant factors and lower-order terms. An {ALGORITHM.key.get_reference(phrase="algorithm")} that
+Big O drops {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")} and
+{LOWER_ORDER_TERM.key.get_reference(phrase="lower-order terms")}. An
+{ALGORITHM.key.get_reference(phrase="algorithm")} that
 performs 3n + 7 {OPERATION.key.get_reference(phrase="operations")} is O(n), not O(3n + 7), because for large n the
-leading term dominates:
+leading {TERM.key.get_reference(phrase="term")} dominates:
 
 
 n = 1 000 000:  3n + 7 = 3 000 007  ≈  3n

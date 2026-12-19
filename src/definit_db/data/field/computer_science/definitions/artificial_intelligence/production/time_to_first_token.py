@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.streaming import STREAMING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
@@ -20,7 +23,8 @@ Time to first token is the time that passes between sending a {PROMPT.key.get_re
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} and receiving the first {TOKEN.key.get_reference()} of the
 {COMPLETION.key.get_reference()}. Together with the time per {TOKEN.key.get_reference(phrase="token")}, it determines
 the {LATENCY.key.get_reference()} of a request. Time to first token is measured with {STREAMING.key.get_reference()},
-which delivers the {TOKEN.key.get_reference(phrase="tokens")} one by one. It depends mostly on the size of the model and
+which delivers the {TOKEN.key.get_reference(phrase="tokens")} one by one. It depends mostly on the size of the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} and
 on the {NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")} in the
 {PROMPT.key.get_reference(phrase="prompt")}, because the whole {PROMPT.key.get_reference(phrase="prompt")} has to be
 processed before the first {TOKEN.key.get_reference(phrase="token")} can be produced.

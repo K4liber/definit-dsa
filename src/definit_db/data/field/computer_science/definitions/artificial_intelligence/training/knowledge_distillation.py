@@ -13,8 +13,10 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.large_language_model import (
     LARGE_LANGUAGE_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
 
@@ -24,7 +26,7 @@ class _KnowledgeDistillation(Definition):
 Knowledge distillation is a method of {TRAINING.key.get_reference()} in which a small
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the student, is trained to behave like a
 larger {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, the teacher. The student is trained to reproduce the
-outputs of the teacher, often the whole {DISTRIBUTION.key.get_reference()} of
+{OUTPUT.key.get_reference(phrase="outputs")} of the teacher, often the whole {DISTRIBUTION.key.get_reference()} of
 {PROBABILITY.key.get_reference(phrase="probabilities")} that the teacher gives, instead of being trained only on the
 original {DATA.key.get_reference()}. The student reaches a quality close to the one of the teacher with far fewer
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")}, which makes its {INFERENCE.key.get_reference()} faster and
@@ -33,7 +35,8 @@ cheaper.
 ---
 
 A {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="large language model")} answers a question with a
-{PROBABILITY.key.get_reference(phrase="probability")} for every possible next token. A small
+{PROBABILITY.key.get_reference(phrase="probability")} for every possible next
+{TOKEN.key.get_reference(phrase="token")}. A small
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is trained on many questions to produce the same
 {PROBABILITY.key.get_reference(phrase="probabilities")} as the large one. After
 {TRAINING.key.get_reference(phrase="training")}, the small {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}

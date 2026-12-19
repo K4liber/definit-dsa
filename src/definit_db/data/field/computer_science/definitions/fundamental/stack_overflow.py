@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.call_stack i
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.stack_memory import STACK_MEMORY
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
+from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
@@ -25,9 +26,12 @@ terminates with an error.
 
 For example, a {RECURSION.key.get_reference(phrase="recursive")} {FUNCTION.key.get_reference(phrase="function")} that
 calls itself on every step without ever reaching a {BASE_CASE.key.get_reference()} keeps adding entries to the
-{CALL_STACK.key.get_reference(phrase="call stack")}: one for the first call, another for the
-{RECURSION.key.get_reference(phrase="recursive")} call, another for the next, and so on. Because each entry consumes
-{STACK_MEMORY.key.get_reference(phrase="stack memory")}, the stack eventually fills up and the next call cannot be
+{CALL_STACK.key.get_reference(phrase="call stack")}: one for the first {CALL.key.get_reference(phrase="call")},
+another for the
+{RECURSION.key.get_reference(phrase="recursive")} {CALL.key.get_reference(phrase="call")}, another for the next, and
+so on. Because each entry consumes
+{STACK_MEMORY.key.get_reference(phrase="stack memory")}, the stack eventually fills up and the next
+{CALL.key.get_reference(phrase="call")} cannot be
 placed, which is when the stack overflow occurs.
 """
 

@@ -6,13 +6,14 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
 class _PromptTemplate(Definition):
     def _get_content(self) -> str:
         return f"""
 A prompt template is a reusable {PROMPT.key.get_reference()} with placeholders that are filled with concrete values each
-time it is used. The template fixes the wording and the order of the
+time it is used. The template fixes the wording and the {ORDER.key.get_reference(phrase="order")} of the
 {INSTRUCTION.key.get_reference(phrase="instructions")}, while the placeholders are the
 {VARIABLE.key.get_reference(phrase="variables")} whose values change between requests. A template makes it possible to
 use the same prompt design for many different {INPUT_DATA.key.get_reference(phrase="inputs")}, without rewriting the

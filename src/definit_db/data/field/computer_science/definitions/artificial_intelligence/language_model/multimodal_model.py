@@ -12,6 +12,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _MultimodalModel(Definition):
@@ -19,7 +20,8 @@ class _MultimodalModel(Definition):
         return f"""
 A multimodal model is a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that processes more than one kind of
-{INPUT_DATA.key.get_reference(phrase="input")} or output, which are called modalities, such as text, images, audio, or
+{INPUT_DATA.key.get_reference(phrase="input")} or {OUTPUT.key.get_reference(phrase="output")}, which are called
+modalities, such as text, images, audio, or
 video. The content of each modality is turned into {EMBEDDING.key.get_reference(phrase="embeddings")}, so that the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can relate the content of one modality to the content of
 another. A multimodal {LANGUAGE_MODEL.key.get_reference(phrase="language model")} can, for example, describe an image in

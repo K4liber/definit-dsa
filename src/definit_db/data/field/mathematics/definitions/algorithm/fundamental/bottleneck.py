@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complex
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.real_world_performance import (
     REAL_WORLD_PERFORMANCE,
 )
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
@@ -18,7 +19,8 @@ from definit_db.data.field.mathematics.definitions.problem.constraint import CON
 class _Bottleneck(Definition):
     def _get_content(self) -> str:
         return f"""
-A step or resource that limits overall {REAL_WORLD_PERFORMANCE.key.get_reference("performance")} because it is the
+A step or {RESOURCES.key.get_reference(phrase="resource")} that limits overall
+{REAL_WORLD_PERFORMANCE.key.get_reference("performance")} because it is the
 most {CONSTRAINT.key.get_reference("constrained")} part of a process.
 
 In {ALGORITHM.key.get_reference("algorithm")} analysis, a bottleneck is often the

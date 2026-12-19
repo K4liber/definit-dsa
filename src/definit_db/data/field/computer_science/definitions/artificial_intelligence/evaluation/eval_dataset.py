@@ -3,9 +3,13 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.evaluation.evaluation import EVALUATION
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.computer_science.definitions.fundamental.test_case import TEST_CASE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -29,7 +33,9 @@ found.
 
 For a system that answers questions about a product, the eval dataset contains 200 questions. Each
 entry consists of a question, the expected answer, and the document that contains the answer. Every
-time the prompt or the model changes, all 200 questions are answered again and compared with the
+time the {PROMPT.key.get_reference(phrase="prompt")} or the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} changes, all 200 questions are answered again and
+compared with the
 expected answers.
 """
 

@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.palindrome import
 from definit_db.data.field.mathematics.definitions.fundamental.reflection import REFLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.relation import RELATION
 from definit_db.data.field.mathematics.definitions.fundamental.rotation import ROTATION
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
 
 
@@ -25,9 +26,11 @@ of parts.
 ---
 
 A {PALINDROME.key.get_reference(phrase="palindrome")} exhibits symmetry under the
-{OPERATION.key.get_reference(phrase="operation")} of reversal: reversing the sequence (1, 2, 3, 2, 1) leaves it
-unchanged. In contrast, reversing the sequence (1, 2, 3) yields (3, 2, 1), which is different from the original, so this
-sequence does not exhibit symmetry under
+{OPERATION.key.get_reference(phrase="operation")} of reversal: reversing the
+{SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 3, 2, 1) leaves it
+unchanged. In contrast, reversing the {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 3) yields (3, 2, 1),
+which is different from the original, so this
+{SEQUENCE.key.get_reference(phrase="sequence")} does not exhibit symmetry under
 reversal.
 """
 

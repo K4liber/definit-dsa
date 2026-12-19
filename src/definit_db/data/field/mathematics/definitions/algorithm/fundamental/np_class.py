@@ -13,10 +13,12 @@ from definit_db.data.field.mathematics.definitions.computation.deterministic_tur
 from definit_db.data.field.mathematics.definitions.computation.nondeterministic_turing_machine import (
     NONDETERMINISTIC_TURING_MACHINE,
 )
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.exponential import EXPONENTIAL
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
+from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
@@ -34,13 +36,15 @@ A {COMPLEXITY.key.get_reference("complexity")} class in {COMPUTATION.key.get_ref
 {PROBLEM.key.get_reference(phrase="problem")} is in NP if, given a proposed {SOLUTION.key.get_reference()}, there exists
 a {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} that can verify the
 {SOLUTION.key.get_reference(phrase="solution")}'s correctness in {TIME_COMPLEXITY.key.get_reference(phrase="time")}
-{BIG_O_NOTATION.key.get_reference("O(n^k)")} for some constant k, where n is the size of the
+{BIG_O_NOTATION.key.get_reference("O(n^k)")} for some {CONSTANT.key.get_reference(phrase="constant")} k, where n is
+the size of the
 {INPUT_DATA.key.get_reference()}. NP stands for "Nondeterministic {POLYNOMIAL.key.get_reference(phrase="Polynomial")}
 {TIME_COMPLEXITY.key.get_reference(phrase="time")}."
 
 ---
 
-{SUBSET_SUM.key.get_reference()}: given a set of {INTEGER.key.get_reference("integers")} and a target T, 
+{SUBSET_SUM.key.get_reference()}: given a {SET.key.get_reference(phrase="set")} of
+{INTEGER.key.get_reference("integers")} and a target T, 
 does any {SUBSET.key.get_reference()} sum to T?
 
 {INPUT_DATA.key.get_reference(phrase="Input")}: {{3, 1, 4, 1, 5}}, T = 9.
@@ -54,7 +58,7 @@ But verifying a proposed {SOLUTION.key.get_reference()} is easy — given the ce
 
 Because {SOLUTION.key.get_reference("solutions")} can be verified in 
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")},
-subset-sum is in NP class.
+{SUBSET_SUM.key.get_reference(phrase="subset-sum")} is in NP class.
 """
 
 

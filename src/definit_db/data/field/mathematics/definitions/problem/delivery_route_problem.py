@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.optimization import OPTIMIZATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.window import WINDOW
 from definit_db.data.field.mathematics.definitions.problem.constraint import CONSTRAINT
@@ -21,7 +22,8 @@ while keeping a cost such as the total distance traveled as low as possible.
 ---
 
 A depot must deliver packages to four locations. Each vehicle can carry at most 10 packages, and each location must be
-visited exactly once. Finding an assignment of locations to vehicles and an ordering of stops for each vehicle, so that
+visited exactly once. Finding an assignment of locations to vehicles and an
+{ORDER.key.get_reference(phrase="ordering")} of stops for each vehicle, so that
 no vehicle exceeds its capacity {CONSTRAINT.key.get_reference(phrase="constraint")} while the total distance traveled is
 kept small, is a delivery-route problem.
 """

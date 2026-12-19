@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.searching.depth_first_search import DEPTH_FIRST_SEARCH
 from definit_db.data.field.mathematics.definitions.problem.constraint import CONSTRAINT
+from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.problem_space import PROBLEM_SPACE
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
@@ -23,7 +24,8 @@ follows the search pattern of {DEPTH_FIRST_SEARCH.key.get_reference(phrase="dept
 
 ---
 
-Solving the eight-queens problem, placing eight queens on a chessboard so that no two share a row, column, or diagonal,
+Solving the eight-queens {PROBLEM.key.get_reference(phrase="problem")}, placing eight queens on a chessboard so that
+no two share a row, column, or diagonal,
 illustrates backtracking: a queen is placed in each column in turn, and if a placement violates the row, column, or
 diagonal {CONSTRAINT.key.get_reference()}, that row is skipped and the next row in the same column is tried. When no row
 in a column works, the {ALGORITHM.key.get_reference(phrase="algorithm")} backtracks to the previous column and tries its

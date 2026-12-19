@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUN
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.finite_set import FINITE_SET
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.natural_number import NATURAL_NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.real_number import REAL_NUMBER
@@ -25,7 +26,8 @@ usual {REAL_NUMBER.key.get_reference(phrase="real-number")} system; instead, it 
 
 ---
 
-The {SET.key.get_reference(phrase="set")} of natural numbers {{0, 1, 2, 3, ...}} is infinite — for any
+The {SET.key.get_reference(phrase="set")} of {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")} {{0, 1, 2,
+3, ...}} is infinite — for any
 {NUMBER.key.get_reference(phrase="number")} n you name, n+1 is also in the {SET.key.get_reference(phrase="set")}, so the
 {SET.key.get_reference(phrase="set")} has no largest {ITEM.key.get_reference(phrase="element")} and no
 {FINITE_SET.key.get_reference(phrase="finite")} {BOUND.key.get_reference(phrase="bound")}.

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.binary_tree import BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.binary_tree_traversal import BINARY_TREE_TRAVERSAL
@@ -22,7 +23,7 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 {CHILD.key.get_reference("child")} "B" and right {CHILD.key.get_reference(phrase="child")} "C". A pre-order traversal
 visits the {NODE.key.get_reference(phrase="node")} itself first ("A"), then the left
 {SUBTREE.key.get_reference("subtree")} ("B"), and finally the right {SUBTREE.key.get_reference(phrase="subtree")} ("C"),
-reporting the {NODE.key.get_reference("nodes")} in the order "A", "B", "C".
+reporting the {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "A", "B", "C".
 """
 
 

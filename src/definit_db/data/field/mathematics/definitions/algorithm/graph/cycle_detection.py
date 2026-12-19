@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.searching.depth_first_search import DEPTH_FIRST_SEARCH
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.directed_graph import DIRECTED_GRAPH
+from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
@@ -25,13 +26,14 @@ approaches are used for {DIRECTED_GRAPH.key.get_reference("directed")} versus un
 
 ---
 
-{DIRECTED_GRAPH.key.get_reference("Directed graph")} edges: A→B, B→C, C→A
+{DIRECTED_GRAPH.key.get_reference("Directed graph")} {EDGE.key.get_reference(phrase="edges")}: A→B, B→C, C→A
 
   {DEPTH_FIRST_SEARCH.key.get_reference("DFS")} from A: visit A → visit B → visit C
   → C points back to A, which is already in the current {PATH.key.get_reference()} 
   → {CYCLE.key.get_reference()} detected ✓
 
-Removing edge C→A (edges: A→B, B→C): {DEPTH_FIRST_SEARCH.key.get_reference(phrase="DFS")} completes without revisiting any {NODE.key.get_reference("node")} 
+Removing {EDGE.key.get_reference(phrase="edge")} C→A ({EDGE.key.get_reference(phrase="edges")}: A→B, B→C):
+{DEPTH_FIRST_SEARCH.key.get_reference(phrase="DFS")} completes without revisiting any {NODE.key.get_reference("node")} 
   → no {CYCLE.key.get_reference()} ✓
 """
 

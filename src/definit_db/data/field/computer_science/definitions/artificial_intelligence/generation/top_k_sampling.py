@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.sampling import SAMPLING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
 
@@ -14,7 +15,8 @@ Top-k sampling is a {SAMPLING.key.get_reference()} rule in which only the k most
 {TOKEN.key.get_reference(phrase="tokens")} can be selected. At each step, all the other
 {TOKEN.key.get_reference(phrase="tokens")} are discarded, and the
 {PROBABILITY.key.get_reference(phrase="probabilities")} of the remaining k {TOKEN.key.get_reference(phrase="tokens")}
-are scaled up so that they add up to 1 again. A small k makes the output safer and more focused, because only the most
+are scaled up so that they add up to 1 again. A small k makes the {OUTPUT.key.get_reference(phrase="output")} safer
+and more focused, because only the most
 likely {TOKEN.key.get_reference(phrase="tokens")} can appear in it; a large k leaves more room for variety.
 
 ---

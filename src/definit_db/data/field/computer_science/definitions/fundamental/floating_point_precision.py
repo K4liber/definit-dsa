@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.binary_fractions import BINARY_FRACTIONS
 from definit_db.data.field.computer_science.definitions.fundamental.float import FLOAT
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.real_number import REAL_NUMBER
 
 
@@ -12,7 +13,8 @@ class _FloatingPointPrecision(Definition):
         return f"""
 The limited accuracy with which a 
 {FLOAT.key.get_reference(phrase="float")} can represent a 
-{REAL_NUMBER.key.get_reference(phrase="real number")}, which causes rounding errors in computations.
+{REAL_NUMBER.key.get_reference(phrase="real number")}, which causes rounding errors in
+{COMPUTATION.key.get_reference(phrase="computations")}.
 
 Many decimal fractions have no exact finite representation as 
 {BINARY_FRACTIONS.key.get_reference(phrase="binary fractions")}. For example, the decimal value 0.1 is a repeating

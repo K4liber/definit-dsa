@@ -8,10 +8,12 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_n
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.optimization import OPTIMIZATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
+from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _KadanesAlgorithm(Definition):
@@ -24,7 +26,7 @@ Kadane's algorithm is an {ALGORITHM.key.get_reference(phrase="algorithm")} for f
 {RECURRENCE.key.get_reference(phrase="recurrence")} that tracks the best {SUBARRAY.key.get_reference(phrase="subarray")}
 ending at the current position and the best {SUBARRAY.key.get_reference(phrase="subarray")} seen so far, producing an
 {OPTIMIZATION.key.get_reference(phrase="optimized")} {TIME_COMPLEXITY.key.get_reference(phrase="linear-time")}
-({BIG_O_NOTATION.key.get_reference(phrase="O(n)")}) solution to the maximum
+({BIG_O_NOTATION.key.get_reference(phrase="O(n)")}) {SOLUTION.key.get_reference(phrase="solution")} to the maximum
 {SUBARRAY.key.get_reference(phrase="subarray")} {PROBLEM.key.get_reference(phrase="problem")}.
 
 ---
@@ -65,7 +67,8 @@ starting fresh. At each position it keeps the best sum ending there
 (extend; best unchanged)
 
 
-The best {SUBARRAY.key.get_reference(phrase="subarray")} ends where `best` reached 6, at the element `1`, tracing back
+The best {SUBARRAY.key.get_reference(phrase="subarray")} ends where `best` reached 6, at the
+{ITEM.key.get_reference(phrase="element")} `1`, tracing back
 to `[4, -1, 2, 1]` — whose sum is 6, larger than any other contiguous {SUBARRAY.key.get_reference(phrase="subarray")} in
 the {SEQUENCE.key.get_reference(phrase="sequence")}.
 """

@@ -5,8 +5,10 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
+from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
@@ -30,7 +32,8 @@ may or may not always produce the {OPTIMAL_SOLUTION.key.get_reference("optimal s
 
 {SORTING.key.get_reference(phrase="Sorting")} the {SEQUENCE.key.get_reference(phrase="array")} [5, 2, 8, 1] by
 {RECURSION.key.get_reference(phrase="recursively")} splitting it in half, {SORTING.key.get_reference(phrase="sorting")}
-each half independently, and {MERGE.key.get_reference(phrase="merging")} the sorted halves back together:
+each half independently, and {MERGE.key.get_reference(phrase="merging")} the
+{SORTING.key.get_reference(phrase="sorted")} halves back together:
 
 Divide:
 
@@ -40,17 +43,18 @@ Divide:
 
 ├─[5, 2]
 
-│├─[5]  ← base case, a single element is already sorted
+│├─[5]  ← {BASE_CASE.key.get_reference(phrase="base case")}, a single {ITEM.key.get_reference(phrase="element")} is
+already {SORTING.key.get_reference(phrase="sorted")}
 
-│└─[2]  ← base case
+│└─[2]  ← {BASE_CASE.key.get_reference(phrase="base case")}
 
 └─[8, 1]
 
-─├─[8]  ← base case
+─├─[8]  ← {BASE_CASE.key.get_reference(phrase="base case")}
 
-─└─[1]  ← base case
+─└─[1]  ← {BASE_CASE.key.get_reference(phrase="base case")}
 
-Conquer ({MERGE.key.get_reference(phrase="merge")} sorted halves bottom-up):
+Conquer ({MERGE.key.get_reference(phrase="merge")} {SORTING.key.get_reference(phrase="sorted")} halves bottom-up):
 
 
 [5] + [2] → [2, 5]

@@ -5,6 +5,9 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.model_parameter import (
+    MODEL_PARAMETER,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.reinforcement_learning import (
     REINFORCEMENT_LEARNING,
 )
@@ -38,7 +41,8 @@ than B. Many thousands of such comparisons are collected, and a reward
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is trained on them. The
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then trained with
 {REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")}: it produces answers, the reward
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates them, and the parameters of the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates them, and the
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} are changed in the direction of higher ratings.
 """
 

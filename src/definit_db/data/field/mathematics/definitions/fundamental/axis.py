@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
+from definit_db.data.field.mathematics.definitions.fundamental.perpendicular import PERPENDICULAR
 from definit_db.data.field.mathematics.definitions.fundamental.plane import PLANE
 from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
 
@@ -18,7 +19,8 @@ reflection mirrors points across it). An axis is itself an
 
 ---
 
-In the two-dimensional {PLANE.key.get_reference(phrase="plane")}, the x-axis and y-axis are two perpendicular reference
+In the two-dimensional {PLANE.key.get_reference(phrase="plane")}, the x-axis and y-axis are two
+{PERPENDICULAR.key.get_reference(phrase="perpendicular")} reference
 lines. The point (3, 5) is located three units along the x-axis and five units along the y-axis. Reflecting that point
 across the x-axis gives (3, -5): the axis serves both as a basis for measuring position and as the line of reflection.
 """

@@ -5,7 +5,9 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.optimization import OPTIMIZATION
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.problem.delivery_route_problem import DELIVERY_ROUTE_PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _ObjectiveFunction(Definition):
@@ -13,8 +15,9 @@ class _ObjectiveFunction(Definition):
         return f"""
 A {FUNCTION.key.get_reference()} that represents the goal or objective 
 to be {OPTIMIZATION.key.get_reference("optimized")} in a {PROBLEM.key.get_reference()}. 
-The objective function is either maximized or minimized to find the best solution, and its value determines 
-the quality of any given solution.
+The objective function is either maximized or minimized to find the
+{OPTIMAL_SOLUTION.key.get_reference(phrase="best solution")}, and its value determines 
+the quality of any given {SOLUTION.key.get_reference(phrase="solution")}.
 
 ---
 

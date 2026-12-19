@@ -14,8 +14,11 @@ from definit_db.data.field.mathematics.definitions.computation.deterministic_tur
 from definit_db.data.field.mathematics.definitions.computation.nondeterministic_turing_machine import (
     NONDETERMINISTIC_TURING_MACHINE,
 )
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
+from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
 from definit_db.data.field.mathematics.definitions.problem.complement_problem import COMPLEMENT_PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
@@ -34,7 +37,8 @@ can be verified by a {DETERMINISTIC_TURING_MACHINE.key.get_reference("determinis
 {COMPLEMENT_PROBLEM.key.get_reference("complement")} of the {PROBLEM.key.get_reference(phrase="problem")} can be
 {SOLUTION.key.get_reference("solved")} by a
 {NONDETERMINISTIC_TURING_MACHINE.key.get_reference("nondeterministic Turing machine")} in
-{TIME_COMPLEXITY.key.get_reference(phrase="time")} {BIG_O_NOTATION.key.get_reference("O(n^k)")} for some constant k,
+{TIME_COMPLEXITY.key.get_reference(phrase="time")} {BIG_O_NOTATION.key.get_reference("O(n^k)")} for some
+{CONSTANT.key.get_reference(phrase="constant")} k,
 where n is the size of the {INPUT_DATA.key.get_reference()}. Co-NP stands for
 "{COMPLEMENT_PROBLEM.key.get_reference(phrase="Complement")} of {NP_CLASS.key.get_reference(phrase="NP")}."
 
@@ -42,11 +46,13 @@ where n is the size of the {INPUT_DATA.key.get_reference()}. Co-NP stands for
 
 The {COMPLEMENT_PROBLEM.key.get_reference("complement")} of {SUBSET_SUM.key.get_reference()} - 
 
-"does NO subset of the integers sum to T?" is in Co-NP class.
+"does NO {SUBSET.key.get_reference(phrase="subset")} of the {INTEGER.key.get_reference(phrase="integers")} sum to
+T?" is in Co-NP class.
 
 {INPUT_DATA.key.get_reference(phrase="Input")}: {{3, 1, 4, 1, 5}}, T = 9
 
-A "no" answer to the {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} means a subset DOES exist ({{4, 5}}
+A "no" answer to the {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} means a
+{SUBSET.key.get_reference(phrase="subset")} DOES exist ({{4, 5}}
 sums to 9).
 
 

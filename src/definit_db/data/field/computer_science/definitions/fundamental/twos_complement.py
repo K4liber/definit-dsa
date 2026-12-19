@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
+from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
@@ -14,7 +15,8 @@ class _TwosComplement(Definition):
 A {BINARY_REPRESENTATION.key.get_reference("binary representation")} method used to represent signed
 {INTEGER.key.get_reference("integers")} in computing. Positive {NUMBER.key.get_reference("numbers")} are written in
 standard binary form, while a negative {NUMBER.key.get_reference(phrase="number")} is represented by inverting all
-{BIT.key.get_reference("bits")} of its positive counterpart and adding 1. This lets the same hardware circuitry perform
+{BIT.key.get_reference("bits")} of its positive counterpart and adding 1. This lets the same
+{HARDWARE.key.get_reference(phrase="hardware")} circuitry perform
 arithmetic on both positive and negative values, which is why it is the most common way to represent signed
 {INTEGER.key.get_reference(phrase="integers")}.
 

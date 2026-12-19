@@ -4,9 +4,11 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.fundamental.map import MAP
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
+from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
 from definit_db.data.field.computer_science.definitions.fundamental.parallelism import PARALLELISM
 from definit_db.data.field.computer_science.definitions.fundamental.programming_model import PROGRAMMING_MODEL
 from definit_db.data.field.computer_science.definitions.fundamental.worker import WORKER
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 
 
 class _MapReduce(Definition):
@@ -15,9 +17,10 @@ class _MapReduce(Definition):
 A {PROGRAMMING_MODEL.key.get_reference(phrase="programming model")} for processing large 
 {DATASET.key.get_reference(phrase="datasets")} by splitting work into two phases:
 
-- {MAP.key.get_reference(phrase="map")}: transform input records into intermediate key/value pairs (conceptually a
+- {MAP.key.get_reference(phrase="map")}: transform {INPUT_DATA.key.get_reference(phrase="input")} records into
+intermediate {KEY.key.get_reference(phrase="key")}/value pairs (conceptually a
 {MAP.key.get_reference(phrase="map")}).
-- reduce: aggregate the intermediate values for each key.
+- reduce: aggregate the intermediate values for each {KEY.key.get_reference(phrase="key")}.
 
 MapReduce enables {PARALLELISM.key.get_reference()} by distributing the {MAP.key.get_reference(phrase="map")} and reduce
 work across many {WORKER.key.get_reference(phrase="workers")}.

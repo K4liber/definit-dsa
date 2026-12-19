@@ -8,6 +8,8 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.neural_network import (
     NEURAL_NETWORK,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
+from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
@@ -20,13 +22,15 @@ Deep learning is the part of {MACHINE_LEARNING.key.get_reference(phrase="machine
 {NEURAL_NETWORK.key.get_reference(phrase="neural networks")} with many layers. Each layer transforms the
 representation it receives from the previous layer, so the network builds increasingly abstract representations of its
 {INPUT_DATA.key.get_reference(phrase="input")}: early layers capture simple patterns, and deeper layers combine them
-into more complex ones. The representations are learned from data instead of being designed by hand.
+into more complex ones. The representations are learned from {DATA.key.get_reference(phrase="data")} instead of
+being designed by hand.
 
 ---
 
 In a network that recognizes objects in images, the first layers may detect edges and changes in color, the middle
 layers may combine them into shapes such as eyes or wheels, and the deepest layers combine the shapes into whole
-objects such as a face or a car. Nobody defines these features in advance; they emerge during training on a large
+objects such as a face or a car. Nobody defines these features in advance; they emerge during
+{TRAINING.key.get_reference(phrase="training")} on a large
 {DATASET.key.get_reference()} of {LABEL.key.get_reference(phrase="labeled")} images.
 """
 

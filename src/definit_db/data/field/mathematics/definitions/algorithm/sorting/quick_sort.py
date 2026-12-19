@@ -35,7 +35,7 @@ right (> 2): [3, 4]
 
 {RECURSION.key.get_reference(phrase="Recursively")} {SORTING.key.get_reference(phrase="sort")} [1]:
 
-single {ITEM.key.get_reference(phrase="element")} → already sorted: [1]
+single {ITEM.key.get_reference(phrase="element")} → already {SORTING.key.get_reference(phrase="sorted")}: [1]
 
 
 {RECURSION.key.get_reference(phrase="Recursively")} {SORTING.key.get_reference(phrase="sort")} [3, 4]:  pivot = 4
@@ -44,7 +44,7 @@ left  (< 4): [3]
 
 right (> 4): []
 
-single {ITEM.key.get_reference(phrase="elements")} → already sorted
+single {ITEM.key.get_reference(phrase="elements")} → already {SORTING.key.get_reference(phrase="sorted")}
 
 combine: [3] + [4] = [3, 4]
 

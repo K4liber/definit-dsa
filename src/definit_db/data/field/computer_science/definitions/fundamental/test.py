@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting imp
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
 
 
@@ -17,14 +18,15 @@ A procedure or experiment used to evaluate whether a system or component
 behaves as expected under specified {CRITERION.key.get_reference("conditions")}.
 
 A test typically takes some {DATA.key.get_reference("data")} (the {INPUT_DATA.key.get_reference()}) and produces
-observations (outputs) that can be compared to expected results.
+observations ({OUTPUT.key.get_reference(phrase="outputs")}) that can be compared to expected results.
 
 ---
 
 To test a {FUNCTION.key.get_reference()} that performs {SORTING.key.get_reference()} on
 {NUMBER.key.get_reference(phrase="numbers")}, one might give it the
 {INPUT_DATA.key.get_reference(phrase="input")} [3, 1, 2] and check whether it returns [1, 2, 3]. The test passes when
-the actual output matches the expected output, and fails when it does not — revealing either a mistake in the
+the actual {OUTPUT.key.get_reference(phrase="output")} matches the expected
+{OUTPUT.key.get_reference(phrase="output")}, and fails when it does not — revealing either a mistake in the
 {FUNCTION.key.get_reference(phrase="function")} or a mistake in the expected result.
 """
 

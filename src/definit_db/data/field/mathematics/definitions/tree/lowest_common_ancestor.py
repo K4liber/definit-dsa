@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.ancestor import ANCESTOR
 from definit_db.data.field.mathematics.definitions.tree.parent import PARENT
+from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
@@ -14,7 +15,8 @@ class _LowestCommonAncestor(Definition):
 The lowest common ancestor of two {NODE.key.get_reference(phrase="nodes")} in a {TREE.key.get_reference(phrase="tree")}
 is the deepest {NODE.key.get_reference(phrase="node")} that is an {ANCESTOR.key.get_reference(phrase="ancestor")} of
 both {NODE.key.get_reference(phrase="nodes")}. Equivalently, it is the common
-{ANCESTOR.key.get_reference(phrase="ancestor")} farthest from the root and closest to the two given
+{ANCESTOR.key.get_reference(phrase="ancestor")} farthest from the {ROOT.key.get_reference(phrase="root")} and
+closest to the two given
 {NODE.key.get_reference(phrase="nodes")}.
 
 ---

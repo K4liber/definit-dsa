@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.machine import MACHINE
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
@@ -19,7 +20,8 @@ situation; instead, it is designed to act based on the {DATA.key.get_reference()
 ---
 
 A spam filter is an example of AI: it examines each incoming email and decides whether the email is unwanted.
-Instead of relying only on a fixed list of banned words written by a person, the filter can notice patterns in
+Instead of relying only on a fixed {LIST.key.get_reference(phrase="list")} of banned words written by a person, the
+filter can notice patterns in
 the emails that users have marked as spam, and use these patterns to judge new messages it has never seen before.
 """
 

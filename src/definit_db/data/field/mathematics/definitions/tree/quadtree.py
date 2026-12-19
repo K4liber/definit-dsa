@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.problem.problem_space import PROBLEM_SPACE
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
+from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
@@ -22,7 +23,8 @@ called {QUADRANT.key.get_reference(phrase="quadrants")}.
 
 ---
 
-A 2D area containing several points can be organized into a quadtree: the root {NODE.key.get_reference(phrase="node")}
+A 2D area containing several points can be organized into a quadtree: the {ROOT.key.get_reference(phrase="root")}
+{NODE.key.get_reference(phrase="node")}
 represents the whole area. Whenever a region holds more points than a chosen limit, it is split into four equal
 {QUADRANT.key.get_reference(phrase="quadrants")} — northwest, northeast, southwest, and southeast — each becoming a
 {CHILD.key.get_reference(phrase="child node")}, and the split repeats within any

@@ -5,6 +5,8 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
@@ -24,7 +26,8 @@ up answers from the {BASE_CASE.key.get_reference("base cases")}.
 
 ---
 
-To compute the 5th term of the {FIBONACCI.key.get_reference()} sequence, a bottom-up approach starts from the
+To compute the 5th {TERM.key.get_reference(phrase="term")} of the {FIBONACCI.key.get_reference()}
+{SEQUENCE.key.get_reference(phrase="sequence")}, a bottom-up approach starts from the
 {BASE_CASE.key.get_reference("base cases")} "F0 = 0" and "F1 = 1", then
 {ITERATION.key.get_reference(phrase="iteratively")} computes "F2 = 1", "F3 = 2", "F4 = 3", and "F5 = 5", reusing each
 previously computed {SOLUTION.key.get_reference("solution")} instead of {RECURSION.key.get_reference("recursing")} back

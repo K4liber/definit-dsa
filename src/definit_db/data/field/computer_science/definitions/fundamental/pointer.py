@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
+from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
@@ -16,7 +17,8 @@ location in {COMPUTER_MEMORY.key.get_reference()}. A pointer can be used to indi
 
 ---
 
-Suppose memory holds a temperature reading at address 100. A pointer whose value is 100 lets a program read or
+Suppose memory holds a temperature reading at address 100. A pointer whose value is 100 lets a
+{PROGRAM.key.get_reference(phrase="program")} read or
 update that reading without copying it. Many pointers can refer to the same location, so an update made through
 one pointer is immediately visible through any other pointer to that location.
 """

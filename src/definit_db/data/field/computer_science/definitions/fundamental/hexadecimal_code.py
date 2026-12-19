@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.numeral_system import NUMERAL_SYSTEM
 from definit_db.data.field.mathematics.definitions.fundamental.radix import RADIX
@@ -14,7 +15,7 @@ A representation of a {NUMBER.key.get_reference(phrase="value")} written in the
 hexadecimal {NUMERAL_SYSTEM.key.get_reference("numeral system")}.
 
 Hexadecimal is a positional {NUMERAL_SYSTEM.key.get_reference(phrase="numeral system")} with
-{RADIX.key.get_reference("radix")} 16, commonly using digits 0-9 and letters A-F.
+{RADIX.key.get_reference("radix")} 16, commonly using {DIGIT.key.get_reference(phrase="digits")} 0-9 and letters A-F.
 
 ---
 

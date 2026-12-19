@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.concurrency 
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.computer_science.definitions.fundamental.process import PROCESS
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 
@@ -17,7 +18,8 @@ class _Thread(Definition):
 A unit of execution within a {PROCESS.key.get_reference(phrase="process")}.
 
 Threads within the same {PROCESS.key.get_reference(phrase="process")} typically share
-{COMPUTER_MEMORY.key.get_reference(phrase="memory")} and resources, but can run different
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} and {RESOURCES.key.get_reference(phrase="resources")}, but can
+run different
 {OPERATION.key.get_reference(phrase="operations")}.
 
 ---

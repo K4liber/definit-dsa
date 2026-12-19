@@ -13,6 +13,7 @@ from definit_db.data.field.mathematics.definitions.graph.graph_distance import G
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
+from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
 
 class _AStarAlgorithm(Definition):
@@ -55,9 +56,9 @@ Assume {HEURISTIC.key.get_reference(phrase="heuristic")} estimates to E are: h(A
 
 These {HEURISTIC.key.get_reference(phrase="heuristic")} values are chosen only for this small worked example to
 illustrate how A* ranks {NODE.key.get_reference(phrase="nodes")}. They are not a fixed built-in
-{HEURISTIC.key.get_reference(phrase="heuristic")}; for a real problem, the
+{HEURISTIC.key.get_reference(phrase="heuristic")}; for a real {PROBLEM.key.get_reference(phrase="problem")}, the
 {HEURISTIC.key.get_reference(phrase="heuristic function")} is defined from domain knowledge (for example, geometry or
-other problem-specific structure).
+other {PROBLEM.key.get_reference(phrase="problem")}-specific structure).
 
 
 At each step, expand the {NODE.key.get_reference(phrase="node")} with lowest f-score, where f = g + h and g is known

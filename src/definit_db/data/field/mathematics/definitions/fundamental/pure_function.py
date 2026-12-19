@@ -2,10 +2,12 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _PureFunction(Definition):
@@ -14,13 +16,15 @@ class _PureFunction(Definition):
 A {FUNCTION.key.get_reference()} that always returns the same result for the same
 {INPUT_DATA.key.get_reference("input")}. Pure functions are {DETERMINISM.key.get_reference(phrase="deterministic")} and
 depend only on their {INPUT_DATA.key.get_reference(phrase="input")} values to produce their
-output values.
+{OUTPUT.key.get_reference(phrase="output")} values.
 
 ---
 
-f(x) = x + 1 is a pure function: calling it with the {NUMBER.key.get_reference(phrase="number")} 3 always returns 4. A
-{FUNCTION.key.get_reference(phrase="function")} that returns the current time is not pure, because its output changes
-between calls.
+f(x) = x + 1 is a pure function: {CALL.key.get_reference(phrase="calling")} it with the
+{NUMBER.key.get_reference(phrase="number")} 3 always returns 4. A
+{FUNCTION.key.get_reference(phrase="function")} that returns the current time is not pure, because its
+{OUTPUT.key.get_reference(phrase="output")} changes
+between {CALL.key.get_reference(phrase="calls")}.
 """
 
 

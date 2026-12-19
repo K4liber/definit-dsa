@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.sorting.quick_sort 
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.expected_value import EXPECTED_VALUE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
 
 
 class _ExpectedCase(Definition):
@@ -23,7 +24,8 @@ It describes the {ALGORITHM.key.get_reference(phrase="algorithm")}'s typical run
 ---
 
 {QUICK_SORT.key.get_reference("QuickSort's")} expected case runtime is "O(n log n)" when the pivot splits the
-{INPUT_DATA.key.get_reference("input")} roughly in half on average across random
+{INPUT_DATA.key.get_reference("input")} roughly in half on average across
+{RANDOMNESS.key.get_reference(phrase="random")}
 {INPUT_DATA.key.get_reference(phrase="inputs")}, even though a poor pivot choice on some
 {INPUT_DATA.key.get_reference(phrase="inputs")} can degrade its {TIME_COMPLEXITY.key.get_reference()} to
 "O(n²)".

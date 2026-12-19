@@ -5,8 +5,10 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.string import STRING
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
+from definit_db.data.field.mathematics.definitions.graph.path import PATH
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 from definit_db.data.field.mathematics.definitions.tree.tree import TREE
@@ -19,9 +21,10 @@ A type of {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_refere
 used to store a dynamic 
 {SET.key.get_reference(phrase="set")} of {STRING.key.get_reference(phrase="strings")}, where each
 {NODE.key.get_reference(phrase="node")} represents a single {CHARACTER.key.get_reference(phrase="character")} of a
-{STRING.key.get_reference(phrase="string")}. The path from the {ROOT.key.get_reference(phrase="root")} to a
+{STRING.key.get_reference(phrase="string")}. The {PATH.key.get_reference(phrase="path")} from the
+{ROOT.key.get_reference(phrase="root")} to a
 {NODE.key.get_reference(phrase="node")} represents a prefix shared by every {STRING.key.get_reference(phrase="string")}
-that passes through it. The main advantage of a trie is efficient retrieval of
+that passes through it. The main advantage of a trie is {EFFICIENCY.key.get_reference(phrase="efficient")} retrieval of
 {STRING.key.get_reference(phrase="strings")} with common prefixes.
 
 ---

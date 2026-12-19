@@ -24,8 +24,10 @@ other {OBJECT.key.get_reference(phrase="object")} through shared {POINTER.key.ge
 ---
 
 Suppose {OBJECT.key.get_reference(phrase="object")} A holds a {LIST.key.get_reference(phrase="list")} that itself
-references two other {OBJECT.key.get_reference(phrase="objects")}, B and C. A deep copy of A produces a new
-{OBJECT.key.get_reference(phrase="object")} A' that references brand-new copies B' and C' rather than the originals.
+{POINTER.key.get_reference(phrase="references")} two other {OBJECT.key.get_reference(phrase="objects")}, B and C. A
+deep copy of A produces a new
+{OBJECT.key.get_reference(phrase="object")} A' that {POINTER.key.get_reference(phrase="references")} brand-new
+copies B' and C' rather than the originals.
 Modifying a value inside B through A leaves B' untouched, because A' reaches B' through its own
 {POINTER.key.get_reference(phrase="pointers")} and shares no memory with A. A shallow copy of A, in contrast, would
 reuse the same B and C, so edits made through either copy would be visible through the other.

@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
@@ -21,7 +22,7 @@ Supervised learning is the part of
 {MACHINE_LEARNING.key.get_reference(phrase="machine learning")} in which a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is
 {TRAINING.key.get_reference(phrase="trained")} on a {DATASET.key.get_reference()} whose examples are
-{LABEL.key.get_reference(phrase="labeled")} with the output that is expected. The
+{LABEL.key.get_reference(phrase="labeled")} with the {OUTPUT.key.get_reference(phrase="output")} that is expected. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns how each
 {INPUT_DATA.key.get_reference(phrase="input")} is related to its {LABEL.key.get_reference(phrase="label")}, and after
 {TRAINING.key.get_reference(phrase="training")} it can predict the {LABEL.key.get_reference(phrase="label")} of a new,

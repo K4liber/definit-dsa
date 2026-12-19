@@ -3,6 +3,9 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.agent import AGENT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context_window import (
     CONTEXT_WINDOW,
@@ -34,7 +37,8 @@ predictable.
 
 ---
 
-An application uses a model with a {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of 8,000
+An application uses a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with a
+{CONTEXT_WINDOW.key.get_reference(phrase="context window")} of 8,000
 {TOKEN.key.get_reference(phrase="tokens")}. It sets the token budget for a request to: 500
 {TOKEN.key.get_reference(phrase="tokens")} for the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}, 2,000
 {TOKEN.key.get_reference(phrase="tokens")} for found documents, 3,500 {TOKEN.key.get_reference(phrase="tokens")} for the

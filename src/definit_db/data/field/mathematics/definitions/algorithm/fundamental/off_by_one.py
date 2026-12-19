@@ -4,7 +4,9 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.boundary import BOUNDARY
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
@@ -24,9 +26,11 @@ can lead to incorrect results or missing the first or last {ITEM.key.get_referen
 ---
 
 A {LOOP.key.get_reference()} meant to visit every {ITEM.key.get_reference(phrase="element")} of
-a 5-{ITEM.key.get_reference(phrase="element")} {SEQUENCE.key.get_reference(phrase="sequence")} uses the condition
+a 5-{ITEM.key.get_reference(phrase="element")} {SEQUENCE.key.get_reference(phrase="sequence")} uses the
+{CONDITION.key.get_reference(phrase="condition")}
 "i <= 5" instead of "i < 5". On its last {ITERATION.key.get_reference(phrase="pass")} the {INDEX.key.get_reference()}
-"i" equals "5", which lies outside the valid range of "0" to "4", causing an off-by-one error.
+"i" equals "5", which lies outside the valid {INTERVAL.key.get_reference(phrase="range")} of "0" to "4", causing an
+off-by-one error.
 """
 
 

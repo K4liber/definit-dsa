@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.chain_of_thought import (
     CHAIN_OF_THOUGHT,
@@ -31,7 +34,8 @@ from the user.
 
 ---
 
-Asked to place five meetings into one day without overlaps, a regular model may give a schedule in which
+Asked to place five meetings into one day without overlaps, a regular
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} may give a schedule in which
 two meetings overlap. A reasoning model first writes down the possible time slots and checks them against
 each other. Only then it gives the final schedule, in which no two meetings overlap.
 """

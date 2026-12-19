@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.boundary import BOUNDARY
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.window import WINDOW
@@ -25,7 +26,8 @@ proceeds. It is commonly implemented as a specialized
 {TWO_POINTERS_TECHNIQUE.key.get_reference(phrase="two pointers technique")}: one
 {BOUNDARY.key.get_reference(phrase="boundary")} expands the {WINDOW.key.get_reference(phrase="window")} to include new
 {ITEM.key.get_reference(phrase="elements")}, while the other {BOUNDARY.key.get_reference(phrase="boundary")} contracts
-it when the current {WINDOW.key.get_reference(phrase="window")} no longer satisfies a required condition.
+it when the current {WINDOW.key.get_reference(phrase="window")} no longer satisfies a required
+{CONDITION.key.get_reference(phrase="condition")}.
 
 ---
 

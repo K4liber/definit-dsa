@@ -8,6 +8,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
+from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 
 
@@ -26,8 +28,10 @@ the same amount of time regardless of the physical location of the {DATA.key.get
 When a {PROCESSOR.key.get_reference()} reads {ITEM.key.get_reference(phrase="element")} 5 of a
 million-{ITEM.key.get_reference(phrase="element")} {ARRAY.key.get_reference()}, it reaches that location just as fast as
 {ITEM.key.get_reference(phrase="element")} 0 - there is no need to scan through the preceding
-{ITEM.key.get_reference(phrase="elements")} first. This constant-time access is what lets
-{PROGRAM.key.get_reference(phrase="programs")} index into {ARRAY.key.get_reference(phrase="arrays")} and other
+{ITEM.key.get_reference(phrase="elements")} first. This {CONSTANT.key.get_reference(phrase="constant")}-time access
+is what lets
+{PROGRAM.key.get_reference(phrase="programs")} {INDEX.key.get_reference(phrase="index")} into
+{ARRAY.key.get_reference(phrase="arrays")} and other
 {DATA_STRUCTURE.key.get_reference(phrase="data structures")} without slowdown.
 """
 

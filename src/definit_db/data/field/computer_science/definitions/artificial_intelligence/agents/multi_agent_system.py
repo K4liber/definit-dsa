@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.role import ROLE
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
+from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
 
 class _MultiAgentSystem(Definition):
@@ -26,9 +27,11 @@ often gives better results than one {AGENT.key.get_reference(phrase="agent")} th
 
 ---
 
-To write a technical article, one {AGENT.key.get_reference(phrase="agent")} collects information with a search
+To write a technical article, one {AGENT.key.get_reference(phrase="agent")} collects
+{INFORMATION.key.get_reference(phrase="information")} with a search
 {TOOL.key.get_reference(phrase="tool")}. A second {AGENT.key.get_reference(phrase="agent")} writes the article from the
-collected information. A third {AGENT.key.get_reference(phrase="agent")} reviews the article and lists its mistakes. The
+collected {INFORMATION.key.get_reference(phrase="information")}. A third {AGENT.key.get_reference(phrase="agent")}
+reviews the article and lists its mistakes. The
 writer corrects the article, and the reviewer checks it again, until no mistakes are found.
 """
 

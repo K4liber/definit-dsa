@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
     HASH_TABLE,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
+from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -23,7 +24,8 @@ and {HASH_TABLE.key.get_reference(phrase="hash tables")}.
 
 ---
 
-Under a {HASH_FUNCTION.key.get_reference(phrase="hash function")} that returns the last digit of a 
+Under a {HASH_FUNCTION.key.get_reference(phrase="hash function")} that returns the last
+{DIGIT.key.get_reference(phrase="digit")} of a 
 {NUMBER.key.get_reference(phrase="number")}, the {INPUT_DATA.key.get_reference(phrase="inputs")} 17 and 27 both 
 produce the {HASH.key.get_reference(phrase="hash")} 7, so they collide. When stored in a 
 {HASH_TABLE.key.get_reference(phrase="hash table")}, both entries land in the same slot, which the table must resolve 

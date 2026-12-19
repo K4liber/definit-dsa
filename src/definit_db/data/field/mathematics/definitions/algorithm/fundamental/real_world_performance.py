@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.performance import PERFORMANCE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
@@ -11,6 +12,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_co
 from definit_db.data.field.mathematics.definitions.analysis.asymptotic_behavior import ASYMPTOTIC_BEHAVIOR
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
 
@@ -31,9 +33,11 @@ and implementation-specific factors. An {ALGORITHM.key.get_reference(phrase="alg
 Consider two {ALGORITHM.key.get_reference(phrase="algorithms")} solving the same {PROBLEM.key.get_reference()}:
 
 
-{ALGORITHM.key.get_reference(phrase="Algorithm")} A: 100·n   operations  — O(n),  but a large constant factor of 100
+{ALGORITHM.key.get_reference(phrase="Algorithm")} A: 100·n   {OPERATION.key.get_reference(phrase="operations")}  —
+O(n),  but a large {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")} of 100
 
-{ALGORITHM.key.get_reference(phrase="Algorithm")} B:    n²   operations  — O(n²), constant factor of 1
+{ALGORITHM.key.get_reference(phrase="Algorithm")} B:    n²   {OPERATION.key.get_reference(phrase="operations")}  —
+O(n²), {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")} of 1
 
 
 Theoretical {COMPLEXITY.key.get_reference()} says A is asymptotically better. Yet for small

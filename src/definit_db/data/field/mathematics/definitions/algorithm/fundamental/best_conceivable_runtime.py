@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_co
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.constraint import CONSTRAINT
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
@@ -20,7 +21,8 @@ best conceivable runtime (BCR) is the theoretical best {TIME_COMPLEXITY.key.get_
 {ALGORITHM.key.get_reference()} could possibly achieve for solving a particular {PROBLEM.key.get_reference()}. It
 represents a lower {BOUND.key.get_reference()} on the runtime based on the fundamental
 {CONSTRAINT.key.get_reference("constraints")} of the {PROBLEM.key.get_reference(phrase="problem")}, such as the amount
-of {INPUT_DATA.key.get_reference("input")} that must be examined or the output that must be produced. The BCR helps
+of {INPUT_DATA.key.get_reference("input")} that must be examined or the {OUTPUT.key.get_reference(phrase="output")}
+that must be produced. The BCR helps
 identify whether an {ALGORITHM.key.get_reference(phrase="algorithm")} can be further optimized or if it has already
 achieved the best possible
 {PERFORMANCE.key.get_reference()}.

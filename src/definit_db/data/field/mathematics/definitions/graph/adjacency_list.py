@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
@@ -15,7 +16,8 @@ class _AdjacencyList(Definition):
 An adjacency list is a way of representing a {GRAPH.key.get_reference(phrase="graph")} as a
 {COLLECTION.key.get_reference()} of {SEQUENCE.key.get_reference(phrase="lists")}. Each
 {SEQUENCE.key.get_reference(phrase="list")} corresponds to a {NODE.key.get_reference(phrase="node")} in the
-{GRAPH.key.get_reference(phrase="graph")} and contains a {SEQUENCE.key.get_reference(phrase="list")} of its adjacent
+{GRAPH.key.get_reference(phrase="graph")} and contains a {SEQUENCE.key.get_reference(phrase="list")} of its
+{ADJACENT.key.get_reference(phrase="adjacent")}
 {NODE.key.get_reference(phrase="nodes")}.
 
 ---

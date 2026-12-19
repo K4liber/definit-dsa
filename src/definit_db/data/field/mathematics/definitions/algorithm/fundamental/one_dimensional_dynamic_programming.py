@@ -5,9 +5,11 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.table import TABLE
+from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.subproblem import SUBPROBLEM
 
 
@@ -21,16 +23,17 @@ positions in one ordered dimension.
 
 ---
 
-Computing the {FIBONACCI.key.get_reference(phrase="Fibonacci")} number F(6) using a 1D 
+Computing the {FIBONACCI.key.get_reference(phrase="Fibonacci")} {NUMBER.key.get_reference(phrase="number")} F(6)
+using a 1D 
 {TABLE.key.get_reference(phrase="table")}, where each {SUBPROBLEM.key.get_reference()} state is a single 
 {INDEX.key.get_reference()} i:
 
 
 dp = [0] * 7 ← allocate a {SEQUENCE.key.get_reference()} of length 7
 
-dp[0] = 0 ← base case
+dp[0] = 0 ← {BASE_CASE.key.get_reference(phrase="base case")}
 
-dp[1] = 1 ← base case
+dp[1] = 1 ← {BASE_CASE.key.get_reference(phrase="base case")}
 
 dp[2] = dp[1] + dp[0] = 1
 

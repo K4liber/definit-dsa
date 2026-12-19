@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_n
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
 from definit_db.data.field.mathematics.definitions.fundamental.majority_element import MAJORITY_ELEMENT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
@@ -20,7 +21,8 @@ class _BoyerMooreMajorityVote(Definition):
         return f"""
 An {ALGORITHM.key.get_reference(phrase="algorithm")} that finds the
 {MAJORITY_ELEMENT.key.get_reference(phrase="majority element")} in a {SEQUENCE.key.get_reference(phrase="sequence")}
-using a single pass through the {DATA.key.get_reference(phrase="data")}. It is an
+using a single {ITERATION.key.get_reference(phrase="pass")} through the {DATA.key.get_reference(phrase="data")}. It
+is an
 {IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place algorithm")} that maintains two
 {VARIABLE.key.get_reference(phrase="variables")}: a candidate {ITEM.key.get_reference(phrase="element")} and a counter.
 The {ALGORITHM.key.get_reference(phrase="algorithm")} {LOOP.key.get_reference(phrase="iterates")} through the

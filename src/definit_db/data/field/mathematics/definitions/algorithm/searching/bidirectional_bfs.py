@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.searching.bidirectional_search import BIDIRECTIONAL_SEARCH
 from definit_db.data.field.mathematics.definitions.algorithm.searching.breadth_first_search import BREADTH_FIRST_SEARCH
+from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
@@ -24,7 +25,7 @@ while often exploring fewer {NODE.key.get_reference(phrase="nodes")} than a sing
 ---
 
 Finding the {PATH.key.get_reference(phrase="path")} from S to T:
-{NODE.key.get_reference("Nodes")}: S, A, B, C, T — edges: S–A, A–B, B–C, C–T
+{NODE.key.get_reference("Nodes")}: S, A, B, C, T — {EDGE.key.get_reference(phrase="edges")}: S–A, A–B, B–C, C–T
 
 
 Forward  {BREADTH_FIRST_SEARCH.key.get_reference(phrase="BFS")} from S: step 1 → {{A}},  step 2 → {{B}}

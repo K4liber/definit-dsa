@@ -3,13 +3,14 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
 class _ControlStructure(Definition):
     def _get_content(self) -> str:
         return f"""
-A construct that determines the order in which a {SEQUENCE.key.get_reference()} of 
+A construct that determines the {ORDER.key.get_reference(phrase="order")} in which a {SEQUENCE.key.get_reference()} of 
 {INSTRUCTION.key.get_reference("instructions")} is executed, rather than running them once from start to finish.
 
 ---

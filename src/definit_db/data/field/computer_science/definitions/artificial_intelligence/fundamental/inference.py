@@ -5,9 +5,13 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.model_parameter import (
+    MODEL_PARAMETER,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _Inference(Definition):
@@ -15,8 +19,10 @@ class _Inference(Definition):
         return f"""
 Inference is the process of running a trained
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} on new
-{INPUT_DATA.key.get_reference(phrase="input")} to produce its output. Unlike {TRAINING.key.get_reference()}, inference
-does not change the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}: its parameters stay fixed, and the
+{INPUT_DATA.key.get_reference(phrase="input")} to produce its {OUTPUT.key.get_reference(phrase="output")}. Unlike
+{TRAINING.key.get_reference()}, inference
+does not change the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}: its
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} stay fixed, and the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} only applies what it has learned. Inference is a
 {COMPUTATION.key.get_reference()} that is repeated for every new {INPUT_DATA.key.get_reference(phrase="input")} the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is given.
@@ -25,7 +31,8 @@ does not change the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}: 
 
 After {TRAINING.key.get_reference(phrase="training")}, the house price
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used for inference. Given a new house of 80 square meters,
-running the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with its fixed parameters `a` and `b` returns one
+running the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with its fixed
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} `a` and `b` returns one
 predicted price. No examples and no error measurement are involved: the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is simply evaluated on the
 {INPUT_DATA.key.get_reference(phrase="input")}.

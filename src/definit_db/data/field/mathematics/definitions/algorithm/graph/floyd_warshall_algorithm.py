@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
@@ -27,7 +28,7 @@ pairs of {NODE.key.get_reference(phrase="nodes")} if a shorter {PATH.key.get_ref
 intermediate {NODE.key.get_reference(phrase="node")} is found. It can handle negative {EDGE.key.get_reference("edge")}
 weights but cannot handle negative-weight {CYCLE.key.get_reference("cycles")}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} has a {TIME_COMPLEXITY.key.get_reference("time complexity")} of O(V³)
-where V is the number of {NODE.key.get_reference(phrase="nodes")}, making it
+where V is the {NUMBER.key.get_reference(phrase="number")} of {NODE.key.get_reference(phrase="nodes")}, making it
 {EFFICIENCY.key.get_reference(phrase="efficient")} for dense {GRAPH.key.get_reference(phrase="graphs")} or when
 all-pairs shortest {PATH.key.get_reference(phrase="paths")} are needed.
 

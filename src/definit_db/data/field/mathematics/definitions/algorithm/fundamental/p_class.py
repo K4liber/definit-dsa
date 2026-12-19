@@ -12,8 +12,11 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 from definit_db.data.field.mathematics.definitions.computation.deterministic_turing_machine import (
     DETERMINISTIC_TURING_MACHINE,
 )
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
@@ -30,7 +33,8 @@ A {COMPLEXITY.key.get_reference("complexity")} class in computational
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time complexity")}. A
 {PROBLEM.key.get_reference(phrase="problem")} is in P if there exists an {ALGORITHM.key.get_reference()} that can solve
 any instance of the {PROBLEM.key.get_reference(phrase="problem")} in {TIME_COMPLEXITY.key.get_reference(phrase="time")}
-{BIG_O_NOTATION.key.get_reference("O(n^k)")} for some constant k, where n is the size of the
+{BIG_O_NOTATION.key.get_reference("O(n^k)")} for some {CONSTANT.key.get_reference(phrase="constant")} k, where n is
+the size of the
 {INPUT_DATA.key.get_reference()}. In other words, there is a {COMPUTATION.key.get_reference()} that produces a correct
 {SOLUTION.key.get_reference()} in {POLYNOMIAL.key.get_reference(phrase="polynomial")}
 {TIME_COMPLEXITY.key.get_reference(phrase="time")}. {PROBLEM.key.get_reference(phrase="Problems")} in P are considered
@@ -38,9 +42,11 @@ any instance of the {PROBLEM.key.get_reference(phrase="problem")} in {TIME_COMPL
 
 ---
 
-Finding the maximum {ITEM.key.get_reference("element")} in a {SEQUENCE.key.get_reference()} of n numbers 
+Finding the maximum {ITEM.key.get_reference("element")} in a {SEQUENCE.key.get_reference()} of n
+{NUMBER.key.get_reference(phrase="numbers")} 
 is in P class:
-a single pass compares each {ITEM.key.get_reference("element")} once, always finishing in O(n) 
+a single {ITERATION.key.get_reference(phrase="pass")} compares each {ITEM.key.get_reference("element")} once, always
+finishing in O(n) 
 {TIME_COMPLEXITY.key.get_reference("time")} —
 {POLYNOMIAL.key.get_reference("polynomial")} in the size of the {INPUT_DATA.key.get_reference()}.
 

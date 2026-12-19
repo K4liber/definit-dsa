@@ -3,18 +3,20 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
+from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
 
 
 class _BinaryRepresentation(Definition):
     def _get_content(self) -> str:
         return f"""
-A way of expressing {INFORMATION.key.get_reference()} using only two symbols, typically 0 and 1. In this system, each
-digit is called a {BIT.key.get_reference()}, and {SEQUENCE.key.get_reference("sequences")} of
-{BIT.key.get_reference(phrase="bits")} are used to represent {NUMBER.key.get_reference("numbers")} and other types of
-{INFORMATION.key.get_reference(phrase="information")}.
+A way of expressing {INFORMATION.key.get_reference()} using only two {SYMBOL.key.get_reference(phrase="symbols")},
+typically 0 and 1. In this system, each {DIGIT.key.get_reference()} is called a {BIT.key.get_reference()}, and
+{SEQUENCE.key.get_reference("sequences")} of {BIT.key.get_reference(phrase="bits")} are used to represent
+{NUMBER.key.get_reference("numbers")} and other types of {INFORMATION.key.get_reference(phrase="information")}.
 
 ---
 

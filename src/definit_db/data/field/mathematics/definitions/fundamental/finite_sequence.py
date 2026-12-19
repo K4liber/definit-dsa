@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
@@ -17,7 +18,7 @@ principle count and finish counting.
 
 ---
 
-(2, 4, 6, 8, 10) is a finite sequence with five elements.
+(2, 4, 6, 8, 10) is a finite sequence with five {ITEM.key.get_reference(phrase="elements")}.
 """
 
 

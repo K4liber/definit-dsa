@@ -3,7 +3,9 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.searching.binary_search import BINARY_SEARCH
+from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -11,8 +13,9 @@ class _Bisect(Definition):
     def _get_content(self) -> str:
         return f"""
 Bisect is a {BINARY_SEARCH.key.get_reference(phrase="binary search")} technique that finds the
-{INDEX.key.get_reference(phrase="index")} where a value should be inserted into a sorted
-{SEQUENCE.key.get_reference(phrase="sequence")} while preserving the order of the
+{INDEX.key.get_reference(phrase="index")} where a value should be inserted into a
+{SORTING.key.get_reference(phrase="sorted")}
+{SEQUENCE.key.get_reference(phrase="sequence")} while preserving the {ORDER.key.get_reference(phrase="order")} of the
 {SEQUENCE.key.get_reference(phrase="sequence")}. It can return the leftmost or rightmost valid insertion position when
 equal values are already present.
 

@@ -22,7 +22,8 @@ is polynomially reducible to {PROBLEM.key.get_reference()} B if there exists a
 {FUNCTION.key.get_reference()} that transforms any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an
 equivalent {INPUT_DATA.key.get_reference(phrase="instance")} of B — meaning A's answer is "yes" if and only if the
 transformed B {INPUT_DATA.key.get_reference(phrase="instance")}'s answer is "yes". This is written A ≤ₚ B and is
-interpreted as "A is no harder than B": an efficient solver for B can be used to solve
+interpreted as "A is no harder than B": an {EFFICIENCY.key.get_reference(phrase="efficient")} solver for B can be
+used to solve
 A via the transformation.
 
 ---

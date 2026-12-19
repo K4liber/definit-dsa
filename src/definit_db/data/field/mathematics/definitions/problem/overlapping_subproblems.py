@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
 from definit_db.data.field.mathematics.definitions.problem.subproblem import SUBPROBLEM
@@ -17,7 +18,8 @@ A {PROBLEM.key.get_reference()} is said to have overlapping {SUBPROBLEM.key.get_
 
 ---
 
-In a sequence of {NUMBER.key.get_reference(phrase="numbers")} where each equals the sum of the previous two — 
+In a {SEQUENCE.key.get_reference(phrase="sequence")} of {NUMBER.key.get_reference(phrase="numbers")} where each
+equals the sum of the previous two — 
 "1", "1", "2", "3", "5" — finding the value at position "5" by naive {RECURSION.key.get_reference(phrase="recursion")} 
 expands as:
 

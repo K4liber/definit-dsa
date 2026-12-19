@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.neural_network import (
     NEURAL_NETWORK,
 )
@@ -9,6 +12,8 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     ATTENTION,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -21,7 +26,7 @@ its main mechanism. In each layer, every {TOKEN.key.get_reference(phrase="token"
 {TOKEN.key.get_reference(phrase="token")} of the {SEQUENCE.key.get_reference(phrase="sequence")}, so the
 {TOKEN.key.get_reference(phrase="tokens")} are processed in parallel, and a relationship between distant
 {TOKEN.key.get_reference(phrase="tokens")} is captured in a single layer. Because
-{ATTENTION.key.get_reference(phrase="attention")} does not take the order of the
+{ATTENTION.key.get_reference(phrase="attention")} does not take the {ORDER.key.get_reference(phrase="order")} of the
 {TOKEN.key.get_reference(phrase="tokens")} into account, the position of each {TOKEN.key.get_reference(phrase="token")}
 is added to its representation before
 the first layer.
@@ -31,8 +36,9 @@ the first layer.
 A transformer that reads `The capital of France is` processes all these {TOKEN.key.get_reference(phrase="tokens")} at
 once. In every layer, each {TOKEN.key.get_reference(phrase="token")} can attend to every other
 {TOKEN.key.get_reference(phrase="token")}, so `capital` and `France` directly influence each other, and the
-representation of the last {TOKEN.key.get_reference(phrase="token")} gathers information from the whole sentence.
-Stacking many such layers is what lets a large model capture
+representation of the last {TOKEN.key.get_reference(phrase="token")} gathers
+{INFORMATION.key.get_reference(phrase="information")} from the whole sentence.
+Stacking many such layers is what lets a large {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} capture
 complex relationships in a text.
 """
 

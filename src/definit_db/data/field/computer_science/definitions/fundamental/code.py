@@ -6,7 +6,9 @@ from definit_db.data.field.computer_science.definitions.fundamental.computer imp
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.programming_language import PROGRAMMING_LANGUAGE
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
 
 
 class _Code(Definition):
@@ -20,9 +22,11 @@ so that a {COMPUTER.key.get_reference()} can parse and execute it.
 
 ---
 
-The same {INSTRUCTION.key.get_reference(phrase="instruction")} "add two numbers" can be written as code in many
+The same {INSTRUCTION.key.get_reference(phrase="instruction")} "add two
+{NUMBER.key.get_reference(phrase="numbers")}" can be written as code in many
 different {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming languages")}. In one language it might appear
-as `a + b`, in another as a keyword like `ADD`, and in yet another as a single symbol. Each snippet is valid code in its
+as `a + b`, in another as a keyword like `ADD`, and in yet another as a single
+{SYMBOL.key.get_reference(phrase="symbol")}. Each snippet is valid code in its
 own language, but the underlying {INSTRUCTION.key.get_reference(phrase="instruction")} is the same — only the textual
 representation differs.
 """

@@ -3,6 +3,9 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
@@ -16,9 +19,11 @@ class _BreadthFirstSearch(Definition):
 An {ALGORITHM.key.get_reference()} for traversing or searching a {GRAPH.key.get_reference()} structure. It explores all
 {NODE.key.get_reference("nodes")} at the current depth level before moving to {NODE.key.get_reference(phrase="nodes")}
 at the next depth level. The {ALGORITHM.key.get_reference(phrase="algorithm")} starts at a given
-{NODE.key.get_reference(phrase="node")} and systematically visits all neighboring
+{NODE.key.get_reference(phrase="node")} and systematically visits all
+{ADJACENT.key.get_reference(phrase="neighboring")}
 {NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited neighbors of those neighbors, and so on. This
-level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in terms of number of
+level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in terms of
+{NUMBER.key.get_reference(phrase="number")} of
 {EDGE.key.get_reference("edges")}) is found first in non-{WEIGHTED_GRAPH.key.get_reference("weighted graphs")}.
 
 ---
@@ -35,7 +40,7 @@ Level 1: [B, C] (neighbors of A)
 Level 2: [D, E] (unvisited neighbors of B)
 
 
-Visit order: A, B, C, D, E
+Visit {ORDER.key.get_reference(phrase="order")}: A, B, C, D, E
 """
 
 

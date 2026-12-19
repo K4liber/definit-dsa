@@ -15,6 +15,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.training.fine_tuning import FINE_TUNING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.training.pretraining import PRETRAINING
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 
 
 class _PretrainedModel(Definition):
@@ -33,7 +34,8 @@ been {TRAINING.key.get_reference(phrase="trained")} and can be used without bein
 
 A team needs a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that answers questions about legal documents.
 It does not train a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} from scratch, which would take months
-and a large amount of computation. It takes a pretrained {LANGUAGE_MODEL.key.get_reference(phrase="language model")},
+and a large amount of {COMPUTATION.key.get_reference(phrase="computation")}. It takes a pretrained
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")},
 runs it on a few legal questions, and decides whether to fine-tune it on legal documents or to use it as it is.
 """
 

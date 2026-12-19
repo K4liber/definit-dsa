@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
+from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
@@ -21,11 +22,13 @@ BucketSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} th
 {PARTITIONING.key.get_reference(phrase="distributes")} the {ITEM.key.get_reference(phrase="elements")} of a
 {SEQUENCE.key.get_reference("sequence")} into a {NUMBER.key.get_reference()} of buckets,
 {SORTING.key.get_reference(phrase="sorts")} each bucket individually (often using another
-{ALGORITHM.key.get_reference()}), and then concatenates the sorted buckets to produce the final sorted
+{ALGORITHM.key.get_reference()}), and then concatenates the {SORTING.key.get_reference(phrase="sorted")} buckets to
+produce the final {SORTING.key.get_reference(phrase="sorted")}
 {SEQUENCE.key.get_reference("sequence")}. Bucket sort can be very {EFFICIENCY.key.get_reference(phrase="efficient")}
 when {INPUT_DATA.key.get_reference(phrase="input")} is
 {UNIFORM_DISTRIBUTION.key.get_reference(phrase="uniformly distributed")}; in some cases it can achieve linear time and
-approach the {OPTIMAL_SOLUTION.key.get_reference("optimal solution")} for specific distributions.
+approach the {OPTIMAL_SOLUTION.key.get_reference("optimal solution")} for specific
+{DISTRIBUTION.key.get_reference(phrase="distributions")}.
 
 ---
 

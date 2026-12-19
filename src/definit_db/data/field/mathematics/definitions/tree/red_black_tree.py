@@ -6,12 +6,14 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.worst_case import WORST_CASE
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
 from definit_db.data.field.mathematics.definitions.tree.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.binary_search_tree import BINARY_SEARCH_TREE
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.root import ROOT
+from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _RedBlackTree(Definition):
@@ -21,7 +23,7 @@ A type of {BALANCED_BINARY_TREE.key.get_reference(phrase="self-balancing")}
 {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")}. The red-black tree is named after the colors 
 used to represent the {NODE.key.get_reference(phrase="nodes")}. It maintains the following properties, which are
 not themselves what make {OPERATION.key.get_reference(phrase="operations")} fast, but instead guarantee that the
-tree's height stays low:
+{TREE.key.get_reference(phrase="tree")}'s height stays low:
 
 
 1. Each {NODE.key.get_reference(phrase="node")} is either red or black.
@@ -39,21 +41,25 @@ black.
 same {NUMBER.key.get_reference(phrase="number")} of black {NODE.key.get_reference(phrase="nodes")}.
 
 
-Properties 4 and 5 together bound the height of the tree: since two red {NODE.key.get_reference(phrase="nodes")} can
+Properties 4 and 5 together bound the height of the {TREE.key.get_reference(phrase="tree")}: since two red
+{NODE.key.get_reference(phrase="nodes")} can
 never appear in a row, no {PATH.key.get_reference(phrase="path")} can contain more red
 {NODE.key.get_reference(phrase="nodes")} than black ones, so the longest possible
-{PATH.key.get_reference(phrase="path")} is at most twice as long as the shortest. This keeps the tree's height
+{PATH.key.get_reference(phrase="path")} is at most twice as long as the shortest. This keeps the
+{TREE.key.get_reference(phrase="tree")}'s height
 proportional to the logarithm of the {NUMBER.key.get_reference(phrase="number")} of
-{NODE.key.get_reference(phrase="nodes")}, no matter what order values are inserted or removed in — unlike a plain
+{NODE.key.get_reference(phrase="nodes")}, no matter what {ORDER.key.get_reference(phrase="order")} values are
+inserted or removed in — unlike a plain
 {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")}, whose height can degrade to the
 {NUMBER.key.get_reference(phrase="number")} of {NODE.key.get_reference(phrase="nodes")} in the
-{WORST_CASE.key.get_reference(phrase="worst case")}. It is this logarithmic height, combined with the ordering that any
+{WORST_CASE.key.get_reference(phrase="worst case")}. It is this logarithmic height, combined with the
+{ORDER.key.get_reference(phrase="ordering")} that any
 {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} already provides, that makes search, insertion, and
 deletion {EFFICIENCY.key.get_reference(phrase="efficient")}: each of these
 {OPERATION.key.get_reference(phrase="operations")} walks at most one {PATH.key.get_reference(phrase="path")} from the
 {ROOT.key.get_reference(phrase="root")} to an empty {CHILD.key.get_reference(phrase="child")} position, so their cost is
 proportional to the height rather than to the {NUMBER.key.get_reference(phrase="number")} of
-{NODE.key.get_reference(phrase="nodes")} in the tree.
+{NODE.key.get_reference(phrase="nodes")} in the {TREE.key.get_reference(phrase="tree")}.
 
 ---
 
@@ -66,7 +72,7 @@ which count as black, so no red {NODE.key.get_reference(phrase="node")} has a re
 {ROOT.key.get_reference(phrase="root")} to an empty {CHILD.key.get_reference(phrase="child")} position passes through
 exactly one black {NODE.key.get_reference(phrase="node")} — the {ROOT.key.get_reference(phrase="root")} itself — so the
 black-{NODE.key.get_reference(phrase="node")} count is the same on every {PATH.key.get_reference(phrase="path")}, and
-the tree satisfies all five properties.
+the {TREE.key.get_reference(phrase="tree")} satisfies all five properties.
 """
 
 

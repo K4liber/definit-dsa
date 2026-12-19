@@ -8,6 +8,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.and_operator import AND_OPERATOR
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _BitwiseOperation(Definition):
@@ -22,8 +24,9 @@ at the lowest level of representation.
 ---
 
 Applying the bitwise {AND_OPERATOR.key.get_reference(phrase="AND")} {OPERATION.key.get_reference(phrase="operation")}
-to 1010 and 1100 produces 1000: each output {BIT.key.get_reference(phrase="bit")} is 1 only where both corresponding
-input {BIT.key.get_reference(phrase="bits")} are 1.
+to 1010 and 1100 produces 1000: each {OUTPUT.key.get_reference(phrase="output")}
+{BIT.key.get_reference(phrase="bit")} is 1 only where both corresponding
+{INPUT_DATA.key.get_reference(phrase="input")} {BIT.key.get_reference(phrase="bits")} are 1.
 """
 
 

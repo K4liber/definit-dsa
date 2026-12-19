@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.np_class import NP_CLASS
@@ -34,7 +35,8 @@ A {PROBLEM.key.get_reference(phrase="problem")} is NP-Hard if every {PROBLEM.key
 themselves - they may be even harder, with no way to verify {SOLUTION.key.get_reference("solutions")} quickly. The
 {POLYNOMIAL_REDUCTION.key.get_reference()} is used as a theoretical tool to prove hardness, not to
 {SOLUTION.key.get_reference("solve")} {PROBLEM.key.get_reference(phrase="problems")}. The size of the
-{INPUT_DATA.key.get_reference()} determines the complexity of {SOLUTION.key.get_reference("solving")} NP-Hard
+{INPUT_DATA.key.get_reference()} determines the {COMPLEXITY.key.get_reference(phrase="complexity")} of
+{SOLUTION.key.get_reference("solving")} NP-Hard
 {PROBLEM.key.get_reference(phrase="problems")}.
 
 ---

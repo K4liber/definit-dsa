@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
+from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
 class _Bit(Definition):
@@ -16,7 +17,8 @@ states.
 
 ---
 
-The sequence 1011 consists of four bits — 1, 0, 1, and 1 — each representing a binary state that can convey
+The {SEQUENCE.key.get_reference(phrase="sequence")} 1011 consists of four bits — 1, 0, 1, and 1 — each representing
+a binary state that can convey
 one basic unit of {INFORMATION.key.get_reference(phrase="information")}, such as on or off.
 """
 

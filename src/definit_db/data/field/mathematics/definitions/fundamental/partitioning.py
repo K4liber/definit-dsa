@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.intersection import INTERSECTION
+from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
 from definit_db.data.field.mathematics.definitions.fundamental.union import UNION
@@ -27,7 +28,8 @@ The {SET.key.get_reference()} (1, 2, 3, 4, 5, 6) can be partitioned into the
 {SET.key.get_reference(phrase="set")}.
 
 (1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same {SET.key.get_reference(phrase="set")}, since they
-share the element 3 — their {INTERSECTION.key.get_reference(phrase="intersection")} is not empty.
+share the {ITEM.key.get_reference(phrase="element")} 3 — their
+{INTERSECTION.key.get_reference(phrase="intersection")} is not empty.
 """
 
 

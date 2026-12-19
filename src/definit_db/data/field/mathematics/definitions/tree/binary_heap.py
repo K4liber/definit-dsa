@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.complete_binary_tree import COMPLETE_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.heap_tree import HEAP_TREE
 from definit_db.data.field.mathematics.definitions.tree.parent import PARENT
+from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 
 
 class _BinaryHeap(Definition):
@@ -16,7 +17,8 @@ A {HEAP_TREE.key.get_reference("heap")} that is structured as a
 
 ---
 
-Arrange values in a {COMPLETE_BINARY_TREE.key.get_reference("complete binary tree")}: the root "9" has
+Arrange values in a {COMPLETE_BINARY_TREE.key.get_reference("complete binary tree")}: the
+{ROOT.key.get_reference(phrase="root")} "9" has
 {CHILD.key.get_reference(phrase="children")} "7" and "6", and "7" has {CHILD.key.get_reference(phrase="children")} "3"
 and "5". Every level is filled from left to right, so the shape is a
 {COMPLETE_BINARY_TREE.key.get_reference(phrase="complete binary tree")}, and each

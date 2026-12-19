@@ -3,7 +3,11 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.sampling import SAMPLING
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.top_k_sampling import (
+    TOP_K_SAMPLING,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
 
@@ -12,8 +16,10 @@ class _TopPSampling(Definition):
         return f"""
 Top-p sampling (also called nucleus sampling) is a {SAMPLING.key.get_reference()} rule in which only the smallest group
 of most probable {TOKEN.key.get_reference(phrase="tokens")} whose
-{PROBABILITY.key.get_reference(phrase="probabilities")} add up to at least p can be selected. Unlike top-k sampling, the
-number of {TOKEN.key.get_reference(phrase="tokens")} that are kept changes from step to step: when one
+{PROBABILITY.key.get_reference(phrase="probabilities")} add up to at least p can be selected. Unlike
+{TOP_K_SAMPLING.key.get_reference(phrase="top-k sampling")}, the
+{NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")} that are kept changes from
+step to step: when one
 {TOKEN.key.get_reference(phrase="token")} is clearly the most likely, the group is small, and when the
 {PROBABILITY.key.get_reference(phrase="probability")} is spread over many {TOKEN.key.get_reference(phrase="tokens")},
 the group is large. The {PROBABILITY.key.get_reference(phrase="probabilities")} of the kept

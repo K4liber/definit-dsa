@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.tokenization import (
     TOKENIZATION,
@@ -20,7 +23,8 @@ class _SubwordTokenization(Definition):
 Subword tokenization is a {TOKENIZATION.key.get_reference()} that splits words into pieces that are smaller than
 words. Frequent words stay whole, and rare words are split into frequent parts. With this method, a
 {VOCABULARY.key.get_reference()} of a fixed size covers every text, also words that were never seen before. The
-model can recognize related words such as `play`, `player`, and `playing` through the parts that they share.
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can recognize related words such as `play`, `player`, and
+`playing` through the parts that they share.
 
 ---
 

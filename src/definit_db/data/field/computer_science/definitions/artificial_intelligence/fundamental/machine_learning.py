@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.artificial_intelligence import (
     ARTIFICIAL_INTELLIGENCE,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
@@ -16,7 +17,8 @@ class _MachineLearning(Definition):
     def _get_content(self) -> str:
         return f"""
 Machine learning (ML) is the part of {ARTIFICIAL_INTELLIGENCE.key.get_reference(phrase="artificial intelligence")} in
-which computer {PROGRAM.key.get_reference(phrase="programs")} improve at a task by learning patterns from
+which {COMPUTER.key.get_reference(phrase="computer")} {PROGRAM.key.get_reference(phrase="programs")} improve at a
+task by learning patterns from
 {DATA.key.get_reference()}, instead of following only rules that a programmer wrote for every case. A machine learning
 {ALGORITHM.key.get_reference()} is run on a {DATASET.key.get_reference()} of examples, and it produces a model that uses
 the patterns found in these examples to make predictions or decisions on new, unseen

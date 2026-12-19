@@ -15,12 +15,14 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
 from definit_db.data.field.mathematics.definitions.fundamental.vector import VECTOR
+from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
 
 class _NearestNeighborSearch(Definition):
     def _get_content(self) -> str:
         return f"""
-Nearest neighbor search is the problem of finding, in a {COLLECTION.key.get_reference()} of
+Nearest neighbor search is the {PROBLEM.key.get_reference(phrase="problem")} of finding, in a
+{COLLECTION.key.get_reference()} of
 {VECTOR.key.get_reference(phrase="vectors")}, the {VECTOR.key.get_reference(phrase="vectors")} that are closest to a
 given {VECTOR.key.get_reference(phrase="vector")} according to a {METRIC.key.get_reference(phrase="measure")}, for
 example the {COSINE_SIMILARITY.key.get_reference(phrase="cosine similarity")}. In its exact form, the

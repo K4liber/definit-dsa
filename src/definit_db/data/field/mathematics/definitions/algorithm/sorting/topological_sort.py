@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.graph.directed_acyclic_graph import DIRECTED_ACYCLIC_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
+from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
@@ -14,7 +15,8 @@ class _TopologicalSort(Definition):
         return f"""
 Topological Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} applied to a
 {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")}. It produces a linear
-{SORTING.key.get_reference(phrase="ordering")} of the graph's {NODE.key.get_reference("nodes")} such that for every
+{SORTING.key.get_reference(phrase="ordering")} of the {GRAPH.key.get_reference(phrase="graph")}'s
+{NODE.key.get_reference("nodes")} such that for every
 {EDGE.key.get_reference(phrase="directed edge")} (u, v), u comes before v in the
 {SORTING.key.get_reference(phrase="ordering")}.
 

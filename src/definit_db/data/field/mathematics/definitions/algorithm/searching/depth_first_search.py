@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
@@ -30,7 +31,7 @@ Visit A → go deep to B → go deep to D (dead end) → backtrack to B
 → visit E (dead end) → backtrack to A → visit C (dead end)
 
 
-Visit order: A, B, D, E, C
+Visit {ORDER.key.get_reference(phrase="order")}: A, B, D, E, C
 """
 
 
