@@ -24,10 +24,10 @@ to perform direct {OPERATION.key.get_reference(phrase="operations")} on individu
 
 ---
 
-To check whether the third bit of `1010` is set, a mask `0100` is applied with a bitwise AND: `1010 AND 0100` yields 
-`0000`, so the {BIT.key.get_reference("bit")} is 0. To set that same {BIT.key.get_reference("bit")}, 
-a mask `0100` is applied with a bitwise OR: `1010 OR 0100` yields 
-`1110`, turning the bit on without changing the others.
+To check whether the third {BIT.key.get_reference(phrase="bit")} of `1010` is set, a mask `0100` is applied with a
+bitwise AND: `1010 AND 0100` yields `0000`, so the {BIT.key.get_reference("bit")} is 0. To set that same
+{BIT.key.get_reference("bit")}, a mask `0100` is applied with a bitwise OR: `1010 OR 0100` yields `1110`, turning the
+{BIT.key.get_reference(phrase="bit")} on without changing the others.
 """
 
 

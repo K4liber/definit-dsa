@@ -17,6 +17,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.bud imp
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.co_np_class import CO_NP_CLASS
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.divide_and_conquer import DIVIDE_AND_CONQUER
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
@@ -26,6 +27,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.heurist
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.logarithmic_complexity import (
     LOGARITHMIC_COMPLEXITY,
 )
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.lower_order_term import LOWER_ORDER_TERM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.mathematical_programming import (
     MATHEMATICAL_PROGRAMMING,
 )
@@ -51,6 +53,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.real_li
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.real_world_performance import (
     REAL_WORLD_PERFORMANCE,
 )
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.sieve_of_eratosthenes import (
     SIEVE_OF_ERATOSTHENES,
 )
@@ -102,6 +105,7 @@ from definit_db.data.field.mathematics.definitions.computation.nondeterministic_
 from definit_db.data.field.mathematics.definitions.computation.turing_machine import TURING_MACHINE
 from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
 from definit_db.data.field.mathematics.definitions.fundamental.and_operator import AND_OPERATOR
+from definit_db.data.field.mathematics.definitions.fundamental.angle import ANGLE
 from definit_db.data.field.mathematics.definitions.fundamental.axis import AXIS
 from definit_db.data.field.mathematics.definitions.fundamental.bayes_theorem import BAYES_THEOREM
 from definit_db.data.field.mathematics.definitions.fundamental.bijection import BIJECTION
@@ -109,20 +113,27 @@ from definit_db.data.field.mathematics.definitions.fundamental.binomial_coeffici
 from definit_db.data.field.mathematics.definitions.fundamental.boolean_expression import BOOLEAN_EXPRESSION
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.boundary import BOUNDARY
+from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.cartesian_plane import CARTESIAN_PLANE
+from definit_db.data.field.mathematics.definitions.fundamental.coefficient import COEFFICIENT
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.combination import COMBINATION
 from definit_db.data.field.mathematics.definitions.fundamental.combinatorics import COMBINATORICS
 from definit_db.data.field.mathematics.definitions.fundamental.commutative_operation import COMMUTATIVE_OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.composite_number import COMPOSITE_NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.conditional_probability import CONDITIONAL_PROBABILITY
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.control_structure import CONTROL_STRUCTURE
+from definit_db.data.field.mathematics.definitions.fundamental.cosine import COSINE
 from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
+from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.divisor import DIVISOR
 from definit_db.data.field.mathematics.definitions.fundamental.domain import DOMAIN
 from definit_db.data.field.mathematics.definitions.fundamental.expected_value import EXPECTED_VALUE
+from definit_db.data.field.mathematics.definitions.fundamental.exponent import EXPONENT
 from definit_db.data.field.mathematics.definitions.fundamental.exponential import EXPONENTIAL
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
 from definit_db.data.field.mathematics.definitions.fundamental.factorial import FACTORIAL
@@ -153,6 +164,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.logical_operator 
 from definit_db.data.field.mathematics.definitions.fundamental.lookup_table import LOOKUP_TABLE
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
 from definit_db.data.field.mathematics.definitions.fundamental.majority_element import MAJORITY_ELEMENT
+from definit_db.data.field.mathematics.definitions.fundamental.mathematical_constant import MATHEMATICAL_CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.matrix import MATRIX
 from definit_db.data.field.mathematics.definitions.fundamental.median import MEDIAN
 from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
@@ -168,11 +180,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.observable import
 from definit_db.data.field.mathematics.definitions.fundamental.operand import OPERAND
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.or_operator import OR_OPERATOR
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.palindrome import PALINDROME
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.peak import PEAK
 from definit_db.data.field.mathematics.definitions.fundamental.perfect_square import PERFECT_SQUARE
 from definit_db.data.field.mathematics.definitions.fundamental.permutation import PERMUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.perpendicular import PERPENDICULAR
 from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 from definit_db.data.field.mathematics.definitions.fundamental.plane import PLANE
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
@@ -190,12 +205,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.reflection import
 from definit_db.data.field.mathematics.definitions.fundamental.relation import RELATION
 from definit_db.data.field.mathematics.definitions.fundamental.reordering import REORDERING
 from definit_db.data.field.mathematics.definitions.fundamental.rotation import ROTATION
+from definit_db.data.field.mathematics.definitions.fundamental.scale import SCALE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.square import SQUARE
 from definit_db.data.field.mathematics.definitions.fundamental.square_root import SQUARE_ROOT
 from definit_db.data.field.mathematics.definitions.fundamental.subsequence import SUBSEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
+from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
 from definit_db.data.field.mathematics.definitions.fundamental.symmetry import SYMMETRY
 from definit_db.data.field.mathematics.definitions.fundamental.table import TABLE
 from definit_db.data.field.mathematics.definitions.fundamental.trade_off import TRADE_OFF
@@ -206,6 +223,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.unary_operation i
 from definit_db.data.field.mathematics.definitions.fundamental.uniform_distribution import UNIFORM_DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.union import UNION
 from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import UNIQUENESS
+from definit_db.data.field.mathematics.definitions.fundamental.variation import VARIATION
 from definit_db.data.field.mathematics.definitions.fundamental.vector import VECTOR
 from definit_db.data.field.mathematics.definitions.fundamental.venn_diagram import VENN_DIAGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.window import WINDOW
@@ -229,6 +247,7 @@ from definit_db.data.field.mathematics.definitions.graph.weighted_graph import W
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 from definit_db.data.field.mathematics.definitions.notations.reverse_polish_notation import REVERSE_POLISH_NOTATION
 from definit_db.data.field.mathematics.definitions.notations.scientific_notation import SCIENTIFIC_NOTATION
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.complement_problem import COMPLEMENT_PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.constraint import CONSTRAINT
@@ -285,19 +304,32 @@ from definit_db.data.field.mathematics.definitions.tree.unbalanced_binary_tree i
 
 field_index: list[Definition] = [
     OBJECT,
+    ORDER,
+    SYMBOL,
+    OUTPUT,
+    VARIATION,
     OBSERVABLE,
     ITEM,
     INFORMATION,
     BOOLEAN_EXPRESSION,
+    CONDITION,
     SEQUENCE,
     RECURRENCE,
     ADJACENT,
     FINITE_SEQUENCE,
+    CONSTANT,
+    DIGIT,
+    EXPONENT,
+    COEFFICIENT,
     FIBONACCI,
     FIRST_IN_FIRST_OUT,
+    ANGLE,
+    PERPENDICULAR,
+    PLANE,
     AXIS,
     VECTOR,
     MATRIX,
+    SCALE,
     METRIC,
     TRANSPOSING,
     INSTRUCTION,
@@ -325,12 +357,17 @@ field_index: list[Definition] = [
     HASH,
     HASH_FUNCTION,
     PURE_FUNCTION,
+    CALL,
+    COSINE,
+    TERM,
     EXPONENTIAL,
     POLYNOMIAL,
     MULTISET,
     LABEL,
     REVERSE_POLISH_NOTATION,
     SCIENTIFIC_NOTATION,
+    CONSTANT_FACTOR,
+    LOWER_ORDER_TERM,
     ASYMPTOTIC_BEHAVIOR,
     BOUND,
     BOUNDARY,
@@ -352,12 +389,13 @@ field_index: list[Definition] = [
     SOLUTION,
     SUBPROBLEM,
     OVERLAPPING_SUBPROBLEMS,
+    RESOURCES,
     ALGORITHM,
     HEURISTIC,
+    EFFICIENCY,
     COMPLEXITY,
     COMPLEXITY_THEORY,
     BOTTLENECK,
-    EFFICIENCY,
     AMORTIZED_TIME,
     ASYMPTOTIC_RUNTIME,
     TIME_COMPLEXITY,
@@ -526,10 +564,10 @@ field_index: list[Definition] = [
     HISTOGRAM,
     MAJORITY_ELEMENT,
     PALINDROME,
+    MATHEMATICAL_CONSTANT,
     PI,
     SUBSEQUENCE,
     WINDOW,
-    PLANE,
     CARTESIAN_PLANE,
     TRANSFORMATION,
     REFLECTION,

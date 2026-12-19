@@ -17,8 +17,9 @@ values: they may approach this ceiling but cannot exceed it.
 
 ---
 
-For the {FUNCTION.key.get_reference()} f(x) = sin(x), the {NUMBER.key.get_reference()} 1 is an upper bound:
-the function's values never rise above it. Any larger value, such as 2, is also an upper bound, but 1 is the
+For the {FUNCTION.key.get_reference()} f(x) = sin(x), the {NUMBER.key.get_reference()} 1 is an upper bound: the
+{FUNCTION.key.get_reference(phrase="function")}'s values never rise above it. Any larger value, such as 2, is also an
+upper bound, but 1 is the
 smallest (tightest) one.
 """
 

@@ -20,11 +20,13 @@ Equivalently, the maximum {ITEM.key.get_reference(phrase="element")} is stored a
 
 ---
 
-Arrange values in a {BINARY_HEAP.key.get_reference("binary heap")}: the {ROOT.key.get_reference("root")} "9" has 
-children "7" and "6", and "7" has children "3" and "5". Every {PARENT.key.get_reference(phrase="parent")}'s key 
+Arrange values in a {BINARY_HEAP.key.get_reference("binary heap")}: the {ROOT.key.get_reference("root")} "9" has
+{CHILD.key.get_reference(phrase="children")} "7" and "6", and "7" has {CHILD.key.get_reference(phrase="children")} "3"
+and "5". Every {PARENT.key.get_reference(phrase="parent")}'s key
 is greater than or equal to its 
-children's ("9" ≥ "7" and "6"; "7" ≥ "3" and "5"), so the largest {ITEM.key.get_reference(phrase="element")} 
-"9" sits at the root and can be read in a single step.
+{CHILD.key.get_reference(phrase="children")}'s ("9" ≥ "7" and "6"; "7" ≥ "3" and "5"), so the largest
+{ITEM.key.get_reference(phrase="element")} "9" sits at the {ROOT.key.get_reference(phrase="root")} and can be read in a
+single step.
 """
 
 

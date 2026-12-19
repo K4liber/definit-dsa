@@ -15,7 +15,8 @@ inputs or {ITEM.key.get_reference(phrase="elements")} over which it {OPERATION.k
 
 ---
 
-For a six-sided die, the domain is the set (1, 2, 3, 4, 5, 6): only those outcomes are possible.
+For a six-sided die, the domain is the {SET.key.get_reference(phrase="set")} (1, 2, 3, 4, 5, 6): only those outcomes are
+possible.
 """
 
 

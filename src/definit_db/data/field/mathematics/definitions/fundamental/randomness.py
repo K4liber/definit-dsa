@@ -16,8 +16,8 @@ long-run behavior can still have a precise mathematical description.
 
 ---
 
-A fair coin flip is random: no individual outcome (heads or tails) can be predicted with certainty.
-Yet the process is not without structure — its distribution is fully described by:
+A fair coin flip is random: no individual outcome (heads or tails) can be predicted with certainty. Yet the process is
+not without structure — its {DISTRIBUTION.key.get_reference(phrase="distribution")} is fully described by:
 
 P(heads) = 0.5
 P(tails) = 0.5

@@ -9,16 +9,19 @@ from definit_db.data.field.mathematics.definitions.problem.constraint import CON
 from definit_db.data.field.mathematics.definitions.problem.feasible_solution import FEASIBLE_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _MathematicalProgramming(Definition):
     def _get_content(self) -> str:
         return f"""
 A mathematical approach to finding the 
-{OPTIMAL_SOLUTION.key.get_reference("optimal solution")} to a {PROBLEM.key.get_reference()} by 
-{OPTIMIZATION.key.get_reference("optimizing")} an {OBJECTIVE_FUNCTION.key.get_reference()} subject to 
-{CONSTRAINT.key.get_reference("constraints")}. The goal is to maximize or minimize the objective function while 
-ensuring the solution is a {FEASIBLE_SOLUTION.key.get_reference()}.
+{OPTIMAL_SOLUTION.key.get_reference("optimal solution")} to a {PROBLEM.key.get_reference()} by
+{OPTIMIZATION.key.get_reference("optimizing")} an {OBJECTIVE_FUNCTION.key.get_reference()} subject to
+{CONSTRAINT.key.get_reference("constraints")}. The goal is to maximize or minimize the
+{OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} while ensuring the
+{SOLUTION.key.get_reference(phrase="solution")} is a
+{FEASIBLE_SOLUTION.key.get_reference()}.
 
 ---
 

@@ -10,9 +10,10 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _DirectedGraph(Definition):
     def _get_content(self) -> str:
         return f"""
-A directed graph is a {GRAPH.key.get_reference(phrase="graph")} in which the 
-{EDGE.key.get_reference(phrase="edges")} have a direction. Each edge connects an ordered pair of 
-{NODE.key.get_reference(phrase="nodes")}, meaning that the connection goes from one node to another in a 
+A directed graph is a {GRAPH.key.get_reference(phrase="graph")} in which the {EDGE.key.get_reference(phrase="edges")}
+have a direction. Each {EDGE.key.get_reference(phrase="edge")} connects an ordered pair of
+{NODE.key.get_reference(phrase="nodes")}, meaning that the connection goes from one
+{NODE.key.get_reference(phrase="node")} to another in a
 specific direction.
 
 ---

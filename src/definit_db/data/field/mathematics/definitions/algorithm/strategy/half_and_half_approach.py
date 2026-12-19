@@ -20,7 +20,7 @@ class _HalfAndHalfApproach(Definition):
 A {ALGORITHM.key.get_reference()} design approach that solves a {PROBLEM.key.get_reference()} by dividing it 
 into two equal or nearly equal halves, solving each half independently (often using {RECURSION.key.get_reference()}), 
 and then combining the {SOLUTION.key.get_reference("solutions")} from both halves. This approach is particularly 
-{EFFICIENCY.key.get_reference(phrase="efficient")} for problems where the 
+{EFFICIENCY.key.get_reference(phrase="efficient")} for {PROBLEM.key.get_reference(phrase="problems")} where the 
 {SUBPROBLEM.key.get_reference("subproblems")} can be balanced and 
 solved in parallel or sequentially with reduced {COMPLEXITY.key.get_reference()}.
 

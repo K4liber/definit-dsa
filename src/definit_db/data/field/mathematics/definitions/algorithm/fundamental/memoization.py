@@ -6,8 +6,11 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.optimization import OPTIMIZATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.performance import PERFORMANCE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 from definit_db.data.field.mathematics.definitions.problem.overlapping_subproblems import OVERLAPPING_SUBPROBLEMS
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
@@ -18,7 +21,8 @@ class _Memoization(Definition):
     def _get_content(self) -> str:
         return f"""
 An {OPTIMIZATION.key.get_reference()} technique that stores the results of expensive {FUNCTION.key.get_reference()} 
-calls and returns the stored result when the same inputs occur again. memoization is particularly 
+{CALL.key.get_reference(phrase="calls")} and returns the stored result when the same
+{INPUT_DATA.key.get_reference(phrase="inputs")} occur again. memoization is particularly 
 {EFFICIENCY.key.get_reference(phrase="efficient")} for {RECURSION.key.get_reference("recursive")} 
 {FUNCTION.key.get_reference("functions")} with 
 {OVERLAPPING_SUBPROBLEMS.key.get_reference()}, where the same {SUBPROBLEM.key.get_reference("subproblems")} are 
@@ -28,10 +32,13 @@ significantly reduces redundant {COMPUTATION.key.get_reference(phrase="computati
 
 ---
 
-Computing the {FIBONACCI.key.get_reference()} term "F30" through naive {RECURSION.key.get_reference("recursion")} 
-recomputes "F28" many times, since every call to "Fn" independently calls "Fn-1" and "Fn-2". 
-Memoization stores each "Fn" the first time it is computed, so later calls with the 
-same "n" return the stored value instead of repeating the recursive calls.
+Computing the {FIBONACCI.key.get_reference()} {TERM.key.get_reference(phrase="term")} "F30" through naive
+{RECURSION.key.get_reference("recursion")} 
+recomputes "F28" many times, since every {CALL.key.get_reference(phrase="call")} to "Fn" independently calls "Fn-1"
+and "Fn-2". 
+Memoization stores each "Fn" the first time it is computed, so later {CALL.key.get_reference(phrase="calls")} with the 
+same "n" return the stored value instead of repeating the {RECURSION.key.get_reference(phrase="recursive")}
+{CALL.key.get_reference(phrase="calls")}.
 """
 
 

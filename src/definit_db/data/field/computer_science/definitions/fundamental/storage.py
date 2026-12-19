@@ -16,9 +16,9 @@ in a medium so that it can be accessed, retrieved, or modified later.
 
 ---
 
-Writing the {NUMBER.key.get_reference(phrase="numbers")} 72, 85, and 90 into a 
-{TABLE.key.get_reference(phrase="table")} so they can be read back later 
-is an act of storage: the values persist in the table until they are deliberately changed or removed.
+Writing the {NUMBER.key.get_reference(phrase="numbers")} 72, 85, and 90 into a {TABLE.key.get_reference(phrase="table")}
+so they can be read back later is an act of storage: the values persist in the {TABLE.key.get_reference(phrase="table")}
+until they are deliberately changed or removed.
 """
 
 

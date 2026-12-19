@@ -121,3 +121,11 @@ Resize the browser window to a narrow desktop width and verify that the controls
 **Manual test scenario**
 
 Open the app on a mobile device or emulator and verify that the interface remains usable and the graph can still be navigated.
+
+### #16 **Progress button shows the learning-state bar**
+
+**Importance**: High
+
+**Manual test scenario**
+
+Hover over the "Progress" button and verify that the bar consists of up to four segments — dark green (learned) on the left, then dark yellow (ready to learn), dark grey (pre-ready) and black (not ready) — whose widths match the percentages in the tooltip. Mark a definition as learned and change the track filters, and verify that the segments are resized accordingly. Verify that the "Progress" label stays readable on top of every segment, also on hover and when the tab is active.

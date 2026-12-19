@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.deallocation
 from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.pointer import POINTER
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
 class _HeapMemory(Definition):
@@ -16,14 +17,16 @@ class _HeapMemory(Definition):
 A region of {COMPUTER_MEMORY.key.get_reference()} used for dynamic 
 {MEMORY_ALLOCATION.key.get_reference()} during {PROGRAM.key.get_reference()} execution. It allows 
 {DATA.key.get_reference()} to be allocated and {DEALLOCATION.key.get_reference(phrase="deallocated")} at runtime as 
-needed. The heap is flexible: memory blocks can be allocated in any order and freed in any order.
+needed. The heap is flexible: memory blocks can be allocated in any {ORDER.key.get_reference(phrase="order")} and
+freed in any {ORDER.key.get_reference(phrase="order")}.
 
 ---
 
-For example, when a {PROGRAM.key.get_reference()} creates data whose size or lifetime is not known in advance, 
-that data is placed on the heap. The {PROGRAM.key.get_reference()} receives a {POINTER.key.get_reference()} 
-to the allocated block and can access it for as long as needed, 
-freeing the block only when the data is no longer required.
+For example, when a {PROGRAM.key.get_reference()} creates {DATA.key.get_reference(phrase="data")} whose size or lifetime
+is not known in advance, that {DATA.key.get_reference(phrase="data")} is placed on the heap. The
+{PROGRAM.key.get_reference()} receives a {POINTER.key.get_reference()} to the allocated block and can access it for as
+long as needed, {DEALLOCATION.key.get_reference(phrase="freeing")} the block only when the
+{DATA.key.get_reference(phrase="data")} is no longer required.
 """
 
 

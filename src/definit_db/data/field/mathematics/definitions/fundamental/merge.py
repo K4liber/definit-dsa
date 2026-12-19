@@ -2,20 +2,27 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
 class _Merge(Definition):
     def _get_content(self) -> str:
         return f"""
-Merge is an {OPERATION.key.get_reference()} that combines two {SEQUENCE.key.get_reference("sequences")} into a 
-single sequence by interleaving their elements while preserving the order of each input sequence.
+Merge is an {OPERATION.key.get_reference()} that combines two {SEQUENCE.key.get_reference("sequences")} into a single
+{SEQUENCE.key.get_reference(phrase="sequence")} by interleaving their {ITEM.key.get_reference(phrase="elements")}
+while preserving the {ORDER.key.get_reference(phrase="order")} of each {INPUT_DATA.key.get_reference(phrase="input")}
+{SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---
 
-Merge the {SEQUENCE.key.get_reference("sequences")} ("1", "3") and ("2", "4") into the single sequence 
-("1", "2", "3", "4"). The result interleaves the inputs while keeping each input's internal order: "1" still 
+Merge the {SEQUENCE.key.get_reference("sequences")} ("1", "3") and ("2", "4") into the single
+{SEQUENCE.key.get_reference(phrase="sequence")} ("1", "2", "3", "4"). The result interleaves the
+{INPUT_DATA.key.get_reference(phrase="inputs")} while keeping
+each {INPUT_DATA.key.get_reference(phrase="input")}'s internal {ORDER.key.get_reference(phrase="order")}: "1" still
 precedes "3", and "2" still precedes "4".
 """
 

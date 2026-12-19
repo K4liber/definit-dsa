@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.square import SQUARE
 from definit_db.data.field.mathematics.definitions.fundamental.table import TABLE
 
 
@@ -14,7 +15,9 @@ being produced by repeating a {COMPUTATION.key.get_reference()}.
 
 ---
 
-A lookup table for squares can store 0 → 0, 1 → 1, 2 → 4, and 3 → 9. Given 3, reading its entry returns 9 directly
+A lookup table for {SQUARE.key.get_reference(phrase="squares")} can store 0 → 0, 1 → 1, 2 → 4, and 3 → 9.
+Given 3,
+reading its entry returns 9 directly
 instead of {COMPUTATION.key.get_reference("calculating")} 3 × 3 again.
 """
 

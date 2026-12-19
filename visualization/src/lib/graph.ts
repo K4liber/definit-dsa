@@ -400,6 +400,36 @@ export function computeStats(
   };
 }
 
+/** Learning states in the order they fill the progress bar, from the left. */
+const PROGRESS_BAR_STATES: LearnState[] = ['learned', 'ready', 'pre-ready', 'not-ready'];
+
+export type StateShare = {
+  state: LearnState;
+  count: number;
+  /** Count relative to all definitions in the graph (0 for an empty graph). */
+  fraction: number;
+};
+
+/**
+ * Share of definitions per learning state, in progress-bar order. States are
+ * the ones the graph draws the nodes in (`effectiveState`), so the bar always
+ * matches the node colors.
+ */
+export function computeStateShares(graph: DefGraph | null, learned: Set<string>): StateShare[] {
+  const counts: Record<LearnState, number> = { learned: 0, ready: 0, 'pre-ready': 0, 'not-ready': 0 };
+  if (graph) {
+    const visibleSet = computeVisibleSet(graph, learned);
+    for (const n of graph.nodes) counts[effectiveState(n, learned, visibleSet)]++;
+  }
+
+  const total = graph?.nodes.length ?? 0;
+  return PROGRESS_BAR_STATES.map((state) => ({
+    state,
+    count: counts[state],
+    fraction: total ? counts[state] / total : 0,
+  }));
+}
+
 /* ------------------------------------------------------------------ */
 /*  Markdown content helpers                                           */
 /* ------------------------------------------------------------------ */

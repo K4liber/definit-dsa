@@ -15,7 +15,7 @@ A combination of {OBJECT.key.get_reference(phrase="objects")} and
 ---
 
 2 + 3 is an expression: combining the {OBJECT.key.get_reference(phrase="objects")} 2 and 3 with the addition
-operation produces the result 5.
+{OPERATION.key.get_reference(phrase="operation")} produces the result 5.
 """
 
 

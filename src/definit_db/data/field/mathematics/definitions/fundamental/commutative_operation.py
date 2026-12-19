@@ -4,12 +4,14 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.operand import OPERAND
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
 class _CommutativeOperation(Definition):
     def _get_content(self) -> str:
         return f"""
-An {OPERATION.key.get_reference(phrase="operation")} whose result does not depend on the order of its 
+An {OPERATION.key.get_reference(phrase="operation")} whose result does not depend on the
+{ORDER.key.get_reference(phrase="order")} of its 
 {OPERAND.key.get_reference(phrase="operands")}.
 
 ---

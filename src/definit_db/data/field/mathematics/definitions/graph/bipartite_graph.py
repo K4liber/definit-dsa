@@ -11,10 +11,12 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _BipartiteGraph(Definition):
     def _get_content(self) -> str:
         return f"""
-A {GRAPH.key.get_reference(phrase="graph")} whose {NODE.key.get_reference(phrase="nodes")} can be divided into 
-two disjoint {SET.key.get_reference(phrase="sets")} such that every {EDGE.key.get_reference(phrase="edge")} 
-connects a node in one set to a node in the other set. In other words, there are no edges connecting nodes 
-within the same set.
+A {GRAPH.key.get_reference(phrase="graph")} whose {NODE.key.get_reference(phrase="nodes")} can be divided into two
+disjoint {SET.key.get_reference(phrase="sets")} such that every {EDGE.key.get_reference(phrase="edge")} connects a
+{NODE.key.get_reference(phrase="node")} in one {SET.key.get_reference(phrase="set")} to a
+{NODE.key.get_reference(phrase="node")} in the other {SET.key.get_reference(phrase="set")}. In other words, there are no
+{EDGE.key.get_reference(phrase="edges")} connecting {NODE.key.get_reference(phrase="nodes")} within the same
+{SET.key.get_reference(phrase="set")}.
 
 ---
 

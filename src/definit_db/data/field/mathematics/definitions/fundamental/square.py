@@ -8,7 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _Square(Definition):
     def _get_content(self) -> str:
         return f"""
-The square of a {NUMBER.key.get_reference(phrase="number")} is the result of multiplying that number by itself
+The square of a {NUMBER.key.get_reference(phrase="number")} is the result of multiplying that
+{NUMBER.key.get_reference(phrase="number")} by itself
 (written n² = n × n).
 
 ---

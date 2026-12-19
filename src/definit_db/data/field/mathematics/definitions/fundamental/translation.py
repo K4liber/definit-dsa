@@ -16,8 +16,9 @@ without changing its orientation, size, or shape.
 
 ---
 
-Translating the point (2, 3) by the vector (5, 0) produces the point (7, 3): every point shifts the same 
-amount in the same direction, so the object keeps its shape and orientation.
+Translating the point (2, 3) by the {VECTOR.key.get_reference(phrase="vector")} (5, 0) produces the point (7, 3): every
+point shifts the same amount in the same direction, so the {OBJECT.key.get_reference(phrase="object")} keeps its shape
+and orientation.
 """
 
 

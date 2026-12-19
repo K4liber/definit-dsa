@@ -1,0 +1,30 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.set import SET
+
+
+class _Scale(Definition):
+    def _get_content(self) -> str:
+        return f"""
+An ordered {SET.key.get_reference(phrase="set")} of reference values that is used to measure and compare quantities.
+A scale fixes the zero point and
+the unit, so that each measured quantity gets a {NUMBER.key.get_reference()} on the scale, and two quantities can be
+compared directly only when they are expressed on the same scale.
+
+---
+
+Temperature is measured on the Celsius scale, where 0 is the freezing point of water and 100 is its boiling point.
+Because 20 °C and 30 °C are {NUMBER.key.get_reference(phrase="numbers")} on the same scale, they can be compared
+directly: 30 is warmer.
+"""
+
+
+SCALE = _Scale(
+    key=DefinitionKey(
+        name="scale",
+        field=FieldName.MATHEMATICS,
+    ),
+)

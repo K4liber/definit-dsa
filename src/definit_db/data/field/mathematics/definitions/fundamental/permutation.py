@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.reordering import REORDERING
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
@@ -11,13 +12,14 @@ class _Permutation(Definition):
     def _get_content(self) -> str:
         return f"""
 A {REORDERING.key.get_reference("reordering")} of the {ITEM.key.get_reference(phrase="elements")} of a
-{SEQUENCE.key.get_reference("sequence")}, i.e., the same elements arranged in a different order.
+{SEQUENCE.key.get_reference("sequence")}, i.e., the same {ITEM.key.get_reference(phrase="elements")} arranged in a
+different {ORDER.key.get_reference(phrase="order")}.
 
 ---
 
 The {SEQUENCE.key.get_reference("sequence")} "1, 2, 3" has six permutations: 
 "1, 2, 3", "1, 3, 2", "2, 1, 3", "2, 3, 1", "3, 1, 2", and "3, 2, 1", each a {REORDERING.key.get_reference()} of 
-the same three elements.
+the same three {ITEM.key.get_reference(phrase="elements")}.
 """
 
 

@@ -11,8 +11,8 @@ class _MutualExclusivity(Definition):
         return f"""
 Mutual exclusivity means that two events cannot occur at the same time.
 
-In set terms, two {SET.key.get_reference(phrase="sets")} A and B are mutually exclusive if their
-{INTERSECTION.key.get_reference()} is empty.
+In {SET.key.get_reference(phrase="set")} terms, two {SET.key.get_reference(phrase="sets")} A and B are mutually
+exclusive if their {INTERSECTION.key.get_reference()} is empty.
 
 ---
 

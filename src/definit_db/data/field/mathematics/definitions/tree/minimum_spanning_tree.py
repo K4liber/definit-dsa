@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
@@ -12,11 +13,13 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 class _MinimumSpanningTree(Definition):
     def _get_content(self) -> str:
         return f"""
-A {TREE.key.get_reference(phrase="tree")} that connects all the {NODE.key.get_reference(phrase="nodes")} in a 
-{WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with the minimum possible total 
-{EDGE.key.get_reference(phrase="edge")} weight. In other words, it is a subset of the edges of the 
-{GRAPH.key.get_reference(phrase="graph")} that forms a tree and includes every node, such 
-that the sum of the weights of the edges is minimized.
+A {TREE.key.get_reference(phrase="tree")} that connects all the {NODE.key.get_reference(phrase="nodes")} in a
+{WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with the minimum possible total
+{EDGE.key.get_reference(phrase="edge")} weight. In other words, it is a {SUBSET.key.get_reference(phrase="subset")}
+of the
+{EDGE.key.get_reference(phrase="edges")} of the {GRAPH.key.get_reference(phrase="graph")} that forms a
+{TREE.key.get_reference(phrase="tree")} and includes every {NODE.key.get_reference(phrase="node")}, such that the sum of
+the weights of the {EDGE.key.get_reference(phrase="edges")} is minimized.
 
 ---
 

@@ -10,9 +10,9 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 class _FiniteSet(Definition):
     def _get_content(self) -> str:
         return f"""
-Finite set is a {SET.key.get_reference(phrase="set")} that has a finite {NUMBER.key.get_reference(phrase="number")}
-of {ITEM.key.get_reference("elements")}.
-Informally, a finite set is a set which one could in principle count and finish counting.
+Finite set is a {SET.key.get_reference(phrase="set")} that has a finite {NUMBER.key.get_reference(phrase="number")} of
+{ITEM.key.get_reference("elements")}. Informally, a finite set is a {SET.key.get_reference(phrase="set")} which one
+could in principle count and finish counting.
 
 ---
 

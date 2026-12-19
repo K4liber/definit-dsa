@@ -28,6 +28,9 @@ from definit_db.data.field.computer_science.definitions.algorithms.sliding_windo
     SLIDING_WINDOW_TECHNIQUE,
 )
 from definit_db.data.field.computer_science.definitions.algorithms.two_pointers_technique import TWO_POINTERS_TECHNIQUE
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.index import (
+    artificial_intelligence_index,
+)
 from definit_db.data.field.computer_science.definitions.computation.mapreduce import MAPREDUCE
 from definit_db.data.field.computer_science.definitions.data_structure.collection.cache.lru_cache import LRU_CACHE
 from definit_db.data.field.computer_science.definitions.data_structure.collection.fundamental.associative_array import (
@@ -300,4 +303,5 @@ field_index: list[Definition] = [
     THREAD,
     MACHINE,
     OPERATING_SYSTEM,
+    *artificial_intelligence_index,
 ]

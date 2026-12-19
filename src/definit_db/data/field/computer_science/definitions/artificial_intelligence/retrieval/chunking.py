@@ -1,0 +1,52 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context_window import (
+    CONTEXT_WINDOW,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.embedding import (
+    EMBEDDING,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.text_embedding import (
+    TEXT_EMBEDDING,
+)
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+
+
+class _Chunking(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Chunking is the process of splitting long texts into smaller pieces, called chunks, before the
+pieces are turned into {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and stored. Chunking
+is needed because a {TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} represents a short text
+better than a long one, and because a text has to fit in the
+{CONTEXT_WINDOW.key.get_reference(phrase="context window")} of a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")}. Chunks are often described by a
+{NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")}. The way a text is
+split, by a fixed length, by paragraphs, or by meaning, has a large influence on what a search finds later.
+
+---
+
+A manual of 50 pages cannot be used as one piece. An {EMBEDDING.key.get_reference(phrase="embedding")} of the whole
+manual would describe it only in general
+terms. The manual is split into chunks of about 300 {TOKEN.key.get_reference(phrase="tokens")}, one for each paragraph
+or section. When a user asks about a specific setting, only the chunk that describes this setting is
+found and given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
+"""
+
+
+CHUNKING = _Chunking(
+    key=DefinitionKey(
+        name="chunking",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("text chunking", "text splitting"),
+)

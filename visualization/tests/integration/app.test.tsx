@@ -4,7 +4,15 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import defs from '../../../docs/defs.json';
 import App from '../../src/App';
-import { buildRaw, prerequisiteClosure } from '../../src/lib/graph';
+import {
+  buildRaw,
+  computeStateShares,
+  computeTrackSet,
+  prerequisiteClosure,
+  referencesClosure,
+  renderGraph,
+} from '../../src/lib/graph';
+import { DEFAULT_GROUP_ID, DEFAULT_TRACK_FILTERS } from '../../src/lib/filters';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/components/GraphCanvas', () => {
@@ -142,6 +150,28 @@ function getGraphNodeButtonByTitle(title: string): HTMLButtonElement | null {
   );
 }
 
+/** Definition count backing each segment of the progress bar, keyed by learning state. */
+function progressBarCounts(): Record<string, number> {
+  const bar = screen.getByRole('button', { name: 'Progress' }).querySelector('.progressBar');
+  if (!bar) throw new Error('Progress bar not found');
+  return Object.fromEntries(
+    Array.from(bar.children).map((segment) => [
+      segment.classList[1],
+      Number((segment as HTMLElement).style.flexGrow),
+    ]),
+  );
+}
+
+function progressBarTotal(): number {
+  return Object.values(progressBarCounts()).reduce((acc, count) => acc + count, 0);
+}
+
+/** Definitions of `definitionIds` that are ready when nothing is learned (no dependencies). */
+function readyCountOf(definitionIds: string[]): number {
+  const raw = buildRaw(defs);
+  return definitionIds.filter((id) => (raw.byId.get(id)?.deps ?? []).length === 0).length;
+}
+
 describe('App integration scenarios', () => {
   it('shows the main layout and auto-selects an initial ready definition', async () => {
     await renderApp();
@@ -187,6 +217,29 @@ describe('App integration scenarios', () => {
     await waitFor(() => {
       expect(graphCount()).toBe(expectedCount);
     });
+  }, 20000);
+
+  it('adds the "LLM-based systems" group to the track with its references', async () => {
+    const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems');
+    expect(llmGroup?.definitions.length).toBeGreaterThan(0);
+    // Every definition of the group plus all of its references.
+    const expectedCount = referencesClosure(buildRaw(defs), llmGroup!.definitions).size;
+    await renderApp();
+
+    openFilters();
+    // Replace the default group with the "LLM-based systems" group, enable
+    // references and show not-ready nodes (with nothing learned, the whole
+    // track is not-ready).
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    fireEvent.click(screen.getByLabelText('Include references'));
+    fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
+
+    await waitFor(() => {
+      expect(graphCount()).toBe(expectedCount);
+    });
+
+    expect(getGraphNodeButtonByTitle('temperature')).toBeTruthy();
   }, 20000);
 
   it('marks a definition as learned and restores progress from localStorage', async () => {
@@ -447,6 +500,108 @@ describe('App integration scenarios', () => {
       expect(screen.getByRole('button', { name: 'Reset progress' })).toBeDisabled();
     });
   });
+});
+
+describe('Progress bar (Progress button)', () => {
+  it('shows the share of definitions per learning state and updates when one is learned', async () => {
+    await renderApp();
+    const raw = buildRaw(defs);
+    const defaultGroup = defs.groups?.find((group) => group.id === DEFAULT_GROUP_ID);
+    const total = defaultGroup!.definitions.length;
+    // Nothing learned: only the definitions without dependencies are ready.
+    const readyCount = readyCountOf(defaultGroup!.definitions);
+
+    const progressButton = screen.getByRole('button', { name: 'Progress' });
+    expect(progressBarCounts()).toEqual({
+      learned: 0,
+      ready: readyCount,
+      'pre-ready': 0,
+      'not-ready': total - readyCount,
+    });
+    // The tooltip lists the count and the share of every state.
+    expect(progressButton).toHaveAttribute(
+      'title',
+      expect.stringMatching(
+        new RegExp(`^Learned 0 \\(0\\.0%\\) · Ready to learn ${readyCount} \\(\\d+\\.\\d%\\) · Pre-ready 0 `),
+      ),
+    );
+
+    // Marking the selected definition as learned moves it to the learned segment.
+    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await waitFor(() => {
+      expect(progressBarCounts().learned).toBe(1);
+    });
+    expect(progressButton).toHaveAttribute(
+      'title',
+      expect.stringMatching(/^Learned 1 \(0\.\d%\) · Ready to learn /),
+    );
+
+    // The rest of the track follows: the bar is the state breakdown of the track.
+    const learned = new Set<string>(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]'));
+    const track = renderGraph(raw, computeTrackSet(raw, DEFAULT_TRACK_FILTERS));
+    const expected = Object.fromEntries(
+      computeStateShares(track, learned).map((share) => [share.state, share.count]),
+    );
+    expect(progressBarCounts()).toEqual(expected);
+  });
+
+  it('updates when the track filters change', async () => {
+    await renderApp();
+    openFilters();
+
+    // An empty track leaves nothing to show.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
+    await waitFor(() => {
+      expect(progressBarTotal()).toBe(0);
+      expect(screen.getByRole('button', { name: 'Progress' })).toHaveAttribute(
+        'title',
+        'No definitions in the track',
+      );
+    });
+
+    // Only the "LLM-based systems" group: its ready and not-ready definitions.
+    const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems')!;
+    const llmReadyCount = readyCountOf(llmGroup.definitions);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    await waitFor(() => {
+      expect(progressBarCounts()).toEqual({
+        learned: 0,
+        ready: llmReadyCount,
+        'pre-ready': 0,
+        'not-ready': llmGroup.definitions.length - llmReadyCount,
+      });
+    });
+
+    // Including references adds everything the group refers to.
+    fireEvent.click(screen.getByLabelText('Include references'));
+    await waitFor(() => {
+      expect(progressBarTotal()).toBe(referencesClosure(buildRaw(defs), llmGroup.definitions).size);
+    });
+  }, 20000);
+
+  it('is unaffected by visualization filters', async () => {
+    await renderApp();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await waitFor(() => {
+      expect(progressBarCounts().learned).toBe(1);
+    });
+    const [learnedId] = JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]');
+    const before = progressBarCounts();
+    const graphBefore = graphCount();
+
+    // Hiding learned definitions and showing not-ready ones changes the graph...
+    openFilters();
+    fireEvent.click(screen.getByLabelText('Show learned definitions'));
+    fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: `Select ${learnedId} on the graph` })).toBeNull();
+    });
+    expect(graphCount()).not.toBe(graphBefore);
+
+    // ...but not the bar: it reflects the learning track, like the Progress tab.
+    expect(progressBarCounts()).toEqual(before);
+  }, 20000);
 });
 
 describe('URL filter sync (React Router)', () => {

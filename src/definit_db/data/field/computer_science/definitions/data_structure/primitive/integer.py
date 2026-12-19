@@ -7,20 +7,23 @@ from definit_db.data.field.computer_science.definitions.data_structure.fundament
 )
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER as MATH_INTEGER
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Integer(Definition):
     def _get_content(self) -> str:
         return f"""
-A {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")} that represents whole 
-{NUMBER.key.get_reference(phrase="numbers")}, i.e. {MATH_INTEGER.key.get_reference(phrase="integers")} stored using 
-a fixed number of {BIT.key.get_reference(phrase="bits")}. Integers can be positive, negative, or zero.
+A {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")} that represents whole
+{NUMBER.key.get_reference(phrase="numbers")}, i.e. {MATH_INTEGER.key.get_reference(phrase="integers")} stored using a
+fixed {NUMBER.key.get_reference(phrase="number")} of {BIT.key.get_reference(phrase="bits")}. Integers can be positive,
+negative, or zero.
 
 ---
 
-A signed 8-bit integer can store values from -128 to 127. The value 42 fits, while 
-200 does not, because it exceeds the range that 8 bits can hold.
+A signed 8-{BIT.key.get_reference(phrase="bit")} integer can store values from -128 to 127. The value 42 fits, while 
+200 does not, because it exceeds the {INTERVAL.key.get_reference(phrase="range")} that 8
+{BIT.key.get_reference(phrase="bits")} can hold.
 """
 
 

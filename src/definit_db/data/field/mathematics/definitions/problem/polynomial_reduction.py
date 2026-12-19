@@ -15,13 +15,15 @@ from definit_db.data.field.mathematics.definitions.problem.reduction import REDU
 class _PolynomialReduction(Definition):
     def _get_content(self) -> str:
         return f"""
-A polynomial reduction (also called a many-one reduction or Karp reduction) is a type of 
-{REDUCTION.key.get_reference()} used in {COMPLEXITY_THEORY.key.get_reference()}. {PROBLEM.key.get_reference()} A 
-is polynomially reducible to {PROBLEM.key.get_reference()} B if there exists a 
-{POLYNOMIAL.key.get_reference("polynomial")}-{TIME_COMPLEXITY.key.get_reference("time")} computable 
-{FUNCTION.key.get_reference()} that transforms any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an 
-equivalent instance of B — meaning A's answer is "yes" if and only if the transformed B instance's answer is "yes". 
-This is written A ≤ₚ B and is interpreted as "A is no harder than B": an efficient solver for B can be used to solve 
+A polynomial reduction (also called a many-one {REDUCTION.key.get_reference(phrase="reduction")} or Karp reduction) is a
+type of {REDUCTION.key.get_reference()} used in {COMPLEXITY_THEORY.key.get_reference()}. {PROBLEM.key.get_reference()} A
+is polynomially reducible to {PROBLEM.key.get_reference()} B if there exists a
+{POLYNOMIAL.key.get_reference("polynomial")}-{TIME_COMPLEXITY.key.get_reference("time")} computable
+{FUNCTION.key.get_reference()} that transforms any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an
+equivalent {INPUT_DATA.key.get_reference(phrase="instance")} of B — meaning A's answer is "yes" if and only if the
+transformed B {INPUT_DATA.key.get_reference(phrase="instance")}'s answer is "yes". This is written A ≤ₚ B and is
+interpreted as "A is no harder than B": an {EFFICIENCY.key.get_reference(phrase="efficient")} solver for B can be
+used to solve
 A via the transformation.
 
 ---
@@ -29,7 +31,7 @@ A via the transformation.
 Suppose we want to show that {PROBLEM.key.get_reference()} A reduces to {PROBLEM.key.get_reference()} B:
 
 
-Instance of A → (poly-time transformation f) → Instance of B ->
+{INPUT_DATA.key.get_reference(phrase="Instance")} of A → (poly-{TIME_COMPLEXITY.key.get_reference(phrase="time")} transformation f) → {INPUT_DATA.key.get_reference(phrase="Instance")} of B ->
 
 Solve B -> Answer for A ← (same yes/no answer) ← Answer for B
 

@@ -6,22 +6,26 @@ from definit_db.data.field.computer_science.definitions.fundamental.operation im
 from definit_db.data.field.computer_science.definitions.fundamental.parallelism import PARALLELISM
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 
 
 class _Core(Definition):
     def _get_content(self) -> str:
         return f"""
-An independent processing unit within a {PROCESSOR.key.get_reference()} 
-that can execute {INSTRUCTION.key.get_reference("instructions")} and perform {OPERATION.key.get_reference("operations")} 
-independently of other cores. Modern processors often contain multiple cores, enabling them to execute multiple 
-tasks simultaneously, which is essential for {PARALLELISM.key.get_reference(phrase="parallel computing")}.
+An independent processing unit within a {PROCESSOR.key.get_reference()} that can execute
+{INSTRUCTION.key.get_reference("instructions")} and perform {OPERATION.key.get_reference("operations")} independently of
+other cores. Modern {PROCESSOR.key.get_reference(phrase="processors")} often contain multiple cores, enabling them to
+execute multiple tasks simultaneously, which is essential for
+{PARALLELISM.key.get_reference(phrase="parallel computing")}.
 
 ---
 
-A quad-core processor has four cores, each running its own stream of instructions. While one core renders video
-frames for a {PROGRAM.key.get_reference()}, the other three can handle audio decoding, network input, and user
-interface updates — all at the same time, with each core unaware of the others' work.
+A quad-core {PROCESSOR.key.get_reference(phrase="processor")} has four cores, each running its own stream of
+{INSTRUCTION.key.get_reference(phrase="instructions")}. While one core renders video frames for a
+{PROGRAM.key.get_reference()}, the other three can handle audio decoding, network
+{INPUT_DATA.key.get_reference(phrase="input")}, and user interface updates —
+all at the same time, with each core unaware of the others' work.
 """
 
 

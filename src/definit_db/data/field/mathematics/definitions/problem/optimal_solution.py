@@ -11,15 +11,16 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _OptimalSolution(Definition):
     def _get_content(self) -> str:
         return f"""
-A {SOLUTION.key.get_reference(phrase="solution")} that is the best among all possible solutions, often in terms 
-of a specific {CRITERION.key.get_reference(phrase="criterion")}.
+A {SOLUTION.key.get_reference(phrase="solution")} that is the best among all possible
+{SOLUTION.key.get_reference(phrase="solutions")}, often in terms of a specific
+{CRITERION.key.get_reference(phrase="criterion")}.
 
 ---
 
-Consider the {PROBLEM.key.get_reference(phrase="problem")} "choose an even 
-{NUMBER.key.get_reference(phrase="number")} from "2", "4", "5", and "7"". Both "2" and "4" are valid 
-{SOLUTION.key.get_reference(phrase="solutions")}, since each satisfies the problem. Under the 
-{CRITERION.key.get_reference(phrase="criterion")} of picking the largest such number, "4" is the optimal solution.
+Consider the {PROBLEM.key.get_reference(phrase="problem")} "choose an even {NUMBER.key.get_reference(phrase="number")}
+from "2", "4", "5", and "7"". Both "2" and "4" are valid {SOLUTION.key.get_reference(phrase="solutions")}, since each
+satisfies the {PROBLEM.key.get_reference(phrase="problem")}. Under the {CRITERION.key.get_reference(phrase="criterion")}
+of picking the largest such {NUMBER.key.get_reference(phrase="number")}, "4" is the optimal solution.
 """
 
 

@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.lookup_table import LOOKUP_TABLE
 from definit_db.data.field.mathematics.definitions.fundamental.trade_off import TRADE_OFF
+from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
 
 class _TimeVsSpaceTradeOff(Definition):
@@ -32,7 +33,7 @@ Extra {SPACE_COMPLEXITY.key.get_reference("space")}: O(1)
 Time per query: O(n) — scan all n values each time
 
 Option B — {COMPUTATION.key.get_reference("precompute")} a {LOOKUP_TABLE.key.get_reference()} 
-(space-heavy):
+({SPACE_COMPLEXITY.key.get_reference(phrase="space")}-heavy):
 
 Extra {SPACE_COMPLEXITY.key.get_reference("space")}: O(n) — store every value up front
 
@@ -41,7 +42,7 @@ Time per query: O(1) — direct lookup
 Spending O(n) extra {SPACE_COMPLEXITY.key.get_reference("memory")} 
 (option B) reduces each query from O(n) to O(1). 
 Which option is better depends on whether {SPACE_COMPLEXITY.key.get_reference("memory")} 
-or speed is the {BOTTLENECK.key.get_reference()} for the given problem.
+or speed is the {BOTTLENECK.key.get_reference()} for the given {PROBLEM.key.get_reference(phrase="problem")}.
 """
 
 

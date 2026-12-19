@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.data_structu
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.first_in_first_out import FIRST_IN_FIRST_OUT
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
 class _Queue(Definition):
@@ -27,7 +28,8 @@ the value of the next {ITEM.key.get_reference(phrase="element")} to be dequeued 
 
 ---
 
-Starting empty, enqueueing A, then B, then C places them in the queue in that order. The first dequeue removes A, 
+Starting empty, enqueueing A, then B, then C places them in the queue in that
+{ORDER.key.get_reference(phrase="order")}. The first dequeue removes A, 
 the {ITEM.key.get_reference(phrase="element")} added earliest; the next removes B; the last removes C. The 
 {ITEM.key.get_reference(phrase="element")} that has waited longest is always the one removed next.
 """

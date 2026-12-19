@@ -18,12 +18,13 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 class _BruteForce(Definition):
     def _get_content(self) -> str:
         return f"""
-A type of {ALGORITHM.key.get_reference()} that solves a {PROBLEM.key.get_reference()} by systematically checking 
-all possible candidates for a {SOLUTION.key.get_reference()} until the correct one is found. Brute force algorithms 
-are straightforward and guarantee finding the {OPTIMAL_SOLUTION.key.get_reference("optimal solution")} if one exists, 
-but they can be {COMPUTATION.key.get_reference(phrase="computationally")} expensive for large 
-{PROBLEM_SPACE.key.get_reference(phrase="problem spaces")} as they do not employ any 
-{OPTIMIZATION.key.get_reference()} techniques.
+A type of {ALGORITHM.key.get_reference()} that solves a {PROBLEM.key.get_reference()} by systematically checking all
+possible candidates for a {SOLUTION.key.get_reference()} until the correct one is found. Brute force
+{ALGORITHM.key.get_reference(phrase="algorithms")} are straightforward and guarantee finding the
+{OPTIMAL_SOLUTION.key.get_reference("optimal solution")} if one exists, but they can be
+{COMPUTATION.key.get_reference(phrase="computationally")} expensive for large
+{PROBLEM_SPACE.key.get_reference(phrase="problem spaces")} as they do not employ any {OPTIMIZATION.key.get_reference()}
+techniques.
 
 ---
 
@@ -31,7 +32,7 @@ A brute-force {SOLUTION.key.get_reference()} to the {SUBSET_SUM.key.get_referenc
 {PROBLEM.key.get_reference()} enumerates every {SUBSET.key.get_reference(phrase="subset")} of the 
 {INPUT_DATA.key.get_reference(phrase="input")} {SET.key.get_reference(phrase="set")} and checks whether its sum 
 equals the target, examining all candidates without applying any {OPTIMIZATION.key.get_reference()} technique to 
-skip unpromising subsets.
+skip unpromising {SUBSET.key.get_reference(phrase="subsets")}.
 """
 
 

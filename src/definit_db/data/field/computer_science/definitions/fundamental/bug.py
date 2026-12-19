@@ -17,9 +17,10 @@ behave incorrectly or produce unexpected results.
 
 ---
 
-A program meant to compute the average of exam scores contains the {INSTRUCTION.key.get_reference(phrase="instruction")}
-"divide by the count minus one" instead of "divide by the count". This bug makes every reported average too large,
-so the program silently produces incorrect results rather than failing visibly.
+A {PROGRAM.key.get_reference(phrase="program")} meant to compute the average of exam scores contains the
+{INSTRUCTION.key.get_reference(phrase="instruction")} "divide by the count minus one" instead of "divide by the count".
+This bug makes every reported average too large, so the {PROGRAM.key.get_reference(phrase="program")} silently produces
+incorrect results rather than failing visibly.
 """
 
 

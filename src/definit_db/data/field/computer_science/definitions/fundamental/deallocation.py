@@ -19,9 +19,9 @@ The {OPERATION.key.get_reference()} of releasing a block of
 
 ---
 
-For example, after a program allocates a block to hold a temporary {DATA.key.get_reference("buffer")} and finishes using 
-it, it deallocates the block so the same memory can be reused for a later allocation. Forgetting to deallocate blocks 
-that are no longer needed gradually exhausts the available memory.
+For example, after a {PROGRAM.key.get_reference(phrase="program")} allocates a block to hold a temporary
+{DATA.key.get_reference("buffer")} and finishes using it, it deallocates the block so the same memory can be reused for
+a later allocation. Forgetting to deallocate blocks that are no longer needed gradually exhausts the available memory.
 """
 
 

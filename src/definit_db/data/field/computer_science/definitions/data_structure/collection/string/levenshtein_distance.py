@@ -11,9 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _LevenshteinDistance(Definition):
     def _get_content(self) -> str:
         return f"""
-Levenshtein distance is the minimum {NUMBER.key.get_reference(phrase="number")} of 
-single-{CHARACTER.key.get_reference(phrase="character")} {OPERATION.key.get_reference(phrase="operations")} 
-needed to transform one {STRING.key.get_reference(phrase="string")} into another, where each operation is an 
+Levenshtein distance is the minimum {NUMBER.key.get_reference(phrase="number")} of
+single-{CHARACTER.key.get_reference(phrase="character")} {OPERATION.key.get_reference(phrase="operations")} needed to
+transform one {STRING.key.get_reference(phrase="string")} into another, where each
+{OPERATION.key.get_reference(phrase="operation")} is an
 insertion, deletion, or substitution.
 
 ---

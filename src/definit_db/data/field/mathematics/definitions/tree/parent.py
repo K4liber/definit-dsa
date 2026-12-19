@@ -12,10 +12,12 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 class _Parent(Definition):
     def _get_content(self) -> str:
         return f"""
-In a {TREE.key.get_reference(phrase="tree")}, the parent of a {NODE.key.get_reference(phrase="node")} is the 
-{UNIQUENESS.key.get_reference(phrase="unique")} node that lies directly above it: the single node from which it 
-can be reached by following exactly one {EDGE.key.get_reference(phrase="edge")} upward toward the 
-{ROOT.key.get_reference(phrase="root")}. Each node has at most one parent, and only the root has none.
+In a {TREE.key.get_reference(phrase="tree")}, the parent of a {NODE.key.get_reference(phrase="node")} is the
+{UNIQUENESS.key.get_reference(phrase="unique")} {NODE.key.get_reference(phrase="node")} that lies directly above it: the
+single {NODE.key.get_reference(phrase="node")} from which it can be reached by following exactly one
+{EDGE.key.get_reference(phrase="edge")} upward toward the {ROOT.key.get_reference(phrase="root")}. Each
+{NODE.key.get_reference(phrase="node")} has at most one parent, and only the {ROOT.key.get_reference(phrase="root")} has
+none.
 
 ---
 

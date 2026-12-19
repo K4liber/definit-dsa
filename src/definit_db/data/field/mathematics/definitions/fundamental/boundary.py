@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
+from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
@@ -14,7 +15,8 @@ Boundaries delimit where a range begins and ends, separating values inside it fr
 
 ---
 
-For the integer range 0 through 4, the boundaries are 0 and 4: any value inside this range is valid, while a
+For the {INTEGER.key.get_reference(phrase="integer")} range 0 through 4, the boundaries are 0 and 4: any value
+inside this range is valid, while a
 value outside it (such as -1 or 5) crosses a boundary and lies out of range.
 """
 

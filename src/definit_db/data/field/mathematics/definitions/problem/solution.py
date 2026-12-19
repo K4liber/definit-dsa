@@ -10,9 +10,10 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 class _Solution(Definition):
     def _get_content(self) -> str:
         return f"""
-An answer to a {PROBLEM.key.get_reference(phrase="problem")} — a value, or a 
-{SEQUENCE.key.get_reference(phrase="sequence")} of values, that the problem asks one to find. A solution states 
-what satisfies the problem, independent of the method used to arrive at it.
+An answer to a {PROBLEM.key.get_reference(phrase="problem")} — a value, or a
+{SEQUENCE.key.get_reference(phrase="sequence")} of values, that the {PROBLEM.key.get_reference(phrase="problem")} asks
+one to find. A solution states what satisfies the {PROBLEM.key.get_reference(phrase="problem")}, independent of the
+method used to arrive at it.
 
 ---
 

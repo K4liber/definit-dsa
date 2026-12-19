@@ -25,12 +25,12 @@ It includes when and how {MEMORY_ALLOCATION.key.get_reference("memory is allocat
 
 ---
 
-For example, a program typically relies on two regions with different rules: the 
-{STACK_MEMORY.key.get_reference()} is managed automatically 
-(memory is claimed when a {FUNCTION.key.get_reference(phrase="function")} is called and released 
-when it returns), while the {HEAP_MEMORY.key.get_reference()} is managed explicitly by the program, which must request 
-blocks and later release them. Good memory management keeps each region balanced so the program neither runs out of 
-memory nor holds on to memory it no longer needs.
+For example, a {PROGRAM.key.get_reference(phrase="program")} typically relies on two regions with different rules: the
+{STACK_MEMORY.key.get_reference()} is managed automatically (memory is claimed when a
+{FUNCTION.key.get_reference(phrase="function")} is called and released when it returns), while the
+{HEAP_MEMORY.key.get_reference()} is managed explicitly by the {PROGRAM.key.get_reference(phrase="program")}, which must
+request blocks and later release them. Good memory management keeps each region balanced so the
+{PROGRAM.key.get_reference(phrase="program")} neither runs out of memory nor holds on to memory it no longer needs.
 """
 
 

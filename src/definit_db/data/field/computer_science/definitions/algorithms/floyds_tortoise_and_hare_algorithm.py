@@ -14,18 +14,20 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _FloydsTortoiseAndHareAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
-Floyd's Tortoise and Hare algorithm is a {CYCLE_DETECTION.key.get_reference(phrase="cycle detection")} 
-{ALGORITHM.key.get_reference(phrase="algorithm")} that uses the 
-{TWO_POINTERS_TECHNIQUE.key.get_reference(phrase="two pointers technique")}. One 
-{POINTER.key.get_reference(phrase="pointer")}, the tortoise, advances one step at a time, while the other pointer, 
-the hare, advances two steps at a time. If the two pointers meet, a {CYCLE.key.get_reference(phrase="cycle")} exists; 
-if the hare reaches the end, no cycle exists. It is commonly used to detect cycles in a 
-{LINKED_LIST.key.get_reference(phrase="linked list")}.
+Floyd's Tortoise and Hare algorithm is a {CYCLE_DETECTION.key.get_reference(phrase="cycle detection")}
+{ALGORITHM.key.get_reference(phrase="algorithm")} that uses the
+{TWO_POINTERS_TECHNIQUE.key.get_reference(phrase="two pointers technique")}. One
+{POINTER.key.get_reference(phrase="pointer")}, the tortoise, advances one step at a time, while the other
+{POINTER.key.get_reference(phrase="pointer")}, the hare, advances two steps at a time. If the two
+{POINTER.key.get_reference(phrase="pointers")} meet, a {CYCLE.key.get_reference(phrase="cycle")} exists; if the hare
+reaches the end, no {CYCLE.key.get_reference(phrase="cycle")} exists. It is commonly used to detect
+{CYCLE.key.get_reference(phrase="cycles")} in a {LINKED_LIST.key.get_reference(phrase="linked list")}.
 
 ---
 
-Consider a {LINKED_LIST.key.get_reference(phrase="linked list")} whose {NODE.key.get_reference(phrase="nodes")} run
-A then B then C then D, where D points back to B, forming a cycle. Both pointers start at A:
+Consider a {LINKED_LIST.key.get_reference(phrase="linked list")} whose {NODE.key.get_reference(phrase="nodes")} run A
+then B then C then D, where D points back to B, forming a {CYCLE.key.get_reference(phrase="cycle")}. Both
+{POINTER.key.get_reference(phrase="pointers")} start at A:
 
 - After one step: tortoise at B, hare at C
 
@@ -33,7 +35,7 @@ A then B then C then D, where D points back to B, forming a cycle. Both pointers
 
 - After three steps: tortoise at D, hare at D
 
-Because the faster hare has caught the tortoise, a cycle is confirmed.
+Because the faster hare has caught the tortoise, a {CYCLE.key.get_reference(phrase="cycle")} is confirmed.
 """
 
 

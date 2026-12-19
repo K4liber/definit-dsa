@@ -25,11 +25,12 @@ tasks defined by {PROGRAM.key.get_reference("programs")}, often referred to as t
 
 ---
 
-When a program instructs the processor to add two {NUMBER.key.get_reference(phrase="numbers")}, 
-the processor fetches the instruction, reads the two
-{INPUT_DATA.key.get_reference(phrase="input")} values from {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, 
-executes the addition, and writes the result 
-back — repeating this cycle millions of times per second to run an entire program containing thousands of instructions.
+When a {PROGRAM.key.get_reference(phrase="program")} instructs the processor to add two
+{NUMBER.key.get_reference(phrase="numbers")}, the processor fetches the
+{INSTRUCTION.key.get_reference(phrase="instruction")}, reads the two {INPUT_DATA.key.get_reference(phrase="input")}
+values from {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, executes the addition, and writes the result back —
+repeating this cycle millions of times per second to run an entire {PROGRAM.key.get_reference(phrase="program")}
+containing thousands of {INSTRUCTION.key.get_reference(phrase="instructions")}.
 """
 
 

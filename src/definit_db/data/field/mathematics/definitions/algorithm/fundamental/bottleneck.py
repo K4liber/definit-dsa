@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complex
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.real_world_performance import (
     REAL_WORLD_PERFORMANCE,
 )
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
@@ -18,7 +19,8 @@ from definit_db.data.field.mathematics.definitions.problem.constraint import CON
 class _Bottleneck(Definition):
     def _get_content(self) -> str:
         return f"""
-A step or resource that limits overall {REAL_WORLD_PERFORMANCE.key.get_reference("performance")} because it is the
+A step or {RESOURCES.key.get_reference(phrase="resource")} that limits overall
+{REAL_WORLD_PERFORMANCE.key.get_reference("performance")} because it is the
 most {CONSTRAINT.key.get_reference("constrained")} part of a process.
 
 In {ALGORITHM.key.get_reference("algorithm")} analysis, a bottleneck is often the
@@ -26,12 +28,13 @@ In {ALGORITHM.key.get_reference("algorithm")} analysis, a bottleneck is often th
 
 ---
 
-An algorithm first applies {SORTING.key.get_reference()} to a {COLLECTION.key.get_reference()} of n
+An {ALGORITHM.key.get_reference(phrase="algorithm")} first applies {SORTING.key.get_reference()} to a
+{COLLECTION.key.get_reference()} of n
 {ITEM.key.get_reference("elements")} in
 {BIG_O_NOTATION.key.get_reference(phrase="O(n log n)")} time, then scans it once in
 {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time. The {SORTING.key.get_reference("sorting")} step is the
 bottleneck, since its {COMPLEXITY.key.get_reference("complexity")} grows faster than the scanning step as n
-increases, so it dominates the algorithm's overall running time.
+increases, so it dominates the {ALGORITHM.key.get_reference(phrase="algorithm")}'s overall running time.
 """
 
 

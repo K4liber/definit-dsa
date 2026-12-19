@@ -1,0 +1,39 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
+
+
+class _ModelParameter(Definition):
+    def _get_content(self) -> str:
+        return f"""
+A model parameter is one of the {NUMBER.key.get_reference(phrase="numerical values")} stored inside a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}. Parameters are adjusted during training and
+stay fixed when the trained {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used. Together, the parameters
+encode what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has learned: they determine exactly how each
+{INPUT_DATA.key.get_reference(phrase="input")} is turned into an {OUTPUT.key.get_reference(phrase="output")}. The
+{NUMBER.key.get_reference(phrase="number")}
+of parameters of a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is called its size.
+
+---
+
+A simple {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that predicts a house price
+as `price = a * size + b` has two parameters: `a` and `b`. Training finds the values of `a` and `b` for which the
+predictions fit the known example prices best. Once training is finished, `a` and `b` are fixed, and every prediction is
+computed with the same values.
+"""
+
+
+MODEL_PARAMETER = _ModelParameter(
+    key=DefinitionKey(
+        name="model parameter",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("parameter", "weight"),
+)

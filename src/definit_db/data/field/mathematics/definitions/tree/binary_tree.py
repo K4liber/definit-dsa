@@ -11,16 +11,19 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 class _BinaryTree(Definition):
     def _get_content(self) -> str:
         return f"""
-A {TREE.key.get_reference(phrase="tree")} in which each {NODE.key.get_reference(phrase="node")} has at most 
-two {CHILD.key.get_reference(phrase="children")}, referred to as the left child and the right child.
+A {TREE.key.get_reference(phrase="tree")} in which each {NODE.key.get_reference(phrase="node")} has at most two
+{CHILD.key.get_reference(phrase="children")}, referred to as the left {CHILD.key.get_reference(phrase="child")} and the
+right {CHILD.key.get_reference(phrase="child")}.
 
 A binary tree is a special case of an {N_ARY_TREE.key.get_reference(phrase="n-ary tree")} where n = 2.
 
 ---
 
-Arrange {NODE.key.get_reference(phrase="nodes")} as a {TREE.key.get_reference(phrase="tree")}: "A" has 
-left child "B" and right child "C", and "B" has a left child "D" but no right child. Since no node holds 
-more than two children, this is a binary tree.
+Arrange {NODE.key.get_reference(phrase="nodes")} as a {TREE.key.get_reference(phrase="tree")}: "A" has left
+{CHILD.key.get_reference(phrase="child")} "B" and right {CHILD.key.get_reference(phrase="child")} "C", and "B" has a
+left {CHILD.key.get_reference(phrase="child")} "D" but no right {CHILD.key.get_reference(phrase="child")}. Since no
+{NODE.key.get_reference(phrase="node")} holds more than two {CHILD.key.get_reference(phrase="children")}, this is a
+binary tree.
 """
 
 

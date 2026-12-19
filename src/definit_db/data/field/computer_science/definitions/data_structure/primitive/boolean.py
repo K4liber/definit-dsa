@@ -21,7 +21,7 @@ that has one of two possible values usually denoted true and false. Boolean is a
 ---
 
 A boolean can represent whether a light is on (true) or off (false). Since there are only two possibilities, a 
-single bit suffices to distinguish them.
+single {BIT.key.get_reference(phrase="bit")} suffices to distinguish them.
 """
 
 

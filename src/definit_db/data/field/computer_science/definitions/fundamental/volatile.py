@@ -13,7 +13,7 @@ A property of {DATA.key.get_reference()} meaning its contents are not retained w
 ---
 
 Unsaved changes in a document editor are volatile: if the machine loses power before you save,
-the edits disappear. Once saved, the data persists.
+the edits disappear. Once saved, the {DATA.key.get_reference(phrase="data")} persists.
 """
 
 

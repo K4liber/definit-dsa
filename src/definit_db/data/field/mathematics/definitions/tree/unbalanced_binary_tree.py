@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.tree.balanced_binary_tree imp
 from definit_db.data.field.mathematics.definitions.tree.binary_tree import BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.subtree import SUBTREE
+from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _UnbalancedBinaryTree(Definition):
@@ -19,12 +20,14 @@ the depth of the two {SUBTREE.key.get_reference(phrase="subtrees")} of at least 
 
 ---
 
-Take a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} "A" 
-has left {CHILD.key.get_reference(phrase="child")} "B" and right child "C". On the left side the {NODE.key.get_reference(phrase="nodes")} form a 
-chain: "B" has left child "D", and "D" has left child "E". At "A" the left 
-{SUBTREE.key.get_reference(phrase="subtree")} (B, D, E) has height 2 while the right subtree (C) has height 0 — 
-a difference of two — so the {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property fails and the 
-tree is unbalanced.
+Take a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} "A" has left
+{CHILD.key.get_reference(phrase="child")} "B" and right {CHILD.key.get_reference(phrase="child")} "C". On the left side
+the {NODE.key.get_reference(phrase="nodes")} form a chain: "B" has left {CHILD.key.get_reference(phrase="child")} "D",
+and "D" has left {CHILD.key.get_reference(phrase="child")} "E". At "A" the left
+{SUBTREE.key.get_reference(phrase="subtree")} (B, D, E) has height 2 while the right
+{SUBTREE.key.get_reference(phrase="subtree")} (C) has height 0 — a difference of two — so the
+{BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property fails and the
+{TREE.key.get_reference(phrase="tree")} is unbalanced.
 """
 
 

@@ -20,11 +20,12 @@ Equivalently, the minimum {ITEM.key.get_reference(phrase="element")} is stored a
 
 ---
 
-Arrange values in a {BINARY_HEAP.key.get_reference("binary heap")}: the {ROOT.key.get_reference("root")} "1" has 
-children "3" and "2", and "3" has children "5" and "4". Every {PARENT.key.get_reference(phrase="parent")}'s key 
-is less than or equal to its children's 
-("1" ≤ "3" and "2"; "3" ≤ "5" and "4"), so the smallest {ITEM.key.get_reference(phrase="element")} 
-"1" sits at the root and can be read in a single step.
+Arrange values in a {BINARY_HEAP.key.get_reference("binary heap")}: the {ROOT.key.get_reference("root")} "1" has
+{CHILD.key.get_reference(phrase="children")} "3" and "2", and "3" has {CHILD.key.get_reference(phrase="children")} "5"
+and "4". Every {PARENT.key.get_reference(phrase="parent")}'s key is less than or equal to its
+{CHILD.key.get_reference(phrase="children")}'s ("1" ≤ "3" and "2"; "3" ≤ "5" and "4"), so the smallest
+{ITEM.key.get_reference(phrase="element")} "1" sits at the {ROOT.key.get_reference(phrase="root")} and can be read in a
+single step.
 """
 
 

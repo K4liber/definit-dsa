@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.sorting.quick_sort 
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.expected_value import EXPECTED_VALUE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
 
 
 class _ExpectedCase(Definition):
@@ -17,13 +18,16 @@ The {EXPECTED_VALUE.key.get_reference("expected value")} of the
 {TIME_COMPLEXITY.key.get_reference("time complexity")} of an {ALGORITHM.key.get_reference()} over a
 {DISTRIBUTION.key.get_reference("probability distribution")} of {INPUT_DATA.key.get_reference("inputs")}.
 
-It describes the algorithm's typical runtime under the assumed input distribution.
+It describes the {ALGORITHM.key.get_reference(phrase="algorithm")}'s typical runtime under the assumed
+{INPUT_DATA.key.get_reference(phrase="input")} {DISTRIBUTION.key.get_reference(phrase="distribution")}.
 
 ---
 
-{QUICK_SORT.key.get_reference("QuickSort's")} expected case runtime is "O(n log n)" 
-when the pivot splits the {INPUT_DATA.key.get_reference("input")} roughly in half on average across random 
-inputs, even though a poor pivot choice on some inputs can degrade its {TIME_COMPLEXITY.key.get_reference()} to 
+{QUICK_SORT.key.get_reference("QuickSort's")} expected case runtime is "O(n log n)" when the pivot splits the
+{INPUT_DATA.key.get_reference("input")} roughly in half on average across
+{RANDOMNESS.key.get_reference(phrase="random")}
+{INPUT_DATA.key.get_reference(phrase="inputs")}, even though a poor pivot choice on some
+{INPUT_DATA.key.get_reference(phrase="inputs")} can degrade its {TIME_COMPLEXITY.key.get_reference()} to
 "O(n²)".
 """
 

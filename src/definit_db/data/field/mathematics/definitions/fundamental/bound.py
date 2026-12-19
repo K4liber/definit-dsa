@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
@@ -15,8 +16,10 @@ constrains or restricts the range or growth of values, providing a reference poi
 
 ---
 
-The {FUNCTION.key.get_reference()} f(x) = sin(x) only ever produces values between -1 and 1.
-The {NUMBER.key.get_reference()} 1 is a bound: no matter which input is chosen, the function never exceeds it.
+The {FUNCTION.key.get_reference()} f(x) = sin(x) only ever produces values between -1 and 1. The
+{NUMBER.key.get_reference()} 1 is a bound: no matter which {INPUT_DATA.key.get_reference(phrase="input")} is chosen,
+the
+{FUNCTION.key.get_reference(phrase="function")} never exceeds it.
 """
 
 

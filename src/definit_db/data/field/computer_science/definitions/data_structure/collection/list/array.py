@@ -17,9 +17,11 @@ Array is a {LIST.key.get_reference(phrase="list")} of {ITEM.key.get_reference(ph
 
 ---
 
-For example, an array holding the scores [72, 85, 90, 91] stores them in one contiguous block where the value at 
-index 0 is 72, at index 1 is 85, and so on. Reading or replacing the value at a given index takes the same time no 
-matter where it sits, because the index directly determines the {ITEM.key.get_reference(phrase="element")}'s position.
+For example, an array holding the scores [72, 85, 90, 91] stores them in one contiguous block where the value at
+{INDEX.key.get_reference(phrase="index")} 0 is 72, at {INDEX.key.get_reference(phrase="index")} 1 is 85, and so on.
+Reading or replacing the value at a given {INDEX.key.get_reference(phrase="index")} takes the same time no matter where
+it sits, because the {INDEX.key.get_reference(phrase="index")} directly determines the
+{ITEM.key.get_reference(phrase="element")}'s position.
 """
 
 

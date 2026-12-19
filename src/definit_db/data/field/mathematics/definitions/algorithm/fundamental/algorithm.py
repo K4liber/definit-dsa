@@ -17,9 +17,10 @@ A {FINITE_SEQUENCE.key.get_reference(phrase="finite sequence")} of mathematicall
 
 ---
 
-To solve the {PROBLEM.key.get_reference(phrase="problem")} of finding the larger of the two 
-{NUMBER.key.get_reference(phrase="numbers")} "3" and "5", an algorithm is the finite sequence of 
-{INSTRUCTION.key.get_reference(phrase="instructions")}: "compare "3" and "5"", then "return the larger value", 
+To solve the {PROBLEM.key.get_reference(phrase="problem")} of finding the larger of the two
+{NUMBER.key.get_reference(phrase="numbers")} "3" and "5", an algorithm is the
+{FINITE_SEQUENCE.key.get_reference(phrase="finite sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")}:
+"compare "3" and "5"", then "return the larger value",
 which yields "5".
 """
 

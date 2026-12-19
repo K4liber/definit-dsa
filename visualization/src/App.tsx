@@ -172,6 +172,8 @@ const App = () => {
         <BottomMenu
           panelCollapsed={state.panelCollapsed}
           activeTab={state.activeTab}
+          trackGraph={state.trackGraph}
+          learned={state.learned}
           onTabClick={handleBottomMenuTabClick}
         />
       </div>

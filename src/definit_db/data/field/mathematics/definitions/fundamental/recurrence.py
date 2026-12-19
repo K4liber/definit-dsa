@@ -6,21 +6,26 @@ from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import 
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Recurrence(Definition):
     def _get_content(self) -> str:
         return f"""
-A recurrence is an equation that defines each term of a {SEQUENCE.key.get_reference(phrase="sequence")} as a
-{FUNCTION.key.get_reference(phrase="function")} of one or more earlier terms, together with one or more starting
+A recurrence is an equation that defines each {TERM.key.get_reference(phrase="term")} of a
+{SEQUENCE.key.get_reference(phrase="sequence")} as a
+{FUNCTION.key.get_reference(phrase="function")} of one or more earlier {TERM.key.get_reference(phrase="terms")},
+together with one or more starting
 values. It specifies a {SEQUENCE.key.get_reference()} indirectly: rather than giving a closed formula for every
-term, it gives a rule that must be applied repeatedly to obtain successive values.
+{TERM.key.get_reference(phrase="term")}, it gives a rule that must be applied repeatedly to obtain successive values.
 
 ---
 
-The {FIBONACCI.key.get_reference(phrase="Fibonacci")} sequence is defined by the recurrence F(n) = F(n-1) + F(n-2) with starting values
-F(0) = 0 and F(1) = 1. Applying the rule repeatedly yields F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8:
-each {NUMBER.key.get_reference(phrase="number")} in the sequence is the sum of the two preceding numbers.
+The {FIBONACCI.key.get_reference(phrase="Fibonacci")} {SEQUENCE.key.get_reference(phrase="sequence")} is defined by the
+recurrence F(n) = F(n-1) + F(n-2) with starting values F(0) = 0 and F(1) = 1. Applying the rule repeatedly yields
+F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8: each {NUMBER.key.get_reference(phrase="number")} in the
+{SEQUENCE.key.get_reference(phrase="sequence")} is the sum of the two preceding
+{NUMBER.key.get_reference(phrase="numbers")}.
 """
 
 

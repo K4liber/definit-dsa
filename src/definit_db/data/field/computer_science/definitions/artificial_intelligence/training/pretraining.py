@@ -1,0 +1,55 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training_data import (
+    TRAINING_DATA,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.generation.next_token_prediction import (
+    NEXT_TOKEN_PREDICTION,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
+    LANGUAGE_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
+from definit_db.data.field.computer_science.definitions.fundamental.machine import MACHINE
+from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
+from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
+
+
+class _Pretraining(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Pretraining is the first and largest phase in the {TRAINING.key.get_reference()} of a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")}. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is trained on a massive
+{DATASET.key.get_reference()} of text to solve the task of
+{NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next token prediction")}. From its
+{TRAINING_DATA.key.get_reference(phrase="training data")} it learns the regularities of the language and a wide
+range of knowledge that is expressed in texts. After pretraining, the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can continue any text in a plausible
+way, but it does not yet follow {INSTRUCTION.key.get_reference(phrase="instructions")} or answer questions.
+
+---
+
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is pretrained on a large
+{COLLECTION.key.get_reference()} of texts from the internet, books, and articles. The
+{TRAINING.key.get_reference(phrase="training")} runs for months on many {MACHINE.key.get_reference(phrase="machines")}.
+The pretrained model continues the text `The capital of France is` well. When it is given the
+question `What is the capital of France?`, it may answer with another question, because questions in its
+{TRAINING_DATA.key.get_reference(phrase="training data")} are often followed by more
+questions.
+"""
+
+
+PRETRAINING = _Pretraining(
+    key=DefinitionKey(
+        name="pretraining",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("pre-training",),
+)

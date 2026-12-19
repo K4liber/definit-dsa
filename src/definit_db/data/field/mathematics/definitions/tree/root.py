@@ -15,8 +15,8 @@ The root of a {TREE.key.get_reference("tree")} is the {UNIQUENESS.key.get_refere
 
 ---
 
-In a {TREE.key.get_reference("tree")} where {NODE.key.get_reference("node")} "A" is the parent of "B" 
-and "C", and "B" is the parent of "D", only "A" has no parent. "A" is therefore the root of the tree.
+In a {TREE.key.get_reference("tree")} where {NODE.key.get_reference("node")} "A" is the parent of "B" and "C", and "B"
+is the parent of "D", only "A" has no parent. "A" is therefore the root of the {TREE.key.get_reference(phrase="tree")}.
 """
 
 

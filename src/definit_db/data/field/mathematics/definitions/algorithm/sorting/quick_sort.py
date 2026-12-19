@@ -13,15 +13,17 @@ from definit_db.data.field.mathematics.definitions.problem.recursion import RECU
 class _QuickSort(Definition):
     def _get_content(self) -> str:
         return f"""
-QuickSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that uses a 
-{DIVIDE_AND_CONQUER.key.get_reference()} approach to sort {ITEM.key.get_reference("elements")}. It selects a 'pivot' 
-element, partitions the other elements into two {SUBSEQUENCE.key.get_reference("sub-sequences")} according to whether 
-they are less than or greater than the pivot, and then {RECURSION.key.get_reference("recursively")} sorts the 
-sub-sequences.
+QuickSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that uses a
+{DIVIDE_AND_CONQUER.key.get_reference()} approach to {SORTING.key.get_reference(phrase="sort")}
+{ITEM.key.get_reference("elements")}. It selects a 'pivot' {ITEM.key.get_reference(phrase="element")}, partitions the
+other {ITEM.key.get_reference(phrase="elements")} into two {SUBSEQUENCE.key.get_reference("sub-sequences")} according to
+whether they are less than or greater than the pivot, and then {RECURSION.key.get_reference("recursively")}
+{SORTING.key.get_reference(phrase="sorts")} the {SUBSEQUENCE.key.get_reference(phrase="sub-sequences")}.
 
 ---
 
-Sort [3, 1, 4, 2] by always choosing the last element as the pivot:
+{SORTING.key.get_reference(phrase="Sort")} [3, 1, 4, 2] by always choosing the last
+{ITEM.key.get_reference(phrase="element")} as the pivot:
 
 
 [3, 1, 4, 2]  pivot = 2
@@ -31,18 +33,18 @@ left  (< 2): [1]
 right (> 2): [3, 4]
 
 
-Recursively sort [1]:
+{RECURSION.key.get_reference(phrase="Recursively")} {SORTING.key.get_reference(phrase="sort")} [1]:
 
-single element → already sorted: [1]
+single {ITEM.key.get_reference(phrase="element")} → already {SORTING.key.get_reference(phrase="sorted")}: [1]
 
 
-Recursively sort [3, 4]:  pivot = 4
+{RECURSION.key.get_reference(phrase="Recursively")} {SORTING.key.get_reference(phrase="sort")} [3, 4]:  pivot = 4
 
 left  (< 4): [3]
 
 right (> 4): []
 
-single elements → already sorted
+single {ITEM.key.get_reference(phrase="elements")} → already {SORTING.key.get_reference(phrase="sorted")}
 
 combine: [3] + [4] = [3, 4]
 
