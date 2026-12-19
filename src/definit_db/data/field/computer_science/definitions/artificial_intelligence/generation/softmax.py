@@ -25,7 +25,8 @@ For the scores (2, 1, 0), the exponentials are approximately (7.39, 2.72, 1.00),
 
 The softmax is therefore approximately (0.67, 0.24, 0.09).
 
-The highest score gets the largest probability, and the three probabilities add up to 1.
+The highest score gets the largest {PROBABILITY.key.get_reference(phrase="probability")}, and the three
+{PROBABILITY.key.get_reference(phrase="probabilities")} add up to 1.
 """
 
 

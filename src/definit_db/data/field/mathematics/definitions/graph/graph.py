@@ -17,9 +17,10 @@ Graphs are used to model pairwise {RELATION.key.get_reference(phrase="relations"
 
 ---
 
-Consider three cities "A", "B", and "C", each a {NODE.key.get_reference(phrase="node")}. The roads 
-"A-B" and "B-C" are {EDGE.key.get_reference(phrase="edges")}. Together these nodes and edges form a 
-graph that captures the {RELATION.key.get_reference(phrase="relation")} "is connected by road to" 
+Consider three cities "A", "B", and "C", each a {NODE.key.get_reference(phrase="node")}. The roads "A-B" and "B-C" are
+{EDGE.key.get_reference(phrase="edges")}. Together these {NODE.key.get_reference(phrase="nodes")} and
+{EDGE.key.get_reference(phrase="edges")} form a graph that captures the {RELATION.key.get_reference(phrase="relation")}
+"is connected by road to"
 across all three cities.
 """
 

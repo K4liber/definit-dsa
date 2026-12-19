@@ -16,12 +16,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.table import TABL
 class _Cache(Definition):
     def _get_content(self) -> str:
         return f"""
-A high-speed {COMPUTER_MEMORY.key.get_reference()} {STORAGE.key.get_reference(phrase="storage")} layer that temporarily 
-holds frequently accessed or recently used {DATA.key.get_reference()} to reduce access time and improve 
-{REAL_WORLD_PERFORMANCE.key.get_reference(phrase="performance")}. 
-When data is requested, the cache is checked first; if the data is found (a cache hit), it can be retrieved quickly 
-without accessing slower storage. If not found (a cache miss), the data must be fetched from the original source 
-and may be stored in the cache for future use.
+A high-speed {COMPUTER_MEMORY.key.get_reference()} {STORAGE.key.get_reference(phrase="storage")} layer that temporarily
+holds frequently accessed or recently used {DATA.key.get_reference()} to reduce access time and improve
+{REAL_WORLD_PERFORMANCE.key.get_reference(phrase="performance")}. When {DATA.key.get_reference(phrase="data")} is
+requested, the cache is checked first; if the {DATA.key.get_reference(phrase="data")} is found (a cache hit), it can be
+retrieved quickly without accessing slower {STORAGE.key.get_reference(phrase="storage")}. If not found (a cache miss),
+the {DATA.key.get_reference(phrase="data")} must be fetched from the original source and may be stored in the cache for
+future use.
 
 ---
 

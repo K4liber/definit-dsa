@@ -24,3 +24,6 @@ mantisa -> digit
 mantisa -> exponent
 asymptotic_behavior -> constant_factors
 asymptotic_behavior -> lower_order_terms
+complexity -> resources
+complexity -> efficiency
+complexity -> sequence

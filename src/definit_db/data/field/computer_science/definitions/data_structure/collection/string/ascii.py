@@ -14,12 +14,13 @@ class _Ascii(Definition):
         return f"""
 ASCII is a {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} standard that uses 7 
 {BIT.key.get_reference(phrase="bits")} to represent 128 {CHARACTER.key.get_reference(phrase="characters")}, 
-including letters, digits, punctuation marks, and control characters.
+including letters, digits, punctuation marks, and control {CHARACTER.key.get_reference(phrase="characters")}.
 
 ---
 
-In ASCII, the uppercase letter `A` is assigned the value 65, `B` is 66, the digit `0` is 48, and the space character 
-is 32. Since only 7 bits are used, the highest assignable value is 127.
+In ASCII, the uppercase letter `A` is assigned the value 65, `B` is 66, the digit `0` is 48, and the space
+{CHARACTER.key.get_reference(phrase="character")} is 32. Since only 7 {BIT.key.get_reference(phrase="bits")} are used,
+the highest assignable value is 127.
 """
 
 

@@ -14,18 +14,20 @@ class _Partitioning(Definition):
         return f"""
 The process of dividing a {SET.key.get_reference()} into a {COLLECTION.key.get_reference()} of
 non-empty, pairwise-disjoint {SUBSET.key.get_reference("subsets")} whose {UNION.key.get_reference()} is the original 
-set.
+{SET.key.get_reference(phrase="set")}.
 
-Equivalently, a partition is a set of subsets whose pairwise {INTERSECTION.key.get_reference()} is empty.
+Equivalently, a partition is a {SET.key.get_reference(phrase="set")} of {SUBSET.key.get_reference(phrase="subsets")}
+whose pairwise {INTERSECTION.key.get_reference()} is empty.
 
 ---
 
-The {SET.key.get_reference()} (1, 2, 3, 4, 5, 6) can be partitioned into the subsets (1, 3, 5) and (2, 4, 6): both
-are non-empty, their {INTERSECTION.key.get_reference()} is empty, and their {UNION.key.get_reference()} recovers
-the original set.
+The {SET.key.get_reference()} (1, 2, 3, 4, 5, 6) can be partitioned into the
+{SUBSET.key.get_reference(phrase="subsets")} (1, 3, 5) and (2, 4, 6): both are non-empty, their
+{INTERSECTION.key.get_reference()} is empty, and their {UNION.key.get_reference()} recovers the original
+{SET.key.get_reference(phrase="set")}.
 
-(1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same set, since they share the element 3 —
-their intersection is not empty.
+(1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same {SET.key.get_reference(phrase="set")}, since they
+share the element 3 — their {INTERSECTION.key.get_reference(phrase="intersection")} is not empty.
 """
 
 

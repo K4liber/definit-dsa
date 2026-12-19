@@ -21,15 +21,20 @@ Supervised learning is the part of
 {MACHINE_LEARNING.key.get_reference(phrase="machine learning")} in which a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is
 {TRAINING.key.get_reference(phrase="trained")} on a {DATASET.key.get_reference()} whose examples are
-{LABEL.key.get_reference(phrase="labeled")} with the output that is expected. The model learns how each
-{INPUT_DATA.key.get_reference(phrase="input")} is related to its label, and after training it can predict the
-label of a new, unseen input. Deciding whether an email is spam and predicting a house price are typical tasks.
+{LABEL.key.get_reference(phrase="labeled")} with the output that is expected. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns how each
+{INPUT_DATA.key.get_reference(phrase="input")} is related to its {LABEL.key.get_reference(phrase="label")}, and after
+{TRAINING.key.get_reference(phrase="training")} it can predict the {LABEL.key.get_reference(phrase="label")} of a new,
+unseen {INPUT_DATA.key.get_reference(phrase="input")}. Deciding whether an email is spam and predicting a house price
+are typical tasks.
 
 ---
 
-A spam filter is trained on 10,000 emails, each labeled "spam" or "not spam". The model learns which patterns
-occur in which kind of email. When a new email arrives, the model predicts its label: it decides whether the
-email is spam, although nobody wrote rules for it.
+A spam filter is {TRAINING.key.get_reference(phrase="trained")} on 10,000 emails, each
+{LABEL.key.get_reference(phrase="labeled")} "spam" or "not spam". The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns which patterns occur in which kind of email. When a
+new email arrives, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts its
+{LABEL.key.get_reference(phrase="label")}: it decides whether the email is spam, although nobody wrote rules for it.
 """
 
 

@@ -11,11 +11,11 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 class _ChainOfThought(Definition):
     def _get_content(self) -> str:
         return f"""
-Chain-of-thought is the text in which a model works through a {PROBLEM.key.get_reference()} step by step
-before it states the final answer. The intermediate steps let the model use additional
-{TOKEN.key.get_reference(phrase="tokens")} on the problem, and they often lead to more correct answers on
-problems that need several steps, such as arithmetic or logic. The model can produce a chain of thought on
-its own, or it can be asked to do so in the {PROMPT.key.get_reference()}.
+Chain-of-thought is the text in which a model works through a {PROBLEM.key.get_reference()} step by step before it
+states the final answer. The intermediate steps let the model use additional {TOKEN.key.get_reference(phrase="tokens")}
+on the {PROBLEM.key.get_reference(phrase="problem")}, and they often lead to more correct answers on
+{PROBLEM.key.get_reference(phrase="problems")} that need several steps, such as arithmetic or logic. The model can
+produce a chain of thought on its own, or it can be asked to do so in the {PROMPT.key.get_reference()}.
 
 ---
 

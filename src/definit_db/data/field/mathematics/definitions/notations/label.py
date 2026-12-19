@@ -14,8 +14,8 @@ A label is a name, {NUMBER.key.get_reference(phrase="number")}, or symbol attach
 
 ---
 
-The {OBJECT.key.get_reference(phrase="object")} "3" can be given the label "x".
-Here "x" is a symbol attached to the object so we can refer to it by name instead of by its value.
+The {OBJECT.key.get_reference(phrase="object")} "3" can be given the label "x". Here "x" is a symbol attached to the
+{OBJECT.key.get_reference(phrase="object")} so we can refer to it by name instead of by its value.
 """
 
 

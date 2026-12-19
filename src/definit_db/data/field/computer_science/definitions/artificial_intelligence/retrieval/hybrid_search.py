@@ -20,10 +20,10 @@ with a method that balances the two rankings.
 
 ---
 
-A user searches for `iPhone 15 charger not working`. The search by exact words finds documents that
-contain the product name `iPhone 15`. The semantic search finds documents about charging problems,
-also those that do not mention this product. Hybrid search returns both kinds of documents, so the
-user gets documents for the exact product as well as documents about the same kind of problem.
+A user searches for `iPhone 15 charger not working`. The search by exact words finds documents that contain the product
+name `iPhone 15`. The {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")} finds documents about charging
+problems, also those that do not mention this product. Hybrid search returns both kinds of documents, so the user gets
+documents for the exact product as well as documents about the same kind of problem.
 """
 
 

@@ -22,10 +22,11 @@ example occupies {TOKEN.key.get_reference(phrase="tokens")} in the context.
 
 ---
 
-The prompt contains two completed examples: `Review: I love it. Sentiment: positive` and `Review: It broke
-on day one. Sentiment: negative`. It ends with the new input `Review: The best purchase I have ever made.
-Sentiment:`. The model continues with `positive`, copying the format of the examples, a sentiment after
-the word `Sentiment:`, instead of answering in a full sentence.
+The {PROMPT.key.get_reference(phrase="prompt")} contains two completed
+examples: `Review: I love it. Sentiment: positive` and `Review: It broke on day one. Sentiment: negative`. It ends with
+the new {INPUT_DATA.key.get_reference(phrase="input")} `Review: The best purchase I have ever made. Sentiment:`. The
+model continues with `positive`, copying the format of the examples, a sentiment after the word `Sentiment:`, instead of
+answering in a full sentence.
 """
 
 

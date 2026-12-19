@@ -18,9 +18,12 @@ The extra {COMPUTER_MEMORY.key.get_reference(phrase="memory")} an
 
 ---
 
-An algorithm that processes its input using only a fixed number of temporary values has constant auxiliary space,
-regardless of how large the input grows. In contrast, an algorithm that builds a full copy of its input into a
-separate structure uses auxiliary memory that grows in proportion to the input size.
+An {ALGORITHM.key.get_reference(phrase="algorithm")} that processes its {INPUT_DATA.key.get_reference(phrase="input")}
+using only a fixed number of temporary values has constant auxiliary space, regardless of how large the
+{INPUT_DATA.key.get_reference(phrase="input")} grows. In contrast, an {ALGORITHM.key.get_reference(phrase="algorithm")}
+that builds a full copy of its {INPUT_DATA.key.get_reference(phrase="input")} into a separate structure uses auxiliary
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} that grows in proportion to the
+{INPUT_DATA.key.get_reference(phrase="input")} size.
 """
 
 

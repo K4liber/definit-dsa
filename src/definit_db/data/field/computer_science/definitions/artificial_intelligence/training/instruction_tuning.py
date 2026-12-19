@@ -16,17 +16,18 @@ class _InstructionTuning(Definition):
     def _get_content(self) -> str:
         return f"""
 Instruction tuning is a {FINE_TUNING.key.get_reference(phrase="fine-tuning")} in which a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} after {PRETRAINING.key.get_reference()} is trained on
-a {DATASET.key.get_reference()} of pairs: an {INSTRUCTION.key.get_reference()} and a good answer to it. The model
-learns to follow an instruction that is written in natural language, instead of only continuing a text. Instruction
-tuning is what makes it possible to give a language model a new task by describing it in a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} after {PRETRAINING.key.get_reference()} is trained on a
+{DATASET.key.get_reference()} of pairs: an {INSTRUCTION.key.get_reference()} and a good answer to it. The model learns
+to follow an {INSTRUCTION.key.get_reference(phrase="instruction")} that is written in natural language, instead of only
+continuing a text. Instruction tuning is what makes it possible to give a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} a new task by describing it in a
 {PROMPT.key.get_reference()}.
 
 ---
 
-A model after pretraining continues the text `The capital of France is` well. When it is asked `What is the
-capital of France?`, it may continue with `What is the capital of Germany?`. After instruction tuning on many
-pairs of questions and answers, the model answers the same question with `Paris.`
+A model after {PRETRAINING.key.get_reference(phrase="pretraining")} continues the text `The capital of France is` well.
+When it is asked `What is the capital of France?`, it may continue with `What is the capital of Germany?`. After
+instruction tuning on many pairs of questions and answers, the model answers the same question with `Paris.`
 """
 
 

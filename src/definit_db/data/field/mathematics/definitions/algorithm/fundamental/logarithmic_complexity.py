@@ -15,15 +15,16 @@ from definit_db.data.field.mathematics.definitions.problem.problem_space import 
 class _LogarithmicComplexity(Definition):
     def _get_content(self) -> str:
         return f"""
-A {TIME_COMPLEXITY.key.get_reference("time complexity")} classification where 
-an {ALGORITHM.key.get_reference()} performs a number of {OPERATION.key.get_reference("operations")} that grows 
-logarithmically with the size of the {INPUT_DATA.key.get_reference("input")}. Expressed in 
-{BIG_O_NOTATION.key.get_reference("Big O notation")} as O(log n), logarithmic complexity means that each 
-{OPERATION.key.get_reference()} reduces the {PROBLEM_SPACE.key.get_reference("problem space")} by a constant 
-factor (typically by half). This is highly {EFFICIENCY.key.get_reference(phrase="efficient")} and commonly seen in 
-algorithms that repeatedly divide the problem 
-space. Logarithmic complexity is significantly faster than linear complexity, especially for large inputs, as doubling 
-the {INPUT_DATA.key.get_reference("input")} size only adds one additional {OPERATION.key.get_reference()}.
+A {TIME_COMPLEXITY.key.get_reference("time complexity")} classification where an {ALGORITHM.key.get_reference()}
+performs a {NUMBER.key.get_reference(phrase="number")} of {OPERATION.key.get_reference("operations")} that grows
+logarithmically with the size of the {INPUT_DATA.key.get_reference("input")}. Expressed in
+{BIG_O_NOTATION.key.get_reference("Big O notation")} as O(log n), logarithmic complexity means that each
+{OPERATION.key.get_reference()} reduces the {PROBLEM_SPACE.key.get_reference("problem space")} by a constant factor
+(typically by half). This is highly {EFFICIENCY.key.get_reference(phrase="efficient")} and commonly seen in
+{ALGORITHM.key.get_reference(phrase="algorithms")} that repeatedly divide the
+{PROBLEM_SPACE.key.get_reference(phrase="problem space")}. Logarithmic complexity is significantly faster than linear
+complexity, especially for large {INPUT_DATA.key.get_reference(phrase="inputs")}, as doubling the
+{INPUT_DATA.key.get_reference("input")} size only adds one additional {OPERATION.key.get_reference()}.
 
 ---
 

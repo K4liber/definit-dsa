@@ -22,9 +22,10 @@ a valid {COMPUTER_MEMORY.key.get_reference(phrase="memory")} location (i.e., it 
 ---
 
 In a {LINKED_LIST.key.get_reference(phrase="linked list")}, each {NODE.key.get_reference(phrase="node")} holds a
-{POINTER.key.get_reference(phrase="pointer")} to the next node. The last node has no successor, so its pointer is
-set to null to mark the end of the {LIST.key.get_reference(phrase="list")}. 
-Code that walks the list checks for null to know when to stop.
+{POINTER.key.get_reference(phrase="pointer")} to the next {NODE.key.get_reference(phrase="node")}. The last
+{NODE.key.get_reference(phrase="node")} has no successor, so its {POINTER.key.get_reference(phrase="pointer")} is set to
+null to mark the end of the {LIST.key.get_reference(phrase="list")}. Code that walks the
+{LIST.key.get_reference(phrase="list")} checks for null to know when to stop.
 """
 
 

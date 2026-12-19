@@ -13,16 +13,17 @@ class _Tool(Definition):
     def _get_content(self) -> str:
         return f"""
 A tool is a {PROGRAM.key.get_reference()} or a service that a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} can ask to be used, for example a web search, a
-calculator, or a query to a database. A tool is described with a name, a description of what it does, and
-a description of the values that it needs as {INPUT_DATA.key.get_reference(phrase="input")}. The language model
-does not run the tool itself. It only decides that the tool should be used and with which values.
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} can ask to be used, for example a web search, a calculator,
+or a query to a database. A tool is described with a name, a description of what it does, and a description of the
+values that it needs as {INPUT_DATA.key.get_reference(phrase="input")}. The
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} does not run the tool itself. It only decides that the tool
+should be used and with which values.
 
 ---
 
-A weather tool is described with the name `get_weather`, the description `Returns the current weather for
-a city`, and one required value, `city`. The model cannot know the weather, but it can ask for this tool
-with `city` set to `Berlin`. The program that runs the model executes the tool and gives the result back
+A weather tool is described with the name `get_weather`, the description `Returns the current weather for a city`, and
+one required value, `city`. The model cannot know the weather, but it can ask for this tool with `city` set to `Berlin`.
+The {PROGRAM.key.get_reference(phrase="program")} that runs the model executes the tool and gives the result back
 to the model.
 """
 

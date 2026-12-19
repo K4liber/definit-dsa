@@ -11,16 +11,18 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _PatienceSorting(Definition):
     def _get_content(self) -> str:
         return f"""
-Patience sorting is a {SORTING.key.get_reference(phrase="sorting")} {ALGORITHM.key.get_reference()} that processes
-a {SEQUENCE.key.get_reference(phrase="sequence")} by dealing its {ITEM.key.get_reference(phrase="elements")} 
-into piles: each element is placed on the leftmost pile whose top is greater than or equal to the element. 
-If no such pile exists, a new pile is started. The piles are then merged to produce the sorted sequence.
+Patience sorting is a {SORTING.key.get_reference(phrase="sorting")} {ALGORITHM.key.get_reference()} that processes a
+{SEQUENCE.key.get_reference(phrase="sequence")} by dealing its {ITEM.key.get_reference(phrase="elements")} into piles:
+each {ITEM.key.get_reference(phrase="element")} is placed on the leftmost pile whose top is greater than or equal to the
+{ITEM.key.get_reference(phrase="element")}. If no such pile exists, a new pile is started. The piles are then merged to
+produce the sorted {SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---
 
-Sort [5, 3, 4, 1, 2]:
+{SORTING.key.get_reference(phrase="Sort")} [5, 3, 4, 1, 2]:
 
-Step 1 — Deal: place each element on the leftmost pile whose top ≥ it; if none, start a new pile.
+Step 1 — Deal: place each {ITEM.key.get_reference(phrase="element")} on the leftmost pile whose top ≥ it; if none, start
+a new pile.
 Piles are listed bottom → top (rightmost entry is the top, the only value used for placement).
 
 

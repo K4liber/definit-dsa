@@ -18,9 +18,11 @@ term, it gives a rule that must be applied repeatedly to obtain successive value
 
 ---
 
-The {FIBONACCI.key.get_reference(phrase="Fibonacci")} sequence is defined by the recurrence F(n) = F(n-1) + F(n-2) with starting values
-F(0) = 0 and F(1) = 1. Applying the rule repeatedly yields F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8:
-each {NUMBER.key.get_reference(phrase="number")} in the sequence is the sum of the two preceding numbers.
+The {FIBONACCI.key.get_reference(phrase="Fibonacci")} {SEQUENCE.key.get_reference(phrase="sequence")} is defined by the
+recurrence F(n) = F(n-1) + F(n-2) with starting values F(0) = 0 and F(1) = 1. Applying the rule repeatedly yields
+F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8: each {NUMBER.key.get_reference(phrase="number")} in the
+{SEQUENCE.key.get_reference(phrase="sequence")} is the sum of the two preceding
+{NUMBER.key.get_reference(phrase="numbers")}.
 """
 
 

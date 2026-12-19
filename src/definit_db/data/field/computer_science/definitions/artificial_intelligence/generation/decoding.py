@@ -22,16 +22,19 @@ class _Decoding(Definition):
 Decoding is the process of choosing the output {TOKEN.key.get_reference(phrase="tokens")} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} one at a time. At each step, the model performs
 {NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next-token prediction")} and returns a
-{DISTRIBUTION.key.get_reference()} over the {VOCABULARY.key.get_reference()}, and a decoding rule decides which token
-is actually selected: the most probable one, or one drawn at random. The selected token is added to the
-{CONTEXT.key.get_reference()}, and the step is repeated until a stopping condition is met.
+{DISTRIBUTION.key.get_reference()} over the {VOCABULARY.key.get_reference()}, and a decoding rule decides which
+{TOKEN.key.get_reference(phrase="token")} is actually selected: the most probable one, or one drawn at random. The
+selected {TOKEN.key.get_reference(phrase="token")} is added to the {CONTEXT.key.get_reference()}, and the step is
+repeated until a stopping condition is met.
 
 ---
 
-After the context `The capital of France is`, the model returns a distribution in which ` Paris` has probability 0.6
-and ` a` has probability 0.1. One decoding rule always selects ` Paris`, the most probable token; another rule may
-occasionally select a different token. After the selection, ` Paris` is part of the context, and the model predicts
-the token that follows it.
+After the {CONTEXT.key.get_reference(phrase="context")} `The capital of France is`, the model returns a
+{DISTRIBUTION.key.get_reference(phrase="distribution")} in which ` Paris` has probability 0.6 and ` a` has
+probability 0.1. One decoding rule always selects ` Paris`, the most probable {TOKEN.key.get_reference(phrase="token")};
+another rule may occasionally select a different {TOKEN.key.get_reference(phrase="token")}. After the
+selection, ` Paris` is part of the {CONTEXT.key.get_reference(phrase="context")}, and the model predicts the
+{TOKEN.key.get_reference(phrase="token")} that follows it.
 """
 
 

@@ -20,10 +20,11 @@ involves finding the best approach to solve a {PROBLEM.key.get_reference()} with
 
 ---
 
-A first {SOLUTION.key.get_reference()} to the {SUBSET_SUM.key.get_reference()} {PROBLEM.key.get_reference()} checks 
-every possible {SUBSET.key.get_reference()} before answering. Optimizing this solution to stop as soon as a 
-subset satisfying the target-sum {CONSTRAINT.key.get_reference()} is found avoids examining the 
-remaining subsets, reducing the work performed.
+A first {SOLUTION.key.get_reference()} to the {SUBSET_SUM.key.get_reference()} {PROBLEM.key.get_reference()} checks
+every possible {SUBSET.key.get_reference()} before answering. Optimizing this
+{SOLUTION.key.get_reference(phrase="solution")} to stop as soon as a {SUBSET.key.get_reference(phrase="subset")}
+satisfying the target-sum {CONSTRAINT.key.get_reference()} is found avoids examining the remaining
+{SUBSET.key.get_reference(phrase="subsets")}, reducing the work performed.
 """
 
 

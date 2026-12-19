@@ -13,16 +13,17 @@ class _StopSequence(Definition):
     def _get_content(self) -> str:
         return f"""
 A stop sequence is a {TOKEN.key.get_reference()} or a {STRING.key.get_reference()} that ends
-{TEXT_GENERATION.key.get_reference(phrase="text generation")} as soon as the model produces it. Generation stops at
-that point, and the stop sequence itself is not part of the output. Stop sequences are used to keep a completion
-inside the expected format or length, for example to end an answer at a given line, or before the model starts writing
+{TEXT_GENERATION.key.get_reference(phrase="text generation")} as soon as the model produces it.
+{TEXT_GENERATION.key.get_reference(phrase="Generation")} stops at that point, and the stop sequence itself is not part
+of the output. Stop sequences are used to keep a completion inside the expected format or length, for example to end an
+answer at a given line, or before the model starts writing
 a new question.
 
 ---
 
 A model is asked to list three fruits, one per line, but it tends to continue with more lines after the third one.
-Setting the stop sequence to `4.` makes the generation stop before the fourth item is written, so the completion
-contains only the three requested lines.
+Setting the stop sequence to `4.` makes the {TEXT_GENERATION.key.get_reference(phrase="generation")} stop before the
+fourth item is written, so the completion contains only the three requested lines.
 """
 
 

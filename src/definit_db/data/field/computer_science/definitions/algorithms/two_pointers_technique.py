@@ -22,28 +22,30 @@ from definit_db.data.field.mathematics.definitions.problem.reduction import REDU
 class _TwoPointersTechnique(Definition):
     def _get_content(self) -> str:
         return f"""
-A problem-solving {ALGORITHM.key.get_reference(phrase="algorithmic")} approach used on a 
-{SEQUENCE.key.get_reference(phrase="sequence")} (typically an {ARRAY.key.get_reference(phrase="array")}) 
-that maintains two {POINTER.key.get_reference(phrase="pointers")} (or 
-{INDEX.key.get_reference(phrase="indices")}) which traverse the {DATA.key.get_reference(phrase="data")} simultaneously. 
-The pointers commonly start at opposite ends and move toward each other, or move in the same direction at 
-different speeds (a "fast" and "slow" pointer). Each {ITERATION.key.get_reference(phrase="iteration")} of the 
-{LOOP.key.get_reference(phrase="loop")} advances one or both pointers based on a condition until they 
-meet or the target configuration is found. It is an 
-{IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place algorithm")} 
-that typically {REDUCTION.key.get_reference(phrase="reduces")} a {PROBLEM.key.get_reference(phrase="problem")} 
-requiring nested iteration from a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of 
-{BIG_O_NOTATION.key.get_reference(phrase="O(n^2)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} 
-while maintaining a {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} of 
+A {PROBLEM.key.get_reference(phrase="problem")}-solving {ALGORITHM.key.get_reference(phrase="algorithmic")} approach
+used on a {SEQUENCE.key.get_reference(phrase="sequence")} (typically an {ARRAY.key.get_reference(phrase="array")}) that
+maintains two {POINTER.key.get_reference(phrase="pointers")} (or {INDEX.key.get_reference(phrase="indices")}) which
+traverse the {DATA.key.get_reference(phrase="data")} simultaneously. The {POINTER.key.get_reference(phrase="pointers")}
+commonly start at opposite ends and move toward each other, or move in the same direction at different speeds (a "fast"
+and "slow" {POINTER.key.get_reference(phrase="pointer")}). Each {ITERATION.key.get_reference(phrase="iteration")} of the
+{LOOP.key.get_reference(phrase="loop")} advances one or both {POINTER.key.get_reference(phrase="pointers")} based on a
+condition until they meet or the target configuration is found. It is an
+{IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place algorithm")} that typically
+{REDUCTION.key.get_reference(phrase="reduces")} a {PROBLEM.key.get_reference(phrase="problem")} requiring nested
+{ITERATION.key.get_reference(phrase="iteration")} from a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")}
+of {BIG_O_NOTATION.key.get_reference(phrase="O(n^2)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} while
+maintaining a {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} of
 {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}.
 
 ---
 
-To find two values in a {SORTING.key.get_reference(phrase="sorted")} {ARRAY.key.get_reference(phrase="array")} that
-sum to a target, one pointer starts at the left end and another at the right end. Their values are added together:
-if the sum is too small, the left pointer advances rightward to a larger value; if too large, the right pointer
-moves leftward to a smaller value. On the array [1, 2, 3, 4, 6, 8] searching for a sum of 10, the pointers skip
-past the 1, then settle on 2 and 8, the pair whose sum equals the target.
+To find two values in a {SORTING.key.get_reference(phrase="sorted")} {ARRAY.key.get_reference(phrase="array")} that sum
+to a target, one {POINTER.key.get_reference(phrase="pointer")} starts at the left end and another at the right end.
+Their values are added together: if the sum is too small, the left {POINTER.key.get_reference(phrase="pointer")}
+advances rightward to a larger value; if too large, the right {POINTER.key.get_reference(phrase="pointer")} moves
+leftward to a smaller value. On the {ARRAY.key.get_reference(phrase="array")} [1, 2, 3, 4, 6, 8] searching for a sum
+of 10, the {POINTER.key.get_reference(phrase="pointers")} skip past the 1, then settle on 2 and 8, the pair whose sum
+equals the target.
 """
 
 

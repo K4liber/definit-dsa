@@ -13,16 +13,18 @@ class _ModelParameter(Definition):
     def _get_content(self) -> str:
         return f"""
 A model parameter is one of the {NUMBER.key.get_reference(phrase="numerical values")} stored inside a
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}. Parameters are adjusted during training
-and stay fixed when the trained model is used. Together, the parameters encode what the model has learned: they
-determine exactly how each {INPUT_DATA.key.get_reference(phrase="input")} is turned into an output. The number of
-parameters of a model is called its size.
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}. Parameters are adjusted during training and
+stay fixed when the trained {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used. Together, the parameters
+encode what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has learned: they determine exactly how each
+{INPUT_DATA.key.get_reference(phrase="input")} is turned into an output. The {NUMBER.key.get_reference(phrase="number")}
+of parameters of a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is called its size.
 
 ---
 
-A simple model that predicts a house price as `price = a * size + b` has two parameters: `a` and `b`. Training finds
-the values of `a` and `b` for which the predictions fit the known example prices best. Once training is finished, `a`
-and `b` are fixed, and every prediction is computed with the same values.
+A simple {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that predicts a house price
+as `price = a * size + b` has two parameters: `a` and `b`. Training finds the values of `a` and `b` for which the
+predictions fit the known example prices best. Once training is finished, `a` and `b` are fixed, and every prediction is
+computed with the same values.
 """
 
 

@@ -26,12 +26,13 @@ In {ALGORITHM.key.get_reference("algorithm")} analysis, a bottleneck is often th
 
 ---
 
-An algorithm first applies {SORTING.key.get_reference()} to a {COLLECTION.key.get_reference()} of n
+An {ALGORITHM.key.get_reference(phrase="algorithm")} first applies {SORTING.key.get_reference()} to a
+{COLLECTION.key.get_reference()} of n
 {ITEM.key.get_reference("elements")} in
 {BIG_O_NOTATION.key.get_reference(phrase="O(n log n)")} time, then scans it once in
 {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time. The {SORTING.key.get_reference("sorting")} step is the
 bottleneck, since its {COMPLEXITY.key.get_reference("complexity")} grows faster than the scanning step as n
-increases, so it dominates the algorithm's overall running time.
+increases, so it dominates the {ALGORITHM.key.get_reference(phrase="algorithm")}'s overall running time.
 """
 
 

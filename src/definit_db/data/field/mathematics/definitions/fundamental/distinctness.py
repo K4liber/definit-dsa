@@ -13,15 +13,18 @@ class _Distinctness(Definition):
     def _get_content(self) -> str:
         return f"""
 Distinctness is the property that no two {OBJECT.key.get_reference("objects")} in a given
-{COLLECTION.key.get_reference(phrase="collection")} are equal to one another: each object occurs at most once.
-Whereas {UNIQUENESS.key.get_reference(phrase="uniqueness")} concerns a single object satisfying a condition,
-distinctness is a pairwise {RELATION.key.get_reference()} between the members of a group.
+{COLLECTION.key.get_reference(phrase="collection")} are equal to one another: each
+{OBJECT.key.get_reference(phrase="object")} occurs at most once. Whereas
+{UNIQUENESS.key.get_reference(phrase="uniqueness")} concerns a single {OBJECT.key.get_reference(phrase="object")}
+satisfying a condition, distinctness is a pairwise {RELATION.key.get_reference()} between the members of a group.
 
 ---
 
-In the collection {{"a", "b", "c"}}, all three {ITEM.key.get_reference(phrase="elements")} are distinct: no two
-are equal. In the collection {{"a", "a", "b"}}, the two copies of "a" are not distinct from each other, so the
-collection does not have distinct elements. The strings "abc" and "ABC" are distinct (they differ), while "abc"
+In the {COLLECTION.key.get_reference(phrase="collection")} {{"a", "b", "c"}}, all three
+{ITEM.key.get_reference(phrase="elements")} are distinct: no two are equal. In the
+{COLLECTION.key.get_reference(phrase="collection")} {{"a", "a", "b"}}, the two copies of "a" are not distinct from each
+other, so the {COLLECTION.key.get_reference(phrase="collection")} does not have distinct
+{ITEM.key.get_reference(phrase="elements")}. The strings "abc" and "ABC" are distinct (they differ), while "abc"
 and "abc" are not (they are equal).
 """
 

@@ -16,22 +16,22 @@ from definit_db.data.field.mathematics.definitions.tree.tree_rotation import TRE
 class _AVLTree(Definition):
     def _get_content(self) -> str:
         return f"""
-A {HEIGHT_BALANCED_BINARY_SEARCH_TREE.key.get_reference(phrase="height-balanced binary search tree")} that keeps 
-itself balanced automatically: after every insertion or deletion it restores the invariant that, for any 
-{NODE.key.get_reference(phrase="node")}, the heights of the left and right 
-{SUBTREE.key.get_reference(phrase="subtrees")} differ by at most one. When a node violates this invariant, the 
-tree performs a {TREE_ROTATION.key.get_reference(phrase="rotation")} to restore balance. It was the first such 
-self-balancing structure to be invented, named after its inventors 
-Georgy Adelson-Velsky and Evgenii Landis.
+A {HEIGHT_BALANCED_BINARY_SEARCH_TREE.key.get_reference(phrase="height-balanced binary search tree")} that keeps itself
+balanced automatically: after every insertion or deletion it restores the invariant that, for any
+{NODE.key.get_reference(phrase="node")}, the heights of the left and right
+{SUBTREE.key.get_reference(phrase="subtrees")} differ by at most one. When a {NODE.key.get_reference(phrase="node")}
+violates this invariant, the tree performs a {TREE_ROTATION.key.get_reference(phrase="rotation")} to restore balance. It
+was the first such self-balancing structure to be invented, named after its inventors Georgy Adelson-Velsky and Evgenii
+Landis.
 
 ---
 
-Insert the {ITEM.key.get_reference(phrase="elements")} "1", "2", and "3" in order into an AVL tree. After 
-inserting "3", the {NODE.key.get_reference(phrase="node")} "1" would have a left 
-{SUBTREE.key.get_reference(phrase="subtree")} of height 0 and a right subtree of height 2 - a difference of 
-two, violating the balance rule. The tree rebalances by performing a 
-{TREE_ROTATION.key.get_reference(phrase="rotation")} so that "2" becomes the 
-{ROOT.key.get_reference(phrase="root")} with "1" and "3" as its {CHILD.key.get_reference(phrase="children")}, restoring the height difference to at 
+Insert the {ITEM.key.get_reference(phrase="elements")} "1", "2", and "3" in order into an AVL tree. After inserting "3",
+the {NODE.key.get_reference(phrase="node")} "1" would have a left {SUBTREE.key.get_reference(phrase="subtree")} of
+height 0 and a right {SUBTREE.key.get_reference(phrase="subtree")} of height 2 - a difference of two, violating the
+balance rule. The tree rebalances by performing a {TREE_ROTATION.key.get_reference(phrase="rotation")} so that "2"
+becomes the {ROOT.key.get_reference(phrase="root")} with "1" and "3" as its
+{CHILD.key.get_reference(phrase="children")}, restoring the height difference to at
 most one.
 """
 

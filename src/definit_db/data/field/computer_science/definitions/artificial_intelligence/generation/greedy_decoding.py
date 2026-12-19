@@ -15,15 +15,17 @@ class _GreedyDecoding(Definition):
 Greedy decoding is a {DECODING.key.get_reference()} rule that selects, at every step, the {TOKEN.key.get_reference()}
 with the highest {PROBABILITY.key.get_reference()}. Like a
 {GREEDY_ALGORITHM.key.get_reference(phrase="greedy algorithm")}, it builds the output piece by piece and always takes
-the option with the most immediate benefit. A less likely token is never selected, so the output is fully determined
-by the model and the context: greedy decoding is {DETERMINISM.key.get_reference(phrase="deterministic")}, and the
-same prompt always leads to the same completion. Greedy decoding can get stuck in a poor continuation, because the
-most probable token at one step does not guarantee the best text as a whole.
+the option with the most immediate benefit. A less likely {TOKEN.key.get_reference(phrase="token")} is never selected,
+so the output is fully determined by the model and the context: greedy decoding is
+{DETERMINISM.key.get_reference(phrase="deterministic")}, and the same prompt always leads to the same completion. Greedy
+decoding can get stuck in a poor continuation, because the most probable {TOKEN.key.get_reference(phrase="token")} at
+one step does not guarantee the best text as a whole.
 
 ---
 
-With the probabilities ` Paris` = 0.6, ` a` = 0.1 and ` not` = 0.05, greedy decoding selects ` Paris`. Repeating the
-same request always gives ` Paris`, and the less likely tokens can never be selected, although one of them might have
+With the {PROBABILITY.key.get_reference(phrase="probabilities")} ` Paris` = 0.6, ` a` = 0.1 and ` not` = 0.05, greedy
+decoding selects ` Paris`. Repeating the same request always gives ` Paris`, and the less likely
+{TOKEN.key.get_reference(phrase="tokens")} can never be selected, although one of them might have
 led to a better text.
 """
 

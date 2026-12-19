@@ -14,7 +14,7 @@ class _Isomorphism(Definition):
 An isomorphism is a structure-preserving {BIJECTION.key.get_reference(phrase="bijection")} between two 
 {OBJECT.key.get_reference(phrase="objects")}. It pairs elements one-to-one while preserving the 
 {RELATION.key.get_reference(phrase="relations")} or {OPERATION.key.get_reference(phrase="operations")} that are 
-relevant to the objects being compared.
+relevant to the {OBJECT.key.get_reference(phrase="objects")} being compared.
 
 ---
 

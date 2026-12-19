@@ -24,12 +24,12 @@ and may not yield meaningful {REAL_WORLD_PERFORMANCE.key.get_reference("performa
 
 ---
 
-A program that processes 100 records per day is over-optimized if a developer rewrites its simple 
-{LOOP.key.get_reference(phrase="loop")} into
-obfuscated {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} tricks purely to improve the 
-{TIME_COMPLEXITY.key.get_reference()} from 
-{BIG_O_NOTATION.key.get_reference("O(n)")} to {BIG_O_NOTATION.key.get_reference("O(n/2)")}. The
-theoretical gain is negligible at this scale, but the tricks make the code far harder to read, debug, and extend.
+A {PROGRAM.key.get_reference(phrase="program")} that processes 100 records per day is over-optimized if a developer
+rewrites its simple {LOOP.key.get_reference(phrase="loop")} into obfuscated
+{BITWISE_OPERATION.key.get_reference(phrase="bitwise")} tricks purely to improve the
+{TIME_COMPLEXITY.key.get_reference()} from {BIG_O_NOTATION.key.get_reference("O(n)")} to
+{BIG_O_NOTATION.key.get_reference("O(n/2)")}. The theoretical gain is negligible at this scale, but the tricks make the
+code far harder to read, debug, and extend.
 """
 
 

@@ -17,23 +17,23 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 class _RealWorldPerformance(Definition):
     def _get_content(self) -> str:
         return f"""
-The real-world {PERFORMANCE.key.get_reference()} of an {ALGORITHM.key.get_reference()} refers to its actual execution 
-{EFFICIENCY.key.get_reference()} in practical applications, as opposed to theoretical 
-{COMPLEXITY.key.get_reference()} analysis. While {TIME_COMPLEXITY.key.get_reference("time complexity")} 
-and {SPACE_COMPLEXITY.key.get_reference("space complexity")} provide 
-{ASYMPTOTIC_BEHAVIOR.key.get_reference("asymptotic")} {BOUND.key.get_reference("bounds")} that describe 
-how an algorithm scales, real-world performance considers the actual runtime behavior with typical 
-{INPUT_DATA.key.get_reference("input data")} and implementation-specific factors. An algorithm with better 
-theoretical complexity may perform worse in practice, and vice versa.
+The real-world {PERFORMANCE.key.get_reference()} of an {ALGORITHM.key.get_reference()} refers to its actual execution
+{EFFICIENCY.key.get_reference()} in practical applications, as opposed to theoretical {COMPLEXITY.key.get_reference()}
+analysis. While {TIME_COMPLEXITY.key.get_reference("time complexity")} and
+{SPACE_COMPLEXITY.key.get_reference("space complexity")} provide {ASYMPTOTIC_BEHAVIOR.key.get_reference("asymptotic")}
+{BOUND.key.get_reference("bounds")} that describe how an {ALGORITHM.key.get_reference(phrase="algorithm")} scales,
+real-world performance considers the actual runtime behavior with typical {INPUT_DATA.key.get_reference("input data")}
+and implementation-specific factors. An {ALGORITHM.key.get_reference(phrase="algorithm")} with better theoretical
+{COMPLEXITY.key.get_reference(phrase="complexity")} may perform worse in practice, and vice versa.
 
 ---
 
-Consider two algorithms solving the same {PROBLEM.key.get_reference()}:
+Consider two {ALGORITHM.key.get_reference(phrase="algorithms")} solving the same {PROBLEM.key.get_reference()}:
 
 
-Algorithm A: 100·n   operations  — O(n),  but a large constant factor of 100
+{ALGORITHM.key.get_reference(phrase="Algorithm")} A: 100·n   operations  — O(n),  but a large constant factor of 100
 
-Algorithm B:    n²   operations  — O(n²), constant factor of 1
+{ALGORITHM.key.get_reference(phrase="Algorithm")} B:    n²   operations  — O(n²), constant factor of 1
 
 
 Theoretical {COMPLEXITY.key.get_reference()} says A is asymptotically better. Yet for small

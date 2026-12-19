@@ -18,8 +18,10 @@ sequence of {BIT.key.get_reference(phrase="bits")}.
 
 ---
 
-For example, the 8-bit unsigned integer data type is defined by its set of possible values (0 through 255), a
-set of allowed operations such as addition and comparison, and a representation as a sequence of 8 bits.
+For example, the 8-{BIT.key.get_reference(phrase="bit")} unsigned integer data type is defined by its
+{SET.key.get_reference(phrase="set")} of possible values (0 through 255), a {SET.key.get_reference(phrase="set")} of
+allowed {OPERATION.key.get_reference(phrase="operations")} such as addition and comparison, and a representation as a
+sequence of 8 {BIT.key.get_reference(phrase="bits")}.
 """
 
 

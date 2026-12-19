@@ -23,10 +23,13 @@ A {TEST_CASE.key.get_reference("test case")} designed to cover unusual or
 
 ---
 
-For a function that finds the smallest {ITEM.key.get_reference()} in a {LIST.key.get_reference()}, the edge cases 
-include the empty list (no {ITEM.key.get_reference()} to choose), a single-element list (only one candidate), and a 
-list where every {ITEM.key.get_reference()} is equal (no {UNIQUENESS.key.get_reference(phrase="unique")} smallest). 
-Each sits at a boundary the function must handle without crashing or returning a wrong result.
+For a {FUNCTION.key.get_reference(phrase="function")} that finds the smallest {ITEM.key.get_reference()} in a
+{LIST.key.get_reference()}, the edge cases include the empty {LIST.key.get_reference(phrase="list")} (no
+{ITEM.key.get_reference()} to choose), a single-{ITEM.key.get_reference(phrase="element")}
+{LIST.key.get_reference(phrase="list")} (only one candidate), and a {LIST.key.get_reference(phrase="list")} where every
+{ITEM.key.get_reference()} is equal (no {UNIQUENESS.key.get_reference(phrase="unique")} smallest). Each sits at a
+{BOUND.key.get_reference(phrase="boundary")} the {FUNCTION.key.get_reference(phrase="function")} must handle without
+crashing or returning a wrong result.
 """
 
 

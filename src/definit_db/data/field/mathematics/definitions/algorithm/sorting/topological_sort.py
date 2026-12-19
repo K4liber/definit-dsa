@@ -12,10 +12,11 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _TopologicalSort(Definition):
     def _get_content(self) -> str:
         return f"""
-Topological Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} applied to a 
-{DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")}. It produces a linear ordering 
-of the graph's {NODE.key.get_reference("nodes")} such that for every 
-{EDGE.key.get_reference(phrase="directed edge")} (u, v), u comes before v in the ordering.
+Topological Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} applied to a
+{DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")}. It produces a linear
+{SORTING.key.get_reference(phrase="ordering")} of the graph's {NODE.key.get_reference("nodes")} such that for every
+{EDGE.key.get_reference(phrase="directed edge")} (u, v), u comes before v in the
+{SORTING.key.get_reference(phrase="ordering")}.
 
 ---
 
@@ -26,7 +27,7 @@ One valid topological ordering is [A, B, C, D].
 
 Another valid topological ordering is [A, C, B, D].
 
-Both place A first (it has no incoming edge) and D last (it depends on both B and C).
+Both place A first (it has no incoming {EDGE.key.get_reference(phrase="edge")}) and D last (it depends on both B and C).
 """
 
 

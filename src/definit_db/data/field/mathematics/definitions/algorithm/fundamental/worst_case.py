@@ -15,14 +15,16 @@ class _WorstCase(Definition):
 The maximum {TIME_COMPLEXITY.key.get_reference("time complexity")} an
 {ALGORITHM.key.get_reference()} can take over all {INPUT_DATA.key.get_reference("inputs")} of a given size.
 
-It describes the least favorable inputs or {CRITERION.key.get_reference("conditions")} under which the algorithm
+It describes the least favorable {INPUT_DATA.key.get_reference(phrase="inputs")} or
+{CRITERION.key.get_reference("conditions")} under which the {ALGORITHM.key.get_reference(phrase="algorithm")}
 performs as slowly as possible.
 
 ---
 
-For an {ALGORITHM.key.get_reference()} that searches a {SEQUENCE.key.get_reference()} of "100" 
-{INPUT_DATA.key.get_reference("items")} one by one for a target value, the worst case occurs when the target is the 
-last item checked or absent from the sequence, giving a {TIME_COMPLEXITY.key.get_reference()} of "100" comparisons.
+For an {ALGORITHM.key.get_reference()} that searches a {SEQUENCE.key.get_reference()} of "100"
+{INPUT_DATA.key.get_reference("items")} one by one for a target value, the worst case occurs when the target is the last
+{INPUT_DATA.key.get_reference(phrase="item")} checked or absent from the
+{SEQUENCE.key.get_reference(phrase="sequence")}, giving a {TIME_COMPLEXITY.key.get_reference()} of "100" comparisons.
 """
 
 

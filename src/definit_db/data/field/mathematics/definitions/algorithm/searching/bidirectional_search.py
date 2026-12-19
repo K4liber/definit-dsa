@@ -12,10 +12,11 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 class _BidirectionalSearch(Definition):
     def _get_content(self) -> str:
         return f"""
-An {ALGORITHM.key.get_reference()} for finding a {PATH.key.get_reference()} 
-between two {NODE.key.get_reference("nodes")} in a {GRAPH.key.get_reference()}. It simultaneously runs a search 
-forward from the start node and backward from the goal node, stopping when the two frontiers meet. 
-By searching from both ends, the algorithm can significantly reduce the search space compared to 
+An {ALGORITHM.key.get_reference()} for finding a {PATH.key.get_reference()} between two
+{NODE.key.get_reference("nodes")} in a {GRAPH.key.get_reference()}. It simultaneously runs a search forward from the
+start {NODE.key.get_reference(phrase="node")} and backward from the goal {NODE.key.get_reference(phrase="node")},
+stopping when the two frontiers meet. By searching from both ends, the {ALGORITHM.key.get_reference(phrase="algorithm")}
+can significantly reduce the search space compared to
 searching in only one direction.
 
 ---

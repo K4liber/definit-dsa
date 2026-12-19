@@ -16,8 +16,9 @@ be further interpreted formally.
 
 ---
 
-The {NUMBER.key.get_reference(phrase="numbers")} (72, 85, 90) are data representing three exam scores. On their own they are just values, but when
-interpreted as "scores out of 100", they convey information about how well a group of students performed.
+The {NUMBER.key.get_reference(phrase="numbers")} (72, 85, 90) are data representing three exam scores. On their own they
+are just values, but when interpreted as "scores out of 100", they convey
+{INFORMATION.key.get_reference(phrase="information")} about how well a group of students performed.
 """
 
 

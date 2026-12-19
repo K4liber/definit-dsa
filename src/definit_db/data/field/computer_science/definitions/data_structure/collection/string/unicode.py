@@ -21,9 +21,10 @@ A {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} standard t
 
 ---
 
-Each character is assigned a code point, written as U+ followed by a 
-{HEXADECIMAL_CODE.key.get_reference(phrase="hexadecimal")} number. For example, `A` is 
-assigned U+0041, the digit `0` is U+0030, and the symbol `€` is U+20AC. No two characters share the same code point.
+Each {CHARACTER.key.get_reference(phrase="character")} is assigned a code point, written as U+ followed by a
+{HEXADECIMAL_CODE.key.get_reference(phrase="hexadecimal")} {NUMBER.key.get_reference(phrase="number")}. For example, `A`
+is assigned U+0041, the digit `0` is U+0030, and the symbol `€` is U+20AC. No two
+{CHARACTER.key.get_reference(phrase="characters")} share the same code point.
 """
 
 

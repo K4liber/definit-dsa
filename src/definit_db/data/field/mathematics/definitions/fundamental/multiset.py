@@ -11,10 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 class _Multiset(Definition):
     def _get_content(self) -> str:
         return f"""
-A multiset is a {COLLECTION.key.get_reference(phrase="collection")}, similar to a
-{SET.key.get_reference(phrase="set")}, that allows the same {ITEM.key.get_reference(phrase="element")} to occur
-more than once. Unlike a set, which only contains {DISTINCTNESS.key.get_reference(phrase="distinct")} elements,
-a multiset also records how many times each
+A multiset is a {COLLECTION.key.get_reference(phrase="collection")}, similar to a {SET.key.get_reference(phrase="set")},
+that allows the same {ITEM.key.get_reference(phrase="element")} to occur more than once. Unlike a
+{SET.key.get_reference(phrase="set")}, which only contains {DISTINCTNESS.key.get_reference(phrase="distinct")}
+{ITEM.key.get_reference(phrase="elements")}, a multiset also records how many times each
 {ITEM.key.get_reference(phrase="element")} appears.
 
 ---

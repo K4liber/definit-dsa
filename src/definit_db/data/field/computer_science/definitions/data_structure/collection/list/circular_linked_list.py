@@ -11,14 +11,15 @@ class _CircularLinkedList(Definition):
     def _get_content(self) -> str:
         return f"""
 A {LINKED_LIST.key.get_reference("linked list")} in which the last 
-{NODE.key.get_reference("node")} points back to the first node.
+{NODE.key.get_reference("node")} points back to the first {NODE.key.get_reference(phrase="node")}.
 
 This forms a {CYCLE.key.get_reference("cycle")} and allows traversal to wrap around indefinitely.
 
 ---
 
-For example, three nodes holding 7, 9, and 2 can be linked so that the last node points back to the first: 
-7 → 9 → 2 → (back to 7). Starting at the node holding 7 and following each link visits 7, 9, 2, 7, 9, 2, ... 
+For example, three {NODE.key.get_reference(phrase="nodes")} holding 7, 9, and 2 can be linked so that the last
+{NODE.key.get_reference(phrase="node")} points back to the first:
+7 → 9 → 2 → (back to 7). Starting at the {NODE.key.get_reference(phrase="node")} holding 7 and following each link visits 7, 9, 2, 7, 9, 2, ... 
 repeating forever instead of reaching an end.
 """
 

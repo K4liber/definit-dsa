@@ -11,16 +11,18 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 class _LowestCommonAncestor(Definition):
     def _get_content(self) -> str:
         return f"""
-The lowest common ancestor of two {NODE.key.get_reference(phrase="nodes")} in a 
-{TREE.key.get_reference(phrase="tree")} is the deepest node that is an 
-{ANCESTOR.key.get_reference(phrase="ancestor")} of both nodes. Equivalently, it is the common ancestor farthest 
-from the root and closest to the two given nodes.
+The lowest common ancestor of two {NODE.key.get_reference(phrase="nodes")} in a {TREE.key.get_reference(phrase="tree")}
+is the deepest {NODE.key.get_reference(phrase="node")} that is an {ANCESTOR.key.get_reference(phrase="ancestor")} of
+both {NODE.key.get_reference(phrase="nodes")}. Equivalently, it is the common
+{ANCESTOR.key.get_reference(phrase="ancestor")} farthest from the root and closest to the two given
+{NODE.key.get_reference(phrase="nodes")}.
 
 ---
 
-In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_reference(phrase="parent")} of "B" and "C", and "B" is the parent of "D" 
-and "E", the lowest common {ANCESTOR.key.get_reference(phrase="ancestor")} of {NODE.key.get_reference(phrase="nodes")} 
-"D" and "E" is "B", while the lowest common ancestor of "D" and "C" is "A".
+In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_reference(phrase="parent")} of "B" and
+"C", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D" and "E", the lowest common
+{ANCESTOR.key.get_reference(phrase="ancestor")} of {NODE.key.get_reference(phrase="nodes")} "D" and "E" is "B", while
+the lowest common ancestor of "D" and "C" is "A".
 """
 
 

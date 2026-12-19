@@ -41,9 +41,9 @@ and nothing more.
 ---
 
 A support application that answers questions about a product puts into each request: the
-{SYSTEM_PROMPT.key.get_reference(phrase="system prompt")} with the rules of the assistant, the last few
-messages of the conversation, and the three help articles that are most relevant to the question. Older
-messages and all other articles are left out, so that everything fits in the context window.
+{SYSTEM_PROMPT.key.get_reference(phrase="system prompt")} with the rules of the assistant, the last few messages of the
+conversation, and the three help articles that are most relevant to the question. Older messages and all other articles
+are left out, so that everything fits in the {CONTEXT_WINDOW.key.get_reference(phrase="context window")}.
 """
 
 

@@ -20,9 +20,12 @@ execution depend on the {PROGRAM.key.get_reference(phrase="program")}'s state or
 
 ---
 
-"If the temperature is above 30, turn on the fan" is an if-statement: the condition "temperature above 30" is
-checked, and the instruction "turn on the fan" runs only when that condition holds. When the condition is false,
-the instruction is skipped and execution continues with whatever follows.
+"If the temperature is above 30, turn on the fan" is an if-statement: the
+{BOOLEAN_EXPRESSION.key.get_reference(phrase="condition")} "temperature above 30" is checked, and the
+{INSTRUCTION.key.get_reference(phrase="instruction")} "turn on the fan" runs only when that
+{BOOLEAN_EXPRESSION.key.get_reference(phrase="condition")} holds. When the
+{BOOLEAN_EXPRESSION.key.get_reference(phrase="condition")} is false, the
+{INSTRUCTION.key.get_reference(phrase="instruction")} is skipped and execution continues with whatever follows.
 """
 
 

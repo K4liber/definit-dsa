@@ -19,11 +19,14 @@ Sorting is an {ALGORITHM.key.get_reference(phrase="algorithmic")} process that a
 
 ---
 
-Given the sequence [4, 1, 7, 2, 9, 3], sorting by the ascending relation (each element ≤ the next) produces:
+Given the {SEQUENCE.key.get_reference(phrase="sequence")} [4, 1, 7, 2, 9, 3], sorting by the ascending
+{RELATION.key.get_reference(phrase="relation")} (each {ITEM.key.get_reference(phrase="element")} ≤ the next) produces:
 
 [4, 1, 7, 2, 9, 3]  →  [1, 2, 3, 4, 7, 9]
 
-The relation defines the order — the same sequence sorted by the descending relation gives:
+The {RELATION.key.get_reference(phrase="relation")} defines the order — the same
+{SEQUENCE.key.get_reference(phrase="sequence")} sorted by the descending {RELATION.key.get_reference(phrase="relation")}
+gives:
 
 [4, 1, 7, 2, 9, 3]  →  [9, 7, 4, 3, 2, 1]
 """

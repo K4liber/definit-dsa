@@ -34,18 +34,18 @@ Example Big O classes:
 O(1) — constant: accessing an {ITEM.key.get_reference(phrase="element")} by {INDEX.key.get_reference(phrase="index")} 
 in an array
 
-O(n) — linear: scanning every element once (e.g. linear search)
+O(n) — linear: scanning every {ITEM.key.get_reference(phrase="element")} once (e.g. linear search)
 
 
-Big O drops constant factors and lower-order terms. An algorithm that performs 3n + 7 
-{OPERATION.key.get_reference(phrase="operations")} is O(n), not O(3n + 7), because for large n the 
+Big O drops constant factors and lower-order terms. An {ALGORITHM.key.get_reference(phrase="algorithm")} that
+performs 3n + 7 {OPERATION.key.get_reference(phrase="operations")} is O(n), not O(3n + 7), because for large n the
 leading term dominates:
 
 
 n = 1 000 000:  3n + 7 = 3 000 007  ≈  3n
 
 
-The notation captures growth rate, not exact operation count.
+The notation captures growth rate, not exact {OPERATION.key.get_reference(phrase="operation")} count.
 """
 
 

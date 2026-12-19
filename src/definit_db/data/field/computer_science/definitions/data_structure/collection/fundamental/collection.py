@@ -18,9 +18,11 @@ variable number of {ITEM.key.get_reference(phrase="items")} (possibly zero) that
 
 ---
 
-A collection of three items supports adding a new item, removing one that is no longer needed, and asking how many 
-items it currently holds. Different kinds of collections impose different rules - some keep the items in the order they 
-were added, some prevent duplicates - but all of them treat the grouped items as a single unit that can be processed 
+A collection of three {ITEM.key.get_reference(phrase="items")} supports adding a new
+{ITEM.key.get_reference(phrase="item")}, removing one that is no longer needed, and asking how many
+{ITEM.key.get_reference(phrase="items")} it currently holds. Different kinds of collections impose different rules -
+some keep the {ITEM.key.get_reference(phrase="items")} in the order they were added, some prevent duplicates - but all
+of them treat the grouped {ITEM.key.get_reference(phrase="items")} as a single unit that can be processed
 together.
 """
 

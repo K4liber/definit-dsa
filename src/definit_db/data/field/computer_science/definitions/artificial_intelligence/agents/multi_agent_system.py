@@ -16,18 +16,20 @@ class _MultiAgentSystem(Definition):
     def _get_content(self) -> str:
         return f"""
 A multi-agent system is a {SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} in which several
-{AGENT.key.get_reference(phrase="agents")} work together on a task, each with its own {ROLE.key.get_reference()},
-its own {TOOL.key.get_reference(phrase="tools")}, and its own {CONTEXT.key.get_reference()}. The agents split the
-task between them, for example into writing and reviewing, or into different areas of knowledge, and
-they exchange the results of their work. Splitting a task between several agents keeps the
-{CONTEXT_WINDOW.key.get_reference(phrase="context window")} of each agent small, and the separation of the roles
-often gives better results than one agent that does everything.
+{AGENT.key.get_reference(phrase="agents")} work together on a task, each with its own {ROLE.key.get_reference()}, its
+own {TOOL.key.get_reference(phrase="tools")}, and its own {CONTEXT.key.get_reference()}. The
+{AGENT.key.get_reference(phrase="agents")} split the task between them, for example into writing and reviewing, or into
+different areas of knowledge, and they exchange the results of their work. Splitting a task between several
+{AGENT.key.get_reference(phrase="agents")} keeps the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of each
+{AGENT.key.get_reference(phrase="agent")} small, and the separation of the {ROLE.key.get_reference(phrase="roles")}
+often gives better results than one {AGENT.key.get_reference(phrase="agent")} that does everything.
 
 ---
 
-To write a technical article, one agent collects information with a search tool. A second agent writes
-the article from the collected information. A third agent reviews the article and lists its mistakes.
-The writer corrects the article, and the reviewer checks it again, until no mistakes are found.
+To write a technical article, one {AGENT.key.get_reference(phrase="agent")} collects information with a search
+{TOOL.key.get_reference(phrase="tool")}. A second {AGENT.key.get_reference(phrase="agent")} writes the article from the
+collected information. A third {AGENT.key.get_reference(phrase="agent")} reviews the article and lists its mistakes. The
+writer corrects the article, and the reviewer checks it again, until no mistakes are found.
 """
 
 

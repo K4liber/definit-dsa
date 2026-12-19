@@ -12,13 +12,14 @@ class _InDegree(Definition):
         return f"""
 The in-degree of a {NODE.key.get_reference(phrase="node")} in a 
 {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} is the number of 
-{EDGE.key.get_reference(phrase="edges")} that point into that node.
+{EDGE.key.get_reference(phrase="edges")} that point into that {NODE.key.get_reference(phrase="node")}.
 
 ---
 
 Take a {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} with the 
-{EDGE.key.get_reference(phrase="edges")} "A→C" and "B→C". Two edges point into 
-{NODE.key.get_reference(phrase="node")} "C", so its in-degree is 2. No edge points into "A", 
+{EDGE.key.get_reference(phrase="edges")} "A→C" and "B→C". Two {EDGE.key.get_reference(phrase="edges")} point into 
+{NODE.key.get_reference(phrase="node")} "C", so its in-degree is 2. No {EDGE.key.get_reference(phrase="edge")} points
+into "A",
 so the in-degree of "A" is 0.
 """
 

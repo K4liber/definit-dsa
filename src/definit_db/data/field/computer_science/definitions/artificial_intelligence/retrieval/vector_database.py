@@ -19,18 +19,19 @@ class _VectorDatabase(Definition):
 A vector database is a database that stores {VECTOR.key.get_reference(phrase="vectors")} together with
 other data and is built for
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")}. It uses special
-{DATA_STRUCTURE.key.get_reference(phrase="data structures")}, so that the closest vectors are found
-without comparing the query with every stored vector. It can also filter the vectors by other data
-that is {STORAGE.key.get_reference(phrase="stored")} with them, such as a date or a category, before the
-search. Vector databases are used to store
+{DATA_STRUCTURE.key.get_reference(phrase="data structures")}, so that the closest
+{VECTOR.key.get_reference(phrase="vectors")} are found without comparing the query with every
+{STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}. It can also filter the
+{VECTOR.key.get_reference(phrase="vectors")} by other data that is {STORAGE.key.get_reference(phrase="stored")} with
+them, such as a date or a category, before the search. Vector databases are used to store
 {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and to search them by meaning.
 
 ---
 
-An application stores 2 million help articles. For each article, it computes the text embedding and
-stores the embedding together with the title and the address of the article in a vector database.
-When a user asks a question, the application sends the embedding of the question to the database and
-gets back the 5 most similar articles in a few milliseconds.
+An application stores 2 million help articles. For each article, it computes the
+{TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} and stores the embedding together with the title and the
+address of the article in a vector database. When a user asks a question, the application sends the embedding of the
+question to the database and gets back the 5 most similar articles in a few milliseconds.
 """
 
 

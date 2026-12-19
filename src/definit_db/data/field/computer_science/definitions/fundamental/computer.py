@@ -14,12 +14,13 @@ class _Computer(Definition):
         return f"""
 A device that can execute {INSTRUCTION.key.get_reference(phrase="instructions")}
 to process {INFORMATION.key.get_reference()} and perform tasks automatically. A computer can store, retrieve, and
-manipulate {DATA.key.get_reference(phrase="data")} according to instructions.
+manipulate {DATA.key.get_reference(phrase="data")} according to {INSTRUCTION.key.get_reference(phrase="instructions")}.
 
 ---
 
 A pocket calculator is a simple computer: it takes {NUMBER.key.get_reference(phrase="numbers")} such as 7 and 5 as
-{INPUT_DATA.key.get_reference()}, follows the built-in instruction "multiply", and outputs the data 35.
+{INPUT_DATA.key.get_reference()}, follows the built-in {INSTRUCTION.key.get_reference(phrase="instruction")} "multiply",
+and outputs the {DATA.key.get_reference(phrase="data")} 35.
 """
 
 

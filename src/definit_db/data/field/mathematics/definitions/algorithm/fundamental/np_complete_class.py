@@ -19,14 +19,18 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 class _NPCompleteClass(Definition):
     def _get_content(self) -> str:
         return f"""
-A class of {PROBLEM.key.get_reference("problems")} that are both in 
-{NP_CLASS.key.get_reference("NP")} and {NP_HARD_CLASS.key.get_reference("NP-Hard")}. A problem is 
-NP-Complete if: (1) given a proposed {SOLUTION.key.get_reference()}, it can be verified by a 
-{DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} in 
-{POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}, and (2) every 
-problem in NP can be {POLYNOMIAL_REDUCTION.key.get_reference("reduced")} to it in polynomial time. NP-Complete 
-problems are the "hardest" problems in NP - if any NP-Complete problem can be solved efficiently, then all 
-problems in NP can be solved efficiently. The size of the {INPUT_DATA.key.get_reference()} affects the 
+A class of {PROBLEM.key.get_reference("problems")} that are both in {NP_CLASS.key.get_reference("NP")} and
+{NP_HARD_CLASS.key.get_reference("NP-Hard")}. A {PROBLEM.key.get_reference(phrase="problem")} is NP-Complete if: (1)
+given a proposed {SOLUTION.key.get_reference()}, it can be verified by a
+{DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} in
+{POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}, and (2) every
+{PROBLEM.key.get_reference(phrase="problem")} in {NP_CLASS.key.get_reference(phrase="NP")} can be
+{POLYNOMIAL_REDUCTION.key.get_reference("reduced")} to it in {POLYNOMIAL.key.get_reference(phrase="polynomial")}
+{TIME_COMPLEXITY.key.get_reference(phrase="time")}. NP-Complete {PROBLEM.key.get_reference(phrase="problems")} are the
+"hardest" {PROBLEM.key.get_reference(phrase="problems")} in {NP_CLASS.key.get_reference(phrase="NP")} - if any
+NP-Complete {PROBLEM.key.get_reference(phrase="problem")} can be solved efficiently, then all
+{PROBLEM.key.get_reference(phrase="problems")} in {NP_CLASS.key.get_reference(phrase="NP")} can be solved efficiently.
+The size of the {INPUT_DATA.key.get_reference()} affects the
 computational difficulty.
 
 ---
@@ -37,10 +41,12 @@ computational difficulty.
    {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} can verify it
    sums to T in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}.
 
-2. It is {NP_HARD_CLASS.key.get_reference("NP-Hard")}: every {PROBLEM.key.get_reference()} in NP can be
-   {POLYNOMIAL_REDUCTION.key.get_reference("reduced")} to {SUBSET_SUM.key.get_reference()} in polynomial time.
+2. It is {NP_HARD_CLASS.key.get_reference("NP-Hard")}: every {PROBLEM.key.get_reference()} in
+{NP_CLASS.key.get_reference(phrase="NP")} can be
+   {POLYNOMIAL_REDUCTION.key.get_reference("reduced")} to {SUBSET_SUM.key.get_reference()} in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}.
 
-Because it satisfies both conditions, {SUBSET_SUM.key.get_reference()} sits at the intersection of NP and NP-Hard —
+Because it satisfies both conditions, {SUBSET_SUM.key.get_reference()} sits at the intersection of
+{NP_CLASS.key.get_reference(phrase="NP")} and {NP_HARD_CLASS.key.get_reference(phrase="NP-Hard")} —
 the definition of NP-Complete class.
 """
 

@@ -18,27 +18,32 @@ class _AgentLoop(Definition):
     def _get_content(self) -> str:
         return f"""
 The agent loop is the cycle that an {AGENT.key.get_reference()} runs through again and again. The
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} receives the current {CONTEXT.key.get_reference()} and
-the descriptions of the available {TOOL.key.get_reference(phrase="tools")}. It chooses an action: it calls a
-tool, or it writes the final {COMPLETION.key.get_reference()}. The {PROGRAM.key.get_reference()} executes the
-action and adds the result to the context. Then the model is called again with the longer context. Each
-{ITERATION.key.get_reference()} of the {LOOP.key.get_reference()} is one step of the agent. The loop ends when the
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} receives the current {CONTEXT.key.get_reference()} and the
+descriptions of the available {TOOL.key.get_reference(phrase="tools")}. It chooses an action: it calls a
+{TOOL.key.get_reference(phrase="tool")}, or it writes the final {COMPLETION.key.get_reference()}. The
+{PROGRAM.key.get_reference()} executes the action and adds the result to the
+{CONTEXT.key.get_reference(phrase="context")}. Then the model is called again with the longer
+{CONTEXT.key.get_reference(phrase="context")}. Each {ITERATION.key.get_reference()} of the {LOOP.key.get_reference()} is
+one step of the {AGENT.key.get_reference(phrase="agent")}. The {LOOP.key.get_reference(phrase="loop")} ends when the
 model gives a final answer, or when a limit, such as a maximum number of steps, is reached.
 
 ---
 
-An agent that answers a question about documents goes through four steps.
+An {AGENT.key.get_reference(phrase="agent")} that answers a question about documents goes through four steps.
 
-1. The model calls the tool `search_documents`. The program runs the search and adds the 5 results to the
-context.
+1. The model calls the {TOOL.key.get_reference(phrase="tool")} `search_documents`. The
+{PROGRAM.key.get_reference(phrase="program")} runs the search and adds the 5 results to the
+{CONTEXT.key.get_reference(phrase="context")}.
 
-2. The model calls the tool `read_document` for the first result. The program adds the content of the
-document to the context.
+2. The model calls the {TOOL.key.get_reference(phrase="tool")} `read_document` for the first result. The
+{PROGRAM.key.get_reference(phrase="program")} adds the content of the
+document to the {CONTEXT.key.get_reference(phrase="context")}.
 
-3. The model sees that the document is outdated and repeats the search with other words. The program
-adds the new results to the context.
+3. The model sees that the document is outdated and repeats the search with other words. The
+{PROGRAM.key.get_reference(phrase="program")}
+adds the new results to the {CONTEXT.key.get_reference(phrase="context")}.
 
-4. The model writes the final answer. The loop ends.
+4. The model writes the final answer. The {LOOP.key.get_reference(phrase="loop")} ends.
 """
 
 

@@ -24,10 +24,10 @@ requiring connected {ITEM.key.get_reference("elements")} to differ — defines t
 
 ---
 
-Assigning the colors red, green, and blue to the three {NODE.key.get_reference(phrase="nodes")} of a triangle gives 
-a coloring. Whether it is a valid {SOLUTION.key.get_reference(phrase="solution")} depends on the rule: one variant may 
-require that any two nodes joined by an {EDGE.key.get_reference(phrase="edge")} receive different colors, while another 
-may impose no such {CONSTRAINT.key.get_reference(phrase="constraint")}.
+Assigning the colors red, green, and blue to the three {NODE.key.get_reference(phrase="nodes")} of a triangle gives a
+coloring. Whether it is a valid {SOLUTION.key.get_reference(phrase="solution")} depends on the rule: one variant may
+require that any two {NODE.key.get_reference(phrase="nodes")} joined by an {EDGE.key.get_reference(phrase="edge")}
+receive different colors, while another may impose no such {CONSTRAINT.key.get_reference(phrase="constraint")}.
 """
 
 

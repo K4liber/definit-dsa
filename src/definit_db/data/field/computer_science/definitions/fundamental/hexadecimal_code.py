@@ -13,13 +13,13 @@ class _HexadecimalCode(Definition):
 A representation of a {NUMBER.key.get_reference(phrase="value")} written in the 
 hexadecimal {NUMERAL_SYSTEM.key.get_reference("numeral system")}.
 
-Hexadecimal is a positional numeral system with {RADIX.key.get_reference("radix")} 16, 
-commonly using digits 0-9 and letters A-F.
+Hexadecimal is a positional {NUMERAL_SYSTEM.key.get_reference(phrase="numeral system")} with
+{RADIX.key.get_reference("radix")} 16, commonly using digits 0-9 and letters A-F.
 
 ---
 
-The decimal number 255 is represented in hexadecimal as FF: reading right to left, F is 15 in the ones place
-and F is 15 in the sixteens place, so 15x16 + 15 = 240 + 15 = 255.
+The decimal {NUMBER.key.get_reference(phrase="number")} 255 is represented in hexadecimal as FF: reading right to left,
+F is 15 in the ones place and F is 15 in the sixteens place, so 15x16 + 15 = 240 + 15 = 255.
 """
 
 

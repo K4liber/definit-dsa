@@ -21,19 +21,25 @@ class _ReinforcementLearningFromHumanFeedback(Definition):
         return f"""
 Reinforcement learning from human feedback (RLHF) is a {TRAINING.key.get_reference()} method for
 {LANGUAGE_MODEL.key.get_reference(phrase="language models")} that uses
-{REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")} with a reward that
-comes from human judgments. People compare pairs of {COMPLETION.key.get_reference(phrase="completions")} and say
-which one is better. From these comparisons, a second
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reward model, is trained to
-predict which completion people prefer. The language model is then trained to produce completions that the
-reward model rates as high.
+{REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")} with a reward that comes from human
+judgments. People compare pairs of {COMPLETION.key.get_reference(phrase="completions")} and say which one is better.
+From these comparisons, a second {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reward
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, is trained to predict which
+{COMPLETION.key.get_reference(phrase="completion")} people prefer. The
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then trained to produce
+{COMPLETION.key.get_reference(phrase="completions")} that the reward
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates as high.
 
 ---
 
-For the {PROMPT.key.get_reference()} `Explain how rain forms`, the model produces two answers, A and B. A person
-judges A as clearer than B. Many thousands of such comparisons are collected, and a reward model is trained
-on them. The language model is then trained with reinforcement learning: it produces answers, the reward model
-rates them, and the parameters of the language model are changed in the direction of higher ratings.
+For the {PROMPT.key.get_reference()} `Explain how rain forms`, the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces two answers, A and B. A person judges A as clearer
+than B. Many thousands of such comparisons are collected, and a reward
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is trained on them. The
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then trained with
+{REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")}: it produces answers, the reward
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates them, and the parameters of the
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} are changed in the direction of higher ratings.
 """
 
 

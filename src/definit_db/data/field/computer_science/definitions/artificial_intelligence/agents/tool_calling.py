@@ -18,18 +18,20 @@ class _ToolCalling(Definition):
     def _get_content(self) -> str:
         return f"""
 Tool calling is the process in which a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} asks for a {TOOL.key.get_reference()} to be used. In
-its {COMPLETION.key.get_reference()}, the model names the tool and gives the values for it in a
-{STRUCTURED_OUTPUT.key.get_reference(phrase="structured output")}. The {PROGRAM.key.get_reference()} that runs the model
-executes the tool and returns the result to the model, which then continues with the result. The model
-decides which tool to use based on the descriptions of the tools and on the {CONTEXT.key.get_reference()}.
-The model itself does not execute anything.
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} asks for a {TOOL.key.get_reference()} to be used. In its
+{COMPLETION.key.get_reference()}, the model names the {TOOL.key.get_reference(phrase="tool")} and gives the values for
+it in a {STRUCTURED_OUTPUT.key.get_reference(phrase="structured output")}. The {PROGRAM.key.get_reference()} that runs
+the model executes the {TOOL.key.get_reference(phrase="tool")} and returns the result to the model, which then continues
+with the result. The model decides which {TOOL.key.get_reference(phrase="tool")} to use based on the descriptions of the
+{TOOL.key.get_reference(phrase="tools")} and on the {CONTEXT.key.get_reference()}. The model itself does not execute
+anything.
 
 ---
 
-A user writes `What is the weather in Berlin?`. The model returns a request with the tool name
-`get_weather` and the value `Berlin`. The application runs the weather service, which returns
-`12 degrees, rain`, and gives this result back to the model. The model then answers `It is 12 degrees and
+A user writes `What is the weather in Berlin?`. The model returns a request with the
+{TOOL.key.get_reference(phrase="tool")} name `get_weather` and the value `Berlin`. The application runs the weather
+service, which returns `12 degrees, rain`, and gives this result back to the model. The model then answers `It is 12
+degrees and
 raining in Berlin.`
 """
 

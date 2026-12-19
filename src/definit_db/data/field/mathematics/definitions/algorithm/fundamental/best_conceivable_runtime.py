@@ -16,20 +16,23 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 class _BestConceivableRuntime(Definition):
     def _get_content(self) -> str:
         return f"""
-best conceivable runtime (BCR) is the theoretical best {TIME_COMPLEXITY.key.get_reference("time complexity")} 
-that any {ALGORITHM.key.get_reference()} could possibly achieve for solving a particular {PROBLEM.key.get_reference()}. 
-It represents a lower {BOUND.key.get_reference()} on the runtime based on the fundamental 
-{CONSTRAINT.key.get_reference("constraints")} of the problem, such as the amount of 
-{INPUT_DATA.key.get_reference("input")} that must be examined or the output that must be produced. 
-The BCR helps identify whether an algorithm can be further optimized or if it has already achieved the best possible 
+best conceivable runtime (BCR) is the theoretical best {TIME_COMPLEXITY.key.get_reference("time complexity")} that any
+{ALGORITHM.key.get_reference()} could possibly achieve for solving a particular {PROBLEM.key.get_reference()}. It
+represents a lower {BOUND.key.get_reference()} on the runtime based on the fundamental
+{CONSTRAINT.key.get_reference("constraints")} of the {PROBLEM.key.get_reference(phrase="problem")}, such as the amount
+of {INPUT_DATA.key.get_reference("input")} that must be examined or the output that must be produced. The BCR helps
+identify whether an {ALGORITHM.key.get_reference(phrase="algorithm")} can be further optimized or if it has already
+achieved the best possible
 {PERFORMANCE.key.get_reference()}.
 
 ---
 
-For the {PROBLEM.key.get_reference()} of finding the largest {NUMBER.key.get_reference()} in a 
-{SEQUENCE.key.get_reference()} of "n" numbers, every number in the {INPUT_DATA.key.get_reference()} must be inspected 
-at least once, otherwise the unexamined number could turn out to be the largest. The BCR 
-for this problem is therefore "n" steps, and no algorithm can solve it correctly any faster.
+For the {PROBLEM.key.get_reference()} of finding the largest {NUMBER.key.get_reference()} in a
+{SEQUENCE.key.get_reference()} of "n" {NUMBER.key.get_reference(phrase="numbers")}, every
+{NUMBER.key.get_reference(phrase="number")} in the {INPUT_DATA.key.get_reference()} must be inspected at least once,
+otherwise the unexamined {NUMBER.key.get_reference(phrase="number")} could turn out to be the largest. The BCR for this
+{PROBLEM.key.get_reference(phrase="problem")} is therefore "n" steps, and no
+{ALGORITHM.key.get_reference(phrase="algorithm")} can solve it correctly any faster.
 """
 
 

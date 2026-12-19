@@ -20,10 +20,11 @@ needed. The heap is flexible: memory blocks can be allocated in any order and fr
 
 ---
 
-For example, when a {PROGRAM.key.get_reference()} creates data whose size or lifetime is not known in advance, 
-that data is placed on the heap. The {PROGRAM.key.get_reference()} receives a {POINTER.key.get_reference()} 
-to the allocated block and can access it for as long as needed, 
-freeing the block only when the data is no longer required.
+For example, when a {PROGRAM.key.get_reference()} creates {DATA.key.get_reference(phrase="data")} whose size or lifetime
+is not known in advance, that {DATA.key.get_reference(phrase="data")} is placed on the heap. The
+{PROGRAM.key.get_reference()} receives a {POINTER.key.get_reference()} to the allocated block and can access it for as
+long as needed, {DEALLOCATION.key.get_reference(phrase="freeing")} the block only when the
+{DATA.key.get_reference(phrase="data")} is no longer required.
 """
 
 

@@ -19,18 +19,19 @@ class _FoundationModel(Definition):
     def _get_content(self) -> str:
         return f"""
 A foundation model is a large
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that is trained on a massive and
-general set of {TRAINING_DATA.key.get_reference(phrase="training data")} and can be adapted to many different
-tasks. It is not built for one task. The same model can be used as it is, or it can be adapted to a task with
-little effort, for example with {FINE_TUNING.key.get_reference(phrase="fine-tuning")} or with a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that is trained on a massive and general set
+of {TRAINING_DATA.key.get_reference(phrase="training data")} and can be adapted to many different tasks. It is not built
+for one task. The same {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can be used as it is, or it can be
+adapted to a task with little effort, for example with {FINE_TUNING.key.get_reference(phrase="fine-tuning")} or with a
 {PROMPT.key.get_reference()}.
 {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="Large language models")} are the most common foundation models.
 
 ---
 
-One foundation model is used to write summaries, to classify reviews, to answer questions, and to extract
-names from documents. For each task, the developers adapt the same model with a small set of examples for the
-task or with a prompt, instead of training a separate model for each task from scratch.
+One foundation model is used to write summaries, to classify reviews, to answer questions, and to extract names from
+documents. For each task, the developers adapt the same {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with
+a small set of examples for the task or with a {PROMPT.key.get_reference(phrase="prompt")}, instead of training a
+separate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} for each task from scratch.
 """
 
 

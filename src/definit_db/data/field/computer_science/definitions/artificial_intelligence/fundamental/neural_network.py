@@ -15,19 +15,22 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 class _NeuralNetwork(Definition):
     def _get_content(self) -> str:
         return f"""
-A neural network is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} built from many
-simple units organized in layers. Each unit computes a {FUNCTION.key.get_reference()} of the values it receives from
-the units of the previous layer, and every connection between two units has a
-{MODEL_PARAMETER.key.get_reference(phrase="parameter")} (a weight) that scales the value passing through it. The
-{INPUT_DATA.key.get_reference(phrase="input")} is passed through all the layers, and the values of the weights
+A neural network is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} built from many simple
+units organized in layers. Each unit computes a {FUNCTION.key.get_reference()} of the values it receives from the units
+of the previous layer, and every connection between two units has a
+{MODEL_PARAMETER.key.get_reference(phrase="parameter")} (a {MODEL_PARAMETER.key.get_reference(phrase="weight")}) that
+scales the value passing through it. The {INPUT_DATA.key.get_reference(phrase="input")} is passed through all the
+layers, and the values of the {MODEL_PARAMETER.key.get_reference(phrase="weights")}
 determine what the network computes.
 
 ---
 
-A small neural network that predicts a house price has one input unit (the size of the house), two units in a hidden
-layer, and one output unit (the price). The input is multiplied by the weights of the connections leading to the
-hidden units, each hidden unit transforms the value it receives and passes the result on, and the output unit combines
-them into the predicted price. Changing any weight changes the prediction.
+A small neural network that predicts a house price has one {INPUT_DATA.key.get_reference(phrase="input")} unit (the size
+of the house), two units in a hidden layer, and one output unit (the price). The
+{INPUT_DATA.key.get_reference(phrase="input")} is multiplied by the
+{MODEL_PARAMETER.key.get_reference(phrase="weights")} of the connections leading to the hidden units, each hidden unit
+transforms the value it receives and passes the result on, and the output unit combines them into the predicted price.
+Changing any {MODEL_PARAMETER.key.get_reference(phrase="weight")} changes the prediction.
 """
 
 

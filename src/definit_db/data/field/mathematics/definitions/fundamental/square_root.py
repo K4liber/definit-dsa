@@ -9,7 +9,7 @@ class _SquareRoot(Definition):
     def _get_content(self) -> str:
         return f"""
 The square root of a non-negative {NUMBER.key.get_reference("number")} x is a non-negative
-number y such that y² = x.
+{NUMBER.key.get_reference(phrase="number")} y such that y² = x.
 
 ---
 

@@ -13,13 +13,13 @@ from definit_db.data.field.mathematics.definitions.graph.weighted_graph import W
 class _BreadthFirstSearch(Definition):
     def _get_content(self) -> str:
         return f"""
-An {ALGORITHM.key.get_reference()} for traversing or searching 
-a {GRAPH.key.get_reference()} structure. It explores all {NODE.key.get_reference("nodes")} at the current 
-depth level before moving to nodes at the next depth level. The algorithm starts at a given node and 
-systematically visits all neighboring nodes first, then visits all unvisited neighbors of those neighbors, 
-and so on. This level-by-level exploration ensures that the shortest {PATH.key.get_reference()} 
-(in terms of number of {EDGE.key.get_reference("edges")}) is found first in 
-non-{WEIGHTED_GRAPH.key.get_reference("weighted graphs")}.
+An {ALGORITHM.key.get_reference()} for traversing or searching a {GRAPH.key.get_reference()} structure. It explores all
+{NODE.key.get_reference("nodes")} at the current depth level before moving to {NODE.key.get_reference(phrase="nodes")}
+at the next depth level. The {ALGORITHM.key.get_reference(phrase="algorithm")} starts at a given
+{NODE.key.get_reference(phrase="node")} and systematically visits all neighboring
+{NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited neighbors of those neighbors, and so on. This
+level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in terms of number of
+{EDGE.key.get_reference("edges")}) is found first in non-{WEIGHTED_GRAPH.key.get_reference("weighted graphs")}.
 
 ---
 

@@ -15,16 +15,18 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 class _Tokenizer(Definition):
     def _get_content(self) -> str:
         return f"""
-A tokenizer is the {PROGRAM.key.get_reference()} that performs {TOKENIZATION.key.get_reference()}: it splits a
-text into {TOKEN.key.get_reference(phrase="tokens")} and maps each token to its number. A tokenizer is created
-together with its {VOCABULARY.key.get_reference()} before a language model is trained, and the same tokenizer has
+A tokenizer is the {PROGRAM.key.get_reference()} that performs {TOKENIZATION.key.get_reference()}: it splits a text into
+{TOKEN.key.get_reference(phrase="tokens")} and maps each {TOKEN.key.get_reference(phrase="token")} to its number. A
+tokenizer is created together with its {VOCABULARY.key.get_reference()} before a language model is trained, and the same
+tokenizer has
 to be used whenever the model is used.
 
 ---
 
-Given the text `cat nap`, a tokenizer may return the token ids `6849` and `5528`, the numbers of `cat` and
-` nap` in its vocabulary. The model that was trained with this tokenizer expects exactly these numbers for
-this text. Using the token ids of a different tokenizer would give the model numbers that do not match the
+Given the text `cat nap`, a tokenizer may return the {TOKEN.key.get_reference(phrase="token")} ids `6849` and `5528`,
+the numbers of `cat` and ` nap` in its {VOCABULARY.key.get_reference(phrase="vocabulary")}. The model that was trained
+with this tokenizer expects exactly these numbers for this text. Using the {TOKEN.key.get_reference(phrase="token")} ids
+of a different tokenizer would give the model numbers that do not match the
 text.
 """
 

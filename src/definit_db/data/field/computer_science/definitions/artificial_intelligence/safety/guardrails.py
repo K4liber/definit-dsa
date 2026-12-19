@@ -20,21 +20,21 @@ class _Guardrails(Definition):
     def _get_content(self) -> str:
         return f"""
 Guardrails are the rules and checks that an application puts around a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} to keep its
-{INPUT_DATA.key.get_reference(phrase="input")} and its output within what is allowed. The
-{PROGRAM.key.get_reference()} checks the {PROMPT.key.get_reference()} before it reaches the model, and
-it checks the {COMPLETION.key.get_reference()} before the completion is shown to the user. Examples
-of guardrails are a {LIST.key.get_reference()} of forbidden topics, a check of the output format, a
-filter for personal {DATA.key.get_reference()}, and a second model that judges the output. Guardrails
-are needed because the behavior of a language model cannot be fully controlled with its
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} to keep its {INPUT_DATA.key.get_reference(phrase="input")}
+and its output within what is allowed. The {PROGRAM.key.get_reference()} checks the {PROMPT.key.get_reference()} before
+it reaches the model, and it checks the {COMPLETION.key.get_reference()} before the
+{COMPLETION.key.get_reference(phrase="completion")} is shown to the user. Examples of guardrails are a
+{LIST.key.get_reference()} of forbidden topics, a check of the output format, a filter for personal
+{DATA.key.get_reference()}, and a second model that judges the output. Guardrails are needed because the behavior of a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} cannot be fully controlled with its
 {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")} alone.
 
 ---
 
-A bank uses a language model for customer support. Before a request reaches the model, a guardrail
-finds account numbers in the prompt and replaces them with a placeholder. After the model answers, a
-second model checks whether the answer contains financial advice, which is not allowed. An answer
-that fails the check is blocked, and the customer gets a standard reply instead.
+A bank uses a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} for customer support. Before a request reaches
+the model, a guardrail finds account numbers in the {PROMPT.key.get_reference(phrase="prompt")} and replaces them with a
+placeholder. After the model answers, a second model checks whether the answer contains financial advice, which is not
+allowed. An answer that fails the check is blocked, and the customer gets a standard reply instead.
 """
 
 

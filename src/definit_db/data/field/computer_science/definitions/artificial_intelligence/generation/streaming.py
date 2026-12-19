@@ -13,9 +13,10 @@ class _Streaming(Definition):
     def _get_content(self) -> str:
         return f"""
 Streaming is a way of delivering the {COMPLETION.key.get_reference()} of a language model while it is still being
-generated. Instead of waiting for the whole {TEXT_GENERATION.key.get_reference(phrase="text generation")} to finish,
-the application receives the text piece by piece, usually a few {TOKEN.key.get_reference(phrase="tokens")} at a time,
-and can display each piece as soon as it arrives. Streaming does not change the completion; it only changes when its
+generated. Instead of waiting for the whole {TEXT_GENERATION.key.get_reference(phrase="text generation")} to finish, the
+application receives the text piece by piece, usually a few {TOKEN.key.get_reference(phrase="tokens")} at a time, and
+can display each piece as soon as it arrives. Streaming does not change the
+{COMPLETION.key.get_reference(phrase="completion")}; it only changes when its
 parts become available.
 
 ---

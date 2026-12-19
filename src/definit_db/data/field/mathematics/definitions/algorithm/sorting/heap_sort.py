@@ -12,17 +12,17 @@ from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 class _HeapSort(Definition):
     def _get_content(self) -> str:
         return f"""
-Heap Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that builds a 
-{HEAP_TREE.key.get_reference(phrase="heap tree")} from the elements of a {SEQUENCE.key.get_reference("sequence")}, 
-and then repeatedly extracts the {ROOT.key.get_reference(phrase="root")} (the maximum or minimum) and restores the heap 
-until the entire {SEQUENCE.key.get_reference("sequence")} is sorted.
+Heap Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that builds a
+{HEAP_TREE.key.get_reference(phrase="heap tree")} from the elements of a {SEQUENCE.key.get_reference("sequence")}, and
+then repeatedly extracts the {ROOT.key.get_reference(phrase="root")} (the maximum or minimum) and restores the
+{HEAP_TREE.key.get_reference(phrase="heap")} until the entire {SEQUENCE.key.get_reference("sequence")} is sorted.
 
 ---
 
-Sorting [4, 1, 3, 2] using a max-{HEAP_TREE.key.get_reference(phrase="heap")}:
+{SORTING.key.get_reference(phrase="Sorting")} [4, 1, 3, 2] using a max-{HEAP_TREE.key.get_reference(phrase="heap")}:
 
 
-Build heap:  [4, 2, 3, 1]
+Build {HEAP_TREE.key.get_reference(phrase="heap")}:  [4, 2, 3, 1]
 
 Extract 4 → [3, 2, 1] ; sorted: [4]
 

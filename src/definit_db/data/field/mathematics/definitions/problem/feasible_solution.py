@@ -14,7 +14,7 @@ class _FeasibleSolution(Definition):
 A {SOLUTION.key.get_reference()} to a {PROBLEM.key.get_reference()} 
 that satisfies all the {CONSTRAINT.key.get_reference("constraints")}. A feasible solution may not be 
 {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal")}, but it meets all the requirements and restrictions 
-of the problem.
+of the {PROBLEM.key.get_reference(phrase="problem")}.
 
 ---
 

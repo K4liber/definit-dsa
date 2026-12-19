@@ -17,16 +17,18 @@ class _MachineLearning(Definition):
         return f"""
 Machine learning (ML) is the part of {ARTIFICIAL_INTELLIGENCE.key.get_reference(phrase="artificial intelligence")} in
 which computer {PROGRAM.key.get_reference(phrase="programs")} improve at a task by learning patterns from
-{DATA.key.get_reference()}, instead of following only rules that a programmer wrote for every case. A machine
-learning {ALGORITHM.key.get_reference()} is run on a {DATASET.key.get_reference()} of examples, and it produces a
-model that uses the patterns found in these examples to make predictions or decisions on new, unseen data.
+{DATA.key.get_reference()}, instead of following only rules that a programmer wrote for every case. A machine learning
+{ALGORITHM.key.get_reference()} is run on a {DATASET.key.get_reference()} of examples, and it produces a model that uses
+the patterns found in these examples to make predictions or decisions on new, unseen
+{DATA.key.get_reference(phrase="data")}.
 
 ---
 
-To recognize spam, a machine learning algorithm is given a dataset of 10,000 emails, each
-{LABEL.key.get_reference(phrase="labeled")} "spam" or "not spam". The algorithm learns which words and patterns are
-more common in spam emails. When a new email arrives, the model uses the learned patterns to predict the label of the
-email, although nobody wrote explicit rules for it.
+To recognize spam, a machine learning {ALGORITHM.key.get_reference(phrase="algorithm")} is given a
+{DATASET.key.get_reference(phrase="dataset")} of 10,000 emails, each {LABEL.key.get_reference(phrase="labeled")} "spam"
+or "not spam". The {ALGORITHM.key.get_reference(phrase="algorithm")} learns which words and patterns are more common in
+spam emails. When a new email arrives, the model uses the learned patterns to predict the
+{LABEL.key.get_reference(phrase="label")} of the email, although nobody wrote explicit rules for it.
 """
 
 

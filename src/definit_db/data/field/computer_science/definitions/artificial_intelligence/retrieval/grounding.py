@@ -19,13 +19,13 @@ class _Grounding(Definition):
     def _get_content(self) -> str:
         return f"""
 Grounding is the degree to which a {COMPLETION.key.get_reference()} of a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is supported by the
-{INFORMATION.key.get_reference()} that was given to the model in its
-{CONTEXT.key.get_reference()}. A completion is grounded when every statement in it can be found in
-the given information, for example in documents that were found for the request with
-{RETRIEVAL.key.get_reference()}. Grounding is a {METRIC.key.get_reference(phrase="measure")} for
-{HALLUCINATION.key.get_reference(phrase="hallucinations")}: it is checked by comparing the completion
-with the given information, by a person or by a model.
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is supported by the {INFORMATION.key.get_reference()} that
+was given to the model in its {CONTEXT.key.get_reference()}. A {COMPLETION.key.get_reference(phrase="completion")} is
+grounded when every statement in it can be found in the given {INFORMATION.key.get_reference(phrase="information")}, for
+example in documents that were found for the request with {RETRIEVAL.key.get_reference()}. Grounding is a
+{METRIC.key.get_reference(phrase="measure")} for {HALLUCINATION.key.get_reference(phrase="hallucinations")}: it is
+checked by comparing the {COMPLETION.key.get_reference(phrase="completion")} with the given
+{INFORMATION.key.get_reference(phrase="information")}, by a person or by a model.
 
 ---
 

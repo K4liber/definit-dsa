@@ -24,11 +24,12 @@ into an {ARRAY.key.get_reference(phrase="array")} of buckets or slots, from whic
 
 ---
 
-For example, to store a phone book in a hash table, the key "Alice" is passed through a hash 
-{FUNCTION.key.get_reference(phrase="function")} that produces an index such as 42. The pair ("Alice", "555-0100") 
-is then stored at position 42 in the underlying array. To retrieve 
-Alice's number later, the same key is hashed again to obtain index 42, and the value is read directly from that 
-position, making lookup very fast on average.
+For example, to store a phone book in a hash table, the key "Alice" is passed through a hash
+{FUNCTION.key.get_reference(phrase="function")} that produces an {INDEX.key.get_reference(phrase="index")} such as 42.
+The pair ("Alice", "555-0100") is then stored at position 42 in the underlying
+{ARRAY.key.get_reference(phrase="array")}. To retrieve Alice's number later, the same key is hashed again to obtain
+{INDEX.key.get_reference(phrase="index")} 42, and the value is read directly from that position, making lookup very fast
+on average.
 """
 
 

@@ -17,20 +17,24 @@ from definit_db.data.field.mathematics.definitions.fundamental.product import PR
 class _Lora(Definition):
     def _get_content(self) -> str:
         return f"""
-LoRA (low-rank adaptation) is a method of {FINE_TUNING.key.get_reference(phrase="fine-tuning")} that leaves
-the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the
-{PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} unchanged and trains only a small number of
-new parameters. The new parameters are organized as pairs of small {MATRIX.key.get_reference(phrase="matrices")}. One
-pair is added to each part of the model that is adapted, and the {PRODUCT.key.get_reference()} of the two matrices
-changes the result of that part. LoRA needs much less {COMPUTER_MEMORY.key.get_reference(phrase="memory")} for
-training than a fine-tuning that changes all parameters. It produces a small file that can be attached to the
-base model or exchanged for another one.
+LoRA (low-rank adaptation) is a method of {FINE_TUNING.key.get_reference(phrase="fine-tuning")} that leaves the
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the
+{PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} unchanged and trains only a small number of new
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")}. The new
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} are organized as pairs of small
+{MATRIX.key.get_reference(phrase="matrices")}. One pair is added to each part of the model that is adapted, and the
+{PRODUCT.key.get_reference()} of the two {MATRIX.key.get_reference(phrase="matrices")} changes the result of that part.
+LoRA needs much less {COMPUTER_MEMORY.key.get_reference(phrase="memory")} for training than a
+{FINE_TUNING.key.get_reference(phrase="fine-tuning")} that changes all
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")}. It produces a small file that can be attached to the base
+model or exchanged for another one.
 
 ---
 
-A base model has 7 billion parameters. A LoRA fine-tuning of it adds a small number of new values, often
-less than one percent of the original count, and only these values are trained. The result is a small file.
-The base model stays unchanged, and it can be combined with many such files, one for each task.
+A base model has 7 billion {MODEL_PARAMETER.key.get_reference(phrase="parameters")}. A LoRA
+{FINE_TUNING.key.get_reference(phrase="fine-tuning")} of it adds a small number of new values, often less than one
+percent of the original count, and only these values are trained. The result is a small file. The base model stays
+unchanged, and it can be combined with many such files, one for each task.
 """
 
 

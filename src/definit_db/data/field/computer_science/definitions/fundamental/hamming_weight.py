@@ -12,12 +12,13 @@ class _HammingWeight(Definition):
         return f"""
 The Hamming weight of a {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} is the 
 {NUMBER.key.get_reference(phrase="number")} of {BIT.key.get_reference(phrase="bits")} whose value is 1. It is also 
-called the population count or the number of set bits.
+called the population count or the {NUMBER.key.get_reference(phrase="number")} of set bits.
 
 ---
 
-The binary representation 1011 has a Hamming weight of 3, since three of its four bits (the two rightmost
-bits and the leftmost bit) are set to 1.
+The {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} 1011 has a Hamming weight of 3, since
+three of its four {BIT.key.get_reference(phrase="bits")} (the two rightmost {BIT.key.get_reference(phrase="bits")} and
+the leftmost {BIT.key.get_reference(phrase="bit")}) are set to 1.
 """
 
 

@@ -31,10 +31,11 @@ way, but it does not yet follow {INSTRUCTION.key.get_reference(phrase="instructi
 
 ---
 
-A model is pretrained on a large {COLLECTION.key.get_reference()} of texts from the internet, books, and articles.
-The training runs for months on many {MACHINE.key.get_reference(phrase="machines")}. The pretrained model continues
-the text `The capital of France is` well. When it is given the question `What is the capital of France?`, it
-may answer with another question, because questions in its training data are often followed by more
+A model is pretrained on a large {COLLECTION.key.get_reference()} of texts from the internet, books, and articles. The
+{TRAINING.key.get_reference(phrase="training")} runs for months on many {MACHINE.key.get_reference(phrase="machines")}.
+The pretrained model continues the text `The capital of France is` well. When it is given the
+question `What is the capital of France?`, it may answer with another question, because questions in its
+{TRAINING_DATA.key.get_reference(phrase="training data")} are often followed by more
 questions.
 """
 

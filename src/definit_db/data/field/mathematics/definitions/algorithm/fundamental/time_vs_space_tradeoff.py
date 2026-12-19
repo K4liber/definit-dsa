@@ -32,7 +32,7 @@ Extra {SPACE_COMPLEXITY.key.get_reference("space")}: O(1)
 Time per query: O(n) — scan all n values each time
 
 Option B — {COMPUTATION.key.get_reference("precompute")} a {LOOKUP_TABLE.key.get_reference()} 
-(space-heavy):
+({SPACE_COMPLEXITY.key.get_reference(phrase="space")}-heavy):
 
 Extra {SPACE_COMPLEXITY.key.get_reference("space")}: O(n) — store every value up front
 

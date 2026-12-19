@@ -30,8 +30,9 @@ When n = 1 000: O(n) is about 1 000 units, while O(log n) is about 10 units.
 When n = 1 000 000: O(n) is about 1 000 000 units, while O(log n) is about 20 units.
 
 For small n the difference is negligible. As n grows, it becomes decisive — the O(log n)
-algorithm uses a tiny fraction of the resources of the O(n) one. Asymptotic efficiency
-captures exactly this: how resource usage scales as n grows without {BOUND.key.get_reference(phrase="bound")}.
+{ALGORITHM.key.get_reference(phrase="algorithm")} uses a tiny fraction of the resources of the O(n) one. Asymptotic
+efficiency captures exactly this: how resource usage scales as n grows without
+{BOUND.key.get_reference(phrase="bound")}.
 """
 
 

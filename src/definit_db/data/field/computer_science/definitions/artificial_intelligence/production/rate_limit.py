@@ -12,17 +12,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _RateLimit(Definition):
     def _get_content(self) -> str:
         return f"""
-A rate limit is a restriction on how often or how much a service may be used in a given time, for
-example a {NUMBER.key.get_reference(phrase="number")} of requests per minute or a number of
+A rate limit is a restriction on how often or how much a service may be used in a given time, for example a
+{NUMBER.key.get_reference(phrase="number")} of requests per minute or a {NUMBER.key.get_reference(phrase="number")} of
 {TOKEN.key.get_reference(phrase="tokens")} per minute. A {MODEL_PROVIDER.key.get_reference(phrase="model provider")}
-uses rate limits to share its capacity between all of its users. An application that goes over the
-limit receives an error for the requests above the limit. It has to wait and repeat these requests
-later, usually after a delay that grows with every failed attempt.
+uses rate limits to share its capacity between all of its users. An application that goes over the limit receives an
+error for the requests above the limit. It has to wait and repeat these requests later, usually after a delay that grows
+with every failed attempt.
 
 ---
 
-A provider allows 100 requests and 60,000 tokens per minute for one account. An application sends 500
-requests in one minute. The first 100 requests are processed. The other 400 receive an error. The
+A provider allows 100 requests and 60,000 {TOKEN.key.get_reference(phrase="tokens")} per minute for one account. An
+application sends 500 requests in one minute. The first 100 requests are processed. The other 400 receive an error. The
 application waits for the next minute and repeats them, with a longer delay after each new error,
 until all of them are processed.
 """

@@ -13,10 +13,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import
 class _Key(Definition):
     def _get_content(self) -> str:
         return f"""
-A value used to identify, sort, or look up {DATA.key.get_reference(phrase="data")} within a 
-{DATA_STRUCTURE.key.get_reference(phrase="data structure")}. A key serves as a distinguishing 
-{ITEM.key.get_reference(phrase="item")} that determines 
-where data is {STORAGE.key.get_reference(phrase="stored")} or how it is ordered, enabling 
+A value used to identify, sort, or look up {DATA.key.get_reference(phrase="data")} within a
+{DATA_STRUCTURE.key.get_reference(phrase="data structure")}. A key serves as a distinguishing
+{ITEM.key.get_reference(phrase="item")} that determines where {DATA.key.get_reference(phrase="data")} is
+{STORAGE.key.get_reference(phrase="stored")} or how it is ordered, enabling
 {EFFICIENCY.key.get_reference(phrase="efficient")} search, insertion, and deletion.
 
 ---

@@ -11,16 +11,18 @@ from definit_db.data.field.mathematics.definitions.fundamental.randomness import
 class _Sampling(Definition):
     def _get_content(self) -> str:
         return f"""
-Sampling is a {DECODING.key.get_reference()} rule that selects the next {TOKEN.key.get_reference()} at
-random according to the {DISTRIBUTION.key.get_reference()} of the model: a token with probability 0.3 is
-selected in about 3 runs out of 10. Because of this {RANDOMNESS.key.get_reference()}, the same prompt can lead
-to different outputs, and less likely tokens are sometimes selected, which makes the output more varied.
+Sampling is a {DECODING.key.get_reference()} rule that selects the next {TOKEN.key.get_reference()} at random according
+to the {DISTRIBUTION.key.get_reference()} of the model: a {TOKEN.key.get_reference(phrase="token")} with probability 0.3
+is selected in about 3 runs out of 10. Because of this {RANDOMNESS.key.get_reference()}, the same prompt can lead to
+different outputs, and less likely {TOKEN.key.get_reference(phrase="tokens")} are sometimes selected, which makes the
+output more varied.
 
 ---
 
-With the probabilities ` Paris` = 0.6, ` a` = 0.1 and ` not` = 0.05, sampling selects ` Paris` most of the
-time, but about one run in ten gives ` a`. Running the same prompt several times therefore leads to different
-continuations, whereas always taking the most probable token would give the same continuation each time.
+With the probabilities ` Paris` = 0.6, ` a` = 0.1 and ` not` = 0.05, sampling selects ` Paris` most of the time, but
+about one run in ten gives ` a`. Running the same prompt several times therefore leads to different continuations,
+whereas always taking the most probable {TOKEN.key.get_reference(phrase="token")} would give the same continuation each
+time.
 """
 
 

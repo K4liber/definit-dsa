@@ -14,13 +14,14 @@ class _BestCase(Definition):
 The minimum {TIME_COMPLEXITY.key.get_reference("time complexity")} an
 {ALGORITHM.key.get_reference()} can take for some {INPUT_DATA.key.get_reference("input")} of a given size.
 
-It describes the most favorable inputs or {CRITERION.key.get_reference("conditions")} under which the algorithm
+It describes the most favorable {INPUT_DATA.key.get_reference(phrase="inputs")} or
+{CRITERION.key.get_reference("conditions")} under which the {ALGORITHM.key.get_reference(phrase="algorithm")}
 performs as fast as possible.
 
 ---
 
-For an {ALGORITHM.key.get_reference()} that searches a list of "100" {INPUT_DATA.key.get_reference("items")} one 
-by one for a target value, the best case occurs when the target is the first item 
+For an {ALGORITHM.key.get_reference()} that searches a list of "100" {INPUT_DATA.key.get_reference("items")} one by one
+for a target value, the best case occurs when the target is the first {INPUT_DATA.key.get_reference(phrase="item")}
 checked, giving a {TIME_COMPLEXITY.key.get_reference()} of a single comparison regardless of the list's length.
 """
 

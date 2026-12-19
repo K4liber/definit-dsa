@@ -15,7 +15,8 @@ typically organized into rows and columns, or grouped as examples, for analysis,
 ---
 
 A group of 100 rows, each containing a student's exam scores across five subjects, is a dataset: it is a
-set of data records that can be analyzed to study student performance.
+{SET.key.get_reference(phrase="set")} of {DATA.key.get_reference(phrase="data")} records that can be analyzed to study
+student performance.
 """
 
 

@@ -19,14 +19,15 @@ A particular {TEST_CASE.key.get_reference("test case")} that satisfies additiona
 {CRITERION.key.get_reference("conditions")}, making it a more specific situation within a broader category.
 
 Special cases may be related to {EDGE_CASE.key.get_reference("edge cases")}, but they are not necessarily 
-{BOUND.key.get_reference(phrase="boundary")} conditions.
+{BOUND.key.get_reference(phrase="boundary")} {CRITERION.key.get_reference(phrase="conditions")}.
 
 ---
 
-Within the broad category "integer", the special case "even {INTEGER.key.get_reference(phrase="integer")}" adds
-the condition "divisible by 2". A {FUNCTION.key.get_reference()} written for all integers may need separate handling 
-for the even special case — for example, an integer is even exactly when its last 
-{BIT.key.get_reference(phrase="binary digit")} is 0, so the check can be done with a single 
+Within the broad category "{INTEGER.key.get_reference(phrase="integer")}", the special case "even
+{INTEGER.key.get_reference(phrase="integer")}" adds the {CRITERION.key.get_reference(phrase="condition")} "divisible
+by 2". A {FUNCTION.key.get_reference()} written for all {INTEGER.key.get_reference(phrase="integers")} may need separate
+handling for the even special case — for example, an {INTEGER.key.get_reference(phrase="integer")} is even exactly when
+its last {BIT.key.get_reference(phrase="binary digit")} is 0, so the check can be done with a single
 {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} test instead of division.
 """
 

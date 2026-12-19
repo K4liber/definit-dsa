@@ -15,15 +15,20 @@ class _Inference(Definition):
         return f"""
 Inference is the process of running a trained
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} on new
-{INPUT_DATA.key.get_reference(phrase="input")} to produce its output. Unlike {TRAINING.key.get_reference()},
-inference does not change the model: its parameters stay fixed, and the model only applies what it has learned.
-Inference is a {COMPUTATION.key.get_reference()} that is repeated for every new input the model is given.
+{INPUT_DATA.key.get_reference(phrase="input")} to produce its output. Unlike {TRAINING.key.get_reference()}, inference
+does not change the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}: its parameters stay fixed, and the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} only applies what it has learned. Inference is a
+{COMPUTATION.key.get_reference()} that is repeated for every new {INPUT_DATA.key.get_reference(phrase="input")} the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is given.
 
 ---
 
-After training, the house price model is used for inference. Given a new house of 80 square meters, running the model
-with its fixed parameters `a` and `b` returns one predicted price. No examples and no error measurement are involved:
-the model is simply evaluated on the input.
+After {TRAINING.key.get_reference(phrase="training")}, the house price
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used for inference. Given a new house of 80 square meters,
+running the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with its fixed parameters `a` and `b` returns one
+predicted price. No examples and no error measurement are involved: the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is simply evaluated on the
+{INPUT_DATA.key.get_reference(phrase="input")}.
 """
 
 

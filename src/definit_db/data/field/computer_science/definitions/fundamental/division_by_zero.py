@@ -19,10 +19,10 @@ has no valid value for it.
 
 ---
 
-A {PROGRAM.key.get_reference(phrase="program")} that divides 100 by a variable `count` will trigger 
-a division-by-zero error when `count` is 0. Without 
-protection, the program crashes at that line; with a guard such as an assertion or a conditional check, the error 
-can be caught and handled gracefully instead.
+A {PROGRAM.key.get_reference(phrase="program")} that divides 100 by a variable `count` will trigger a division-by-zero
+{BUG.key.get_reference(phrase="error")} when `count` is 0. Without protection, the
+{PROGRAM.key.get_reference(phrase="program")} crashes at that line; with a guard such as an assertion or a conditional
+check, the {BUG.key.get_reference(phrase="error")} can be caught and handled gracefully instead.
 """
 
 

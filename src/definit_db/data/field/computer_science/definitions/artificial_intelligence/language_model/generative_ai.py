@@ -33,7 +33,7 @@ matches the request.
 
 Asked to `Write a short poem about the sea`, a generative model produces new lines that no one has written
 before. Asked for `a red bicycle on a beach`, a model for images produces a new picture that shows exactly
-this, although no such picture is in its training data.
+this, although no such picture is in its {TRAINING_DATA.key.get_reference(phrase="training data")}.
 """
 
 

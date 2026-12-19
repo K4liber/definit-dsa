@@ -16,17 +16,20 @@ class _Overfitting(Definition):
         return f"""
 Overfitting is the situation in which a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} fits the examples of its
-{TRAINING_DATA.key.get_reference(phrase="training data")} so closely that it also captures their random
-details, which are called noise, instead of the general pattern. An overfit model gives good results on the
-training data and poor results on new data. The opposite, underfitting, is a model that is too simple to
-capture the pattern even in the training data.
+{TRAINING_DATA.key.get_reference(phrase="training data")} so closely that it also captures their random details, which
+are called noise, instead of the general pattern. An overfit {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+gives good results on the {TRAINING_DATA.key.get_reference(phrase="training data")} and poor results on new data. The
+opposite, underfitting, is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is too simple to capture
+the pattern even in the {TRAINING_DATA.key.get_reference(phrase="training data")}.
 
 ---
 
-A model predicts house prices from 10 examples. One of the houses was unusually cheap because it was in poor
-condition. An overfit model learns all 10 prices by heart, including this one, and it predicts a low price for
-every house of the same size. A model that is not overfit captures only the general trend, that the price grows
-with the size of the house, and it predicts the price of a new house better.
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts house prices from 10 examples. One of the houses
+was unusually cheap because it was in poor condition. An overfit
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns all 10 prices by heart, including this one, and it
+predicts a low price for every house of the same size. A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that
+is not overfit captures only the general trend, that the price grows with the size of the house, and it predicts the
+price of a new house better.
 """
 
 

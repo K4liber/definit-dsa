@@ -19,21 +19,24 @@ class _Benchmark(Definition):
     def _get_content(self) -> str:
         return f"""
 A benchmark is a standard {TEST.key.get_reference()} that is used to compare different
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning models")} or systems with each
-other. It has a fixed {DATASET.key.get_reference()} and a fixed way of scoring, and every model is
-tested in the same way. This makes it possible to rank models with the
-{METRIC.key.get_reference(phrase="metrics")} of the benchmark, for example on knowledge, reasoning, or
-writing {CODE.key.get_reference()}. A benchmark measures the performance on its own tasks. A high
-score does not guarantee that a model performs well on a specific application. That is measured
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning models")} or systems with each other. It has a fixed
+{DATASET.key.get_reference()} and a fixed way of scoring, and every
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is tested in the same way. This makes it possible to rank
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} with the {METRIC.key.get_reference(phrase="metrics")} of the
+benchmark, for example on knowledge, reasoning, or writing {CODE.key.get_reference()}. A benchmark measures the
+performance on its own tasks. A high score does not guarantee that a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} performs well on a specific application. That is measured
 with an {EVALUATION.key.get_reference(phrase="evaluation")} on an
 {EVAL_DATASET.key.get_reference(phrase="eval dataset")}.
 
 ---
 
-A benchmark for general knowledge contains 500 questions from school subjects, each with one
-correct answer. A model that answers 430 of them correctly gets a score of 86 percent. A second
-model gets 79 percent. On this benchmark, the first model ranks higher, although a second benchmark
-about code may rank the two models the other way around.
+A benchmark for general knowledge contains 500 questions from school subjects, each with one correct answer. A
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that answers 430 of them correctly gets a score of 86
+percent. A second {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gets 79 percent. On this benchmark, the
+first {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} ranks higher, although a second benchmark about
+{CODE.key.get_reference(phrase="code")} may rank the two {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} the
+other way around.
 """
 
 

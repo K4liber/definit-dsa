@@ -15,7 +15,8 @@ some ordering, position, or direct connection. Adjacency is most common for neig
 
 ---
 
-In the sequence [a, b, c, d], the element "b" is adjacent to "a" and "c", but not to "d".
+In the {SEQUENCE.key.get_reference(phrase="sequence")} [a, b, c, d], the element "b" is adjacent to "a" and "c", but not
+to "d".
 """
 
 

@@ -20,9 +20,9 @@ both flow through {HARDWARE.key.get_reference(phrase="hardware")} devices.
 
 ---
 
-A keyboard provides input: each key press sends data into the {COMPUTER.key.get_reference()}. 
-A display provides output: the {COMPUTER.key.get_reference()}
-sends data out to be shown on the screen. Together these devices let a person interact with 
+A keyboard provides input: each key press sends {DATA.key.get_reference(phrase="data")} into the
+{COMPUTER.key.get_reference()}. A display provides output: the {COMPUTER.key.get_reference()} sends
+{DATA.key.get_reference(phrase="data")} out to be shown on the screen. Together these devices let a person interact with
 a running {PROGRAM.key.get_reference()}.
 """
 

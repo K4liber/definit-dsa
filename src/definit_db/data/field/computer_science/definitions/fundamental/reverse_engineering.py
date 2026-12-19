@@ -22,11 +22,12 @@ Reverse engineering is used to understand how something works.
 
 ---
 
-Given a program whose source code is unavailable, an engineer studies what it does for many different 
-{INPUT_DATA.key.get_reference(phrase="inputs")}:
-"input 5 gives 25, input 6 gives 36, input 7 gives 49." From these observations the engineer infers that the
-underlying {ALGORITHM.key.get_reference()} squares the input — reconstructing the logic from behavior alone,
-without ever reading the original code.
+Given a {PROGRAM.key.get_reference(phrase="program")} whose {CODE.key.get_reference(phrase="source code")} is
+unavailable, an engineer studies what it does for many different {INPUT_DATA.key.get_reference(phrase="inputs")}:
+"{INPUT_DATA.key.get_reference(phrase="input")} 5 gives 25, {INPUT_DATA.key.get_reference(phrase="input")} 6 gives 36,
+{INPUT_DATA.key.get_reference(phrase="input")} 7 gives 49." From these observations the engineer infers that the
+underlying {ALGORITHM.key.get_reference()} squares the {INPUT_DATA.key.get_reference(phrase="input")} — reconstructing
+the logic from behavior alone, without ever reading the original {CODE.key.get_reference(phrase="code")}.
 """
 
 

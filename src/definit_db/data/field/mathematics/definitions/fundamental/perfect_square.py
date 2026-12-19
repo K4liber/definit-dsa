@@ -10,9 +10,10 @@ class _PerfectSquare(Definition):
     def _get_content(self) -> str:
         return f"""
 A non-negative {INTEGER.key.get_reference("integer")} that can be written as n² for
-some integer n.
+some {INTEGER.key.get_reference(phrase="integer")} n.
 
-Equivalently, x is a perfect square if {SQUARE_ROOT.key.get_reference("the square root")} of x is an integer.
+Equivalently, x is a perfect square if {SQUARE_ROOT.key.get_reference("the square root")} of x is an
+{INTEGER.key.get_reference(phrase="integer")}.
 
 ---
 

@@ -15,18 +15,21 @@ from definit_db.data.field.mathematics.definitions.fundamental.last_in_first_out
 class _StackMemory(Definition):
     def _get_content(self) -> str:
         return f"""
-A region of {COMPUTER_MEMORY.key.get_reference()} used for static 
-{MEMORY_ALLOCATION.key.get_reference()} during {PROGRAM.key.get_reference()} execution. It stores 
-{DATA.key.get_reference()} in a {LAST_IN_FIRST_OUT.key.get_reference()} order, automatically allocating and 
-{DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are called 
-and return. The stack manages local {VARIABLE.key.get_reference("variables")} and function call 
-{DATA.key.get_reference(phrase="data")}.
+A region of {COMPUTER_MEMORY.key.get_reference()} used for static {MEMORY_ALLOCATION.key.get_reference()} during
+{PROGRAM.key.get_reference()} execution. It stores {DATA.key.get_reference()} in a
+{LAST_IN_FIRST_OUT.key.get_reference()} order, automatically allocating and
+{DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are called
+and return. The stack manages local {VARIABLE.key.get_reference("variables")} and
+{FUNCTION.key.get_reference(phrase="function")} call {DATA.key.get_reference(phrase="data")}.
 
 ---
 
-For example, when a function A calls function B, which in turn calls function C, the stack grows as each function is 
-entered — C on top of B on top of A — and shrinks in the reverse order as each function returns: C first, then B, then 
-A. The local data of each function is removed as soon as that function returns, which is what makes the ordering 
+For example, when a {FUNCTION.key.get_reference(phrase="function")} A calls
+{FUNCTION.key.get_reference(phrase="function")} B, which in turn calls {FUNCTION.key.get_reference(phrase="function")}
+C, the stack grows as each {FUNCTION.key.get_reference(phrase="function")} is entered — C on top of B on top of A — and
+shrinks in the reverse order as each {FUNCTION.key.get_reference(phrase="function")} returns: C first, then B, then A.
+The local {DATA.key.get_reference(phrase="data")} of each {FUNCTION.key.get_reference(phrase="function")} is removed as
+soon as that {FUNCTION.key.get_reference(phrase="function")} returns, which is what makes the ordering
 last-in-first-out.
 """
 

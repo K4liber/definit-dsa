@@ -10,7 +10,7 @@ class _RealNumber(Definition):
     def _get_content(self) -> str:
         return f"""
 A {NUMBER.key.get_reference(phrase="number")} that can represent a
-quantity on the continuous number line.
+quantity on the continuous {NUMBER.key.get_reference(phrase="number")} line.
 
 ---
 

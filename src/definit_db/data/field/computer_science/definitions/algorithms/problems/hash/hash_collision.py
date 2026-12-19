@@ -15,10 +15,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _HashCollision(Definition):
     def _get_content(self) -> str:
         return f"""
-A situation in which two different {INPUT_DATA.key.get_reference(phrase="inputs")} produce the same 
-{HASH.key.get_reference(phrase="hash value")} when processed by a 
-{HASH_FUNCTION.key.get_reference(phrase="hash function")}. This can lead to 
-{DATA.key.get_reference(phrase="data")} integrity issues and is a key consideration in the design of hash functions 
+A situation in which two different {INPUT_DATA.key.get_reference(phrase="inputs")} produce the same
+{HASH.key.get_reference(phrase="hash value")} when processed by a
+{HASH_FUNCTION.key.get_reference(phrase="hash function")}. This can lead to {DATA.key.get_reference(phrase="data")}
+integrity issues and is a key consideration in the design of {HASH_FUNCTION.key.get_reference(phrase="hash functions")}
 and {HASH_TABLE.key.get_reference(phrase="hash tables")}.
 
 ---

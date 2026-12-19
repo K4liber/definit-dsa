@@ -11,9 +11,9 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 class _OverlappingSubProblems(Definition):
     def _get_content(self) -> str:
         return f"""
-A {PROBLEM.key.get_reference()} is said to have overlapping 
-{SUBPROBLEM.key.get_reference(phrase="subproblems")} if the problem can be broken down into smaller, 
-simpler subproblems that are reused several times.
+A {PROBLEM.key.get_reference()} is said to have overlapping {SUBPROBLEM.key.get_reference(phrase="subproblems")} if the
+{PROBLEM.key.get_reference(phrase="problem")} can be broken down into smaller, simpler
+{SUBPROBLEM.key.get_reference(phrase="subproblems")} that are reused several times.
 
 ---
 
@@ -34,7 +34,7 @@ b) and on the other branch of F(5), solving F(3):
 F(3) = F(2) + F(1) → F(3), F(2), and F(1) solved AGAIN
 
 So the {SUBPROBLEM.key.get_reference(phrase="subproblems")} "find F(3)", "find F(2)", and "find F(1)" are each 
-solved more than once — they overlap across separate branches of the recursion.
+solved more than once — they overlap across separate branches of the {RECURSION.key.get_reference(phrase="recursion")}.
 """
 
 

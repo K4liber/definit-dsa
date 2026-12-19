@@ -13,17 +13,18 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _Heuristic(Definition):
     def _get_content(self) -> str:
         return f"""
-A {FUNCTION.key.get_reference()} or strategy used in an 
-{ALGORITHM.key.get_reference()} to guide decision-making when finding a {SOLUTION.key.get_reference()} to a 
-{PROBLEM.key.get_reference()}. It provides an estimate that helps the algorithm make more informed choices 
-by evaluating different options, allowing algorithms to explore more promising paths first and improve 
+A {FUNCTION.key.get_reference()} or strategy used in an {ALGORITHM.key.get_reference()} to guide decision-making when
+finding a {SOLUTION.key.get_reference()} to a {PROBLEM.key.get_reference()}. It provides an estimate that helps the
+{ALGORITHM.key.get_reference(phrase="algorithm")} make more informed choices by evaluating different options, allowing
+{ALGORITHM.key.get_reference(phrase="algorithms")} to explore more promising paths first and improve
 {EFFICIENCY.key.get_reference(phrase="efficiency")}.
 
 ---
 
-To quickly find a large {NUMBER.key.get_reference(phrase="number")} in the sequence "3", "7", "9", a heuristic 
-such as "return the first number greater than "5"" yields the good-enough {SOLUTION.key.get_reference()} "7" 
-without examining every number, rather than guaranteeing the largest.
+To quickly find a large {NUMBER.key.get_reference(phrase="number")} in the sequence "3", "7", "9", a heuristic such as
+"return the first {NUMBER.key.get_reference(phrase="number")} greater than "5"" yields the good-enough
+{SOLUTION.key.get_reference()} "7" without examining every {NUMBER.key.get_reference(phrase="number")}, rather than
+guaranteeing the largest.
 """
 
 

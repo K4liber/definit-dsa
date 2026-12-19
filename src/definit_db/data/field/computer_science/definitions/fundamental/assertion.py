@@ -20,7 +20,8 @@ Assertions are commonly used in {TEST.key.get_reference("tests")} to detect unex
 
 ---
 
-In code that {COMPUTATION.key.get_reference(phrase="computes")} an average, an assertion might state "the count is 
+In {CODE.key.get_reference(phrase="code")} that {COMPUTATION.key.get_reference(phrase="computes")} an average, an
+assertion might state "the count is
 greater than zero" before the division
 happens. If the count is in fact zero, the assertion fails immediately and stops the {PROGRAM.key.get_reference()} 
 at that line - making the false assumption visible instead of letting a silent 

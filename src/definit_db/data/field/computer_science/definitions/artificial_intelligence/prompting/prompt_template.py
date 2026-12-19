@@ -11,19 +11,19 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 class _PromptTemplate(Definition):
     def _get_content(self) -> str:
         return f"""
-A prompt template is a reusable {PROMPT.key.get_reference()} with placeholders that are filled with
-concrete values each time it is used. The template fixes the wording and the order of the
+A prompt template is a reusable {PROMPT.key.get_reference()} with placeholders that are filled with concrete values each
+time it is used. The template fixes the wording and the order of the
 {INSTRUCTION.key.get_reference(phrase="instructions")}, while the placeholders are the
-{VARIABLE.key.get_reference(phrase="variables")} whose values change between requests. A template makes it
-possible to use the same prompt design for many different
-{INPUT_DATA.key.get_reference(phrase="inputs")}, without rewriting the prompt each time.
+{VARIABLE.key.get_reference(phrase="variables")} whose values change between requests. A template makes it possible to
+use the same prompt design for many different {INPUT_DATA.key.get_reference(phrase="inputs")}, without rewriting the
+{PROMPT.key.get_reference(phrase="prompt")} each time.
 
 ---
 
-The template `Classify this review as positive or negative: {{review}}` contains the placeholder
-`{{review}}`. For a new review, the application replaces the placeholder with the text of the review:
-`Classify this review as positive or negative: The battery lasts forever.` The instruction is the same for
-every review; only the inserted text changes.
+The template `Classify this review as positive or negative: {{review}}` contains the placeholder `{{review}}`. For a new
+review, the application replaces the placeholder with the text of the
+review: `Classify this review as positive or negative: The battery lasts forever.` The
+{INSTRUCTION.key.get_reference(phrase="instruction")} is the same for every review; only the inserted text changes.
 """
 
 

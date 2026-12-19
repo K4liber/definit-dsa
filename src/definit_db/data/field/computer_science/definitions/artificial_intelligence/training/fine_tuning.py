@@ -18,18 +18,19 @@ class _FineTuning(Definition):
     def _get_content(self) -> str:
         return f"""
 Fine-tuning is a {TRAINING.key.get_reference()} that continues the {PRETRAINING.key.get_reference()} of a model on a
-smaller {DATASET.key.get_reference()} of one specific task. The
-{MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the model are changed a little, so that the model keeps
-what it learned before and gets better at the task. Fine-tuning needs much less data and much less
-{COMPUTATION.key.get_reference()} than pretraining. It is used to improve the performance of a model on one
-task, or to teach it a fixed style or format.
+smaller {DATASET.key.get_reference()} of one specific task. The {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+of the model are changed a little, so that the model keeps what it learned before and gets better at the task.
+Fine-tuning needs much less data and much less {COMPUTATION.key.get_reference()} than
+{PRETRAINING.key.get_reference(phrase="pretraining")}. It is used to improve the performance of a model on one task, or
+to teach it a fixed style or format.
 
 ---
 
-A company takes a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} after pretraining and fine-tunes
-it on 5,000 of its own customer emails, each together with the answer that its support team wrote. After
-fine-tuning, the model writes answers in the style of the company and uses the names of its products, which
-were not in the pretraining data.
+A company takes a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} after
+{PRETRAINING.key.get_reference(phrase="pretraining")} and fine-tunes it on 5,000 of its own customer emails, each
+together with the answer that its support team wrote. After fine-tuning, the model writes answers in the style of the
+company and uses the names of its products, which were not in the {PRETRAINING.key.get_reference(phrase="pretraining")}
+data.
 """
 
 

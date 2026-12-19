@@ -15,19 +15,21 @@ class _BTree(Definition):
         return f"""
 A self-balancing {TREE.key.get_reference(phrase="tree")} data structure 
 in which each 
-{NODE.key.get_reference(phrase="node")} can hold multiple keys, kept in sorted order, 
-and have multiple {CHILD.key.get_reference(phrase="children")}.
-The keys of a node {PARTITIONING.key.get_reference(phrase="partition")} 
-the values stored in its child 
-{SUBTREE.key.get_reference(phrase="subtrees")}, so that every key in a given subtree falls within the range marked 
-by the surrounding keys. All {LEAF.key.get_reference(phrase="leaves")} are kept at the same depth.
+{NODE.key.get_reference(phrase="node")} can hold multiple keys, kept in sorted order, and have multiple
+{CHILD.key.get_reference(phrase="children")}. The keys of a {NODE.key.get_reference(phrase="node")}
+{PARTITIONING.key.get_reference(phrase="partition")} the values stored in its {CHILD.key.get_reference(phrase="child")}
+{SUBTREE.key.get_reference(phrase="subtrees")}, so that every key in a given
+{SUBTREE.key.get_reference(phrase="subtree")} falls within the range marked by the surrounding keys. All
+{LEAF.key.get_reference(phrase="leaves")} are kept at the same depth.
 
 ---
 
-Consider a B-tree whose root {NODE.key.get_reference(phrase="node")} holds the two keys "10" and "20" and has 
-three children. Its left child {SUBTREE.key.get_reference(phrase="subtree")} holds keys less than "10" (such as 
-"5"), its middle child holds keys between "10" and "20" (such as "15"), and its right child holds keys greater 
-than "20" (such as "25"). All three child {LEAF.key.get_reference(phrase="leaves")} sit at the same depth.
+Consider a B-tree whose root {NODE.key.get_reference(phrase="node")} holds the two keys "10" and "20" and has three
+{CHILD.key.get_reference(phrase="children")}. Its left {CHILD.key.get_reference(phrase="child")}
+{SUBTREE.key.get_reference(phrase="subtree")} holds keys less than "10" (such as "5"), its middle
+{CHILD.key.get_reference(phrase="child")} holds keys between "10" and "20" (such as "15"), and its right
+{CHILD.key.get_reference(phrase="child")} holds keys greater than "20" (such as "25"). All three
+{CHILD.key.get_reference(phrase="child")} {LEAF.key.get_reference(phrase="leaves")} sit at the same depth.
 """
 
 

@@ -13,15 +13,14 @@ from definit_db.data.field.mathematics.definitions.problem.recursion import RECU
 class _MergeSort(Definition):
     def _get_content(self) -> str:
         return f"""
-MergeSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that uses a 
-{DIVIDE_AND_CONQUER.key.get_reference()} approach: it divides the input 
-{SEQUENCE.key.get_reference("sequence")} into two halves, {RECURSION.key.get_reference("recursively")} sorts each 
-half, and then {MERGE.key.get_reference("merges")} the two sorted halves into a single sorted 
-{SEQUENCE.key.get_reference("sequence")}. 
+MergeSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that uses a
+{DIVIDE_AND_CONQUER.key.get_reference()} approach: it divides the input {SEQUENCE.key.get_reference("sequence")} into
+two halves, {RECURSION.key.get_reference("recursively")} {SORTING.key.get_reference(phrase="sorts")} each half, and then
+{MERGE.key.get_reference("merges")} the two sorted halves into a single sorted {SEQUENCE.key.get_reference("sequence")}.
 
 ---
 
-Sort [5, 2, 8, 1]:
+{SORTING.key.get_reference(phrase="Sort")} [5, 2, 8, 1]:
 
 
 Divide:
@@ -34,7 +33,7 @@ Divide:
 [8, 1] → [8] and [1] ← base cases
 
 
-Merge (bottom-up):
+{MERGE.key.get_reference(phrase="Merge")} (bottom-up):
 
 
 [5] + [2]: 2 < 5 → take 2; take 5 → [2, 5]

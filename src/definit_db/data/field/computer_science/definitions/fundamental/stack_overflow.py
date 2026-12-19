@@ -14,19 +14,21 @@ from definit_db.data.field.mathematics.definitions.problem.recursion import RECU
 class _StackOverflow(Definition):
     def _get_content(self) -> str:
         return f"""
-stack overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more 
-{STACK_MEMORY.key.get_reference()} than is available. This typically happens when the {CALL_STACK.key.get_reference()} 
-grows too large, often due to excessive {FUNCTION.key.get_reference()} {RECURSION.key.get_reference()} or allocating 
-too many local {VARIABLE.key.get_reference("variables")}. When stack overflow occurs, the program usually 
+stack overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more {STACK_MEMORY.key.get_reference()} than
+is available. This typically happens when the {CALL_STACK.key.get_reference()} grows too large, often due to excessive
+{FUNCTION.key.get_reference()} {RECURSION.key.get_reference()} or allocating too many local
+{VARIABLE.key.get_reference("variables")}. When stack overflow occurs, the {PROGRAM.key.get_reference(phrase="program")}
+usually
 terminates with an error.
 
 ---
 
-For example, a {RECURSION.key.get_reference(phrase="recursive")} 
-{FUNCTION.key.get_reference(phrase="function")} that calls itself on every step without ever reaching 
-a {BASE_CASE.key.get_reference()} keeps adding entries to the call stack: one for the first call, another for the 
-recursive call, another for the next, and so on. Because each entry consumes stack memory, the stack eventually fills 
-up and the next call cannot be placed, which is when the stack overflow occurs.
+For example, a {RECURSION.key.get_reference(phrase="recursive")} {FUNCTION.key.get_reference(phrase="function")} that
+calls itself on every step without ever reaching a {BASE_CASE.key.get_reference()} keeps adding entries to the
+{CALL_STACK.key.get_reference(phrase="call stack")}: one for the first call, another for the
+{RECURSION.key.get_reference(phrase="recursive")} call, another for the next, and so on. Because each entry consumes
+{STACK_MEMORY.key.get_reference(phrase="stack memory")}, the stack eventually fills up and the next call cannot be
+placed, which is when the stack overflow occurs.
 """
 
 

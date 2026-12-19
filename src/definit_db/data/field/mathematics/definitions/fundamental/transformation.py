@@ -11,12 +11,12 @@ class _Transformation(Definition):
         return f"""
 An {OPERATION.key.get_reference(phrase="operation")} applied to an 
 {OBJECT.key.get_reference(phrase="object")} that changes its position, orientation, size, or shape, producing 
-a new configuration of the same object.
+a new configuration of the same {OBJECT.key.get_reference(phrase="object")}.
 
 ---
 
 Applying a transformation to the point (2, 3) can move it to the point (7, 3): the point's position changes, 
-but it is still a point — the same object in a new configuration.
+but it is still a point — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
 """
 
 

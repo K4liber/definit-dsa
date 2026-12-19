@@ -29,9 +29,9 @@ split, by a fixed length, by paragraphs, or by meaning, has a large influence on
 
 ---
 
-A manual of 50 pages cannot be used as one piece. An embedding of the whole manual would describe it
-only in general terms. The manual is split into chunks of about 300 tokens, one for each paragraph or
-section. When a user asks about a specific setting, only the chunk that describes this setting is
+A manual of 50 pages cannot be used as one piece. An embedding of the whole manual would describe it only in general
+terms. The manual is split into chunks of about 300 {TOKEN.key.get_reference(phrase="tokens")}, one for each paragraph
+or section. When a user asks about a specific setting, only the chunk that describes this setting is
 found and given to the model.
 """
 

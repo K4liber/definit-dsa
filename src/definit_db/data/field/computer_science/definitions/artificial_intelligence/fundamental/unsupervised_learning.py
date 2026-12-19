@@ -21,17 +21,19 @@ class _UnsupervisedLearning(Definition):
 Unsupervised learning is the part of
 {MACHINE_LEARNING.key.get_reference(phrase="machine learning")} in which a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is trained on a
-{DATASET.key.get_reference()} that has no
-{LABEL.key.get_reference(phrase="labels")}. The model is not told which output to produce. It looks for structure
+{DATASET.key.get_reference()} that has no {LABEL.key.get_reference(phrase="labels")}. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is not told which output to produce. It looks for structure
 in the {DATA.key.get_reference()} on its own, for example for groups of similar examples, as in
-{CLUSTERING.key.get_reference()}. The structure that is found can then be used to describe the data or to label
+{CLUSTERING.key.get_reference()}. The structure that is found can then be used to describe the
+{DATA.key.get_reference(phrase="data")} or to label
 new examples.
 
 ---
 
-Customers of a shop are described only by how much they spend each month. No label is given. An unsupervised
-learning {ALGORITHM.key.get_reference(phrase="algorithm")} finds three groups of customers: those who spend little,
-a medium amount, and a lot. The groups were not defined in advance. They come from the data, and the shop can
+Customers of a shop are described only by how much they spend each month. No {LABEL.key.get_reference(phrase="label")}
+is given. An unsupervised learning {ALGORITHM.key.get_reference(phrase="algorithm")} finds three groups of customers:
+those who spend little, a medium amount, and a lot. The groups were not defined in advance. They come from the
+{DATA.key.get_reference(phrase="data")}, and the shop can
 give each group a name.
 """
 

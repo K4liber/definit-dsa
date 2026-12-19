@@ -13,9 +13,9 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _Clustering(Definition):
     def _get_content(self) -> str:
         return f"""
-The task of {PARTITIONING.key.get_reference(phrase="partitioning")} a 
-{DATASET.key.get_reference(phrase="dataset")} into multiple groups (clusters) such that 
-{ITEM.key.get_reference(phrase="items")} in the same cluster are more similar to each other than to items in other 
+The task of {PARTITIONING.key.get_reference(phrase="partitioning")} a {DATASET.key.get_reference(phrase="dataset")} into
+multiple groups (clusters) such that {ITEM.key.get_reference(phrase="items")} in the same cluster are more similar to
+each other than to {ITEM.key.get_reference(phrase="items")} in other
 clusters.
 
 The resulting clusters can be assigned a {LABEL.key.get_reference(phrase="label")} 
@@ -27,9 +27,10 @@ Clustering {ALGORITHM.key.get_reference(phrase="algorithms")} typically learn st
 ---
 
 Given a {DATASET.key.get_reference(phrase="dataset")} of customers each described by their monthly spending, a
-clustering algorithm might form three groups: low spenders, medium spenders, and high spenders. Customers within a
-single group have similar spending amounts, while customers in different groups differ noticeably. Each group can
-then be assigned a {LABEL.key.get_reference(phrase="label")} such as "low", "medium", or "high" for later use.
+clustering {ALGORITHM.key.get_reference(phrase="algorithm")} might form three groups: low spenders, medium spenders, and
+high spenders. Customers within a single group have similar spending amounts, while customers in different groups differ
+noticeably. Each group can then be assigned a {LABEL.key.get_reference(phrase="label")} such as "low", "medium", or
+"high" for later use.
 """
 
 

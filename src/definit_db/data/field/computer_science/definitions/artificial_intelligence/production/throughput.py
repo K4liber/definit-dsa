@@ -24,9 +24,10 @@ serving many requests at once. This is a {TRADE_OFF.key.get_reference(phrase="tr
 
 ---
 
-A server that handles one request at a time produces 500 tokens per second. When it handles 20 requests
-at once, it produces 2,000 tokens per second in total, so its throughput is four times higher. Each
-single request then receives about 100 tokens per second, so the latency of each request is higher than
+A server that handles one request at a time produces 500 {TOKEN.key.get_reference(phrase="tokens")} per second. When it
+handles 20 requests at once, it produces 2,000 {TOKEN.key.get_reference(phrase="tokens")} per second in total, so its
+throughput is four times higher. Each single request then receives about 100 {TOKEN.key.get_reference(phrase="tokens")}
+per second, so the {LATENCY.key.get_reference(phrase="latency")} of each request is higher than
 before.
 """
 

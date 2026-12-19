@@ -19,8 +19,9 @@ specified number of positions. Right shift by one position is equivalent to
 
 ---
 
-Shifting the 8-bit value 11001100 (204) right by two positions yields 00110011 (51), which is exactly 204 // 4.
-The two rightmost bits are discarded; what fills the vacated positions on the left depends on which variant of
+Shifting the 8-{BIT.key.get_reference(phrase="bit")} value 11001100 (204) right by two positions yields 00110011 (51),
+which is exactly 204 // 4. The two rightmost {BIT.key.get_reference(phrase="bits")} are discarded; what fills the
+vacated positions on the left depends on which variant of
 right shift is used.
 """
 

@@ -22,10 +22,11 @@ A reasoning model is a
 {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="large language model")} that is
 {TRAINING.key.get_reference(phrase="trained")} to produce a long
 {CHAIN_OF_THOUGHT.key.get_reference(phrase="chain-of-thought")} before its final answer. It spends more
-{TOKEN.key.get_reference(phrase="tokens")} on thinking about a difficult
-{PROBLEM.key.get_reference()}, which makes every request slower and more expensive, but gives better results on
-tasks such as mathematics, writing {CODE.key.get_reference()}, and problems with several steps. The chain of
-thought is usually produced in a separate part of the {COMPLETION.key.get_reference()}, which can be hidden
+{TOKEN.key.get_reference(phrase="tokens")} on thinking about a difficult {PROBLEM.key.get_reference()}, which makes
+every request slower and more expensive, but gives better results on tasks such as mathematics, writing
+{CODE.key.get_reference()}, and {PROBLEM.key.get_reference(phrase="problems")} with several steps. The
+{CHAIN_OF_THOUGHT.key.get_reference(phrase="chain of thought")} is usually produced in a separate part of the
+{COMPLETION.key.get_reference()}, which can be hidden
 from the user.
 
 ---

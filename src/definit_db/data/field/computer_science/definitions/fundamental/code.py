@@ -20,9 +20,10 @@ so that a {COMPUTER.key.get_reference()} can parse and execute it.
 
 ---
 
-The same instruction "add two numbers" can be written as code in many different programming languages. In one
-language it might appear as `a + b`, in another as a keyword like `ADD`, and in yet another as a single symbol.
-Each snippet is valid code in its own language, but the underlying instruction is the same — only the textual
+The same {INSTRUCTION.key.get_reference(phrase="instruction")} "add two numbers" can be written as code in many
+different {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming languages")}. In one language it might appear
+as `a + b`, in another as a keyword like `ADD`, and in yet another as a single symbol. Each snippet is valid code in its
+own language, but the underlying {INSTRUCTION.key.get_reference(phrase="instruction")} is the same — only the textual
 representation differs.
 """
 

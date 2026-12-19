@@ -13,19 +13,22 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _AmortizedTime(Definition):
     def _get_content(self) -> str:
         return f"""
-A method of analyzing the {TIME_COMPLEXITY.key.get_reference("time complexity")} 
-of a {SEQUENCE.key.get_reference()} of {OPERATION.key.get_reference("operations")} by calculating the average 
-cost per {OPERATION.key.get_reference()} over the entire sequence, rather than analyzing individual operations 
-in isolation. This approach is particularly useful for {ALGORITHM.key.get_reference("algorithms")} 
-where some operations are expensive but occur infrequently, while most operations are cheap. Amortized analysis 
-guarantees that the average cost per operation over any sequence remains {BOUND.key.get_reference("bounded")}, 
-even though individual operations may occasionally be costly.
+A method of analyzing the {TIME_COMPLEXITY.key.get_reference("time complexity")} of a {SEQUENCE.key.get_reference()} of
+{OPERATION.key.get_reference("operations")} by calculating the average cost per {OPERATION.key.get_reference()} over the
+entire {SEQUENCE.key.get_reference(phrase="sequence")}, rather than analyzing individual
+{OPERATION.key.get_reference(phrase="operations")} in isolation. This approach is particularly useful for
+{ALGORITHM.key.get_reference("algorithms")} where some {OPERATION.key.get_reference(phrase="operations")} are expensive
+but occur infrequently, while most {OPERATION.key.get_reference(phrase="operations")} are cheap. Amortized analysis
+guarantees that the average cost per {OPERATION.key.get_reference(phrase="operation")} over any
+{SEQUENCE.key.get_reference(phrase="sequence")} remains {BOUND.key.get_reference("bounded")}, even though individual
+{OPERATION.key.get_reference(phrase="operations")} may occasionally be costly.
 
 ---
 
-Over a {SEQUENCE.key.get_reference()} of "4" {OPERATION.key.get_reference("operations")} whose costs are the 
-{NUMBER.key.get_reference(phrase="numbers")} "1", "1", "1", and "5", the total cost "8" averages to an amortized 
-cost of "2" per operation, even though one operation was much more expensive than the rest.
+Over a {SEQUENCE.key.get_reference()} of "4" {OPERATION.key.get_reference("operations")} whose costs are the
+{NUMBER.key.get_reference(phrase="numbers")} "1", "1", "1", and "5", the total cost "8" averages to an amortized cost of
+"2" per {OPERATION.key.get_reference(phrase="operation")}, even though one
+{OPERATION.key.get_reference(phrase="operation")} was much more expensive than the rest.
 """
 
 

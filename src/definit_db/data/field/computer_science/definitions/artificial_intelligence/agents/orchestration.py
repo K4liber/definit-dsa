@@ -16,19 +16,20 @@ class _Orchestration(Definition):
     def _get_content(self) -> str:
         return f"""
 Orchestration is the coordination of the {AGENT.key.get_reference(phrase="agents")},
-{TOOL.key.get_reference(phrase="tools")}, and model calls in a system. The orchestration decides which agent
-or tool is called, with which {INPUT_DATA.key.get_reference(phrase="input")}, in which order, and what happens
-with the result. The orchestration can be a fixed {SEQUENCE.key.get_reference()} of steps that the programmer
-writes as a {PROGRAM.key.get_reference()}. It can also be done by an agent, the orchestrator, which gives
-tasks to the other agents of a
-{MULTI_AGENT_SYSTEM.key.get_reference(phrase="multi-agent system")}.
+{TOOL.key.get_reference(phrase="tools")}, and model calls in a system. The orchestration decides which
+{AGENT.key.get_reference(phrase="agent")} or {TOOL.key.get_reference(phrase="tool")} is called, with which
+{INPUT_DATA.key.get_reference(phrase="input")}, in which order, and what happens with the result. The orchestration can
+be a fixed {SEQUENCE.key.get_reference()} of steps that the programmer writes as a {PROGRAM.key.get_reference()}. It can
+also be done by an {AGENT.key.get_reference(phrase="agent")}, the orchestrator, which gives tasks to the other
+{AGENT.key.get_reference(phrase="agents")} of a {MULTI_AGENT_SYSTEM.key.get_reference(phrase="multi-agent system")}.
 
 ---
 
-A customer support system routes every incoming message. Messages about invoices go to an agent with
-access to the billing tools. Messages about technical problems go to an agent with access to the
-manuals. All other messages are answered by a single call to a model. The orchestration decides which
-way each message goes before any agent is called.
+A customer support system routes every incoming message. Messages about invoices go to an
+{AGENT.key.get_reference(phrase="agent")} with access to the billing {TOOL.key.get_reference(phrase="tools")}. Messages
+about technical problems go to an {AGENT.key.get_reference(phrase="agent")} with access to the manuals. All other
+messages are answered by a single call to a model. The orchestration decides which way each message goes before any
+{AGENT.key.get_reference(phrase="agent")} is called.
 """
 
 

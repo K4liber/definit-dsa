@@ -23,21 +23,21 @@ from definit_db.data.field.mathematics.definitions.fundamental.information impor
 class _RetrievalAugmentedGeneration(Definition):
     def _get_content(self) -> str:
         return f"""
-Retrieval-augmented generation (RAG) is a technique in which the
-{INFORMATION.key.get_reference()} that is relevant to a request is first found with
-{RETRIEVAL.key.get_reference()} from a {KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")} and
-then given to a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} in the
-{PROMPT.key.get_reference()}, together with the request. The model answers based on the retrieved
-information and not only on what it learned during {TRAINING.key.get_reference()}. RAG makes it
-possible to use private information and information that changes often, without retraining the
-model. It also reduces {HALLUCINATION.key.get_reference(phrase="hallucinations")} about the retrieved
-information, because the model does not have to recall it.
+Retrieval-augmented generation (RAG) is a technique in which the {INFORMATION.key.get_reference()} that is relevant to a
+request is first found with {RETRIEVAL.key.get_reference()} from a
+{KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")} and then given to a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} in the {PROMPT.key.get_reference()}, together with the
+request. The model answers based on the retrieved {INFORMATION.key.get_reference(phrase="information")} and not only on
+what it learned during {TRAINING.key.get_reference()}. RAG makes it possible to use private
+{INFORMATION.key.get_reference(phrase="information")} and {INFORMATION.key.get_reference(phrase="information")} that
+changes often, without retraining the model. It also reduces {HALLUCINATION.key.get_reference(phrase="hallucinations")}
+about the retrieved {INFORMATION.key.get_reference(phrase="information")}, because the model does not have to recall it.
 
 ---
 
-An employee asks `How many vacation days do I get?`. The system retrieves the paragraph of the employee
-handbook that describes the vacation days. It builds the prompt from three parts: the instruction
-`Answer the question using only the text below.`, the paragraph of the handbook, and the question of the
+An employee asks `How many vacation days do I get?`. The system retrieves the paragraph of the employee handbook that
+describes the vacation days. It builds the {PROMPT.key.get_reference(phrase="prompt")} from three parts: the
+instruction `Answer the question using only the text below.`, the paragraph of the handbook, and the question of the
 employee. The model answers with the number from the handbook, although this number is not in its
 {TRAINING_DATA.key.get_reference(phrase="training data")}.
 """

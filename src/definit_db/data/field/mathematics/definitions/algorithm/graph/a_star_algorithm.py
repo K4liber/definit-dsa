@@ -18,47 +18,50 @@ from definit_db.data.field.mathematics.definitions.problem.optimal_solution impo
 class _AStarAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
-A {GREEDY_ALGORITHM.key.get_reference("greedy")} 
-{ALGORITHM.key.get_reference()} that finds the shortest {PATH.key.get_reference()} between two 
-{NODE.key.get_reference("nodes")} in a weighted {GRAPH.key.get_reference()}. It extends 
-{DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")} by using a 
-{HEURISTIC.key.get_reference("heuristic function")} to estimate the 
-{GRAPH_DISTANCE.key.get_reference("distance")} 
-from the current node to the goal node, allowing it to prioritize more promising paths and find the shortest path more 
-{EFFICIENCY.key.get_reference(phrase="efficiently")}. The algorithm maintains two costs: the actual cost from 
-the start node (g-score) and the estimated 
-total cost through the current node to the goal (f-score = g-score + heuristic). 
-It requires the heuristic to be admissible (never overestimating the actual cost) to guarantee 
-finding the {OPTIMAL_SOLUTION.key.get_reference("optimal")} path.
+A {GREEDY_ALGORITHM.key.get_reference("greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
+{PATH.key.get_reference()} between two {NODE.key.get_reference("nodes")} in a weighted {GRAPH.key.get_reference()}. It
+extends {DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")} by using a
+{HEURISTIC.key.get_reference("heuristic function")} to estimate the {GRAPH_DISTANCE.key.get_reference("distance")} from
+the current {NODE.key.get_reference(phrase="node")} to the goal {NODE.key.get_reference(phrase="node")}, allowing it to
+prioritize more promising {PATH.key.get_reference(phrase="paths")} and find the shortest
+{PATH.key.get_reference(phrase="path")} more {EFFICIENCY.key.get_reference(phrase="efficiently")}. The
+{ALGORITHM.key.get_reference(phrase="algorithm")} maintains two costs: the actual cost from the start
+{NODE.key.get_reference(phrase="node")} (g-score) and the estimated total cost through the current
+{NODE.key.get_reference(phrase="node")} to the goal (f-score = g-score +
+{HEURISTIC.key.get_reference(phrase="heuristic")}). It requires the {HEURISTIC.key.get_reference(phrase="heuristic")} to
+be admissible (never overestimating the actual cost) to guarantee finding the
+{OPTIMAL_SOLUTION.key.get_reference("optimal")} {PATH.key.get_reference(phrase="path")}.
 
 ---
 
-Consider nodes A, B, C, D, E with weighted {EDGE.key.get_reference("edges")}: 
+Consider {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E with weighted {EDGE.key.get_reference("edges")}: 
 (A, B)=1, (A, C)=2, (B, C)=2, (B, D)=5, (C, D)=1, (D, E)=3.
 
 
 Goal: find the shortest {PATH.key.get_reference()} from A (start) to E (goal).
 
 
-Candidate path 1: A -> B -> C -> D -> E has cost 1 + 2 + 1 + 3 = 7.
+Candidate {PATH.key.get_reference(phrase="path")} 1: A -> B -> C -> D -> E has cost 1 + 2 + 1 + 3 = 7.
 
-Candidate path 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is 
+Candidate {PATH.key.get_reference(phrase="path")} 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is 
 {OPTIMAL_SOLUTION.key.get_reference("optimal")}.
 
-Because this is a tiny example, we can compute those two path costs by hand at the start.
-That is only a quick sanity check. In general, the {ALGORITHM.key.get_reference()} does not
-know the best path cost in advance, so it must still explore step by step.
+Because this is a tiny example, we can compute those two {PATH.key.get_reference(phrase="path")} costs by hand at the
+start. That is only a quick sanity check. In general, the {ALGORITHM.key.get_reference()} does not know the best
+{PATH.key.get_reference(phrase="path")} cost in advance, so it must still explore step by step.
 
 
-Assume heuristic estimates to E are: h(A)=6, h(B)=6, h(C)=4, h(D)=3, h(E)=0.
+Assume {HEURISTIC.key.get_reference(phrase="heuristic")} estimates to E are: h(A)=6, h(B)=6, h(C)=4, h(D)=3, h(E)=0.
 
-These heuristic values are chosen only for this small worked example to illustrate
-how A* ranks nodes. They are not a fixed built-in heuristic; for a real problem,
-the heuristic function is defined from domain knowledge (for example, geometry or
+These {HEURISTIC.key.get_reference(phrase="heuristic")} values are chosen only for this small worked example to
+illustrate how A* ranks {NODE.key.get_reference(phrase="nodes")}. They are not a fixed built-in
+{HEURISTIC.key.get_reference(phrase="heuristic")}; for a real problem, the
+{HEURISTIC.key.get_reference(phrase="heuristic function")} is defined from domain knowledge (for example, geometry or
 other problem-specific structure).
 
 
-At each step, expand the node with lowest f-score, where f = g + h and g is known cost from A.
+At each step, expand the {NODE.key.get_reference(phrase="node")} with lowest f-score, where f = g + h and g is known
+cost from A.
 
 
 Step 1: start at A with g(A)=0, h(A)=6, f(A)=6. Open={{A:6}}, Closed={{}}.
@@ -72,9 +75,11 @@ Step 4: visit D. Discover E with g=6, h=0, f=6. Open={{E:6, B:7}}, Closed={{A, C
 Step 5: visit E. Goal reached.
 
 
-Result: the shortest path is A -> C -> D -> E with total cost 6. Node B is never expanded because its f-score (7) 
-stays worse than the {OPTIMAL_SOLUTION.key.get_reference("optimal")} path score (6), 
-so the heuristic steers the search and improves {EFFICIENCY.key.get_reference("efficiency")}.
+Result: the shortest {PATH.key.get_reference(phrase="path")} is A -> C -> D -> E with total cost 6.
+{NODE.key.get_reference(phrase="Node")} B is never expanded because its f-score (7) stays worse than the
+{OPTIMAL_SOLUTION.key.get_reference("optimal")} {PATH.key.get_reference(phrase="path")} score (6), so the
+{HEURISTIC.key.get_reference(phrase="heuristic")} steers the search and improves
+{EFFICIENCY.key.get_reference("efficiency")}.
 
 """
 

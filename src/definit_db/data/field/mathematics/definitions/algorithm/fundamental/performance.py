@@ -20,9 +20,9 @@ Performance is gauged by the {COMPLEXITY.key.get_reference()} of the resource us
 
 ---
 
-Two {ALGORITHM.key.get_reference(phrase="algorithms")} may both solve the same {PROBLEM.key.get_reference()}, 
-yet one inspects every {ITEM.key.get_reference(phrase="element")} while the other skips ahead by halves; 
-the second has better performance because its resource usage grows more slowly as the input grows.
+Two {ALGORITHM.key.get_reference(phrase="algorithms")} may both solve the same {PROBLEM.key.get_reference()}, yet one
+inspects every {ITEM.key.get_reference(phrase="element")} while the other skips ahead by halves; the second has better
+performance because its resource usage grows more slowly as the {INPUT_DATA.key.get_reference(phrase="input")} grows.
 """
 
 

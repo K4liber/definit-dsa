@@ -12,7 +12,8 @@ class _Index(Definition):
         return f"""
 An {INTEGER.key.get_reference()} value that identifies the position of an {ITEM.key.get_reference(phrase="element")}
 within a {SEQUENCE.key.get_reference()}. Indices are used to access, modify, or reference specific
-elements, and can be zero-based (starting at 0) or one-based (starting at 1) depending on the context.
+{ITEM.key.get_reference(phrase="elements")}, and can be zero-based (starting at 0) or one-based (starting at 1)
+depending on the context.
 
 ---
 
@@ -22,7 +23,7 @@ Given the {SEQUENCE.key.get_reference()} ['a', 'b', 'c', 'd']:
 
   One-based  indices: 1 → 'a',  2 → 'b',  3 → 'c',  4 → 'd'
 
-Using zero-based indexing, the element at index 2 is 'c'.
+Using zero-based indexing, the {ITEM.key.get_reference(phrase="element")} at index 2 is 'c'.
 """
 
 

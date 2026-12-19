@@ -13,11 +13,12 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _WeightedGraph(Definition):
     def _get_content(self) -> str:
         return f"""
-A {GRAPH.key.get_reference()} in which each {EDGE.key.get_reference()} 
-has an associated {NUMBER.key.get_reference(phrase="numerical value")} called a weight. The weight typically 
-represents a cost, distance, capacity, or other {METRIC.key.get_reference()} attached to the connection between the two 
-{NODE.key.get_reference(phrase="nodes")}. Weighted graphs are useful whenever the 
-{RELATION.key.get_reference("relationship")} between nodes has varying significance or cost.
+A {GRAPH.key.get_reference()} in which each {EDGE.key.get_reference()} has an associated
+{NUMBER.key.get_reference(phrase="numerical value")} called a weight. The weight typically represents a cost, distance,
+capacity, or other {METRIC.key.get_reference()} attached to the connection between the two
+{NODE.key.get_reference(phrase="nodes")}. Weighted graphs are useful whenever the
+{RELATION.key.get_reference("relationship")} between {NODE.key.get_reference(phrase="nodes")} has varying significance
+or cost.
 
 ---
 

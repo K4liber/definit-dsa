@@ -10,12 +10,12 @@ class _Reordering(Definition):
     def _get_content(self) -> str:
         return f"""
 A change in the order of {ITEM.key.get_reference(phrase="items")} in a
-{SEQUENCE.key.get_reference("sequence")}, without changing which items are present.
+{SEQUENCE.key.get_reference("sequence")}, without changing which {ITEM.key.get_reference(phrase="items")} are present.
 
 ---
 
 The {SEQUENCE.key.get_reference("sequence")} [1, 2, 3] can be reordered to [3, 1, 2] or [2, 3, 1].
-All three contain the same items — only the arrangement differs.
+All three contain the same {ITEM.key.get_reference(phrase="items")} — only the arrangement differs.
 """
 
 

@@ -19,9 +19,11 @@ all. The size of the context window is a fixed property of the model.
 
 ---
 
-A model with a context window of 8,000 tokens that receives a prompt of 6,000 tokens can generate at most about
-2,000 tokens before the context is full. To process a book of 100,000 tokens with such a model, the book has to
-be split into parts that each fit in the context window.
+A model with a context window of 8,000 {TOKEN.key.get_reference(phrase="tokens")} that receives a prompt of 6,000
+{TOKEN.key.get_reference(phrase="tokens")} can generate at most about 2,000 {TOKEN.key.get_reference(phrase="tokens")}
+before the {CONTEXT.key.get_reference(phrase="context")} is full. To process a book of 100,000
+{TOKEN.key.get_reference(phrase="tokens")} with such a model, the book has to be split into parts that each fit in the
+context window.
 """
 
 

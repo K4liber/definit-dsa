@@ -20,10 +20,10 @@ while keeping a cost such as the total distance traveled as low as possible.
 
 ---
 
-A depot must deliver packages to four locations. Each vehicle can carry at most 10 packages, and each
-location must be visited exactly once. Finding an assignment of locations to vehicles and an ordering
-of stops for each vehicle, so that no vehicle exceeds its capacity constraint while the total distance
-traveled is kept small, is a delivery-route problem.
+A depot must deliver packages to four locations. Each vehicle can carry at most 10 packages, and each location must be
+visited exactly once. Finding an assignment of locations to vehicles and an ordering of stops for each vehicle, so that
+no vehicle exceeds its capacity {CONSTRAINT.key.get_reference(phrase="constraint")} while the total distance traveled is
+kept small, is a delivery-route problem.
 """
 
 

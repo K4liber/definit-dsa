@@ -24,22 +24,22 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 class _Reranking(Definition):
     def _get_content(self) -> str:
         return f"""
-Reranking is the process of putting a {LIST.key.get_reference()} of retrieved results in a new order
-with a more accurate model, so that the most relevant results come first. The first
-{RETRIEVAL.key.get_reference()} uses a fast method that returns many candidates, for example a
+Reranking is the process of putting a {LIST.key.get_reference()} of retrieved results in a new order with a more
+accurate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, so that the most relevant results come first. The
+first {RETRIEVAL.key.get_reference()} uses a fast method that returns many candidates, for example a
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} on
 {EMBEDDING.key.get_reference(phrase="embeddings")}. A slower and more accurate
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reranker, then reads
-each candidate together with the query and gives it a score for how well it answers the query. The
-candidates are ordered by these scores, and only the best few of them are used.
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reranker, then reads each candidate
+together with the query and gives it a score for how well it answers the query. The candidates are ordered by these
+scores, and only the best few of them are used.
 
 ---
 
 A {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")} returns 50 help articles for a user question.
-Passing all 50 to the model would fill most of the
+Passing all 50 to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} would fill most of the
 {CONTEXT_WINDOW.key.get_reference(phrase="context window")}. A reranker reads the question together with each
 article and scores how well each article answers the question. The 3 articles with the highest scores
-are passed to the model.
+are passed to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 """
 
 

@@ -21,7 +21,7 @@ the parts that can be touched. Hardware is contrasted with
 ---
 
 A keyboard is hardware: a physical device with keys that lets a user type {INFORMATION.key.get_reference()}
-into the computer.
+into the {COMPUTER.key.get_reference(phrase="computer")}.
 """
 
 

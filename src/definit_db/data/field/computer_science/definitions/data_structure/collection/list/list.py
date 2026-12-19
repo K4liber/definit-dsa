@@ -20,9 +20,10 @@ An ordered {COLLECTION.key.get_reference(phrase="collection")}. Also known as a
 
 ---
 
-For example, a list holding the exam scores [72, 85, 90] keeps them in that exact order. Adding 91 to the end 
-produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last element returns 91 and leaves 
-[72, 90]. Because order matters, [72, 85, 90] is a different list from [90, 85, 72].
+For example, a list holding the exam scores [72, 85, 90] keeps them in that exact order. Adding 91 to the end
+produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last
+{ITEM.key.get_reference(phrase="element")} returns 91 and leaves [72, 90]. Because order matters, [72, 85, 90] is a
+different list from [90, 85, 72].
 """
 
 

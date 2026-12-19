@@ -19,21 +19,26 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _KvCache(Definition):
     def _get_content(self) -> str:
         return f"""
-KV cache is a {CACHE.key.get_reference()} that a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} keeps while it produces a
-{COMPLETION.key.get_reference()}. For every {TOKEN.key.get_reference()} of the {CONTEXT.key.get_reference()}, the
-{ATTENTION.key.get_reference()} mechanism of the model needs two intermediate results, which are called the
-key and the value of the token. The KV cache stores them, so that they do not have to be computed
-again for each new token. Without the KV cache, every new token would require processing the whole
-context again. The cache needs a lot of {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, and it grows
-with the {NUMBER.key.get_reference(phrase="number")} of tokens in the context.
+KV cache is a {CACHE.key.get_reference()} that a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} keeps while
+it produces a {COMPLETION.key.get_reference()}. For every {TOKEN.key.get_reference()} of the
+{CONTEXT.key.get_reference()}, the {ATTENTION.key.get_reference()} mechanism of the model needs two intermediate
+results, which are called the key and the value of the {TOKEN.key.get_reference(phrase="token")}. The KV cache stores
+them, so that they do not have to be computed again for each new {TOKEN.key.get_reference(phrase="token")}. Without the
+KV cache, every new {TOKEN.key.get_reference(phrase="token")} would require processing the whole
+{CONTEXT.key.get_reference(phrase="context")} again. The {CACHE.key.get_reference(phrase="cache")} needs a lot of
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")}, and it grows with the {NUMBER.key.get_reference(phrase="number")}
+of {TOKEN.key.get_reference(phrase="tokens")} in the {CONTEXT.key.get_reference(phrase="context")}.
 
 ---
 
-A model has produced 500 tokens of a completion. For the 501st token, the attention mechanism needs
-the keys and values of all 500 tokens of the context. With the KV cache, they are read from the cache,
-and only the last token has to be processed. Without the cache, all 501 tokens would have to be
-processed again for every new token.
+A model has produced 500 {TOKEN.key.get_reference(phrase="tokens")} of a
+{COMPLETION.key.get_reference(phrase="completion")}. For the 501st {TOKEN.key.get_reference(phrase="token")}, the
+{ATTENTION.key.get_reference(phrase="attention mechanism")} needs the keys and values of all 500
+{TOKEN.key.get_reference(phrase="tokens")} of the {CONTEXT.key.get_reference(phrase="context")}. With the KV cache, they
+are read from the {CACHE.key.get_reference(phrase="cache")}, and only the last {TOKEN.key.get_reference(phrase="token")}
+has to be processed. Without the {CACHE.key.get_reference(phrase="cache")}, all 501
+{TOKEN.key.get_reference(phrase="tokens")} would have to be processed again for every new
+{TOKEN.key.get_reference(phrase="token")}.
 """
 
 

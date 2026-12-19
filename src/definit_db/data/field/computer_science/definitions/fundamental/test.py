@@ -21,10 +21,11 @@ observations (outputs) that can be compared to expected results.
 
 ---
 
-To test a {FUNCTION.key.get_reference()} that performs {SORTING.key.get_reference()} on 
-{NUMBER.key.get_reference(phrase="numbers")}, one might give it the input [3, 1, 2] and check whether it returns 
-[1, 2, 3]. The test passes when the actual output matches the expected output, and fails when it does not — revealing 
-either a mistake in the function or a mistake in the expected result.
+To test a {FUNCTION.key.get_reference()} that performs {SORTING.key.get_reference()} on
+{NUMBER.key.get_reference(phrase="numbers")}, one might give it the
+{INPUT_DATA.key.get_reference(phrase="input")} [3, 1, 2] and check whether it returns [1, 2, 3]. The test passes when
+the actual output matches the expected output, and fails when it does not — revealing either a mistake in the
+{FUNCTION.key.get_reference(phrase="function")} or a mistake in the expected result.
 """
 
 

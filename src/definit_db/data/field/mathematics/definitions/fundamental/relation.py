@@ -14,7 +14,7 @@ A relation (also called relationship) describes a connection or association betw
 
 ---
 
-"is less than" is a relation. Applying it to the collection 
+"is less than" is a relation. Applying it to the {COLLECTION.key.get_reference(phrase="collection")} 
 (1, 2, 3) it connects 1 to 2, 1 to 3, and 2 to 3.
 """
 

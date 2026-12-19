@@ -13,12 +13,13 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 class _BidirectionalBFS(Definition):
     def _get_content(self) -> str:
         return f"""
-Bidirectional BFS is a {BIDIRECTIONAL_SEARCH.key.get_reference(phrase="bidirectional search")} technique that 
-runs {BREADTH_FIRST_SEARCH.key.get_reference(phrase="breadth-first search")} from both a start 
-{NODE.key.get_reference(phrase="node")} and a target node in a {GRAPH.key.get_reference(phrase="graph")}. The 
-search stops when the two frontiers meet, allowing the {ALGORITHM.key.get_reference()} to reconstruct a 
-{PATH.key.get_reference(phrase="path")} between the start and target while often exploring fewer nodes than a 
-single breadth-first search.
+Bidirectional BFS is a {BIDIRECTIONAL_SEARCH.key.get_reference(phrase="bidirectional search")} technique that runs
+{BREADTH_FIRST_SEARCH.key.get_reference(phrase="breadth-first search")} from both a start
+{NODE.key.get_reference(phrase="node")} and a target {NODE.key.get_reference(phrase="node")} in a
+{GRAPH.key.get_reference(phrase="graph")}. The search stops when the two frontiers meet, allowing the
+{ALGORITHM.key.get_reference()} to reconstruct a {PATH.key.get_reference(phrase="path")} between the start and target
+while often exploring fewer {NODE.key.get_reference(phrase="nodes")} than a single
+{BREADTH_FIRST_SEARCH.key.get_reference(phrase="breadth-first search")}.
 
 ---
 

@@ -20,7 +20,7 @@ A variable associates a name with a value that can change over time.
 
 For example, a variable named `count` might initially hold the {NUMBER.key.get_reference()} 0. Each time a relevant 
 event occurs, the stored value is updated — to 1, then 2, and so on. The name `count` stays the same throughout, but 
-the data at that location changes over time.
+the {DATA.key.get_reference(phrase="data")} at that location changes over time.
 """
 
 

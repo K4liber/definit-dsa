@@ -20,7 +20,7 @@ class _AssociativeArray(Definition):
         return f"""
 An {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that 
 {MAP.key.get_reference(phrase="maps")} {KEY.key.get_reference(phrase="keys")} to values. It is a 
-{COLLECTION.key.get_reference(phrase="collection")} of key-value pairs, where each 
+{COLLECTION.key.get_reference(phrase="collection")} of {KEY.key.get_reference(phrase="key")}-value pairs, where each 
 {KEY.key.get_reference(phrase="key")} is {DISTINCTNESS.key.get_reference(phrase="distinct")} and is used to access 
 the corresponding value. Associative arrays allow for {EFFICIENCY.key.get_reference(phrase="efficient")} 
 {OPERATION.key.get_reference(phrase="operations")}: retrieval, insertion, and deletion of values based on their 
@@ -28,10 +28,12 @@ the corresponding value. Associative arrays allow for {EFFICIENCY.key.get_refere
 
 ---
 
-For example, a phone book can be modeled as an associative array where each person's name serves as the key and their 
-phone number as the value. Looking up the key "Alice" retrieves her number, inserting a new contact adds a new 
-key-value pair, and deleting "Alice" removes her entry. Because each key must be distinct, assigning a second number 
-to "Alice" replaces the previous value rather than creating a duplicate entry.
+For example, a phone book can be modeled as an associative array where each person's name serves as the
+{KEY.key.get_reference(phrase="key")} and their phone number as the value. Looking up the
+{KEY.key.get_reference(phrase="key")} "Alice" retrieves her number, inserting a new contact adds a new
+{KEY.key.get_reference(phrase="key")}-value pair, and deleting "Alice" removes her entry. Because each
+{KEY.key.get_reference(phrase="key")} must be {DISTINCTNESS.key.get_reference(phrase="distinct")}, assigning a second
+number to "Alice" replaces the previous value rather than creating a duplicate entry.
 """
 
 

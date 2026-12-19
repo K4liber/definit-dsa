@@ -11,10 +11,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.limit import LIMI
 class _AsymptoticBehavior(Definition):
     def _get_content(self) -> str:
         return f"""
-The behavior of a {FUNCTION.key.get_reference()} as its {INPUT_DATA.key.get_reference("input")} 
-approaches {INFINITY.key.get_reference(phrase="infinity")} or some other {LIMIT.key.get_reference(phrase="limit")}. 
-Asymptotic behavior describes how a function grows or behaves in the limit, focusing on the dominant terms and 
-ignoring lower-order terms and constant factors.
+The behavior of a {FUNCTION.key.get_reference()} as its {INPUT_DATA.key.get_reference("input")} approaches
+{INFINITY.key.get_reference(phrase="infinity")} or some other {LIMIT.key.get_reference(phrase="limit")}. Asymptotic
+behavior describes how a {FUNCTION.key.get_reference(phrase="function")} grows or behaves in the
+{LIMIT.key.get_reference(phrase="limit")}, focusing on the dominant terms and ignoring lower-order terms and constant
+factors.
 
 ---
 

@@ -16,7 +16,7 @@ The simplest instance of the {PROBLEM.key.get_reference()}, which can be
 ---
 
 In the {PROBLEM.key.get_reference()} of finding the oldest person among a group of people, the base case is
-a reduction to comparing the ages of two people.
+a {REDUCTION.key.get_reference(phrase="reduction")} to comparing the ages of two people.
 """
 
 

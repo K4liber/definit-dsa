@@ -33,7 +33,7 @@ that is relevant to a question can be found.
 A company builds a knowledge base from its internal documents: the employee handbook, the product
 manuals, and past support tickets. When an employee asks `How many vacation days do I get?`, the
 system finds the paragraph of the handbook that answers the question and gives this paragraph to the
-language model.
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")}.
 """
 
 

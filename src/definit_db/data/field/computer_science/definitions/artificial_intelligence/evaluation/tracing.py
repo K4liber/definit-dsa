@@ -35,10 +35,10 @@ and to collect examples for an {EVAL_DATASET.key.get_reference(phrase="eval data
 
 ---
 
-A user reports that an {AGENT.key.get_reference()} gave a wrong answer. The team opens the trace of
-the request. It shows that the search tool returned an outdated document in the second step, and
-that the model used this document for its answer. The trace contains the exact prompt of every
-step, so the team can reproduce the failure and add the case to the eval dataset.
+A user reports that an {AGENT.key.get_reference()} gave a wrong answer. The team opens the trace of the request. It
+shows that the search tool returned an outdated document in the second step, and that the model used this document for
+its answer. The trace contains the exact {PROMPT.key.get_reference(phrase="prompt")} of every step, so the team can
+reproduce the failure and add the case to the {EVAL_DATASET.key.get_reference(phrase="eval dataset")}.
 """
 
 

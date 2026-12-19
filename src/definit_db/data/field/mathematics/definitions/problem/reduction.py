@@ -12,12 +12,12 @@ class _Reduction(Definition):
         return f"""
 Reduction is a process of transforming a 
 {PROBLEM.key.get_reference()} into a simpler or smaller instance of the same or a 
-{RELATION.key.get_reference("related")} problem, often to make it easier to find a 
+{RELATION.key.get_reference("related")} {PROBLEM.key.get_reference(phrase="problem")}, often to make it easier to find a 
 {SOLUTION.key.get_reference(phrase="solution")}.
 
 ---
 
-In the problem of finding the oldest person among a group of people, 
+In the {PROBLEM.key.get_reference(phrase="problem")} of finding the oldest person among a group of people, 
 the reduction is to comparing the ages of two people.
 """
 

@@ -24,10 +24,11 @@ earlier experiences that may be useful again.
 
 ---
 
-A user tells a personal assistant agent `I am vegetarian`. The agent stores this fact in its long-term
-memory. A week later, the user asks `Suggest a restaurant`. The application puts the stored fact into
-the context before the model answers, so the agent suggests only vegetarian restaurants. The model
-itself does not remember anything. The application does.
+A user tells a personal assistant {AGENT.key.get_reference(phrase="agent")} `I am vegetarian`. The
+{AGENT.key.get_reference(phrase="agent")} stores this fact in its long-term memory. A week later, the user
+asks `Suggest a restaurant`. The application puts the stored fact into the {CONTEXT.key.get_reference(phrase="context")}
+before the model answers, so the {AGENT.key.get_reference(phrase="agent")} suggests only vegetarian restaurants. The
+model itself does not remember anything. The application does.
 """
 
 

@@ -10,14 +10,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _InputData(Definition):
     def _get_content(self) -> str:
         return f"""
-The {INFORMATION.key.get_reference()} provided to a 
-{FUNCTION.key.get_reference()} to be processed. 
-It represents the initial state or values that the function operates on to produce an output.
+The {INFORMATION.key.get_reference()} provided to a {FUNCTION.key.get_reference()} to be processed. It represents the
+initial state or values that the {FUNCTION.key.get_reference(phrase="function")} operates on to produce an output.
 
 ---
 
-For the function f(x) = x + 1, the {NUMBER.key.get_reference(phrase="number")} 3 is the input data; 
-the function processes it to produce the output 4.
+For the {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1, the {NUMBER.key.get_reference(phrase="number")} 3
+is the input data; the {FUNCTION.key.get_reference(phrase="function")} processes it to produce the output 4.
 """
 
 

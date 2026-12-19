@@ -11,9 +11,10 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _Path(Definition):
     def _get_content(self) -> str:
         return f"""
-A path in a {GRAPH.key.get_reference(phrase="graph")} is a {SEQUENCE.key.get_reference(phrase="sequence")} of 
-{EDGE.key.get_reference(phrase="edges")} which joins a sequence of {NODE.key.get_reference(phrase="nodes")} 
-which, by most definitions, are all distinct (and since the nodes are distinct, so are the edges).
+A path in a {GRAPH.key.get_reference(phrase="graph")} is a {SEQUENCE.key.get_reference(phrase="sequence")} of
+{EDGE.key.get_reference(phrase="edges")} which joins a {SEQUENCE.key.get_reference(phrase="sequence")} of
+{NODE.key.get_reference(phrase="nodes")} which, by most definitions, are all distinct (and since the
+{NODE.key.get_reference(phrase="nodes")} are distinct, so are the {EDGE.key.get_reference(phrase="edges")}).
 
 ---
 

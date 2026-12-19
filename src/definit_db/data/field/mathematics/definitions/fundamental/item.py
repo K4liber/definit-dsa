@@ -14,7 +14,7 @@ A single {OBJECT.key.get_reference("object")} considered as one of the members o
 
 ---
 
-In the collection (1, 2, 3), the number "2" is an item:
+In the {COLLECTION.key.get_reference(phrase="collection")} (1, 2, 3), the number "2" is an item:
 it is a single {OBJECT.key.get_reference("object")} that belongs to the
 {COLLECTION.key.get_reference("collection")}.
 """

@@ -10,19 +10,23 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _Subsequence(Definition):
     def _get_content(self) -> str:
         return f"""
-A {SEQUENCE.key.get_reference(phrase="sequence")} derived from another sequence by deleting zero or 
-more {ITEM.key.get_reference(phrase="items")} without changing the relative order of the remaining 
-items. Formally, a sequence (b_0, b_1, ..., b_{{k-1}}) is a subsequence of (a_0, a_1, ..., a_{{n-1}}) 
-if there exist {INDEX.key.get_reference(phrase="indices")} 0 <= i_0 < i_1 < ... < i_{{k-1}} <= n-1 
-such that b_j = a_{{i_j}} for every j. The selected items need not be contiguous in the original 
-sequence.
+A {SEQUENCE.key.get_reference(phrase="sequence")} derived from another {SEQUENCE.key.get_reference(phrase="sequence")}
+by deleting zero or more {ITEM.key.get_reference(phrase="items")} without changing the relative order of the remaining
+{ITEM.key.get_reference(phrase="items")}. Formally, a {SEQUENCE.key.get_reference(phrase="sequence")} (b_0, b_1, ...,
+b_{{k-1}}) is a subsequence of (a_0, a_1, ..., a_{{n-1}}) if there exist
+{INDEX.key.get_reference(phrase="indices")} 0 <= i_0 < i_1 < ... < i_{{k-1}} <= n-1 such that b_j = a_{{i_j}} for every
+j. The selected {ITEM.key.get_reference(phrase="items")} need not be contiguous in the original
+{SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---
 
-The sequence (1, 3, 5) is a subsequence of (1, 2, 3, 4, 5): selecting indices 0, 2, 4 (values 1, 3, 5)
-preserves their relative order even though the selected items are not contiguous in the original sequence.
+The {SEQUENCE.key.get_reference(phrase="sequence")} (1, 3, 5) is a subsequence of (1, 2, 3, 4, 5): selecting
+{INDEX.key.get_reference(phrase="indices")} 0, 2, 4 (values 1, 3, 5) preserves their relative order even though the
+selected {ITEM.key.get_reference(phrase="items")} are not contiguous in the original
+{SEQUENCE.key.get_reference(phrase="sequence")}.
 
-The sequence (3, 1) is not a subsequence of (1, 2, 3, 4, 5), since no choice of increasing indices produces
+The {SEQUENCE.key.get_reference(phrase="sequence")} (3, 1) is not a subsequence of (1, 2, 3, 4, 5), since no choice of
+increasing {INDEX.key.get_reference(phrase="indices")} produces
 the values 3 followed by 1.
 """
 

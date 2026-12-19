@@ -13,8 +13,8 @@ class _VennDiagram(Definition):
 A diagram that represents one or more
 {SET.key.get_reference(phrase="sets")} as overlapping regions (often circles) to visualize their relationships.
 
-In particular, it can illustrate set operations such as {UNION.key.get_reference(phrase="union")} and
-{INTERSECTION.key.get_reference(phrase="intersection")}.
+In particular, it can illustrate {SET.key.get_reference(phrase="set")} operations such as
+{UNION.key.get_reference(phrase="union")} and {INTERSECTION.key.get_reference(phrase="intersection")}.
 
 ---
 

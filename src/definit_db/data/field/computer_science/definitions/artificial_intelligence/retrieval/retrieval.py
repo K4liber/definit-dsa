@@ -33,9 +33,11 @@ used.
 ---
 
 A user asks `What is the return policy for shoes?`. The retrieval compares the question with 100,000
-{CHUNKING.key.get_reference(phrase="chunks")} of the documents of the company and returns the 5 chunks
-that deal with returns. Only these 5 chunks are passed to the language model, not the whole
-collection of documents.
+{CHUNKING.key.get_reference(phrase="chunks")} of the documents of the company and returns the 5
+{CHUNKING.key.get_reference(phrase="chunks")} that deal with returns. Only these 5
+{CHUNKING.key.get_reference(phrase="chunks")} are passed to the
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")}, not the whole
+{COLLECTION.key.get_reference(phrase="collection")} of documents.
 """
 
 

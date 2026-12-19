@@ -20,10 +20,6 @@ The list of definitions is tracked in `llm_based_systems_index.md` (108 of 108 c
 
 ## BACKLOG
 
-### 21. Add duplicated references
-
-If in a definition content there are multiple references to the same definition, we should add duplicated references to the definition content. For example, if in a definition content there are 3 references to the definition "element", we should add 3 duplicated references to the definition content. We should not ommit any references, even if they are duplicated. This will allow us to easier modify the definition content in the future, without having to worry about missing any references.
-
 ### 8. [FEATURE] Create a json serializer compatible with the definit-visualization package
 
 - [ ] Remove the JS-based serializer.
@@ -42,6 +38,15 @@ We could go for 200 most low-level (according to topological sorting) definition
 ### 7. [FEATURE] Asking question instead of "Mark as learned"
 
 ## DONE
+
+### 21. [CONTENT] Add duplicated references
+
+If in a definition content there are multiple references to the same definition, we should add duplicated references to the definition content. For example, if in a definition content there are 3 references to the definition "element", we should add 3 duplicated references to the definition content. We should not ommit any references, even if they are duplicated. This will allow us to easier modify the definition content in the future, without having to worry about missing any references.
+
+- [x] Every mention of a definition that the content already references is a reference: all occurrences are linked, in the body and in the example, including plural, capitalised and alias forms (e.g. "nodes", "Node", "elements").
+- [x] A mention stays plain text when it is only part of something else: inline code, a longer definition name that is not referenced itself ("model" in "language model", "NP" in "NP-Hard") or the definition's own name ("algorithm" in "Kahn's Algorithm", "hash" in "hash function" inside the definition of hash function).
+- [x] 1,812 references added in 398 definitions (2,945 → 4,757 links). No new edges: the reference graph still has 2,348 edges, so there are no cycles and the DAG levels are unchanged.
+- [x] `prompt/review_definitions.md` (step 5) asks for a reference on every mention instead of only the first one.
 
 ### 15. [FEATURE] Update "Progress" button to show a progress bar
 

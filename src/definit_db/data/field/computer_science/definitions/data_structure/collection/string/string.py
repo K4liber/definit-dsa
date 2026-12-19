@@ -19,10 +19,11 @@ used to represent text. Strings can be of variable length and can contain letter
 
 ---
 
-The text `Hello` is a string made up of the characters `H`, `e`, `l`, `l`, `o` in that order. To store it, a 
-{CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} assigns each character a numerical value; for 
-example, `H` may map to 72 and `e` to 101, so the string is recorded as the corresponding sequence of numbers and 
-can later be decoded back into the original text.
+The text `Hello` is a string made up of the {CHARACTER.key.get_reference(phrase="characters")} `H`, `e`, `l`, `l`, `o`
+in that order. To store it, a {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} assigns each
+{CHARACTER.key.get_reference(phrase="character")} a numerical value; for example, `H` may map to 72 and `e` to 101, so
+the string is recorded as the corresponding {SEQUENCE.key.get_reference(phrase="sequence")} of
+{NUMBER.key.get_reference(phrase="numbers")} and can later be decoded back into the original text.
 """
 
 

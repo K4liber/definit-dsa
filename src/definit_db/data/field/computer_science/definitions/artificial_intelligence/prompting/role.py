@@ -14,14 +14,15 @@ A role is the {LABEL.key.get_reference()} that says who is the author of a {MESS
 a conversation with a language model. Common roles are `system` for
 {INSTRUCTION.key.get_reference(phrase="instructions")} that define how the model should behave, `user` for
 requests written by the user, and `assistant` for the answers of the model. The model uses the roles to tell
-instructions and questions from its own earlier answers.
+{INSTRUCTION.key.get_reference(phrase="instructions")} and questions from its own earlier answers.
 
 ---
 
-In a conversation, the message `You are a concise assistant.` has the role `system`, the message `What is
-the capital of France?` has the role `user`, and the message `Paris.` has the role `assistant`. The same
-text would be treated differently with another role: as a user message, `What is the capital of France?` is
-a request to answer, not something the model wrote.
+In a conversation, the {MESSAGE.key.get_reference(phrase="message")} `You are a concise assistant.` has the
+role `system`, the {MESSAGE.key.get_reference(phrase="message")} `What is the capital of France?` has the role `user`,
+and the {MESSAGE.key.get_reference(phrase="message")} `Paris.` has the role `assistant`. The same text would be treated
+differently with another role: as a user {MESSAGE.key.get_reference(phrase="message")}, `What is the capital of France?`
+is a request to answer, not something the model wrote.
 """
 
 

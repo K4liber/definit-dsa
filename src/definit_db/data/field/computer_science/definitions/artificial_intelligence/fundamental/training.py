@@ -17,16 +17,20 @@ class _Training(Definition):
         return f"""
 Training is the process of adjusting the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} using a {DATASET.key.get_reference()}, so
-that the outputs of the model get closer to the desired ones. The model makes predictions for examples from the
-dataset, the error of the predictions is measured with a function to be minimized (an
-{OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} called a loss function), and the parameters are
-changed step by step in the direction that reduces this error.
+that the outputs of the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} get closer to the desired ones. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} makes predictions for examples from the
+{DATASET.key.get_reference(phrase="dataset")}, the error of the predictions is measured with a function to be minimized
+(an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} called a loss function), and the
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} are changed step by step in the direction that reduces this
+error.
 
 ---
 
-Training the house price model `price = a * size + b` starts with arbitrary values of `a` and `b`. The model predicts
-a price for each house in the dataset, the predictions are compared with the real prices, and `a` and `b` are adjusted
-a little to reduce the total error. After many such steps, the parameters settle on values that fit the examples well.
+Training the house price {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} `price = a * size + b` starts with
+arbitrary values of `a` and `b`. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts a price for
+each house in the {DATASET.key.get_reference(phrase="dataset")}, the predictions are compared with the real prices,
+and `a` and `b` are adjusted a little to reduce the total error. After many such steps, the
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} settle on values that fit the examples well.
 """
 
 

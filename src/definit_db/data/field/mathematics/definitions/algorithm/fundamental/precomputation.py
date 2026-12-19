@@ -16,7 +16,7 @@ class _Precomputation(Definition):
     def _get_content(self) -> str:
         return f"""
 A technique where some results are {COMPUTATION.key.get_reference(phrase="computed")} in advance and stored, 
-so they can be reused later to reduce computation time.
+so they can be reused later to reduce {COMPUTATION.key.get_reference(phrase="computation")} time.
 
 Precomputation often improves {TIME_COMPLEXITY.key.get_reference("time complexity")} at the cost of higher
 {SPACE_COMPLEXITY.key.get_reference("space complexity")}, illustrating a 

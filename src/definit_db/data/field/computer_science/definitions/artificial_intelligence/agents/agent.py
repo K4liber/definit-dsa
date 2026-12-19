@@ -27,9 +27,10 @@ The model decides it while the agent works.
 
 ---
 
-A user asks an agent `Find the cheapest flight to Paris next Monday and book it.`. The agent calls a
-search tool and reads the results. When no flight is found, it changes the search. It compares the offers,
-and in the end it calls the booking tool. Which steps the agent takes, and how many, is decided by the
+A user asks an agent `Find the cheapest flight to Paris next Monday and book it.`. The agent calls a search
+{TOOL.key.get_reference(phrase="tool")} and reads the results. When no flight is found, it changes the search. It
+compares the offers, and in the end it calls the booking {TOOL.key.get_reference(phrase="tool")}. Which steps the agent
+takes, and how many, is decided by the
 model while it works.
 """
 

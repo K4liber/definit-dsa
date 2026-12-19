@@ -31,7 +31,7 @@ significantly reduces redundant {COMPUTATION.key.get_reference(phrase="computati
 Computing the {FIBONACCI.key.get_reference()} term "F30" through naive {RECURSION.key.get_reference("recursion")} 
 recomputes "F28" many times, since every call to "Fn" independently calls "Fn-1" and "Fn-2". 
 Memoization stores each "Fn" the first time it is computed, so later calls with the 
-same "n" return the stored value instead of repeating the recursive calls.
+same "n" return the stored value instead of repeating the {RECURSION.key.get_reference(phrase="recursive")} calls.
 """
 
 

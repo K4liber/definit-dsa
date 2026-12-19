@@ -29,10 +29,11 @@ Two {ALGORITHM.key.get_reference("implementations")} of the same {ALGORITHM.key.
 {BIG_O_NOTATION.key.get_reference("O(n)")}, but their
 real-life {EFFICIENCY.key.get_reference("efficiency")} differs significantly:
 
-Implementation A: {COMPUTATION.key.get_reference("processes")} each {ITEM.key.get_reference("element")} 
-in-place, using 2 {OPERATION.key.get_reference("operations")} per element.
+{ALGORITHM.key.get_reference(phrase="Implementation")} A: {COMPUTATION.key.get_reference("processes")} each
+{ITEM.key.get_reference("element")} in-place, using 2 {OPERATION.key.get_reference("operations")} per
+{ITEM.key.get_reference(phrase="element")}.
 
-  Implementation B: same logic, but copies the entire {INPUT_DATA.key.get_reference("input")}
+  {ALGORITHM.key.get_reference(phrase="Implementation")} B: same logic, but copies the entire {INPUT_DATA.key.get_reference("input")}
 into a new {INPUT_DATA.key.get_reference("buffer")} first, adding n extra
 {OPERATION.key.get_reference("operations")} of
 {EFFICIENCY.key.get_reference("overhead")}.
@@ -45,9 +46,9 @@ A: ~2 000 000 {OPERATION.key.get_reference("operations")} -> fast in practice
 B: ~2 000 000 {OPERATION.key.get_reference("operations")} + 1 000 000 copy -> 50% slower in practice
 
 
-Both are {BIG_O_NOTATION.key.get_reference("O(n)")} — identical theoretical complexity — but implementation B
-has worse real-life {EFFICIENCY.key.get_reference()} due to a constant-factor
-{EFFICIENCY.key.get_reference("overhead")} that theory ignores.
+Both are {BIG_O_NOTATION.key.get_reference("O(n)")} — identical theoretical complexity — but
+{ALGORITHM.key.get_reference(phrase="implementation")} B has worse real-life {EFFICIENCY.key.get_reference()} due to a
+constant-factor {EFFICIENCY.key.get_reference("overhead")} that theory ignores.
 """
 
 

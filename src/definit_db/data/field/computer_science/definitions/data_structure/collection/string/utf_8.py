@@ -16,17 +16,19 @@ from definit_db.data.field.computer_science.definitions.fundamental.byte import 
 class _Utf8(Definition):
     def _get_content(self) -> str:
         return f"""
-A {UTF.key.get_reference(phrase="UTF")} {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} 
-scheme that uses 8-{BIT.key.get_reference(phrase="bit")} code units, meaning each unit is one 
-{BYTE.key.get_reference(phrase="byte")}. A 
-{UNICODE.key.get_reference(phrase="Unicode")} {CHARACTER.key.get_reference(phrase="character")} is encoded as 1 to 4 
-such units. It is backward compatible with {ASCII.key.get_reference(phrase="ASCII")} and can represent any character 
-in the Unicode standard.
+A {UTF.key.get_reference(phrase="UTF")} {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} scheme that
+uses 8-{BIT.key.get_reference(phrase="bit")} code units, meaning each unit is one
+{BYTE.key.get_reference(phrase="byte")}. A {UNICODE.key.get_reference(phrase="Unicode")}
+{CHARACTER.key.get_reference(phrase="character")} is encoded as 1 to 4 such units. It is backward compatible with
+{ASCII.key.get_reference(phrase="ASCII")} and can represent any {CHARACTER.key.get_reference(phrase="character")} in the
+{UNICODE.key.get_reference(phrase="Unicode")} standard.
 
 ---
 
-The character `A` (code point U+0041) is encoded as a single 8-bit unit, matching its ASCII representation. The 
-character `€` (code point U+20AC) is encoded as three units, while rarer characters may need up to four units.
+The {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is encoded as a
+single 8-{BIT.key.get_reference(phrase="bit")} unit, matching its {ASCII.key.get_reference(phrase="ASCII")}
+representation. The {CHARACTER.key.get_reference(phrase="character")} `€` (code point U+20AC) is encoded as three units,
+while rarer {CHARACTER.key.get_reference(phrase="characters")} may need up to four units.
 """
 
 

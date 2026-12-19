@@ -43,8 +43,8 @@ dp[5] = dp[4] + dp[3] = 5
 dp[6] = dp[5] + dp[4] = 8
 
 
-Each entry depends only on the two preceding indices — a single ordered dimension — so
-one array is sufficient to store all {SUBPROBLEM.key.get_reference(phrase="subproblem")} results.
+Each entry depends only on the two preceding {INDEX.key.get_reference(phrase="indices")} — a single ordered dimension —
+so one array is sufficient to store all {SUBPROBLEM.key.get_reference(phrase="subproblem")} results.
 """
 
 

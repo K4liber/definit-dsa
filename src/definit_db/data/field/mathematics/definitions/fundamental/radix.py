@@ -10,7 +10,8 @@ class _Radix(Definition):
     def _get_content(self) -> str:
         return f"""
 A radix is the base of a positional {NUMBER.key.get_reference("number")} system. It is the count of
-{DISTINCTNESS.key.get_reference(phrase="distinct")} digits, including zero, used to represent numbers in that
+{DISTINCTNESS.key.get_reference(phrase="distinct")} digits, including zero, used to represent
+{NUMBER.key.get_reference(phrase="numbers")} in that
 system.
 
 ---

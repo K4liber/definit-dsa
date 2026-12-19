@@ -18,8 +18,10 @@ a {COMPUTER.key.get_reference()} can execute to perform a specific task. A progr
 
 ---
 
-A program that computes the average of exam scores implements an {ALGORITHM.key.get_reference()} as a concrete sequence 
-of instructions: read each score, add them, then divide by the count. The same algorithm can be expressed by many
+A program that computes the average of exam scores implements an {ALGORITHM.key.get_reference()} as a concrete
+{SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")}: read each
+score, add them, then divide by the count. The same {ALGORITHM.key.get_reference(phrase="algorithm")} can be expressed
+by many
 different programs.
 """
 

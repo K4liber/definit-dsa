@@ -8,8 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.integer import IN
 class _Divisor(Definition):
     def _get_content(self) -> str:
         return f"""
-A divisor of a non-zero {INTEGER.key.get_reference(phrase="integer")} n is an integer d such that n = d × k for
-some integer k. Equivalently, d divides n (written d | n), or n is divisible by d: dividing n by d leaves no
+A divisor of a non-zero {INTEGER.key.get_reference(phrase="integer")} n is an
+{INTEGER.key.get_reference(phrase="integer")} d such that n = d × k for some
+{INTEGER.key.get_reference(phrase="integer")} k. Equivalently, d divides n (written d | n), or n is divisible by d:
+dividing n by d leaves no
 remainder.
 
 Common equivalent wordings: "d is a divisor of n", "d divides n", "n is divisible by d", and "d is a factor of n".

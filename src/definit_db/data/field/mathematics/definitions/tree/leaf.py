@@ -15,8 +15,9 @@ any {CHILD.key.get_reference(phrase="children")} (descendants).
 
 ---
 
-Picture a small {TREE.key.get_reference(phrase="tree")} where {NODE.key.get_reference(phrase="node")} "A" 
-branches to "B" and "C". Since "B" and "C" have no children of their own, each of them is a leaf, while "A" 
+Picture a small {TREE.key.get_reference(phrase="tree")} where {NODE.key.get_reference(phrase="node")} "A" branches to
+"B" and "C". Since "B" and "C" have no {CHILD.key.get_reference(phrase="children")} of their own, each of them is a
+leaf, while "A"
 is not.
 """
 

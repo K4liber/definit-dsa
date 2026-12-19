@@ -18,9 +18,9 @@ reflection mirrors points across it). An axis is itself an
 
 ---
 
-In the two-dimensional plane, the x-axis and y-axis are two perpendicular reference lines. The point (3, 5) is
-located three units along the x-axis and five units along the y-axis. Reflecting that point across the x-axis
-gives (3, -5): the axis serves both as a basis for measuring position and as the line of reflection.
+In the two-dimensional {PLANE.key.get_reference(phrase="plane")}, the x-axis and y-axis are two perpendicular reference
+lines. The point (3, 5) is located three units along the x-axis and five units along the y-axis. Reflecting that point
+across the x-axis gives (3, -5): the axis serves both as a basis for measuring position and as the line of reflection.
 """
 
 

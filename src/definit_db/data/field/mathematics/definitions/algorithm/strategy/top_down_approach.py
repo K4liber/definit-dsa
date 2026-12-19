@@ -15,8 +15,9 @@ class _TopDownApproach(Definition):
         return f"""
 A {ALGORITHM.key.get_reference()} design approach that breaks a {PROBLEM.key.get_reference()} into smaller
 {SUBPROBLEM.key.get_reference("subproblems")} and solves them using {RECURSION.key.get_reference()}. The top-down
-approach typically stores results of subproblems when the problem exhibits 
-{OVERLAPPING_SUBPROBLEMS.key.get_reference()}, avoiding redundant work and building solutions 
+approach typically stores results of {SUBPROBLEM.key.get_reference(phrase="subproblems")} when the
+{PROBLEM.key.get_reference(phrase="problem")} exhibits {OVERLAPPING_SUBPROBLEMS.key.get_reference()}, avoiding redundant
+work and building solutions
 from those stored results.
 
 ---

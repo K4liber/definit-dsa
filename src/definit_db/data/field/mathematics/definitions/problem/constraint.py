@@ -12,10 +12,10 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 class _Constraint(Definition):
     def _get_content(self) -> str:
         return f"""
-A {CRITERION.key.get_reference("condition")} or restriction that must be satisfied 
-by any valid {SOLUTION.key.get_reference()} to a {PROBLEM.key.get_reference()}. Constraints define 
-{BOUND.key.get_reference("bounds")} and limitations within which a solution must operate, 
-determining which solutions are acceptable and which are not.
+A {CRITERION.key.get_reference("condition")} or restriction that must be satisfied by any valid
+{SOLUTION.key.get_reference()} to a {PROBLEM.key.get_reference()}. Constraints define
+{BOUND.key.get_reference("bounds")} and limitations within which a {SOLUTION.key.get_reference(phrase="solution")} must
+operate, determining which {SOLUTION.key.get_reference(phrase="solutions")} are acceptable and which are not.
 
 ---
 

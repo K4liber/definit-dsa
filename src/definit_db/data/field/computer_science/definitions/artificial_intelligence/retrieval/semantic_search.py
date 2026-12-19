@@ -17,19 +17,20 @@ from definit_db.data.field.mathematics.definitions.fundamental.collection import
 class _SemanticSearch(Definition):
     def _get_content(self) -> str:
         return f"""
-Semantic search is a search that finds results by their meaning instead of by their exact words.
-The query and the content are turned into
-{TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")}, and a
+Semantic search is a search that finds results by their meaning instead of by their exact words. The query and the
+content are turned into {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")}, and a
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} returns the results whose
-{EMBEDDING.key.get_reference(phrase="embeddings")} are closest to the embedding of the query. Semantic search
-finds content that is written with other words than the query, in cases where a search by exact words would
+{EMBEDDING.key.get_reference(phrase="embeddings")} are closest to the {EMBEDDING.key.get_reference(phrase="embedding")}
+of the query. Semantic search finds content that is written with other words than the query, in cases where a search by
+exact words would
 find nothing.
 
 ---
 
-A user searches for `car` in a {COLLECTION.key.get_reference()} of documents. A search by exact words
-finds only the documents that contain the word `car`. A semantic search also finds documents about
-`automobile` or `vehicle`, because the embeddings of these words are close to the embedding of `car`.
+A user searches for `car` in a {COLLECTION.key.get_reference()} of documents. A search by exact words finds only the
+documents that contain the word `car`. A semantic search also finds documents about `automobile` or `vehicle`, because
+the {EMBEDDING.key.get_reference(phrase="embeddings")} of these words are close to the
+{EMBEDDING.key.get_reference(phrase="embedding")} of `car`.
 """
 
 

@@ -19,9 +19,10 @@ and what each one means, so that a {COMPUTER.key.get_reference()} can parse and 
 
 ---
 
-Different programming languages use different symbols and keywords for the same {OPERATION.key.get_reference()}. 
-The instruction "add two numbers" might be written with a `+` symbol in one language, a keyword like `ADD` in another, 
-or a single symbol in a third. Each language provides its own syntax for expressing the same underlying instruction.
+Different programming languages use different symbols and keywords for the same {OPERATION.key.get_reference()}. The
+{INSTRUCTION.key.get_reference(phrase="instruction")} "add two numbers" might be written with a `+` symbol in one
+language, a keyword like `ADD` in another, or a single symbol in a third. Each language provides its own syntax for
+expressing the same underlying {INSTRUCTION.key.get_reference(phrase="instruction")}.
 """
 
 

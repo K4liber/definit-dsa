@@ -13,15 +13,16 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _BubbleSort(Definition):
     def _get_content(self) -> str:
         return f"""
-Bubble Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that repeatedly steps through a 
-{SEQUENCE.key.get_reference("sequence")}, compares {ADJACENT.key.get_reference(phrase="adjacent")} 
-{ITEM.key.get_reference(phrase="elements")} and swaps them if they are in the wrong order. This process is repeated 
-until the entire {SEQUENCE.key.get_reference("sequence")} is sorted. Bubble sort is simple but generally inefficient 
-for large {INPUT_DATA.key.get_reference(phrase="inputs")}, as it repeatedly passes over the sequence.
+Bubble Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that repeatedly steps through a
+{SEQUENCE.key.get_reference("sequence")}, compares {ADJACENT.key.get_reference(phrase="adjacent")}
+{ITEM.key.get_reference(phrase="elements")} and swaps them if they are in the wrong order. This process is repeated
+until the entire {SEQUENCE.key.get_reference("sequence")} is sorted. Bubble sort is simple but generally inefficient for
+large {INPUT_DATA.key.get_reference(phrase="inputs")}, as it repeatedly passes over the
+{SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---
 
-Sorting [3, 1, 2]:
+{SORTING.key.get_reference(phrase="Sorting")} [3, 1, 2]:
 
 Pass 1: 
 

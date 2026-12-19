@@ -23,7 +23,7 @@ multi-axis structure such as a {MATRIX.key.get_reference()}.
 
 ---
 
-Count the number of paths from (0,0) to (2,2) in a grid, moving only right or down.
+Count the number of paths from (0,0) to (2,2) in a {MATRIX.key.get_reference(phrase="grid")}, moving only right or down.
 Each {SUBPROBLEM.key.get_reference()} state is identified by two {INDEX.key.get_reference(phrase="indices")} (i, j)
 and stored in a {MATRIX.key.get_reference()}:
 
@@ -35,7 +35,7 @@ Base case 2: dp[i][0] = 1 (only one way: go down along the left column).
 
 Recurrence: dp[i][j] = dp[i-1][j] + dp[i][j-1].
 
-After filling the table, the matrix is:
+After filling the table, the {MATRIX.key.get_reference(phrase="matrix")} is:
 
 Row 0: 1, 1, 1
 

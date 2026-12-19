@@ -20,9 +20,10 @@ in {TOKEN.key.get_reference(phrase="tokens")}.
 
 ---
 
-For the prompt `The capital of France is`, the completion may be ` Paris, a city known for the Eiffel Tower`.
-Everything after the prompt is the completion. The same prompt can lead to different completions, depending on the
-model and on how each next token is selected.
+For the {PROMPT.key.get_reference(phrase="prompt")} `The capital of France is`, the completion may
+be ` Paris, a city known for the Eiffel Tower`. Everything after the {PROMPT.key.get_reference(phrase="prompt")} is the
+completion. The same {PROMPT.key.get_reference(phrase="prompt")} can lead to different completions, depending on the
+model and on how each next {TOKEN.key.get_reference(phrase="token")} is selected.
 """
 
 

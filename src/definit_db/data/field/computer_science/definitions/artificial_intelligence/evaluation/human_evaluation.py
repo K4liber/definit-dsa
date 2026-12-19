@@ -15,19 +15,19 @@ class _HumanEvaluation(Definition):
     def _get_content(self) -> str:
         return f"""
 Human evaluation is an {EVALUATION.key.get_reference(phrase="evaluation")} in which people judge the
-{COMPLETION.key.get_reference(phrase="completions")} of a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")}. The judges follow a fixed
-{SET.key.get_reference()} of {CRITERION.key.get_reference(phrase="criteria")}, such as correctness,
-completeness, or style, and they give a score or compare two completions. Human evaluation can judge
-qualities that are hard to measure automatically, such as whether a text is helpful or appropriate.
-It is slow and expensive, and the judgments of different people do not always agree.
+{COMPLETION.key.get_reference(phrase="completions")} of a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}.
+The judges follow a fixed {SET.key.get_reference()} of {CRITERION.key.get_reference(phrase="criteria")}, such as
+correctness, completeness, or style, and they give a score or compare two
+{COMPLETION.key.get_reference(phrase="completions")}. Human evaluation can judge qualities that are hard to measure
+automatically, such as whether a text is helpful or appropriate. It is slow and expensive, and the judgments of
+different people do not always agree.
 
 ---
 
 Two versions of a support agent answer the same 100 customer questions. Three support employees
 read each pair of answers without knowing which version wrote which answer, and they pick the better
 one. Version A wins 68 of the pairs. The team decides to release version A, although an automatic
-evaluation did not show a difference between the two versions.
+{EVALUATION.key.get_reference(phrase="evaluation")} did not show a difference between the two versions.
 """
 
 

@@ -17,22 +17,21 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _Evaluation(Definition):
     def _get_content(self) -> str:
         return f"""
-Evaluation is the process of measuring how well a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")}, or a
-{SOFTWARE_SYSTEM.key.get_reference(phrase="software system")}
-that is built on one, performs the tasks that it was built for. It is a {TEST.key.get_reference()}: the
-system is run on a {SET.key.get_reference()} of {INPUT_DATA.key.get_reference(phrase="inputs")}, and
-its outputs are compared with the expected results. The result of the evaluation is expressed with
-{METRIC.key.get_reference(phrase="metrics")}, such as the percentage of correct answers. Because the
-output of a language model changes with every change of the {PROMPT.key.get_reference()}, of the
-model, or of its settings, the evaluation is repeated after every change.
+Evaluation is the process of measuring how well a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, or a
+{SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} that is built on one, performs the tasks that it was built
+for. It is a {TEST.key.get_reference()}: the system is run on a {SET.key.get_reference()} of
+{INPUT_DATA.key.get_reference(phrase="inputs")}, and its outputs are compared with the expected results. The result of
+the evaluation is expressed with {METRIC.key.get_reference(phrase="metrics")}, such as the percentage of correct
+answers. Because the output of a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} changes with every change
+of the {PROMPT.key.get_reference()}, of the model, or of its settings, the evaluation is repeated after every change.
 
 ---
 
-A team builds a system that classifies reviews as positive, negative, or neutral. To evaluate it,
-they run it on 1,000 reviews with known {LABEL.key.get_reference(phrase="labels")}. The system gives
-the correct label for 920 of them, so the metric accuracy is 92 percent. After a change of the
-prompt, the evaluation runs again. The accuracy drops to 90 percent, so the change is reverted.
+A team builds a system that classifies reviews as positive, negative, or neutral. To evaluate it, they run it on 1,000
+reviews with known {LABEL.key.get_reference(phrase="labels")}. The system gives the correct
+{LABEL.key.get_reference(phrase="label")} for 920 of them, so the {METRIC.key.get_reference(phrase="metric")} accuracy
+is 92 percent. After a change of the {PROMPT.key.get_reference(phrase="prompt")}, the evaluation runs again. The
+accuracy drops to 90 percent, so the change is reverted.
 """
 
 

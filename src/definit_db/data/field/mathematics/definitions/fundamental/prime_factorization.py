@@ -24,7 +24,7 @@ up to {REORDERING.key.get_reference("reordering")}.
 60 = 2 × 2 × 3 × 5
 
 Both are {PRODUCT.key.get_reference("products")} of {PRIME_NUMBER.key.get_reference("prime numbers")}, and
-no other such representation exists (up to reordering).
+no other such representation exists (up to {REORDERING.key.get_reference(phrase="reordering")}).
 """
 
 

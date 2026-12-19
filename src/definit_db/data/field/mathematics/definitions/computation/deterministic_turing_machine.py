@@ -18,9 +18,10 @@ behavior completely predictable and reproducible.
 
 ---
 
-A {TURING_MACHINE.key.get_reference("Turing machine")} that always writes "1" and moves right when it reads "0",
-and always halts when it reads "1", is deterministic: for every (state, symbol) pair there is exactly one
-{INSTRUCTION.key.get_reference()} to follow, so it behaves the same way every time it runs on the same input.
+A {TURING_MACHINE.key.get_reference("Turing machine")} that always writes "1" and moves right when it reads "0", and
+always halts when it reads "1", is {DETERMINISM.key.get_reference(phrase="deterministic")}: for every (state, symbol)
+pair there is exactly one {INSTRUCTION.key.get_reference()} to follow, so it behaves the same way every time it runs on
+the same input.
 """
 
 

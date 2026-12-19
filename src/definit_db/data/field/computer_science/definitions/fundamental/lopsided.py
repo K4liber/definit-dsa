@@ -18,9 +18,10 @@ whose shape or {DISTRIBUTION.key.get_reference(phrase="distribution")} is highly
 
 ---
 
-An {UNBALANCED_BINARY_TREE.key.get_reference(phrase="unbalanced binary tree")} is a lopsided data structure: one
-side may contain a long chain of {NODE.key.get_reference(phrase="nodes")} while the other side is nearly empty, 
-so the tree leans heavily toward one side rather than spreading its {NODE.key.get_reference(phrase="nodes")} evenly.
+An {UNBALANCED_BINARY_TREE.key.get_reference(phrase="unbalanced binary tree")} is a lopsided
+{DATA_STRUCTURE.key.get_reference(phrase="data structure")}: one side may contain a long chain of
+{NODE.key.get_reference(phrase="nodes")} while the other side is nearly empty, so the tree leans heavily toward one side
+rather than spreading its {NODE.key.get_reference(phrase="nodes")} evenly.
 """
 
 

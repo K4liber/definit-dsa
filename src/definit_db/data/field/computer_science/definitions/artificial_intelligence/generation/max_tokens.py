@@ -15,15 +15,17 @@ class _MaxTokens(Definition):
         return f"""
 Max tokens is a setting that limits the {NUMBER.key.get_reference(phrase="number")} of
 {TOKEN.key.get_reference(phrase="tokens")} that a {COMPLETION.key.get_reference()} may contain. The
-{TEXT_GENERATION.key.get_reference(phrase="text generation")} stops when the limit is reached, even if the text
-is not finished. A completion that reaches the limit is cut in the middle of a sentence. The limit keeps the
-output shorter, and it keeps a request from using more tokens than planned.
+{TEXT_GENERATION.key.get_reference(phrase="text generation")} stops when the limit is reached, even if the text is not
+finished. A {COMPLETION.key.get_reference(phrase="completion")} that reaches the limit is cut in the middle of a
+sentence. The limit keeps the output shorter, and it keeps a request from using more
+{TOKEN.key.get_reference(phrase="tokens")} than planned.
 
 ---
 
-A model is asked to `Write a story about a dragon`, and max tokens is set to 20. The generation stops after
-20 tokens, and the completion ends with an unfinished sentence, such as `The dragon opened its`. With a
-higher limit, the story can be completed.
+A model is asked to `Write a story about a dragon`, and max tokens is set to 20. The
+{TEXT_GENERATION.key.get_reference(phrase="generation")} stops after 20 {TOKEN.key.get_reference(phrase="tokens")}, and
+the {COMPLETION.key.get_reference(phrase="completion")} ends with an unfinished sentence, such
+as `The dragon opened its`. With a higher limit, the story can be completed.
 """
 
 

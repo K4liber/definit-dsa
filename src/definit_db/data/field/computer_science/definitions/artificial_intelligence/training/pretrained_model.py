@@ -21,18 +21,20 @@ class _PretrainedModel(Definition):
     def _get_content(self) -> str:
         return f"""
 A pretrained model is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that has already
-been {TRAINING.key.get_reference(phrase="trained")} and can be used without being trained again. Its
-{PRETRAINING.key.get_reference()} is finished. The model can be downloaded and used for {INFERENCE.key.get_reference()}
-as it is, or it can be adapted to a task with {FINE_TUNING.key.get_reference(phrase="fine-tuning")}. Using a
-pretrained model saves the cost of the training, which is very high for
+been {TRAINING.key.get_reference(phrase="trained")} and can be used without being
+{TRAINING.key.get_reference(phrase="trained")} again. Its {PRETRAINING.key.get_reference()} is finished. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can be downloaded and used for
+{INFERENCE.key.get_reference()} as it is, or it can be adapted to a task with
+{FINE_TUNING.key.get_reference(phrase="fine-tuning")}. Using a pretrained model saves the cost of the
+{TRAINING.key.get_reference(phrase="training")}, which is very high for
 {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="large language models")}.
 
 ---
 
-A team needs a model that answers questions about legal documents. It does not train a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} from scratch, which would take months and a large
-amount of computation. It takes a pretrained language model, runs it on a few legal questions, and decides
-whether to fine-tune it on legal documents or to use it as it is.
+A team needs a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that answers questions about legal documents.
+It does not train a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} from scratch, which would take months
+and a large amount of computation. It takes a pretrained {LANGUAGE_MODEL.key.get_reference(phrase="language model")},
+runs it on a few legal questions, and decides whether to fine-tune it on legal documents or to use it as it is.
 """
 
 

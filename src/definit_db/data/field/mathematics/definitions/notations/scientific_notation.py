@@ -17,8 +17,8 @@ power of ten: a × 10^n, where the coefficient a satisfies 1 ≤ |a| < 10 and th
 
 ---
 
-The number 602200000000000000000000 is written in scientific notation as 6.022 × 10^23:
-the coefficient is 6.022 (significant digits) and the exponent 23 sets the magnitude.
+The {NUMBER.key.get_reference(phrase="number")} 602200000000000000000000 is written in scientific notation
+as 6.022 × 10^23: the coefficient is 6.022 (significant digits) and the exponent 23 sets the magnitude.
 Likewise, 0.00032 is written as 3.2 × 10^-4, where the negative exponent indicates a small magnitude.
 """
 

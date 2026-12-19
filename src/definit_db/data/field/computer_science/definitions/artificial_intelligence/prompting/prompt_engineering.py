@@ -17,22 +17,23 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 class _PromptEngineering(Definition):
     def _get_content(self) -> str:
         return f"""
-Prompt engineering is the practice of designing and improving
-{PROMPT.key.get_reference(phrase="prompts")} so that a language model produces the output that is wanted
-for a task. It covers the wording and the order of the
+Prompt engineering is the practice of designing and improving {PROMPT.key.get_reference(phrase="prompts")} so that a
+language model produces the output that is wanted for a task. It covers the wording and the order of the
 {INSTRUCTION.key.get_reference(phrase="instructions")}, the use of a
-{PROMPT_TEMPLATE.key.get_reference(phrase="prompt template")} with placeholders, and the addition of examples
-as in {FEW_SHOT_PROMPTING.key.get_reference(phrase="few-shot prompting")}. Prompt engineering does not change
-the model: improvements come from trying the prompt on real
-{INPUT_DATA.key.get_reference(phrase="inputs")}, looking at the results, and adjusting the prompt.
+{PROMPT_TEMPLATE.key.get_reference(phrase="prompt template")} with placeholders, and the addition of examples as in
+{FEW_SHOT_PROMPTING.key.get_reference(phrase="few-shot prompting")}. Prompt engineering does not change the model:
+improvements come from trying the {PROMPT.key.get_reference(phrase="prompt")} on real
+{INPUT_DATA.key.get_reference(phrase="inputs")}, looking at the results, and adjusting the
+{PROMPT.key.get_reference(phrase="prompt")}.
 
 ---
 
-A team wants a model to extract the names of people from emails. The first prompt, `Find names.`, returns
-whole sentences. After {TEST.key.get_reference(phrase="testing")} it on real emails, the team changes it to
-the template `List every name of a person found in the email below, one name per line. If there is none,
-write None. Email: {{email}}`. The wording is adjusted until the output has the expected format for all the
-test emails.
+A team wants a model to extract the names of people from emails. The first
+{PROMPT.key.get_reference(phrase="prompt")}, `Find names.`, returns whole sentences. After
+{TEST.key.get_reference(phrase="testing")} it on real emails, the team changes it to the template
+`List every name of a person found in the email below, one name per line. If there is none, write None. Email: {{email}}`.
+The wording is adjusted until the output has the expected format for all the {TEST.key.get_reference(phrase="test")}
+emails.
 """
 
 

@@ -21,9 +21,10 @@ standard that represents {UNICODE.key.get_reference(phrase="Unicode")}
 
 ---
 
-The character `A` (code point U+0041) is represented by a single byte, while `€` (code point U+20AC) requires three 
-bytes. Characters with higher code points may need up to four bytes, so the {NUMBER.key.get_reference(phrase="number")} 
-of bytes per character varies.
+The {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is represented by a single byte, while `€`
+(code point U+20AC) requires three bytes. {CHARACTER.key.get_reference(phrase="Characters")} with higher code points may
+need up to four bytes, so the {NUMBER.key.get_reference(phrase="number")} of bytes per
+{CHARACTER.key.get_reference(phrase="character")} varies.
 """
 
 

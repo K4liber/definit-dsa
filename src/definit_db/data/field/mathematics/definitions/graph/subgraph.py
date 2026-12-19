@@ -11,15 +11,15 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _Subgraph(Definition):
     def _get_content(self) -> str:
         return f"""
-A {GRAPH.key.get_reference()} formed from a {SUBSET.key.get_reference()} of the 
-{NODE.key.get_reference("nodes")} and {EDGE.key.get_reference("edges")} of another graph.
+A {GRAPH.key.get_reference()} formed from a {SUBSET.key.get_reference()} of the {NODE.key.get_reference("nodes")} and
+{EDGE.key.get_reference("edges")} of another {GRAPH.key.get_reference(phrase="graph")}.
 
 ---
 
-Start with a {GRAPH.key.get_reference()} of cities "A", "B", "C", and "D" with the 
-{EDGE.key.get_reference("edges")} "A-B", "B-C", and "C-D". Keeping only the 
-{NODE.key.get_reference("nodes")} "A", "B", "C" together with the edges "A-B" and "B-C" gives a subgraph 
-of the original graph.
+Start with a {GRAPH.key.get_reference()} of cities "A", "B", "C", and "D" with the {EDGE.key.get_reference("edges")}
+"A-B", "B-C", and "C-D". Keeping only the {NODE.key.get_reference("nodes")} "A", "B", "C" together with the
+{EDGE.key.get_reference(phrase="edges")} "A-B" and "B-C" gives a subgraph of the original
+{GRAPH.key.get_reference(phrase="graph")}.
 """
 
 

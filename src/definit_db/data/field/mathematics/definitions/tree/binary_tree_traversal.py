@@ -16,8 +16,10 @@ A procedure for visiting each {NODE.key.get_reference("node")} in a
 ---
 
 Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_reference("node")} "A" has
-{CHILD.key.get_reference(phrase="children")} "B" and "C". A binary tree traversal that visits a node before its children would report the
-{NODE.key.get_reference("nodes")} in the order "A", "B", "C", touching each node exactly once.
+{CHILD.key.get_reference(phrase="children")} "B" and "C". A binary tree traversal that visits a
+{NODE.key.get_reference(phrase="node")} before its {CHILD.key.get_reference(phrase="children")} would report the
+{NODE.key.get_reference("nodes")} in the order "A", "B", "C", touching each {NODE.key.get_reference(phrase="node")}
+exactly once.
 """
 
 

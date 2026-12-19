@@ -16,16 +16,19 @@ class _PromptChaining(Definition):
         return f"""
 Prompt chaining is a technique in which a task is split into several steps. Each step is a separate
 {PROMPT.key.get_reference()} to a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, and the
-{COMPLETION.key.get_reference()} of one step becomes a part of the prompt of the next step. Each prompt has one
-small task, which is easier to write and to check than one prompt for the whole task. Between the steps, the
+{COMPLETION.key.get_reference()} of one step becomes a part of the {PROMPT.key.get_reference(phrase="prompt")} of the
+next step. Each {PROMPT.key.get_reference(phrase="prompt")} has one small task, which is easier to write and to check
+than one {PROMPT.key.get_reference(phrase="prompt")} for the whole task. Between the steps, the
 {PROGRAM.key.get_reference()} that runs the chain can check the result and decide what the next step is.
 
 ---
 
-To turn a meeting transcript into a summary email, the first prompt extracts the decisions from the
-transcript. The second prompt takes the extracted decisions and writes the email. The third prompt checks
-the email for decisions that are missing. Each prompt does one thing, and the completion of the previous
-prompt is the {INPUT_DATA.key.get_reference(phrase="input")} of the next one.
+To turn a meeting transcript into a summary email, the first {PROMPT.key.get_reference(phrase="prompt")} extracts the
+decisions from the transcript. The second {PROMPT.key.get_reference(phrase="prompt")} takes the extracted decisions and
+writes the email. The third {PROMPT.key.get_reference(phrase="prompt")} checks the email for decisions that are missing.
+Each {PROMPT.key.get_reference(phrase="prompt")} does one thing, and the
+{COMPLETION.key.get_reference(phrase="completion")} of the previous {PROMPT.key.get_reference(phrase="prompt")} is the
+{INPUT_DATA.key.get_reference(phrase="input")} of the next one.
 """
 
 

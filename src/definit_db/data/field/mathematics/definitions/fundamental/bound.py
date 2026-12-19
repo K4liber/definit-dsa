@@ -15,8 +15,9 @@ constrains or restricts the range or growth of values, providing a reference poi
 
 ---
 
-The {FUNCTION.key.get_reference()} f(x) = sin(x) only ever produces values between -1 and 1.
-The {NUMBER.key.get_reference()} 1 is a bound: no matter which input is chosen, the function never exceeds it.
+The {FUNCTION.key.get_reference()} f(x) = sin(x) only ever produces values between -1 and 1. The
+{NUMBER.key.get_reference()} 1 is a bound: no matter which input is chosen, the
+{FUNCTION.key.get_reference(phrase="function")} never exceeds it.
 """
 
 

@@ -17,17 +17,20 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 class _DivideAndConquer(Definition):
     def _get_content(self) -> str:
         return f"""
-A type of {ALGORITHM.key.get_reference()} that solves a {PROBLEM.key.get_reference()} by 
-{RECURSION.key.get_reference("recursively")} breaking it down into smaller 
-{SUBPROBLEM.key.get_reference("subproblems")}, solving each subproblem independently, and then combining their 
-{SOLUTION.key.get_reference("solutions")} to form a solution to the original problem. Divide and conquer 
-algorithms often lead to {EFFICIENCY.key.get_reference(phrase="efficient")} and elegant solutions. 
-They may or may not always produce the {OPTIMAL_SOLUTION.key.get_reference("optimal solution")}.
+A type of {ALGORITHM.key.get_reference()} that solves a {PROBLEM.key.get_reference()} by
+{RECURSION.key.get_reference("recursively")} breaking it down into smaller
+{SUBPROBLEM.key.get_reference("subproblems")}, solving each {SUBPROBLEM.key.get_reference(phrase="subproblem")}
+independently, and then combining their {SOLUTION.key.get_reference("solutions")} to form a
+{SOLUTION.key.get_reference(phrase="solution")} to the original {PROBLEM.key.get_reference(phrase="problem")}. Divide
+and conquer {ALGORITHM.key.get_reference(phrase="algorithms")} often lead to
+{EFFICIENCY.key.get_reference(phrase="efficient")} and elegant {SOLUTION.key.get_reference(phrase="solutions")}. They
+may or may not always produce the {OPTIMAL_SOLUTION.key.get_reference("optimal solution")}.
 
 ---
 
-{SORTING.key.get_reference(phrase="Sorting")} the {SEQUENCE.key.get_reference(phrase="array")} [5, 2, 8, 1] 
-by recursively splitting it in half, sorting each half independently, and merging the sorted halves back together:
+{SORTING.key.get_reference(phrase="Sorting")} the {SEQUENCE.key.get_reference(phrase="array")} [5, 2, 8, 1] by
+{RECURSION.key.get_reference(phrase="recursively")} splitting it in half, {SORTING.key.get_reference(phrase="sorting")}
+each half independently, and {MERGE.key.get_reference(phrase="merging")} the sorted halves back together:
 
 Divide:
 
@@ -61,8 +64,8 @@ Combine:
 [2, 5] + [1, 8] → [1, 2, 5, 8]
 
 
-Each subproblem ([5,2] and [8,1]) is solved entirely independently before the results are
-combined — this independence is the hallmark of divide and conquer.
+Each {SUBPROBLEM.key.get_reference(phrase="subproblem")} ([5,2] and [8,1]) is solved entirely independently before the
+results are combined — this independence is the hallmark of divide and conquer.
 """
 
 

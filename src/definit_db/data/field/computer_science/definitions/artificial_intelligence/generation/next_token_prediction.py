@@ -19,15 +19,19 @@ class _NextTokenPrediction(Definition):
         return f"""
 Next-token prediction is the task of predicting which {TOKEN.key.get_reference()} follows a given
 {CONTEXT.key.get_reference()}. A {LANGUAGE_MODEL.key.get_reference(phrase="language model")} solves it by computing a
-{PROBABILITY.key.get_reference()} for every token in the {VOCABULARY.key.get_reference()}, using only the tokens that
-come before. It is the task a language model is trained on: during {TRAINING.key.get_reference()}, the model is shown
-texts and learns to give a high probability to the token that actually comes next.
+{PROBABILITY.key.get_reference()} for every {TOKEN.key.get_reference(phrase="token")} in the
+{VOCABULARY.key.get_reference()}, using only the {TOKEN.key.get_reference(phrase="tokens")} that come before. It is the
+task a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is trained on: during {TRAINING.key.get_reference()},
+the model is shown texts and learns to give a high {PROBABILITY.key.get_reference(phrase="probability")} to the
+{TOKEN.key.get_reference(phrase="token")} that actually comes next.
 
 ---
 
-For the context `The cat sat on the`, the model may give the token ` mat` a probability of 0.4, ` floor` 0.2 and
-` roof` 0.05, with the rest spread over other tokens. The model does not see what actually follows; it estimates the
-probabilities from the preceding tokens alone.
+For the {CONTEXT.key.get_reference(phrase="context")} `The cat sat on the`, the model may give the
+{TOKEN.key.get_reference(phrase="token")} ` mat` a {PROBABILITY.key.get_reference(phrase="probability")}
+of 0.4, ` floor` 0.2 and ` roof` 0.05, with the rest spread over other {TOKEN.key.get_reference(phrase="tokens")}. The
+model does not see what actually follows; it estimates the {PROBABILITY.key.get_reference(phrase="probabilities")} from
+the preceding {TOKEN.key.get_reference(phrase="tokens")} alone.
 """
 
 

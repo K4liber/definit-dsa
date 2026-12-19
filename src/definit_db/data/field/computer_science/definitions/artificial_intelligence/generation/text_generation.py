@@ -16,18 +16,22 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _TextGeneration(Definition):
     def _get_content(self) -> str:
         return f"""
-Text generation is the process in which a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} produces new
-text one {TOKEN.key.get_reference()} at a time. Starting from a given {CONTEXT.key.get_reference()}, the model
-performs {NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next-token prediction")}, one token is selected, and the
-selected token is added to the context. This step is repeated until a stopping condition is met, so each token is
-produced with all the previously produced tokens in the context, and the output is built up as a growing
+Text generation is the process in which a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} produces new text
+one {TOKEN.key.get_reference()} at a time. Starting from a given {CONTEXT.key.get_reference()}, the model performs
+{NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next-token prediction")}, one {TOKEN.key.get_reference(phrase="token")}
+is selected, and the selected {TOKEN.key.get_reference(phrase="token")} is added to the
+{CONTEXT.key.get_reference(phrase="context")}. This step is repeated until a stopping condition is met, so each
+{TOKEN.key.get_reference(phrase="token")} is produced with all the previously produced
+{TOKEN.key.get_reference(phrase="tokens")} in the {CONTEXT.key.get_reference(phrase="context")}, and the output is built
+up as a growing
 {SEQUENCE.key.get_reference()}.
 
 ---
 
-Given the prompt `Once upon a time`, the model first predicts and selects ` there`. The context is now
-`Once upon a time there`, from which the model selects ` was`, then ` a`, then ` little`. After a few more steps, the
-generated text reads ` there was a little girl who lived in a village`.
+Given the prompt `Once upon a time`, the model first predicts and selects ` there`. The
+{CONTEXT.key.get_reference(phrase="context")} is now `Once upon a time there`, from which the model selects ` was`,
+then ` a`, then ` little`. After a few more steps, the generated text
+reads ` there was a little girl who lived in a village`.
 """
 
 

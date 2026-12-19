@@ -15,7 +15,7 @@ class _Disk(Definition):
 A {HARDWARE.key.get_reference(phrase="hardware")} component that stores
 {DATA.key.get_reference(phrase="data")} persistently, retaining it even when power is turned off 
 (non-{VOLATILE.key.get_reference(phrase="volatile")}
-storage). A disk provides long-term retention of large amounts of data that 
+storage). A disk provides long-term retention of large amounts of {DATA.key.get_reference(phrase="data")} that 
 {PROGRAM.key.get_reference("programs")} can read or write.
 
 ---

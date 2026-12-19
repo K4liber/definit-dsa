@@ -16,13 +16,16 @@ class _SpaceComplexity(Definition):
 A measure of {COMPLEXITY.key.get_reference()} that quantifies the amount of space an 
 {ALGORITHM.key.get_reference()} requires as a {FUNCTION.key.get_reference()} of the 
 {INPUT_DATA.key.get_reference(phrase="input")} size. Space complexity describes how the space requirements grow with 
-increasing input size.
+increasing {INPUT_DATA.key.get_reference(phrase="input")} size.
 
 ---
 
-An {ALGORITHM.key.get_reference()} that copies every {NUMBER.key.get_reference(phrase="number")} of a 
-{SEQUENCE.key.get_reference()} into a new sequence stores one extra number per input: "3" numbers require "3" stored 
-numbers and "6" numbers require "6", so its space complexity grows in direct proportion to the input size.
+An {ALGORITHM.key.get_reference()} that copies every {NUMBER.key.get_reference(phrase="number")} of a
+{SEQUENCE.key.get_reference()} into a new {SEQUENCE.key.get_reference(phrase="sequence")} stores one extra
+{NUMBER.key.get_reference(phrase="number")} per {INPUT_DATA.key.get_reference(phrase="input")}: "3"
+{NUMBER.key.get_reference(phrase="numbers")} require "3" stored {NUMBER.key.get_reference(phrase="numbers")} and "6"
+{NUMBER.key.get_reference(phrase="numbers")} require "6", so its space complexity grows in direct proportion to the
+{INPUT_DATA.key.get_reference(phrase="input")} size.
 """
 
 

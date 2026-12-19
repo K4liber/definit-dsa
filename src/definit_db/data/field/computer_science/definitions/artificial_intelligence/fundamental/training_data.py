@@ -16,15 +16,18 @@ class _TrainingData(Definition):
         return f"""
 Training data is the {DATASET.key.get_reference()} that a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is
-{TRAINING.key.get_reference(phrase="trained")} on: the {COLLECTION.key.get_reference()} of examples from which the model
-learns. The training data determines what the model can learn. Patterns, errors, and biases that are present in
+{TRAINING.key.get_reference(phrase="trained")} on: the {COLLECTION.key.get_reference()} of examples from which the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns. The training data determines what the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can learn. Patterns, errors, and biases that are present in
 the training data are learned as well, and what is not in the training data cannot be learned from it.
 
 ---
 
-A model that recognizes cats is trained on 50,000 photos of cats, each
-{LABEL.key.get_reference(phrase="labeled")} "cat". All the photos are taken indoors, so the model learns to
-connect cats with indoor backgrounds. On a photo of a cat on a beach it fails, because nothing in its training
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that recognizes cats is
+{TRAINING.key.get_reference(phrase="trained")} on 50,000 photos of cats, each
+{LABEL.key.get_reference(phrase="labeled")} "cat". All the photos are taken indoors, so the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns to connect cats with indoor backgrounds. On a photo of
+a cat on a beach it fails, because nothing in its training
 data connects a cat with a beach.
 """
 

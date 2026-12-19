@@ -25,20 +25,24 @@ class _OpenWeightModel(Definition):
         return f"""
 An open-weight model is a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} whose
-{MODEL_PARAMETER.key.get_reference(phrase="parameters")}, called weights, are published. Anyone can download the
-model and run the {INFERENCE.key.get_reference()} on their own {HARDWARE.key.get_reference()}, and the model can be
-inspected, changed, and {FINE_TUNING.key.get_reference(phrase="fine-tuned")} locally. The
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")}, called {MODEL_PARAMETER.key.get_reference(phrase="weights")},
+are published. Anyone can download the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} and run the
+{INFERENCE.key.get_reference()} on their own {HARDWARE.key.get_reference()}, and the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can be inspected, changed, and
+{FINE_TUNING.key.get_reference(phrase="fine-tuned")} locally. The
 {TRAINING_DATA.key.get_reference(phrase="training data")} and the details of the {TRAINING.key.get_reference()}
 are usually not published.
-This is the difference to a model that is available only as a service, where the weights stay with the
-provider of the model.
+This is the difference to a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is available only as a
+service, where the {MODEL_PARAMETER.key.get_reference(phrase="weights")} stay with the provider of the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 
 ---
 
-A company downloads the weights of an open-weight
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} and runs it on its own servers, so that its documents
-never leave the company. With a model that is available only as a service, every request, together with the
-documents in it, would have to be sent to the provider of the model.
+A company downloads the {MODEL_PARAMETER.key.get_reference(phrase="weights")} of an open-weight
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} and runs it on its own servers, so that its documents never
+leave the company. With a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is available only as a
+service, every request, together with the documents in it, would have to be sent to the provider of the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 """
 
 

@@ -19,13 +19,14 @@ A machine learning model is a {FUNCTION.key.get_reference()} that turns {INPUT_D
 {DATA.key.get_reference()} into a prediction, and whose behavior comes from examples instead of being written by hand.
 It is what a {MACHINE_LEARNING.key.get_reference(phrase="machine learning")} algorithm produces from a
 {DATASET.key.get_reference()}: the patterns found in the examples are stored inside the model as numbers, and running
-the model on new input is a {COMPUTATION.key.get_reference()} that returns its prediction.
+the model on new {INPUT_DATA.key.get_reference(phrase="input")} is a {COMPUTATION.key.get_reference()} that returns its
+prediction.
 
 ---
 
-A model that predicts house prices takes as input the size of a house and returns a price. The numbers inside the
-model are not written by a programmer; they come from examples of previously sold houses. The finished model can then
-be run on a house that was not among the examples, to get a prediction for it.
+A model that predicts house prices takes as {INPUT_DATA.key.get_reference(phrase="input")} the size of a house and
+returns a price. The numbers inside the model are not written by a programmer; they come from examples of previously
+sold houses. The finished model can then be run on a house that was not among the examples, to get a prediction for it.
 """
 
 

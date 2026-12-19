@@ -20,12 +20,13 @@ A branch is one possible {PATH.key.get_reference("path")} of execution in a
 
 ---
 
-An {IF_STATEMENT.key.get_reference()} creates two branches: one taken when the condition is true, 
+An {IF_STATEMENT.key.get_reference()} creates two branches: one taken when the
+{BOOLEAN_EXPRESSION.key.get_reference(phrase="condition")} is true,
 the other when it is false. Each
 branch holds its own {SEQUENCE.key.get_reference("sequence")} of 
 {INSTRUCTION.key.get_reference("instructions")}, and exactly one of the two
 {SEQUENCE.key.get_reference("sequences")} runs on any given execution — the choice between them is what makes 
-the program's behavior depend on its {INPUT_DATA.key.get_reference("input")}.
+the {PROGRAM.key.get_reference(phrase="program")}'s behavior depend on its {INPUT_DATA.key.get_reference("input")}.
 """
 
 

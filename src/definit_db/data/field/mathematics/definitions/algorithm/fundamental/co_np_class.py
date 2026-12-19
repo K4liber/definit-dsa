@@ -25,19 +25,18 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 class _CoNPClass(Definition):
     def _get_content(self) -> str:
         return f"""
-A {COMPLEXITY.key.get_reference("complexity")} class in
-{COMPUTATION.key.get_reference("computational")} 
-{COMPLEXITY_THEORY.key.get_reference("complexity theory")} that
-contains all decision {PROBLEM.key.get_reference("problems")} whose
-{COMPLEMENT_PROBLEM.key.get_reference("complement")} is in {NP_CLASS.key.get_reference("NP")}. A 
-problem is in Co-NP if the "no" instances can be verified by a 
-{DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} in 
-{POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time complexity")}. 
-Equivalently, the {COMPLEMENT_PROBLEM.key.get_reference("complement")} of the problem can be
+A {COMPLEXITY.key.get_reference("complexity")} class in {COMPUTATION.key.get_reference("computational")}
+{COMPLEXITY_THEORY.key.get_reference("complexity theory")} that contains all decision
+{PROBLEM.key.get_reference("problems")} whose {COMPLEMENT_PROBLEM.key.get_reference("complement")} is in
+{NP_CLASS.key.get_reference("NP")}. A {PROBLEM.key.get_reference(phrase="problem")} is in Co-NP if the "no" instances
+can be verified by a {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} in
+{POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time complexity")}. Equivalently, the
+{COMPLEMENT_PROBLEM.key.get_reference("complement")} of the {PROBLEM.key.get_reference(phrase="problem")} can be
 {SOLUTION.key.get_reference("solved")} by a
-{NONDETERMINISTIC_TURING_MACHINE.key.get_reference("nondeterministic Turing machine")} in time 
-{BIG_O_NOTATION.key.get_reference("O(n^k)")} for some constant k, where n is the size of the 
-{INPUT_DATA.key.get_reference()}. Co-NP stands for "Complement of NP."
+{NONDETERMINISTIC_TURING_MACHINE.key.get_reference("nondeterministic Turing machine")} in
+{TIME_COMPLEXITY.key.get_reference(phrase="time")} {BIG_O_NOTATION.key.get_reference("O(n^k)")} for some constant k,
+where n is the size of the {INPUT_DATA.key.get_reference()}. Co-NP stands for
+"{COMPLEMENT_PROBLEM.key.get_reference(phrase="Complement")} of {NP_CLASS.key.get_reference(phrase="NP")}."
 
 ---
 
@@ -45,9 +44,10 @@ The {COMPLEMENT_PROBLEM.key.get_reference("complement")} of {SUBSET_SUM.key.get_
 
 "does NO subset of the integers sum to T?" is in Co-NP class.
 
-Input: {{3, 1, 4, 1, 5}}, T = 9
+{INPUT_DATA.key.get_reference(phrase="Input")}: {{3, 1, 4, 1, 5}}, T = 9
 
-A "no" answer to the complement means a subset DOES exist ({{4, 5}} sums to 9).
+A "no" answer to the {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} means a subset DOES exist ({{4, 5}}
+sums to 9).
 
 
 That certificate can be verified quickly by a 

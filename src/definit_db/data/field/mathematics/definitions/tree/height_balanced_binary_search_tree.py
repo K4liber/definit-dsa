@@ -19,11 +19,12 @@ that satisfies the {BALANCED_BINARY_TREE.key.get_reference(phrase="balanced bina
 
 ---
 
-Consider a {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} whose root 
-{NODE.key.get_reference(phrase="node")} holds "8", with left {CHILD.key.get_reference(phrase="child")} "3" and right child "10". The search ordering 
-holds ("3" < "8" < "10"), and the left and right {SUBTREE.key.get_reference(phrase="subtrees")} of every node 
-differ in height by at most one (here both have height 0), so the 
-{BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property is met. It is therefore a height-balanced 
+Consider a {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} whose root
+{NODE.key.get_reference(phrase="node")} holds "8", with left {CHILD.key.get_reference(phrase="child")} "3" and right
+{CHILD.key.get_reference(phrase="child")} "10". The search ordering holds ("3" < "8" < "10"), and the left and right
+{SUBTREE.key.get_reference(phrase="subtrees")} of every {NODE.key.get_reference(phrase="node")} differ in height by at
+most one (here both have height 0), so the {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property is met.
+It is therefore a height-balanced
 binary search tree.
 """
 

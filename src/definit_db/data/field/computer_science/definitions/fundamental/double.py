@@ -20,9 +20,11 @@ about twice the precision of a {FLOAT.key.get_reference(phrase="float")} because
 
 ---
 
-A 32-bit single-precision float typically keeps about 7 significant decimal digits, while a 64-bit double keeps
-about 15-16. For example, the constant pi (approximately 3.14159265358979) can be stored more accurately in a
-double than in a float, because its larger mantissa retains more significant bits.
+A 32-{BIT.key.get_reference(phrase="bit")} {FLOAT.key.get_reference(phrase="single-precision float")} typically keeps
+about 7 significant decimal digits, while a 64-{BIT.key.get_reference(phrase="bit")} double keeps about 15-16. For
+example, the constant pi (approximately 3.14159265358979) can be stored more accurately in a double than in a
+{FLOAT.key.get_reference(phrase="float")}, because its larger {MANTISSA.key.get_reference(phrase="mantissa")} retains
+more significant {BIT.key.get_reference(phrase="bits")}.
 """
 
 

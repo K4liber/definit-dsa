@@ -30,10 +30,11 @@ in its {PROMPT.key.get_reference()}, without any change of its
 
 ---
 
-A prompt contains 20 pairs of a question and an answer, all written in a made-up style, followed by a new
-question. The model answers in the same style, although this style is not in its
-{TRAINING_DATA.key.get_reference(phrase="training data")} and its parameters were not changed. Everything that the
-model uses to solve the task is in the context.
+A {PROMPT.key.get_reference(phrase="prompt")} contains 20 pairs of a question and an answer, all written in a made-up
+style, followed by a new question. The model answers in the same style, although this style is not in its
+{TRAINING_DATA.key.get_reference(phrase="training data")} and its
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")} were not changed. Everything that the model uses to solve the
+task is in the {CONTEXT.key.get_reference(phrase="context")}.
 """
 
 

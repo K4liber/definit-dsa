@@ -11,15 +11,16 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _BinaryRepresentation(Definition):
     def _get_content(self) -> str:
         return f"""
-A way of expressing {INFORMATION.key.get_reference()} using only two symbols, 
-typically 0 and 1. In this system, each digit is called a {BIT.key.get_reference()}, and 
-{SEQUENCE.key.get_reference("sequences")} of bits are used to represent {NUMBER.key.get_reference("numbers")} 
-and other types of information.
+A way of expressing {INFORMATION.key.get_reference()} using only two symbols, typically 0 and 1. In this system, each
+digit is called a {BIT.key.get_reference()}, and {SEQUENCE.key.get_reference("sequences")} of
+{BIT.key.get_reference(phrase="bits")} are used to represent {NUMBER.key.get_reference("numbers")} and other types of
+{INFORMATION.key.get_reference(phrase="information")}.
 
 ---
 
-The number 13 has the binary representation 1101: reading the bits from left to right as powers of two gives
-1x2^3 + 1x2^2 + 0x2^1 + 1x2^0 = 8 + 4 + 0 + 1 = 13.
+The {NUMBER.key.get_reference(phrase="number")} 13 has the binary representation 1101: reading the
+{BIT.key.get_reference(phrase="bits")} from left to right as powers of two
+gives 1x2^3 + 1x2^2 + 0x2^1 + 1x2^0 = 8 + 4 + 0 + 1 = 13.
 """
 
 

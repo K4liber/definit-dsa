@@ -22,7 +22,7 @@ and the symbol being read.
 Imagine a Turing machine whose tape holds the single symbol "0". Its only
 {INSTRUCTION.key.get_reference("instruction")} says: if the head reads "0", write "1" and then stop.
 Running the machine performs a {SEQUENCE.key.get_reference()} of one step that reads the symbol, follows the
-instruction, and changes the tape from "0" to "1".
+{INSTRUCTION.key.get_reference(phrase="instruction")}, and changes the tape from "0" to "1".
 """
 
 

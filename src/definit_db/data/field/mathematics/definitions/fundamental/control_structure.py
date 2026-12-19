@@ -15,7 +15,7 @@ A construct that determines the order in which a {SEQUENCE.key.get_reference()} 
 ---
 
 A rule that says "repeat the next {INSTRUCTION.key.get_reference("instruction")} while the door is open"
-is a control structure: it decides when and how often the instruction runs.
+is a control structure: it decides when and how often the {INSTRUCTION.key.get_reference(phrase="instruction")} runs.
 """
 
 

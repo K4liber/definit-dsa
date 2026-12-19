@@ -18,12 +18,13 @@ and a variant of {RIGHT_SHIFT.key.get_reference("right shift")} that always fill
 leftmost {BIT.key.get_reference("bits")} with zeros, regardless of the sign of the 
 {INTEGER.key.get_reference()}. This {OPERATION.key.get_reference()} treats the 
 {BINARY_REPRESENTATION.key.get_reference("binary representation")} as an unsigned value, 
-making it suitable for unsigned integer division by powers of 2.
+making it suitable for unsigned {INTEGER.key.get_reference(phrase="integer")} division by powers of 2.
 
 ---
 
-The 8-bit value 10000000 (128 as unsigned) shifted right by two with logical shift gives 00100000 (32): two
-zeros enter from the left, and the original sign bit is treated as ordinary data.
+The 8-{BIT.key.get_reference(phrase="bit")} value 10000000 (128 as unsigned) shifted right by two with logical shift
+gives 00100000 (32): two zeros enter from the left, and the original sign {BIT.key.get_reference(phrase="bit")} is
+treated as ordinary data.
 """
 
 

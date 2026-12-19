@@ -17,16 +17,22 @@ class _Transformer(Definition):
         return f"""
 A transformer is a {NEURAL_NETWORK.key.get_reference(phrase="neural network")} architecture that processes a
 {SEQUENCE.key.get_reference()} of {TOKEN.key.get_reference(phrase="tokens")} using {ATTENTION.key.get_reference()} as
-its main mechanism. In each layer, every token is related directly to every other token of the sequence, so the tokens
-are processed in parallel, and a relationship between distant tokens is captured in a single layer. Because attention
-does not take the order of the tokens into account, the position of each token is added to its representation before
+its main mechanism. In each layer, every {TOKEN.key.get_reference(phrase="token")} is related directly to every other
+{TOKEN.key.get_reference(phrase="token")} of the {SEQUENCE.key.get_reference(phrase="sequence")}, so the
+{TOKEN.key.get_reference(phrase="tokens")} are processed in parallel, and a relationship between distant
+{TOKEN.key.get_reference(phrase="tokens")} is captured in a single layer. Because
+{ATTENTION.key.get_reference(phrase="attention")} does not take the order of the
+{TOKEN.key.get_reference(phrase="tokens")} into account, the position of each {TOKEN.key.get_reference(phrase="token")}
+is added to its representation before
 the first layer.
 
 ---
 
-A transformer that reads `The capital of France is` processes all these tokens at once. In every layer, each token can
-attend to every other token, so `capital` and `France` directly influence each other, and the representation of the
-last token gathers information from the whole sentence. Stacking many such layers is what lets a large model capture
+A transformer that reads `The capital of France is` processes all these {TOKEN.key.get_reference(phrase="tokens")} at
+once. In every layer, each {TOKEN.key.get_reference(phrase="token")} can attend to every other
+{TOKEN.key.get_reference(phrase="token")}, so `capital` and `France` directly influence each other, and the
+representation of the last {TOKEN.key.get_reference(phrase="token")} gathers information from the whole sentence.
+Stacking many such layers is what lets a large model capture
 complex relationships in a text.
 """
 

@@ -33,7 +33,7 @@ task with an {INSTRUCTION.key.get_reference()} written in natural language, inst
 
 The same LLM can be asked to `Summarize this article`, to `Translate this email into German`, or to
 `Write a poem about the sea`, and it produces a suitable answer for each of these tasks. No part of the model was
-changed between the tasks; only the instruction in the prompt differs.
+changed between the tasks; only the {INSTRUCTION.key.get_reference(phrase="instruction")} in the prompt differs.
 """
 
 

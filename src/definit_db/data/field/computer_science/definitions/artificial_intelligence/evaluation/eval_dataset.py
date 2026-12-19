@@ -17,11 +17,12 @@ class _EvalDataset(Definition):
         return f"""
 An eval dataset is a {DATASET.key.get_reference()} that is used for an
 {EVALUATION.key.get_reference(phrase="evaluation")} of a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}
-system: a {SET.key.get_reference()} of {INPUT_DATA.key.get_reference(phrase="inputs")}, together with the
-expected results. Each entry of an eval dataset is a {TEST_CASE.key.get_reference(phrase="test case")}.
-The inputs are representative of the real use of the system, and each of them is fixed, so that every
-run of the evaluation uses the same cases and the results of different runs can be compared. An eval
-dataset is usually created by hand from real examples, and it grows with every failure that is
+system: a {SET.key.get_reference()} of {INPUT_DATA.key.get_reference(phrase="inputs")}, together with the expected
+results. Each entry of an eval dataset is a {TEST_CASE.key.get_reference(phrase="test case")}. The
+{INPUT_DATA.key.get_reference(phrase="inputs")} are representative of the real use of the system, and each of them is
+fixed, so that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and the results
+of different runs can be compared. An eval dataset is usually created by hand from real examples, and it grows with
+every failure that is
 found.
 
 ---
