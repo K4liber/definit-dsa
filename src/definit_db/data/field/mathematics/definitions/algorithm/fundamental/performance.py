@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resourc
 from definit_db.data.field.mathematics.definitions.analysis.asymptotic_behavior import ASYMPTOTIC_BEHAVIOR
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
 
@@ -15,7 +16,7 @@ class _Performance(Definition):
     def _get_content(self) -> str:
         return f"""
 How well an {ALGORITHM.key.get_reference()} uses {RESOURCES.key.get_reference(phrase="resources")} (such as time and
-space) to produce its result.
+space) to produce its {RESULT.key.get_reference(phrase="result")}.
 Performance is gauged by the {COMPLEXITY.key.get_reference()} of the
 {RESOURCES.key.get_reference(phrase="resource")} usage, either theoretically (as
 {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic growth")}) or empirically (as observed behavior on actual

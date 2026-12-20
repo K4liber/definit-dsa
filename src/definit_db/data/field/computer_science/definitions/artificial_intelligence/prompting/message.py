@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.role import ROLE
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.string import STRING
 
 
@@ -17,7 +18,8 @@ class _Message(Definition):
         return f"""
 A message is a single unit of a conversation with a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}: a
 piece of content, usually a
-{STRING.key.get_reference()} of text, together with the role of its author. The role states who the message
+{STRING.key.get_reference()} of text, together with the {ROLE.key.get_reference(phrase="role")} of its author. The
+{ROLE.key.get_reference(phrase="role")} states who the message
 comes from, for example the user who writes a request, or the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that answers it. The messages exchanged
 so far form the {PROMPT.key.get_reference()} that the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}

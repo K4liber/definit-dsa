@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.worst_case import WORST_CASE
+from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
@@ -41,7 +42,8 @@ black.
 same {NUMBER.key.get_reference(phrase="number")} of black {NODE.key.get_reference(phrase="nodes")}.
 
 
-Properties 4 and 5 together bound the height of the {TREE.key.get_reference(phrase="tree")}: since two red
+Properties 4 and 5 together {BOUND.key.get_reference(phrase="bound")} the height of the
+{TREE.key.get_reference(phrase="tree")}: since two red
 {NODE.key.get_reference(phrase="nodes")} can
 never appear in a row, no {PATH.key.get_reference(phrase="path")} can contain more red
 {NODE.key.get_reference(phrase="nodes")} than black ones, so the longest possible

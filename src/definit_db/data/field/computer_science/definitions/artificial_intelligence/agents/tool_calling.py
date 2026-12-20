@@ -15,6 +15,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     STRUCTURED_OUTPUT,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _ToolCalling(Definition):
@@ -26,8 +27,10 @@ Tool calling is the process in which a
 {TOOL.key.get_reference(phrase="tool")} and gives the values for
 it in a {STRUCTURED_OUTPUT.key.get_reference(phrase="structured output")}. The {PROGRAM.key.get_reference()} that runs
 the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} executes the {TOOL.key.get_reference(phrase="tool")}
-and returns the result to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, which then continues
-with the result. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} decides which
+and returns the {RESULT.key.get_reference(phrase="result")} to the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, which then continues
+with the {RESULT.key.get_reference(phrase="result")}. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+decides which
 {TOOL.key.get_reference(phrase="tool")} to use based on the descriptions of the
 {TOOL.key.get_reference(phrase="tools")} and on the {CONTEXT.key.get_reference()}. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself does not execute
@@ -38,7 +41,7 @@ anything.
 A user writes `What is the weather in Berlin?`. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 returns a request with the
 {TOOL.key.get_reference(phrase="tool")} name `get_weather` and the value `Berlin`. The application runs the weather
-service, which returns `12 degrees, rain`, and gives this result back to the
+service, which returns `12 degrees, rain`, and gives this {RESULT.key.get_reference(phrase="result")} back to the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} then answers `It is 12
 degrees and
@@ -51,5 +54,5 @@ TOOL_CALLING = _ToolCalling(
         name="tool calling",
         field=FieldName.COMPUTER_SCIENCE,
     ),
-    aliases=("function calling", "tool use"),
+    aliases=("function calling", "tool call", "tool use"),
 )

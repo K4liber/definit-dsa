@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -20,7 +21,8 @@ while preserving the {ORDER.key.get_reference(phrase="order")} of each {INPUT_DA
 ---
 
 Merge the {SEQUENCE.key.get_reference("sequences")} ("1", "3") and ("2", "4") into the single
-{SEQUENCE.key.get_reference(phrase="sequence")} ("1", "2", "3", "4"). The result interleaves the
+{SEQUENCE.key.get_reference(phrase="sequence")} ("1", "2", "3", "4"). The
+{RESULT.key.get_reference(phrase="result")} interleaves the
 {INPUT_DATA.key.get_reference(phrase="inputs")} while keeping
 each {INPUT_DATA.key.get_reference(phrase="input")}'s internal {ORDER.key.get_reference(phrase="order")}: "1" still
 precedes "3", and "2" still precedes "4".

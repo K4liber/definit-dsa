@@ -12,14 +12,17 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     TEXT_EMBEDDING,
 )
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _SemanticSearch(Definition):
     def _get_content(self) -> str:
         return f"""
-Semantic search is a search that finds results by their meaning instead of by their exact words. The query and the
+Semantic search is a search that finds {RESULT.key.get_reference(phrase="results")} by their meaning instead of by
+their exact words. The query and the
 content are turned into {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")}, and a
-{NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} returns the results whose
+{NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} returns the
+{RESULT.key.get_reference(phrase="results")} whose
 {EMBEDDING.key.get_reference(phrase="embeddings")} are closest to the {EMBEDDING.key.get_reference(phrase="embedding")}
 of the query. Semantic search finds content that is written with other words than the query, in cases where a search by
 exact words would

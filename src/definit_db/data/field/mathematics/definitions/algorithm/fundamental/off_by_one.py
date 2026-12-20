@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.interval import I
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -20,7 +21,8 @@ A common error in {ALGORITHM.key.get_reference("algorithms")} where a {LOOP.key.
 {ITERATION.key.get_reference(phrase="iterates")} one time too many or one time too few, or where an
 {INDEX.key.get_reference()} is off by one position. This often occurs when using zero-based indexing or when defining
 {LOOP.key.get_reference(phrase="loop")} {BOUNDARY.key.get_reference(phrase="boundaries")} incorrectly. Off-by-one errors
-can lead to incorrect results or missing the first or last {ITEM.key.get_reference(phrase="element")} of a
+can lead to incorrect {RESULT.key.get_reference(phrase="results")} or missing the first or last
+{ITEM.key.get_reference(phrase="element")} of a
 {SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---

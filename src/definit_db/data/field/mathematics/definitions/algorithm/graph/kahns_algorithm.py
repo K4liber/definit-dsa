@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.topological_sort import TOPOLOGICAL_SORT
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.graph.directed_acyclic_graph import DIRECTED_ACYCLIC_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.in_degree import IN_DEGREE
@@ -20,7 +21,7 @@ Kahn's Algorithm is an {ALGORITHM.key.get_reference(phrase="algorithm")} for
 {NODE.key.get_reference(phrase="node")} with {IN_DEGREE.key.get_reference(phrase="in-degree")} zero, appends it to the
 {ORDER.key.get_reference(phrase="ordering")}, and removes its outgoing {EDGE.key.get_reference(phrase="edges")}. If
 every
-{NODE.key.get_reference(phrase="node")} is removed, the result is a
+{NODE.key.get_reference(phrase="node")} is removed, the {RESULT.key.get_reference(phrase="result")} is a
 {TOPOLOGICAL_SORT.key.get_reference(phrase="topological ordering")}.
 
 ---
@@ -37,7 +38,7 @@ Step 3: Pick C ({IN_DEGREE.key.get_reference(phrase="in-degree")} 0) → remove 
 
 Step 4: Pick D ({IN_DEGREE.key.get_reference(phrase="in-degree")} 0) → done
 
-Result: [A, B, C, D] ✓
+{RESULT.key.get_reference(phrase="Result")}: [A, B, C, D] ✓
 """
 
 

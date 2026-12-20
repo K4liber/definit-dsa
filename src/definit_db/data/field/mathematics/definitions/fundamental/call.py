@@ -4,16 +4,18 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Call(Definition):
     def _get_content(self) -> str:
         return f"""
 A single use of a {FUNCTION.key.get_reference()}: the {FUNCTION.key.get_reference(phrase="function")} starts with
-the given {INPUT_DATA.key.get_reference(phrase="input")}, runs, and returns its result. Using the same
+the given {INPUT_DATA.key.get_reference(phrase="input")}, runs, and returns its
+{RESULT.key.get_reference(phrase="result")}. Using the same
 {FUNCTION.key.get_reference(phrase="function")}
 several times means making several calls, and every call has its own {INPUT_DATA.key.get_reference(phrase="input")}
-and its own result.
+and its own {RESULT.key.get_reference(phrase="result")}.
 
 ---
 

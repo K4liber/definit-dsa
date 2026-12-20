@@ -1,5 +1,4 @@
-from definit_db.serialize import _FIELDS  # type: ignore
-from definit_db.serialize import get_field_index
+from definit_db.data.field.index import get_index
 from definit_db.serialize import topological_sort
 
 
@@ -14,7 +13,7 @@ def test_definition_references_are_acyclic() -> None:
     If a cycle is introduced, ``topological_sort`` raises ``ValueError`` listing the definitions
     that take part in the cycle, making the offending references easy to find.
     """
-    definitions = [definition for field in _FIELDS for definition in get_field_index(field)]
+    definitions = list(get_index().values())
 
     # Raises ValueError listing the offending definitions if a cycle exists.
     ordered = topological_sort(definitions=definitions)

@@ -17,6 +17,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.cache import CACHE
 from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _KvCache(Definition):
@@ -26,7 +27,8 @@ KV cache is a {CACHE.key.get_reference()} that a {LANGUAGE_MODEL.key.get_referen
 it produces a {COMPLETION.key.get_reference()}. For every {TOKEN.key.get_reference()} of the
 {CONTEXT.key.get_reference()}, the {ATTENTION.key.get_reference()} mechanism of the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} needs two intermediate
-results, which are called the key and the value of the {TOKEN.key.get_reference(phrase="token")}. The KV cache stores
+{RESULT.key.get_reference(phrase="results")}, which are called the key and the value of the
+{TOKEN.key.get_reference(phrase="token")}. The KV cache stores
 them, so that they do not have to be computed again for each new {TOKEN.key.get_reference(phrase="token")}. Without the
 KV cache, every new {TOKEN.key.get_reference(phrase="token")} would require processing the whole
 {CONTEXT.key.get_reference(phrase="context")} again. The {CACHE.key.get_reference(phrase="cache")} needs a lot of

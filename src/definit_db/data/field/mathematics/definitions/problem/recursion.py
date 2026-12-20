@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -22,7 +23,8 @@ simpler {INPUT_DATA.key.get_reference(phrase="inputs")} until reaching a {BASE_C
 
 ---
 
-To calculate a sum of a list of {NUMBER.key.get_reference(phrase="numbers")} from 1 to n, the recursive
+To calculate a sum of a {LIST.key.get_reference(phrase="list")} of {NUMBER.key.get_reference(phrase="numbers")} from 1
+to n, the recursive
 {FUNCTION.key.get_reference(phrase="function")} adds
 n to the sum of the {NUMBER.key.get_reference(phrase="numbers")} from 1 to n-1. To calculate a sum up to n-1, the
 {FUNCTION.key.get_reference(phrase="function")} calls itself with n-1. The

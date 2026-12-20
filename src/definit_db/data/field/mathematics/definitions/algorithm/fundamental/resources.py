@@ -2,13 +2,15 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Resources(Definition):
     def _get_content(self) -> str:
-        return """
+        return f"""
 The things that are needed and used up to carry something out, such as time, space, or money. A method that
-reaches the same result with fewer resources is better, so resources are what is compared when choosing between
+reaches the same {RESULT.key.get_reference(phrase="result")} with fewer resources is better, so resources are what
+is compared when choosing between
 two methods.
 
 ---

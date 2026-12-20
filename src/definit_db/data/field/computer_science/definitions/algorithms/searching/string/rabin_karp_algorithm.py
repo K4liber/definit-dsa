@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.substring import SUBSTRING
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.window import WINDOW
 
@@ -29,7 +30,8 @@ match occurs to confirm a real match and avoid false positives from
 ---
 
 To search for the pattern `abc` in the text `zabcab`, the {ALGORITHM.key.get_reference(phrase="algorithm")}
-hashes `abc`, then hashes each length-3 {SUBSTRING.key.get_reference(phrase="substring")} of the text
+{HASH.key.get_reference(phrase="hashes")} `abc`, then {HASH.key.get_reference(phrase="hashes")} each length-3
+{SUBSTRING.key.get_reference(phrase="substring")} of the text
 (`zab`, `abc`, `bca`, `cab`) using a {ROLLING_HASH.key.get_reference(phrase="rolling hash")} so that each new
 {WINDOW.key.get_reference(phrase="window")}'s {HASH_FUNCTION.key.get_reference(phrase="hash")} is computed from the
 previous one. Only when a {WINDOW.key.get_reference(phrase="window")}'s {HASH_FUNCTION.key.get_reference(phrase="hash")}

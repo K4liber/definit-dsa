@@ -9,9 +9,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.tokenization import (
-    TOKENIZATION,
-)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.vocabulary import (
     VOCABULARY,
 )
@@ -22,7 +19,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _Tokenizer(Definition):
     def _get_content(self) -> str:
         return f"""
-A tokenizer is the {PROGRAM.key.get_reference()} that performs {TOKENIZATION.key.get_reference()}: it splits a text into
+A tokenizer is the {PROGRAM.key.get_reference()} that splits a text into
 {TOKEN.key.get_reference(phrase="tokens")} and maps each {TOKEN.key.get_reference(phrase="token")} to its
 {NUMBER.key.get_reference(phrase="number")}. A
 tokenizer is created together with its {VOCABULARY.key.get_reference()} before a

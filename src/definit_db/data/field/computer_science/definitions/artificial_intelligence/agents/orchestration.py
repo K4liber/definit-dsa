@@ -15,6 +15,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -26,7 +27,7 @@ Orchestration is the coordination of the {AGENT.key.get_reference(phrase="agents
 {CALL.key.get_reference(phrase="calls")} in a system. The orchestration decides which
 {AGENT.key.get_reference(phrase="agent")} or {TOOL.key.get_reference(phrase="tool")} is called, with which
 {INPUT_DATA.key.get_reference(phrase="input")}, in which {ORDER.key.get_reference(phrase="order")}, and what happens
-with the result. The orchestration can
+with the {RESULT.key.get_reference(phrase="result")}. The orchestration can
 be a fixed {SEQUENCE.key.get_reference()} of steps that the programmer writes as a {PROGRAM.key.get_reference()}. It can
 also be done by an {AGENT.key.get_reference(phrase="agent")}, the orchestrator, which gives tasks to the other
 {AGENT.key.get_reference(phrase="agents")} of a {MULTI_AGENT_SYSTEM.key.get_reference(phrase="multi-agent system")}.

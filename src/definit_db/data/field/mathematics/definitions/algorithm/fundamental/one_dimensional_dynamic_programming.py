@@ -2,11 +2,13 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.table import TABLE
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
@@ -47,7 +49,9 @@ dp[6] = dp[5] + dp[4] = 8
 
 
 Each entry depends only on the two preceding {INDEX.key.get_reference(phrase="indices")} — a single ordered dimension —
-so one array is sufficient to store all {SUBPROBLEM.key.get_reference(phrase="subproblem")} results.
+so one {ARRAY.key.get_reference(phrase="array")} is sufficient to store all
+{SUBPROBLEM.key.get_reference(phrase="subproblem")}
+{RESULT.key.get_reference(phrase="results")}.
 """
 
 

@@ -14,6 +14,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.test import 
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
@@ -25,7 +26,7 @@ Evaluation is the process of measuring how well a {LANGUAGE_MODEL.key.get_refere
 {SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} that is built on one, performs the tasks that it was built
 for. It is a {TEST.key.get_reference()}: the system is run on a {SET.key.get_reference()} of
 {INPUT_DATA.key.get_reference(phrase="inputs")}, and its {OUTPUT.key.get_reference(phrase="outputs")} are compared
-with the expected results. The result of
+with the expected {RESULT.key.get_reference(phrase="results")}. The {RESULT.key.get_reference(phrase="result")} of
 the evaluation is expressed with {METRIC.key.get_reference(phrase="metrics")}, such as the percentage of correct
 answers. Because the {OUTPUT.key.get_reference(phrase="output")} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} changes with every change

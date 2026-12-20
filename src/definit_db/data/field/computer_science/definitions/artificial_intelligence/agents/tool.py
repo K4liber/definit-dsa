@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Tool(Definition):
@@ -28,7 +29,8 @@ A weather tool is described with the name `get_weather`, the description `Return
 one required value, `city`. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} cannot know the weather,
 but it can ask for this tool with `city` set to `Berlin`.
 The {PROGRAM.key.get_reference(phrase="program")} that runs the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} executes the tool and gives the result back
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} executes the tool and gives the
+{RESULT.key.get_reference(phrase="result")} back
 to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 """
 

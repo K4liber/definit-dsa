@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.function import F
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
 
 
@@ -18,7 +19,7 @@ class _TestCase(Definition):
         return f"""
 A single instance of a {TEST.key.get_reference("test")}, defined by a specific
 {SET.key.get_reference("set")} of {INPUT_DATA.key.get_reference("inputs")}, evaluation 
-{CRITERION.key.get_reference("criteria")} and expected results.
+{CRITERION.key.get_reference("criteria")} and expected {RESULT.key.get_reference(phrase="results")}.
 
 ---
 

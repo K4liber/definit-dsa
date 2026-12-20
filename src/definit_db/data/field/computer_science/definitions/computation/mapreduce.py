@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.parallelism 
 from definit_db.data.field.computer_science.definitions.fundamental.programming_model import PROGRAMMING_MODEL
 from definit_db.data.field.computer_science.definitions.fundamental.worker import WORKER
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _MapReduce(Definition):
@@ -34,7 +35,8 @@ To count how often each word appears in a large {DATASET.key.get_reference(phras
 intermediate pairs are then grouped by word, so every pair that shares the same word lands together regardless of which
 {WORKER.key.get_reference(phrase="worker")} produced it. During the reduce phase,
 {WORKER.key.get_reference(phrase="workers")} are each assigned a group of words; each reduce
-{WORKER.key.get_reference(phrase="worker")} adds the counts for its words, producing a single (word, total) result per
+{WORKER.key.get_reference(phrase="worker")} adds the counts for its words, producing a single (word, total)
+{RESULT.key.get_reference(phrase="result")} per
 word. Because the {MAP.key.get_reference(phrase="map")} and reduce work is spread across many
 {WORKER.key.get_reference(phrase="workers")} at once, the counting is done in
 {PARALLELISM.key.get_reference(phrase="parallel")} and finishes much faster than reading the documents one by one.

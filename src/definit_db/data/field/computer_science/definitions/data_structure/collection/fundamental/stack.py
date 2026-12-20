@@ -5,21 +5,19 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.fundamental.collection import (
     COLLECTION,
 )
-from definit_db.data.field.computer_science.definitions.data_structure.collection.fundamental.queue import QUEUE
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.last_in_first_out import LAST_IN_FIRST_OUT
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Stack(Definition):
     def _get_content(self) -> str:
         return f"""
-Stack is a {DATA_STRUCTURE.key.get_reference(phrase="data structure")} providing 
-{LAST_IN_FIRST_OUT.key.get_reference()} semantics; also called a {LAST_IN_FIRST_OUT.key.get_reference(phrase="LIFO")} 
-{QUEUE.key.get_reference(phrase="queue")}. Serves as a {COLLECTION.key.get_reference(phrase="collection")} 
-of {ITEM.key.get_reference(phrase="elements")} with two main {OPERATION.key.get_reference(phrase="operations")}:
+A stack is a {DATA_STRUCTURE.key.get_reference(phrase="data structure")} in which the 
+{ITEM.key.get_reference(phrase="element")} added last is the first one to be removed. It serves as a 
+{COLLECTION.key.get_reference(phrase="collection")} of {ITEM.key.get_reference(phrase="elements")} with two main 
+{OPERATION.key.get_reference(phrase="operations")}:
 
 - Push, which adds an {ITEM.key.get_reference(phrase="element")} to the
 {COLLECTION.key.get_reference(phrase="collection")}, and

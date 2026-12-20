@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.algorithms.in_place_algorithm import IN_PLACE_ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
@@ -33,7 +34,8 @@ Two {ALGORITHM.key.get_reference("implementations")} of the same {ALGORITHM.key.
 real-life {EFFICIENCY.key.get_reference("efficiency")} differs significantly:
 
 {ALGORITHM.key.get_reference(phrase="Implementation")} A: {COMPUTATION.key.get_reference("processes")} each
-{ITEM.key.get_reference("element")} in-place, using 2 {OPERATION.key.get_reference("operations")} per
+{ITEM.key.get_reference("element")} {IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place")}, using 2
+{OPERATION.key.get_reference("operations")} per
 {ITEM.key.get_reference(phrase="element")}.
 
   {ALGORITHM.key.get_reference(phrase="Implementation")} B: same logic, but copies the entire {INPUT_DATA.key.get_reference("input")}

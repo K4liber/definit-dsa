@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
@@ -20,13 +21,14 @@ class _FloydWarshallAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference()} that finds the shortest {PATH.key.get_reference("paths")} between all pairs of
-{NODE.key.get_reference("nodes")} in a weighted {GRAPH.key.get_reference()}. The
+{NODE.key.get_reference("nodes")} in a {WEIGHT.key.get_reference(phrase="weighted")} {GRAPH.key.get_reference()}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} uses {DYNAMIC_PROGRAMMING.key.get_reference("dynamic programming")} by
 {ITERATION.key.get_reference("iteratively")} considering each {NODE.key.get_reference(phrase="node")} as an intermediate
 {NODE.key.get_reference(phrase="node")} and updating the {GRAPH_DISTANCE.key.get_reference("distances")} between all
 pairs of {NODE.key.get_reference(phrase="nodes")} if a shorter {PATH.key.get_reference(phrase="path")} through the
 intermediate {NODE.key.get_reference(phrase="node")} is found. It can handle negative {EDGE.key.get_reference("edge")}
-weights but cannot handle negative-weight {CYCLE.key.get_reference("cycles")}. The
+{WEIGHT.key.get_reference(phrase="weights")} but cannot handle negative-{WEIGHT.key.get_reference(phrase="weight")}
+{CYCLE.key.get_reference("cycles")}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} has a {TIME_COMPLEXITY.key.get_reference("time complexity")} of O(V³)
 where V is the {NUMBER.key.get_reference(phrase="number")} of {NODE.key.get_reference(phrase="nodes")}, making it
 {EFFICIENCY.key.get_reference(phrase="efficient")} for dense {GRAPH.key.get_reference(phrase="graphs")} or when
@@ -34,7 +36,8 @@ all-pairs shortest {PATH.key.get_reference(phrase="paths")} are needed.
 
 ---
 
-Consider a directed weighted {GRAPH.key.get_reference()} with four {NODE.key.get_reference("nodes")} "A", "B", 
+Consider a directed {WEIGHT.key.get_reference(phrase="weighted")} {GRAPH.key.get_reference()} with four
+{NODE.key.get_reference("nodes")} "A", "B", 
 "C", and "D" and the {EDGE.key.get_reference("edges")} "A→B"="3", "A→D"="7", "B→A"="8", "B→C"="2", "C→A"="5", 
 "C→D"="1", "D→A"="2". The initial {GRAPH_DISTANCE.key.get_reference("distance")} values are:
 

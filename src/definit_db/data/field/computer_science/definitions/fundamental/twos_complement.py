@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.bit import B
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _TwosComplement(Definition):
@@ -26,7 +27,7 @@ In a 4-{BIT.key.get_reference(phrase="bit")} system, +5 is written as `0101`. To
 {BIT.key.get_reference(phrase="bit")} of `0101` to get `1010`, then add 1 to obtain `1011`. Reading `1011` as two's
 complement gives back -5, while the leftmost {BIT.key.get_reference(phrase="bit")} being 1 signals that the value is
 negative. The same addition circuit works for both signs: adding `0101` (+5) and `1011` (-5) yields `0000` with a
-discarded carry, confirming the result is 0.
+discarded carry, confirming the {RESULT.key.get_reference(phrase="result")} is 0.
 """
 
 

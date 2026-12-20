@@ -38,5 +38,6 @@ SUBSEQUENCE = _Subsequence(
     key=DefinitionKey(
         name="subsequence",
         field=FieldName.MATHEMATICS,
-    )
+    ),
+    aliases=("sub-sequence",),
 )

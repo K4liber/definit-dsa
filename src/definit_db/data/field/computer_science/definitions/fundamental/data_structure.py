@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
@@ -19,7 +20,8 @@ of values and the {FUNCTION.key.get_reference(phrase="functions")} or
 
 ---
 
-A list of exam scores (72, 85, 90), together with {OPERATION.key.get_reference(phrase="operations")} such as "add a
+A {LIST.key.get_reference(phrase="list")} of exam scores (72, 85, 90), together with
+{OPERATION.key.get_reference(phrase="operations")} such as "add a
 score" or "find the highest score", forms a data structure: the values are organized in a {SEQUENCE.key.get_reference()}
 and paired with the {FUNCTION.key.get_reference(phrase="functions")}
 that act on them.

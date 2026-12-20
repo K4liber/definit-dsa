@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
 from definit_db.data.field.mathematics.definitions.graph.weighted_graph import WEIGHTED_GRAPH
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _BreadthFirstSearch(Definition):
@@ -22,7 +23,8 @@ at the next depth level. The {ALGORITHM.key.get_reference(phrase="algorithm")} s
 {NODE.key.get_reference(phrase="node")} and systematically visits all
 {ADJACENT.key.get_reference(phrase="neighboring")}
 {NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited neighbors of those neighbors, and so on. This
-level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in terms of
+level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in
+{TERM.key.get_reference(phrase="terms")} of
 {NUMBER.key.get_reference(phrase="number")} of
 {EDGE.key.get_reference("edges")}) is found first in non-{WEIGHTED_GRAPH.key.get_reference("weighted graphs")}.
 

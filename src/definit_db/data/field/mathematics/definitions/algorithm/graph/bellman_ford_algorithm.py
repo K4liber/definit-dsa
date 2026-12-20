@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.iteration import 
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
@@ -31,13 +32,15 @@ A {ALGORITHM.key.get_reference()} that {COMPUTATION.key.get_reference("computes"
 {PATH.key.get_reference(phrase="path")} is found, repeating this process for each
 {NODE.key.get_reference(phrase="node")} in the {GRAPH.key.get_reference(phrase="graph")}. Unlike
 {DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")}, Bellman-Ford can handle negative
-{EDGE.key.get_reference(phrase="edge")} weights and can detect negative-weight {CYCLE.key.get_reference("cycles")},
+{EDGE.key.get_reference(phrase="edge")} {WEIGHT.key.get_reference(phrase="weights")} and can detect
+negative-{WEIGHT.key.get_reference(phrase="weight")} {CYCLE.key.get_reference("cycles")},
 making it more versatile
 for certain applications.
 
 ---
 
-We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and directed weighted {EDGE.key.get_reference("edges")}
+We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and directed
+{WEIGHT.key.get_reference(phrase="weighted")} {EDGE.key.get_reference("edges")}
 (listed in the {ORDER.key.get_reference(phrase="order")} they are relaxed each {ITERATION.key.get_reference()}):
 
 (B, C) = -4
@@ -63,15 +66,17 @@ performs at most V-1 = 4 {ITERATION.key.get_reference("iterations")}.
 {ITERATION.key.get_reference(phrase="Iteration")} 1 applies relaxations in the listed
 {EDGE.key.get_reference(phrase="edge")} {ORDER.key.get_reference(phrase="order")}.
 
-Relax B->C with weight -4: dist[C] = min(∞, ∞ + (-4)) = ∞, because dist[B] is still unknown.
+Relax B->C with {WEIGHT.key.get_reference(phrase="weight")} -4: dist[C] = min(∞, ∞ + (-4)) = ∞, because dist[B] is
+still unknown.
 
-Relax C->D with weight -2: dist[D] = min(∞, ∞ + (-2)) = ∞, because dist[C] is still unknown.
+Relax C->D with {WEIGHT.key.get_reference(phrase="weight")} -2: dist[D] = min(∞, ∞ + (-2)) = ∞, because dist[C] is
+still unknown.
 
-Relax A->B with weight 3: dist[B] = min(∞, 0 + 3) = 3.
+Relax A->B with {WEIGHT.key.get_reference(phrase="weight")} 3: dist[B] = min(∞, 0 + 3) = 3.
 
-Relax A->D with weight 10: dist[D] = min(∞, 0 + 10) = 10.
+Relax A->D with {WEIGHT.key.get_reference(phrase="weight")} 10: dist[D] = min(∞, 0 + 10) = 10.
 
-Relax D->E with weight 1: dist[E] = min(∞, 10 + 1) = 11.
+Relax D->E with {WEIGHT.key.get_reference(phrase="weight")} 1: dist[E] = min(∞, 10 + 1) = 11.
 
 After {ITERATION.key.get_reference(phrase="iteration")} 1: (A: 0, B: 3, C: ∞, D: 10, E: 11).
 

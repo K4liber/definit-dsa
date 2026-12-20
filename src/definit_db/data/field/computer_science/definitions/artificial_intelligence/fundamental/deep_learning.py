@@ -12,6 +12,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
@@ -27,9 +28,11 @@ being designed by hand.
 
 ---
 
-In a network that recognizes objects in images, the first layers may detect edges and changes in color, the middle
+In a network that recognizes {OBJECT.key.get_reference(phrase="objects")} in images, the first layers may detect edges
+and changes in color, the middle
 layers may combine them into shapes such as eyes or wheels, and the deepest layers combine the shapes into whole
-objects such as a face or a car. Nobody defines these features in advance; they emerge during
+{OBJECT.key.get_reference(phrase="objects")} such as a face or a car. Nobody defines these features in advance; they
+emerge during
 {TRAINING.key.get_reference(phrase="training")} on a large
 {DATASET.key.get_reference()} of {LABEL.key.get_reference(phrase="labeled")} images.
 """

@@ -20,14 +20,17 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Reranking(Definition):
     def _get_content(self) -> str:
         return f"""
-Reranking is the process of putting a {LIST.key.get_reference()} of retrieved results in a new
+Reranking is the process of putting a {LIST.key.get_reference()} of retrieved
+{RESULT.key.get_reference(phrase="results")} in a new
 {ORDER.key.get_reference(phrase="order")} with a more
-accurate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, so that the most relevant results come first. The
+accurate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, so that the most relevant
+{RESULT.key.get_reference(phrase="results")} come first. The
 first {RETRIEVAL.key.get_reference()} uses a fast method that returns many candidates, for example a
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} on
 {EMBEDDING.key.get_reference(phrase="embeddings")}. A slower and more accurate

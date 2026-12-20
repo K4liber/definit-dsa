@@ -38,7 +38,8 @@ service, where the {MODEL_PARAMETER.key.get_reference(phrase="weights")} stay wi
 
 ---
 
-A company downloads the {MODEL_PARAMETER.key.get_reference(phrase="weights")} of an open-weight
+A company downloads the {MODEL_PARAMETER.key.get_reference(phrase="weights")} of an
+open-{MODEL_PARAMETER.key.get_reference(phrase="weight")}
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} and runs it on its own servers, so that its documents never
 leave the company. With a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is available only as a
 service, every request, together with the documents in it, would have to be sent to the provider of the

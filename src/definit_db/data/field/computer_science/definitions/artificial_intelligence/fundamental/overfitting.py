@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Overfitting(Definition):
@@ -21,7 +22,8 @@ Overfitting is the situation in which a
 {TRAINING_DATA.key.get_reference(phrase="training data")} so closely that it also captures their
 {RANDOMNESS.key.get_reference(phrase="random")} details, which
 are called noise, instead of the general pattern. An overfit {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
-gives good results on the {TRAINING_DATA.key.get_reference(phrase="training data")} and poor results on new
+gives good {RESULT.key.get_reference(phrase="results")} on the
+{TRAINING_DATA.key.get_reference(phrase="training data")} and poor {RESULT.key.get_reference(phrase="results")} on new
 {DATA.key.get_reference(phrase="data")}. The
 opposite, underfitting, is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is too simple to capture
 the pattern even in the {TRAINING_DATA.key.get_reference(phrase="training data")}.

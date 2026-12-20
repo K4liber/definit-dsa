@@ -9,6 +9,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import UNIQUENESS
 from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
 
@@ -29,7 +30,7 @@ For a {FUNCTION.key.get_reference(phrase="function")} that finds the smallest {I
 {LIST.key.get_reference(phrase="list")} (only one candidate), and a {LIST.key.get_reference(phrase="list")} where every
 {ITEM.key.get_reference()} is equal (no {UNIQUENESS.key.get_reference(phrase="unique")} smallest). Each sits at a
 {BOUND.key.get_reference(phrase="boundary")} the {FUNCTION.key.get_reference(phrase="function")} must handle without
-crashing or returning a wrong result.
+crashing or returning a wrong {RESULT.key.get_reference(phrase="result")}.
 """
 
 

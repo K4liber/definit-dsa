@@ -1,4 +1,3 @@
-import importlib
 import os
 import re
 from heapq import heappop
@@ -8,22 +7,14 @@ from pathlib import Path
 from definit.db.md import DatabaseMd
 from definit.definition.definition import Definition
 from definit.definition.definition_group import DefinitionGroup
-from definit.definition.field import Field
 
-from definit_db.data.field import FieldName
+from definit_db.data.field.index import get_index
 from definit_db.data.group import get_groups
 
 _REFERENCE_PATTERN = re.compile(r"\[(?:.*?)\]\((.*?)\)")
 
-_FIELDS = [FieldName.MATHEMATICS, FieldName.COMPUTER_SCIENCE]
 _DEFINIT_DB_PACKAGE_ROOT = Path(os.path.dirname(__file__))
 _PATH_DATA_MD = _DEFINIT_DB_PACKAGE_ROOT / "data_md"
-_MODULE_FIELD = "definit_db.data.field"
-
-
-def get_field_index(field: Field) -> list[Definition]:
-    module = importlib.import_module(f"{_MODULE_FIELD}.{field}.index")
-    return getattr(module, "field_index")
 
 
 def _verify_definitions_subpackage(subpackage_dir: Path) -> None:
@@ -60,13 +51,8 @@ def verify_definitions_package(definitions_path: Path) -> None:
 
 
 def serialize() -> Path:
-    # Write Markdown files for each definition in the specified fields
-    all_definitions: list[Definition] = []
-
-    for field in _FIELDS:
-        all_definitions.extend(get_field_index(field=field))
-
-    all_definitions = topological_sort(definitions=all_definitions)
+    # Write Markdown files for every definition
+    all_definitions = topological_sort(definitions=list(get_index().values()))
 
     groups: set[DefinitionGroup] = set(get_groups())
 

@@ -38,5 +38,5 @@ TOPOLOGICAL_SORT = _TopologicalSort(
         name="topological_sort",
         field=FieldName.MATHEMATICS,
     ),
-    aliases=["topological ordering", "topsort"],
+    aliases=["topological ordering", "topological sorting", "topsort"],
 )

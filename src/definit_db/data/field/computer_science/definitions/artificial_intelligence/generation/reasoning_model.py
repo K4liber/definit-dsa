@@ -15,6 +15,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.computer_science.definitions.fundamental.code import CODE
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
 
@@ -26,7 +27,8 @@ A reasoning model is a
 {TRAINING.key.get_reference(phrase="trained")} to produce a long
 {CHAIN_OF_THOUGHT.key.get_reference(phrase="chain-of-thought")} before its final answer. It spends more
 {TOKEN.key.get_reference(phrase="tokens")} on thinking about a difficult {PROBLEM.key.get_reference()}, which makes
-every request slower and more expensive, but gives better results on tasks such as mathematics, writing
+every request slower and more expensive, but gives better {RESULT.key.get_reference(phrase="results")} on tasks such
+as mathematics, writing
 {CODE.key.get_reference()}, and {PROBLEM.key.get_reference(phrase="problems")} with several steps. The
 {CHAIN_OF_THOUGHT.key.get_reference(phrase="chain of thought")} is usually produced in a separate part of the
 {COMPLETION.key.get_reference()}, which can be hidden

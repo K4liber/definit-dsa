@@ -13,6 +13,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.computer_science.definitions.fundamental.test_case import TEST_CASE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
@@ -22,9 +23,11 @@ class _EvalDataset(Definition):
 An eval dataset is a {DATASET.key.get_reference()} that is used for an
 {EVALUATION.key.get_reference(phrase="evaluation")} of a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}
 system: a {SET.key.get_reference()} of {INPUT_DATA.key.get_reference(phrase="inputs")}, together with the expected
-results. Each entry of an eval dataset is a {TEST_CASE.key.get_reference(phrase="test case")}. The
+{RESULT.key.get_reference(phrase="results")}. Each entry of an eval dataset is a
+{TEST_CASE.key.get_reference(phrase="test case")}. The
 {INPUT_DATA.key.get_reference(phrase="inputs")} are representative of the real use of the system, and each of them is
-fixed, so that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and the results
+fixed, so that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and the
+{RESULT.key.get_reference(phrase="results")}
 of different runs can be compared. An eval dataset is usually created by hand from real examples, and it grows with
 every failure that is
 found.

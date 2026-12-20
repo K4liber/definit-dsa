@@ -10,16 +10,18 @@ from definit_db.data.field.mathematics.definitions.fundamental.function import F
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
+from definit_db.data.field.mathematics.definitions.fundamental.variable import VARIABLE
 
 
 class _Polynomial(Definition):
     def _get_content(self) -> str:
         return f"""
-A mathematical {EXPRESSION.key.get_reference()} consisting of variables and
+A mathematical {EXPRESSION.key.get_reference()} consisting of {VARIABLE.key.get_reference(phrase="variables")} and
 {COEFFICIENT.key.get_reference(phrase="coefficients")}, 
 involving only the {OPERATION.key.get_reference("operations")} of addition, subtraction,
 {PRODUCT.key.get_reference(phrase="multiplication")}, 
-and non-negative {INTEGER.key.get_reference("integer")} exponentiation of variables. 
+and non-negative {INTEGER.key.get_reference("integer")} exponentiation of
+{VARIABLE.key.get_reference(phrase="variables")}. 
 A type of {FUNCTION.key.get_reference()} that can be written in the form 
 a_n*x^n + a_(n-1)*x^(n-1) + ... + a_1*x + a_0, where the {COEFFICIENT.key.get_reference(phrase="coefficients")} a_i
 are {CONSTANT.key.get_reference(phrase="constants")} and n is a 

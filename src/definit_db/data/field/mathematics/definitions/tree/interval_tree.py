@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
@@ -18,7 +19,7 @@ class _IntervalTree(Definition):
     def _get_content(self) -> str:
         return f"""
 A type of {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} that stores
-{INTERVAL.key.get_reference(phrase="intervals")} as its keys, ordered by each
+{INTERVAL.key.get_reference(phrase="intervals")} as its {KEY.key.get_reference(phrase="keys")}, ordered by each
 {INTERVAL.key.get_reference(phrase="interval")}'s start point. Each {NODE.key.get_reference(phrase="node")} is
 additionally annotated with the largest end point found anywhere in its
 {SUBTREE.key.get_reference(phrase="subtree")}, which lets a search skip over

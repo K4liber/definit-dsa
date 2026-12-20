@@ -5,8 +5,10 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
+from definit_db.data.field.mathematics.definitions.algorithm.strategy.bottom_up_approach import BOTTOM_UP_APPROACH
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
@@ -54,7 +56,8 @@ already {SORTING.key.get_reference(phrase="sorted")}
 
 ─└─[1]  ← {BASE_CASE.key.get_reference(phrase="base case")}
 
-Conquer ({MERGE.key.get_reference(phrase="merge")} {SORTING.key.get_reference(phrase="sorted")} halves bottom-up):
+Conquer ({MERGE.key.get_reference(phrase="merge")} {SORTING.key.get_reference(phrase="sorted")} halves
+{BOTTOM_UP_APPROACH.key.get_reference(phrase="bottom-up")}):
 
 
 [5] + [2] → [2, 5]
@@ -69,7 +72,7 @@ Combine:
 
 
 Each {SUBPROBLEM.key.get_reference(phrase="subproblem")} ([5,2] and [8,1]) is solved entirely independently before the
-results are combined — this independence is the hallmark of divide and conquer.
+{RESULT.key.get_reference(phrase="results")} are combined — this independence is the hallmark of divide and conquer.
 """
 
 

@@ -22,7 +22,8 @@ Bubble Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} t
 {ORDER.key.get_reference(phrase="order")}. This process is repeated
 until the entire {SEQUENCE.key.get_reference("sequence")} is {SORTING.key.get_reference(phrase="sorted")}. Bubble
 sort is simple but generally {EFFICIENCY.key.get_reference(phrase="inefficient")} for
-large {INPUT_DATA.key.get_reference(phrase="inputs")}, as it repeatedly passes over the
+large {INPUT_DATA.key.get_reference(phrase="inputs")}, as it repeatedly {ITERATION.key.get_reference(phrase="passes")}
+over the
 {SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---

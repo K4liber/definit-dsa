@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _PromptChaining(Definition):
@@ -19,7 +20,8 @@ Prompt chaining is a technique in which a task is split into several steps. Each
 {COMPLETION.key.get_reference()} of one step becomes a part of the {PROMPT.key.get_reference(phrase="prompt")} of the
 next step. Each {PROMPT.key.get_reference(phrase="prompt")} has one small task, which is easier to write and to check
 than one {PROMPT.key.get_reference(phrase="prompt")} for the whole task. Between the steps, the
-{PROGRAM.key.get_reference()} that runs the chain can check the result and decide what the next step is.
+{PROGRAM.key.get_reference()} that runs the chain can check the {RESULT.key.get_reference(phrase="result")} and
+decide what the next step is.
 
 ---
 

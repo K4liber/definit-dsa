@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.expression import
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.infinity import INFINITY
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
@@ -15,7 +16,8 @@ class _LowerOrderTerm(Definition):
 A {TERM.key.get_reference()} of an {EXPRESSION.key.get_reference()} or {FUNCTION.key.get_reference()} that grows
 more slowly than the leading {TERM.key.get_reference(phrase="term")} as the
 {INPUT_DATA.key.get_reference(phrase="input")} grows toward
-{INFINITY.key.get_reference()}. Its share of the result keeps shrinking, so it can be ignored when only the growth
+{INFINITY.key.get_reference()}. Its share of the {RESULT.key.get_reference(phrase="result")} keeps shrinking, so it
+can be ignored when only the growth
 for large {INPUT_DATA.key.get_reference(phrase="inputs")} matters.
 
 ---

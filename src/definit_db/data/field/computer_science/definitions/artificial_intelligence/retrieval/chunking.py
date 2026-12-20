@@ -19,6 +19,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     TEXT_EMBEDDING,
 )
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Chunking(Definition):
@@ -37,7 +38,8 @@ split, by a fixed length, by paragraphs, or by meaning, has a large influence on
 
 A manual of 50 pages cannot be used as one piece. An {EMBEDDING.key.get_reference(phrase="embedding")} of the whole
 manual would describe it only in general
-terms. The manual is split into chunks of about 300 {TOKEN.key.get_reference(phrase="tokens")}, one for each paragraph
+{TERM.key.get_reference(phrase="terms")}. The manual is split into chunks of about 300
+{TOKEN.key.get_reference(phrase="tokens")}, one for each paragraph
 or section. When a user asks about a specific setting, only the chunk that describes this setting is
 found and given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 """

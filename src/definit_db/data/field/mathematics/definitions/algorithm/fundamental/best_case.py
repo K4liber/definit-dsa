@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -20,9 +21,11 @@ performs as fast as possible.
 
 ---
 
-For an {ALGORITHM.key.get_reference()} that searches a list of "100" {INPUT_DATA.key.get_reference("items")} one by one
+For an {ALGORITHM.key.get_reference()} that searches a {LIST.key.get_reference(phrase="list")} of "100"
+{INPUT_DATA.key.get_reference("items")} one by one
 for a target value, the best case occurs when the target is the first {INPUT_DATA.key.get_reference(phrase="item")}
-checked, giving a {TIME_COMPLEXITY.key.get_reference()} of a single comparison regardless of the list's length.
+checked, giving a {TIME_COMPLEXITY.key.get_reference()} of a single comparison regardless of the
+{LIST.key.get_reference(phrase="list")}'s length.
 """
 
 

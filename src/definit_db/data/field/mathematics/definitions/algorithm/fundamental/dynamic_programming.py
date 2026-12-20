@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.optimal_substructure import OPTIMAL_SUBSTRUCTURE
@@ -25,7 +26,7 @@ redundant {COMPUTATION.key.get_reference(phrase="computations")}. Dynamic progra
 {PROBLEM.key.get_reference(phrase="problems")} that exhibit {OVERLAPPING_SUBPROBLEMS.key.get_reference()} and
 {OPTIMAL_SUBSTRUCTURE.key.get_reference()}, enabling the construction of an
 {OPTIMAL_SOLUTION.key.get_reference("optimal solution")} by reusing previously
-computed results.
+computed {RESULT.key.get_reference(phrase="results")}.
 
 ---
 

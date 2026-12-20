@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.right_shift 
 from definit_db.data.field.computer_science.definitions.fundamental.twos_complement import TWOS_COMPLEMENT
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _ArithmeticRightShift(Definition):
@@ -28,7 +29,7 @@ division by powers of 2.
 The 8-{BIT.key.get_reference(phrase="bit")} value 10110100 (-76 in
 {TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")}) shifted right by two with arithmetic shift
 gives 11101101 (-19): two copies of the sign {BIT.key.get_reference(phrase="bit")} (1) enter from the left, preserving
-the negative sign, and the result is exactly -76 // 4. A logical shift on the same
+the negative sign, and the {RESULT.key.get_reference(phrase="result")} is exactly -76 // 4. A logical shift on the same
 {BIT.key.get_reference(phrase="bits")} would instead produce 00101101 (45), losing the sign.
 """
 

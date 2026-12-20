@@ -5,7 +5,6 @@ from definit.db.md import DatabaseMd
 from definit.definition.definition import Definition
 
 from definit_db.data.field import FieldName
-from definit_db.serialize import _FIELDS  # type: ignore
 from definit_db.serialize import serialize
 from definit_db.serialize import verify_definitions_package
 
@@ -25,51 +24,47 @@ def test_generate_and_load() -> None:
 
     level_to_number_of_definitions = {level: len(definitions) for level, definitions in level_to_definitions.items()}
     expected_level_to_number_of_definitions = {
-        0: 4,
-        1: 8,
-        2: 12,
-        3: 21,
-        4: 18,
-        5: 7,
-        6: 7,
-        7: 15,
-        8: 17,
-        9: 5,
-        10: 8,
-        11: 8,
-        12: 7,
-        13: 8,
-        14: 23,
-        15: 33,
-        16: 39,
-        17: 33,
-        18: 20,
-        19: 17,
-        20: 11,
-        21: 11,
-        22: 8,
-        23: 8,
-        24: 11,
-        25: 14,
-        26: 14,
-        27: 11,
-        28: 7,
-        29: 6,
-        30: 10,
-        31: 7,
-        32: 13,
-        33: 10,
-        34: 22,
-        35: 12,
-        36: 6,
-        37: 11,
-        38: 4,
-        39: 1,
+        0: 3,
+        1: 6,
+        2: 13,
+        3: 16,
+        4: 12,
+        5: 17,
+        6: 13,
+        7: 9,
+        8: 16,
+        9: 17,
+        10: 15,
+        11: 14,
+        12: 13,
+        13: 12,
+        14: 5,
+        15: 14,
+        16: 19,
+        17: 25,
+        18: 19,
+        19: 16,
+        20: 21,
+        21: 27,
+        22: 28,
+        23: 24,
+        24: 23,
+        25: 20,
+        26: 18,
+        27: 17,
+        28: 14,
+        29: 17,
+        30: 13,
+        31: 5,
+        32: 4,
+        33: 1,
+        34: 1,
+        35: 4,
     }
     assert level_to_number_of_definitions == expected_level_to_number_of_definitions
 
 
-@pytest.mark.parametrize("field", _FIELDS)
+@pytest.mark.parametrize("field", list(FieldName))
 def test_verify_definitions_package(repo_root_dir: Path, field: FieldName) -> None:
     # Given
     definitions_path = repo_root_dir / "src" / "definit_db" / "data" / "field" / field / "definitions"

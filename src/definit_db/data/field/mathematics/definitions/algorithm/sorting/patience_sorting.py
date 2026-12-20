@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting imp
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -57,7 +58,7 @@ tops [5, 4] → pop 4 from pile 2 → [1, 2, 3, 4] | pile 2: [] | tops: [5, -]
 tops [5, -] → pop 5 from pile 1 → [1, 2, 3, 4, 5]
 
 
-Result: [1, 2, 3, 4, 5]  ✓
+{RESULT.key.get_reference(phrase="Result")}: [1, 2, 3, 4, 5]  ✓
 """
 
 

@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
@@ -22,15 +23,18 @@ takes into account when it produces its {OUTPUT.key.get_reference(phrase="output
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has of a conversation: every
 {TOKEN.key.get_reference(phrase="token")} in the context can influence the
 {OUTPUT.key.get_reference(phrase="output")}, and nothing outside the context can.
-The context starts with the prompt and grows with every {TOKEN.key.get_reference(phrase="token")} the
+The context starts with the {PROMPT.key.get_reference(phrase="prompt")} and grows with every
+{TOKEN.key.get_reference(phrase="token")} the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} generates.
 
 ---
 
-A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is given the prompt `Translate to French: hello`, and
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is given the {PROMPT.key.get_reference(phrase="prompt")}
+`Translate to French: hello`, and
 the {TOKEN.key.get_reference(phrase="tokens")} of this
-prompt form the context. After the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} generates `Bonjour`,
-the context consists of the prompt followed by `Bonjour`,
+{PROMPT.key.get_reference(phrase="prompt")} form the context. After the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} generates `Bonjour`,
+the context consists of the {PROMPT.key.get_reference(phrase="prompt")} followed by `Bonjour`,
 and the next {TOKEN.key.get_reference(phrase="token")} is
 chosen based on this longer context.
 """

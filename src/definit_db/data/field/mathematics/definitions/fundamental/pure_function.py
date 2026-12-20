@@ -8,12 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.function import F
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _PureFunction(Definition):
     def _get_content(self) -> str:
         return f"""
-A {FUNCTION.key.get_reference()} that always returns the same result for the same
+A {FUNCTION.key.get_reference()} that always returns the same {RESULT.key.get_reference(phrase="result")} for the same
 {INPUT_DATA.key.get_reference("input")}. Pure functions are {DETERMINISM.key.get_reference(phrase="deterministic")} and
 depend only on their {INPUT_DATA.key.get_reference(phrase="input")} values to produce their
 {OUTPUT.key.get_reference(phrase="output")} values.

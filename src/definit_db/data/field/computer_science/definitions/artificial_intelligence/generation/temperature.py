@@ -12,6 +12,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Temperature(Definition):
@@ -20,7 +21,8 @@ class _Temperature(Definition):
 Temperature is a setting that controls how {RANDOMNESS.key.get_reference(phrase="random")}
 {SAMPLING.key.get_reference()} is. Before the
 {LOGIT.key.get_reference(phrase="logits")} are turned into {PROBABILITY.key.get_reference(phrase="probabilities")}, they
-are divided by the temperature, and the {SOFTMAX.key.get_reference()} is applied to the result. A low temperature
+are divided by the temperature, and the {SOFTMAX.key.get_reference()} is applied to the
+{RESULT.key.get_reference(phrase="result")}. A low temperature
 sharpens the {DISTRIBUTION.key.get_reference()}: almost all {PROBABILITY.key.get_reference(phrase="probability")} goes
 to the {TOKEN.key.get_reference(phrase="tokens")} with the highest {LOGIT.key.get_reference(phrase="logits")}. A
 high temperature flattens the

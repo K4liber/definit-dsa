@@ -2,14 +2,14 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Output(Definition):
     def _get_content(self) -> str:
         return f"""
-The {OBJECT.key.get_reference()} that something produces: the result that comes out at the end, after it has done its
-work. The same thing can produce different outputs at different times.
+The {RESULT.key.get_reference()} that something produces: what comes out at the end, after it has done its work. The
+same thing can produce different outputs at different times.
 
 ---
 

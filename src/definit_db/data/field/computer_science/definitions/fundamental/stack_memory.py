@@ -27,8 +27,9 @@ and return. The stack manages local {VARIABLE.key.get_reference("variables")} an
 
 ---
 
-For example, when a {FUNCTION.key.get_reference(phrase="function")} A calls
-{FUNCTION.key.get_reference(phrase="function")} B, which in turn calls {FUNCTION.key.get_reference(phrase="function")}
+For example, when a {FUNCTION.key.get_reference(phrase="function")} A {CALL.key.get_reference(phrase="calls")}
+{FUNCTION.key.get_reference(phrase="function")} B, which in turn {CALL.key.get_reference(phrase="calls")}
+{FUNCTION.key.get_reference(phrase="function")}
 C, the stack grows as each {FUNCTION.key.get_reference(phrase="function")} is entered — C on top of B on top of A — and
 shrinks in the reverse {ORDER.key.get_reference(phrase="order")} as each
 {FUNCTION.key.get_reference(phrase="function")} returns: C first, then B, then A.

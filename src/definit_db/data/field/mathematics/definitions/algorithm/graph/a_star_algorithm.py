@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.heuristic import HEURISTIC
 from definit_db.data.field.mathematics.definitions.algorithm.graph.dijkstras_algorithm import DIJKSTRAS_ALGORITHM
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
+from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
@@ -20,7 +22,8 @@ class _AStarAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
 A {GREEDY_ALGORITHM.key.get_reference("greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
-{PATH.key.get_reference()} between two {NODE.key.get_reference("nodes")} in a weighted {GRAPH.key.get_reference()}. It
+{PATH.key.get_reference()} between two {NODE.key.get_reference("nodes")} in a
+{WEIGHT.key.get_reference(phrase="weighted")} {GRAPH.key.get_reference()}. It
 extends {DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")} by using a
 {HEURISTIC.key.get_reference("heuristic function")} to estimate the {GRAPH_DISTANCE.key.get_reference("distance")} from
 the current {NODE.key.get_reference(phrase="node")} to the goal {NODE.key.get_reference(phrase="node")}, allowing it to
@@ -35,7 +38,8 @@ be admissible (never overestimating the actual cost) to guarantee finding the
 
 ---
 
-Consider {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E with weighted {EDGE.key.get_reference("edges")}: 
+Consider {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E with {WEIGHT.key.get_reference(phrase="weighted")}
+{EDGE.key.get_reference("edges")}: 
 (A, B)=1, (A, C)=2, (B, C)=2, (B, D)=5, (C, D)=1, (D, E)=3.
 
 
@@ -76,7 +80,8 @@ Step 4: visit D. Discover E with g=6, h=0, f=6. Open={{E:6, B:7}}, Closed={{A, C
 Step 5: visit E. Goal reached.
 
 
-Result: the shortest {PATH.key.get_reference(phrase="path")} is A -> C -> D -> E with total cost 6.
+{RESULT.key.get_reference(phrase="Result")}: the shortest {PATH.key.get_reference(phrase="path")} is A -> C -> D ->
+E with total cost 6.
 {NODE.key.get_reference(phrase="Node")} B is never expanded because its f-score (7) stays worse than the
 {OPTIMAL_SOLUTION.key.get_reference("optimal")} {PATH.key.get_reference(phrase="path")} score (6), so the
 {HEURISTIC.key.get_reference(phrase="heuristic")} steers the search and improves

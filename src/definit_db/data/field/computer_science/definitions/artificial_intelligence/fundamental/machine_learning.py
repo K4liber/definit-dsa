@@ -5,6 +5,9 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.artificial_intelligence import (
     ARTIFICIAL_INTELLIGENCE,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
@@ -20,7 +23,8 @@ Machine learning (ML) is the part of {ARTIFICIAL_INTELLIGENCE.key.get_reference(
 which {COMPUTER.key.get_reference(phrase="computer")} {PROGRAM.key.get_reference(phrase="programs")} improve at a
 task by learning patterns from
 {DATA.key.get_reference()}, instead of following only rules that a programmer wrote for every case. A machine learning
-{ALGORITHM.key.get_reference()} is run on a {DATASET.key.get_reference()} of examples, and it produces a model that uses
+{ALGORITHM.key.get_reference()} is run on a {DATASET.key.get_reference()} of examples, and it produces a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that uses
 the patterns found in these examples to make predictions or decisions on new, unseen
 {DATA.key.get_reference(phrase="data")}.
 
@@ -29,7 +33,8 @@ the patterns found in these examples to make predictions or decisions on new, un
 To recognize spam, a machine learning {ALGORITHM.key.get_reference(phrase="algorithm")} is given a
 {DATASET.key.get_reference(phrase="dataset")} of 10,000 emails, each {LABEL.key.get_reference(phrase="labeled")} "spam"
 or "not spam". The {ALGORITHM.key.get_reference(phrase="algorithm")} learns which words and patterns are more common in
-spam emails. When a new email arrives, the model uses the learned patterns to predict the
+spam emails. When a new email arrives, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} uses the learned
+patterns to predict the
 {LABEL.key.get_reference(phrase="label")} of the email, although nobody wrote explicit rules for it.
 """
 

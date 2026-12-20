@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
+from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
@@ -18,8 +19,10 @@ class _DijkstrasAlgorithm(Definition):
         return f"""
 A {GREEDY_ALGORITHM.key.get_reference(phrase="greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
 {PATH.key.get_reference("paths")} from a single source {NODE.key.get_reference()} to all other
-{NODE.key.get_reference(phrase="nodes")} in a weighted {GRAPH.key.get_reference()} with non-negative
-{EDGE.key.get_reference("edge")} weights. The {ALGORITHM.key.get_reference(phrase="algorithm")} maintains a
+{NODE.key.get_reference(phrase="nodes")} in a {WEIGHT.key.get_reference(phrase="weighted")}
+{GRAPH.key.get_reference()} with non-negative
+{EDGE.key.get_reference("edge")} {WEIGHT.key.get_reference(phrase="weights")}. The
+{ALGORITHM.key.get_reference(phrase="algorithm")} maintains a
 {SET.key.get_reference(phrase="set")} of
 {NODE.key.get_reference(phrase="nodes")} for which the shortest {GRAPH_DISTANCE.key.get_reference("distance")} from the
 source is known, and {ITERATION.key.get_reference("iteratively")} selects the {NODE.key.get_reference(phrase="node")}
@@ -29,7 +32,8 @@ with the minimum {GRAPH_DISTANCE.key.get_reference(phrase="distance")} to expand
 
 ---
 
-We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and weighted {EDGE.key.get_reference(phrase="edges")}:
+We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and {WEIGHT.key.get_reference(phrase="weighted")}
+{EDGE.key.get_reference(phrase="edges")}:
 
 
 (A, B) = 1

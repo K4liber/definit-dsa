@@ -40,7 +40,8 @@ of a text.
 
 A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} uses the special token `[END]` to mark the end of a
 text. During {TRAINING.key.get_reference(phrase="training")}, the
-{TOKEN.key.get_reference(phrase="token")} is placed after every training text. When the
+{TOKEN.key.get_reference(phrase="token")} is placed after every {TRAINING.key.get_reference(phrase="training")} text.
+When the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces `[END]` during
 {TEXT_GENERATION.key.get_reference(phrase="text generation")}, the application stops the
 {TEXT_GENERATION.key.get_reference(phrase="generation")} and removes the {TOKEN.key.get_reference(phrase="token")} from

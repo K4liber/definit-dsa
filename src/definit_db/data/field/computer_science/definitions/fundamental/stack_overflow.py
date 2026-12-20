@@ -25,7 +25,8 @@ terminates with an error.
 ---
 
 For example, a {RECURSION.key.get_reference(phrase="recursive")} {FUNCTION.key.get_reference(phrase="function")} that
-calls itself on every step without ever reaching a {BASE_CASE.key.get_reference()} keeps adding entries to the
+{CALL.key.get_reference(phrase="calls")} itself on every step without ever reaching a {BASE_CASE.key.get_reference()}
+keeps adding entries to the
 {CALL_STACK.key.get_reference(phrase="call stack")}: one for the first {CALL.key.get_reference(phrase="call")},
 another for the
 {RECURSION.key.get_reference(phrase="recursive")} {CALL.key.get_reference(phrase="call")}, another for the next, and

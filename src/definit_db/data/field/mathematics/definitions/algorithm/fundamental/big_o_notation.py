@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
@@ -37,7 +38,7 @@ Example Big O classes:
 
 O(1) — {CONSTANT.key.get_reference(phrase="constant")}: accessing an {ITEM.key.get_reference(phrase="element")} by
 {INDEX.key.get_reference(phrase="index")} 
-in an array
+in an {ARRAY.key.get_reference(phrase="array")}
 
 O(n) — linear: scanning every {ITEM.key.get_reference(phrase="element")} once (e.g. linear search)
 

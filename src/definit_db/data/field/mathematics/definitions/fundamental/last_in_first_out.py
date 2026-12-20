@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.fundamental.stack import STACK
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
@@ -16,7 +17,8 @@ be removed.
 
 ---
 
-A stack of plates follows last in first out: you add and remove plates only from the top, so the plate
+A {STACK.key.get_reference(phrase="stack")} of plates follows last in first out: you add and remove plates only from the
+top, so the plate
 added most recently is the first one taken off.
 """
 

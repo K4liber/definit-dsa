@@ -5,8 +5,10 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.divide_and_conquer import DIVIDE_AND_CONQUER
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
+from definit_db.data.field.mathematics.definitions.algorithm.strategy.bottom_up_approach import BOTTOM_UP_APPROACH
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
@@ -37,7 +39,7 @@ Divide:
 [8, 1] → [8] and [1] ← {BASE_CASE.key.get_reference(phrase="base cases")}
 
 
-{MERGE.key.get_reference(phrase="Merge")} (bottom-up):
+{MERGE.key.get_reference(phrase="Merge")} ({BOTTOM_UP_APPROACH.key.get_reference(phrase="bottom-up")}):
 
 
 [5] + [2]: 2 < 5 → take 2; take 5 → [2, 5]
@@ -55,7 +57,7 @@ Divide:
 take 8 → [1, 2, 5, 8]
 
 
-Result: [1, 2, 5, 8]
+{RESULT.key.get_reference(phrase="Result")}: [1, 2, 5, 8]
 """
 
 

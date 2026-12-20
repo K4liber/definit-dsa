@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
@@ -10,7 +11,8 @@ class _Dataset(Definition):
     def _get_content(self) -> str:
         return f"""
 A {SET.key.get_reference(phrase="set")} of {DATA.key.get_reference(phrase="data")}, 
-typically organized into rows and columns, or grouped as examples, for analysis, training, or testing.
+typically organized into rows and columns, or grouped as examples, for analysis,
+{TRAINING.key.get_reference(phrase="training")}, or testing.
 
 ---
 

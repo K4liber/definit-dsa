@@ -6,6 +6,9 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.tokenizer import (
+    TOKENIZER,
+)
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.string import STRING
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
@@ -22,10 +25,12 @@ joining the {TOKEN.key.get_reference(phrase="tokens")} gives back the original t
 
 ---
 
-With one tokenizer, the text `Don't stop!` may be split into the
-{TOKEN.key.get_reference(phrase="tokens")} `Don`, `'t`, ` stop` and `!`. With another tokenizer, the same text may be
+With one {TOKENIZER.key.get_reference(phrase="tokenizer")}, the text `Don't stop!` may be split into the
+{TOKEN.key.get_reference(phrase="tokens")} `Don`, `'t`, ` stop` and `!`. With another
+{TOKENIZER.key.get_reference(phrase="tokenizer")}, the same text may be
 split differently, for example into `Do`, `n't`, ` stop` and `!`. How a text is split depends only on the text and on
-the tokenizer, not on the {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that reads the
+the {TOKENIZER.key.get_reference(phrase="tokenizer")}, not on the
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} that reads the
 {TOKEN.key.get_reference(phrase="tokens")}.
 """
 

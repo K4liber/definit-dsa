@@ -19,6 +19,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Retrieval(Definition):
@@ -30,7 +31,8 @@ query and returning them from a larger {COLLECTION.key.get_reference()}. In a
 is given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in its {CONTEXT.key.get_reference()}, for
 example with a
 {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")} over a
-{KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")}. The result of the retrieval is a
+{KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")}. The {RESULT.key.get_reference(phrase="result")} of the
+retrieval is a
 {LIST.key.get_reference()} of pieces, usually ranked by relevance, and only the first few of them are
 used.
 

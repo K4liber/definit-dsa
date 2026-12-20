@@ -3,6 +3,9 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt_engineering import (
+    PROMPT_ENGINEERING,
+)
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
@@ -16,7 +19,8 @@ A prompt template is a reusable {PROMPT.key.get_reference()} with placeholders t
 time it is used. The template fixes the wording and the {ORDER.key.get_reference(phrase="order")} of the
 {INSTRUCTION.key.get_reference(phrase="instructions")}, while the placeholders are the
 {VARIABLE.key.get_reference(phrase="variables")} whose values change between requests. A template makes it possible to
-use the same prompt design for many different {INPUT_DATA.key.get_reference(phrase="inputs")}, without rewriting the
+use the same {PROMPT_ENGINEERING.key.get_reference(phrase="prompt design")} for many different
+{INPUT_DATA.key.get_reference(phrase="inputs")}, without rewriting the
 {PROMPT.key.get_reference(phrase="prompt")} each time.
 
 ---

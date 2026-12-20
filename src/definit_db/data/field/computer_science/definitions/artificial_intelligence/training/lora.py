@@ -17,6 +17,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.computer_mem
 from definit_db.data.field.mathematics.definitions.fundamental.matrix import MATRIX
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Lora(Definition):
@@ -30,7 +31,8 @@ LoRA (low-rank adaptation) is a method of {FINE_TUNING.key.get_reference(phrase=
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} are organized as pairs of small
 {MATRIX.key.get_reference(phrase="matrices")}. One pair is added to each part of the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is adapted, and the
-{PRODUCT.key.get_reference()} of the two {MATRIX.key.get_reference(phrase="matrices")} changes the result of that part.
+{PRODUCT.key.get_reference()} of the two {MATRIX.key.get_reference(phrase="matrices")} changes the
+{RESULT.key.get_reference(phrase="result")} of that part.
 LoRA needs much less {COMPUTER_MEMORY.key.get_reference(phrase="memory")} for
 {TRAINING.key.get_reference(phrase="training")} than a
 {FINE_TUNING.key.get_reference(phrase="fine-tuning")} that changes all
@@ -43,7 +45,8 @@ A base {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has 7 billion
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")}. A LoRA
 {FINE_TUNING.key.get_reference(phrase="fine-tuning")} of it adds a small {NUMBER.key.get_reference(phrase="number")}
 of new values, often less than one
-percent of the original count, and only these values are trained. The result is a small file. The base
+percent of the original count, and only these values are trained. The {RESULT.key.get_reference(phrase="result")} is
+a small file. The base
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} stays
 unchanged, and it can be combined with many such files, one for each task.
 """

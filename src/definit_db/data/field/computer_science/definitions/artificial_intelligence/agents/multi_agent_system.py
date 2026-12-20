@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.role import ROLE
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _MultiAgentSystem(Definition):
@@ -20,10 +21,12 @@ A multi-agent system is a {SOFTWARE_SYSTEM.key.get_reference(phrase="software sy
 {AGENT.key.get_reference(phrase="agents")} work together on a task, each with its own {ROLE.key.get_reference()}, its
 own {TOOL.key.get_reference(phrase="tools")}, and its own {CONTEXT.key.get_reference()}. The
 {AGENT.key.get_reference(phrase="agents")} split the task between them, for example into writing and reviewing, or into
-different areas of knowledge, and they exchange the results of their work. Splitting a task between several
+different areas of knowledge, and they exchange the {RESULT.key.get_reference(phrase="results")} of their work.
+Splitting a task between several
 {AGENT.key.get_reference(phrase="agents")} keeps the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of each
 {AGENT.key.get_reference(phrase="agent")} small, and the separation of the {ROLE.key.get_reference(phrase="roles")}
-often gives better results than one {AGENT.key.get_reference(phrase="agent")} that does everything.
+often gives better {RESULT.key.get_reference(phrase="results")} than one {AGENT.key.get_reference(phrase="agent")}
+that does everything.
 
 ---
 

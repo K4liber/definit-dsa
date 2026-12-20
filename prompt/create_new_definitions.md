@@ -15,11 +15,11 @@ Inside directory `src\definit_db\data` we place all definitions in the form of p
 4. Inside the module, define a definition class with the same name as the module (e.g., `User` class inside `user.py`).
 5. Figure out dependencies of the definition and import them if necessary.
 6. If any dependency is not created yet, you should create it first before creating the new definition. This will ensure that all dependencies are properly defined and can be used in the new definition without any issues. If any of the dependencies of dependency does not exist - please create it as well.
-7. You should replace all used definitions in the new definition with their corresponding classes. For example, if the "User" definition has a dependency on a "Profile" definition, you should import the "Profile" class and use it in the "User" class instead of just mentioning "Profile".
-8. Add the new definition to the field index (for example `src\definit_db\data\field\computer_science\__init__.py` in case of a computer science definition) if it belongs to a specific field. This will help to keep track of all definitions in that field and make it easier to find them later.
+7. You should replace all used definitions in the new definition with their corresponding classes. For example, if the "User" definition has a dependency on a "Profile" definition, you should import the "Profile" class and use it in the "User" class instead of just mentioning "Profile". Every reference is such an import, whatever the field of the referenced definition: a definition may reference definitions of any field, and it never builds the `DefinitionKey` of another definition itself.
+8. Add the new definition to the index `src\definit_db\data\field\index.py`: import its constant there and add it to `DEFINITIONS` at its place between the most basic and the most advanced definition. This is the only index; a definition of the `artificial_intelligence` category goes into `src\definit_db\data\field\computer_science\definitions\artificial_intelligence\index.py` instead, which the index includes. A definition module never imports the index.
 9. Run all tests inside `test` directory to ensure that the new definition does not break any existing functionality and that it works as expected. This is an important step to maintain the integrity of the codebase and to catch any potential issues early on.
 10. Review the create definitions. Check if all references are used and if they make sense.
-11. Run ruff check and fix the issues if there are any: `uv run ruff check --fix .`.
+11. Run ruff check and fix the issues if there are any: `uv run ruff check --fix .`. Run the import contract as well: `cd src && uv run lint-imports --config ../.importlinter`.
 
 ## Instruction execution
 

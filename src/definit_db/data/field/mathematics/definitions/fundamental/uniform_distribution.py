@@ -6,13 +6,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.distribution impo
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
+from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 
 
 class _UniformDistribution(Definition):
     def _get_content(self) -> str:
         return f"""
 A uniform distribution is a {DISTRIBUTION.key.get_reference()} in which all 
-{ITEM.key.get_reference(phrase="elements")} of a {SET.key.get_reference("set")} are assigned equal weight or 
+{ITEM.key.get_reference(phrase="elements")} of a {SET.key.get_reference("set")} are assigned equal
+{WEIGHT.key.get_reference(phrase="weight")} or 
 {PROBABILITY.key.get_reference()}, so each outcome is equally likely.
 
 ---

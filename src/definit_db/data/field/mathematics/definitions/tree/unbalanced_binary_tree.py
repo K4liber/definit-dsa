@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.lopsided import LOPSIDED
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.binary_tree import BINARY_TREE
@@ -27,7 +28,7 @@ and "D" has left {CHILD.key.get_reference(phrase="child")} "E". At "A" the left
 {SUBTREE.key.get_reference(phrase="subtree")} (B, D, E) has height 2 while the right
 {SUBTREE.key.get_reference(phrase="subtree")} (C) has height 0 — a difference of two — so the
 {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property fails and the
-{TREE.key.get_reference(phrase="tree")} is unbalanced.
+{TREE.key.get_reference(phrase="tree")} is {LOPSIDED.key.get_reference(phrase="unbalanced")}.
 """
 
 

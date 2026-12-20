@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.variation import VARIATION
 
@@ -17,7 +18,8 @@ class _Determinism(Definition):
         return f"""
 Determinism is the property of a {FUNCTION.key.get_reference()} or process whereby its
 {OUTPUT.key.get_reference()} is fully determined by its {INPUT_DATA.key.get_reference("input")}: given the same
-{INPUT_DATA.key.get_reference(phrase="input")}, it always produces the same result by following the same
+{INPUT_DATA.key.get_reference(phrase="input")}, it always produces the same
+{RESULT.key.get_reference(phrase="result")} by following the same
 {SEQUENCE.key.get_reference()} of steps, with no {RANDOMNESS.key.get_reference()}, arbitrary choice, or
 {VARIATION.key.get_reference()} between {CALL.key.get_reference(phrase="calls")}.
 

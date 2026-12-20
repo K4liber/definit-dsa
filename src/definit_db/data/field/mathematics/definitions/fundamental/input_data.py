@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
-from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
@@ -11,7 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 class _InputData(Definition):
     def _get_content(self) -> str:
         return f"""
-The {INFORMATION.key.get_reference()} provided to a {FUNCTION.key.get_reference()} to be processed. It represents the
+The input data of a {FUNCTION.key.get_reference()} is what the {FUNCTION.key.get_reference(phrase="function")}
+receives to be processed. It represents the
 initial state or values that the {FUNCTION.key.get_reference(phrase="function")} operates on to produce an
 {OUTPUT.key.get_reference(phrase="output")}.
 

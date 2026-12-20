@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.fundamental.pointer import POINTER
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
@@ -25,12 +26,14 @@ of {ITEM.key.get_reference(phrase="elements")}. Each {ITEM.key.get_reference(phr
 ---
 
 For example, a singly linked list holding the values 7, 9, and 2 consists of three
-{NODE.key.get_reference(phrase="nodes")}: the first stores 7 and a link to the second, the second stores 9 and a link to
-the third, and the third stores 2 with a link pointing to nothing (the end of the
+{NODE.key.get_reference(phrase="nodes")}: the first stores 7 and a {EDGE.key.get_reference(phrase="link")} to the
+second, the second stores 9 and a {EDGE.key.get_reference(phrase="link")} to
+the third, and the third stores 2 with a {EDGE.key.get_reference(phrase="link")} pointing to nothing (the end of the
 {LIST.key.get_reference(phrase="list")}). Starting from the first {NODE.key.get_reference(phrase="node")} and following
-each link visits the values in {ORDER.key.get_reference(phrase="order")}. In a doubly linked list, each
+each {EDGE.key.get_reference(phrase="link")} visits the values in {ORDER.key.get_reference(phrase="order")}. In a
+doubly linked list, each
 {NODE.key.get_reference(phrase="node")} would also
-carry a backward link to the previous {NODE.key.get_reference(phrase="node")}.
+carry a backward {EDGE.key.get_reference(phrase="link")} to the previous {NODE.key.get_reference(phrase="node")}.
 """
 
 

@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Planning(Definition):
@@ -16,7 +17,8 @@ Planning is the step in which an {AGENT.key.get_reference()} decides which actio
 {ORDER.key.get_reference(phrase="order")},
 before it carries them out. A plan can be made once at the beginning, for example as a {LIST.key.get_reference()} of
 steps that the {AGENT.key.get_reference(phrase="agent")} writes for itself, or it can be changed after every action,
-when the {AGENT.key.get_reference(phrase="agent")} sees the result of the previous step. Planning is what lets an
+when the {AGENT.key.get_reference(phrase="agent")} sees the {RESULT.key.get_reference(phrase="result")} of the
+previous step. Planning is what lets an
 {AGENT.key.get_reference(phrase="agent")} solve a task that needs many steps and several
 {TOOL.key.get_reference(phrase="tools")}.
 

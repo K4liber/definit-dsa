@@ -16,6 +16,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.overlapping_subproblems import OVERLAPPING_SUBPROBLEMS
 
@@ -27,9 +28,11 @@ BUD is an {OPTIMIZATION.key.get_reference()} framework for improving
 {ALGORITHM.key.get_reference("algorithms")} by identifying and addressing three types of 
 {EFFICIENCY.key.get_reference("inefficiencies")}: {BOTTLENECK.key.get_reference(phrase="Bottlenecks")} 
 (the slowest parts that limit overall {REAL_WORLD_PERFORMANCE.key.get_reference("performance")}), Unnecessary work 
-({OPERATION.key.get_reference("operations")} that can be eliminated without affecting the result), and Duplicated 
+({OPERATION.key.get_reference("operations")} that can be eliminated without affecting the
+{RESULT.key.get_reference(phrase="result")}), and Duplicated 
 work (redundant {COMPUTATION.key.get_reference("computations")} that can be avoided by reusing previously computed 
-results). By systematically examining these three areas, BUD helps identify opportunities for 
+{RESULT.key.get_reference(phrase="results")}). By systematically examining these three areas, BUD helps identify
+opportunities for 
 {REAL_WORLD_PERFORMANCE.key.get_reference("performance")} improvement.
 
 ---

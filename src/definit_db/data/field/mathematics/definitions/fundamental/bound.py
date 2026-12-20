@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
@@ -12,7 +13,8 @@ class _Bound(Definition):
     def _get_content(self) -> str:
         return f"""
 A limit on the values that a {FUNCTION.key.get_reference()} or {EXPRESSION.key.get_reference()} can take. A bound 
-constrains or restricts the range or growth of values, providing a reference point for comparison.
+constrains or restricts the {INTERVAL.key.get_reference(phrase="range")} or growth of values, providing a reference
+point for comparison.
 
 ---
 

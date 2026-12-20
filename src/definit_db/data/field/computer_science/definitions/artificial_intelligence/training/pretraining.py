@@ -15,6 +15,9 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.training.pretrained_model import (
+    PRETRAINED_MODEL,
+)
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.computer_science.definitions.fundamental.machine import MACHINE
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
@@ -39,7 +42,8 @@ way, but it does not yet follow {INSTRUCTION.key.get_reference(phrase="instructi
 A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is pretrained on a large
 {COLLECTION.key.get_reference()} of texts from the internet, books, and articles. The
 {TRAINING.key.get_reference(phrase="training")} runs for months on many {MACHINE.key.get_reference(phrase="machines")}.
-The pretrained model continues the text `The capital of France is` well. When it is given the
+The {PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} continues the text `The capital of France is`
+well. When it is given the
 question `What is the capital of France?`, it may answer with another question, because questions in its
 {TRAINING_DATA.key.get_reference(phrase="training data")} are often followed by more
 questions.

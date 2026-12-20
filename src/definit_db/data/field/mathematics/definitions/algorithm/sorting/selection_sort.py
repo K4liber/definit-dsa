@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -35,7 +36,7 @@ swap it into the next {SORTING.key.get_reference(phrase="sorted")} position:
 [1, 2, 3, 4]; unsorted: [4]; single {ITEM.key.get_reference(phrase="element")} → done
 
 
-Result: [1, 2, 3, 4]
+{RESULT.key.get_reference(phrase="Result")}: [1, 2, 3, 4]
 """
 
 

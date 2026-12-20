@@ -5,11 +5,11 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context import CONTEXT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 
@@ -19,8 +19,8 @@ class _Prompt(Definition):
         return f"""
 A prompt is the {INPUT_DATA.key.get_reference(phrase="input")} text that is given to a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} to get
-a completion. It forms the beginning of the {CONTEXT.key.get_reference()}: the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} reads the
+a {COMPLETION.key.get_reference(phrase="completion")}. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+reads the
 {TOKEN.key.get_reference(phrase="tokens")} of the prompt and continues from there. A prompt can be a
 question, an {INSTRUCTION.key.get_reference()}, a piece of text to process, or a combination of them, and it
 largely determines what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} writes.

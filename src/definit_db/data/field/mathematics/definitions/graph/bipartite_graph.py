@@ -22,7 +22,8 @@ disjoint {SET.key.get_reference(phrase="sets")} such that every {EDGE.key.get_re
 
 Consider students "S1", "S2" and clubs "C1", "C2", each a {NODE.key.get_reference(phrase="node")}. 
 Put the students in one {SET.key.get_reference(phrase="set")} and the clubs in another. Every 
-{EDGE.key.get_reference(phrase="edge")} links a student to a club they belong to (for example "S1-C1" 
+{EDGE.key.get_reference(phrase="edge")} {EDGE.key.get_reference(phrase="links")} a student to a club they belong to
+(for example "S1-C1" 
 and "S2-C1"), and never one student to another. This {GRAPH.key.get_reference(phrase="graph")} is bipartite.
 """
 

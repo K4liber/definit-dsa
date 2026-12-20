@@ -18,6 +18,14 @@
 - Dependency references written as markdown links like `[label](definition_id)` are converted into clickable dependency spans in the viewer.
 - Because of this pipeline, write examples in source as logically separated paragraphs and let the viewer handle the final presentation.
 
+## References Between Definitions
+
+- A reference is written as `{NAME.key.get_reference(phrase="...")}`, where `NAME` is the constant of the imported definition module. Always pass `phrase=`.
+- A definition may reference definitions of any field. The reference is always the import of the referenced definition's module; never build the `DefinitionKey` of another definition by hand.
+- `src/definit_db/data/field/index.py` is the only index. It imports every definition module (those of the `artificial_intelligence` category through their category index) and lists them in `DEFINITIONS`. A new definition is added there.
+- A definition module or a field package never imports the index: importing a definition then only loads the definitions it references, of any field. `uv run lint-imports --config ../.importlinter` (from `src/`) checks this.
+- The reference graph stays acyclic: when a reference would close a cycle, redefine one of the definitions so that the reference can be added, instead of leaving the mention as plain text.
+
 ## Writing Examples
 
 - Prefer clean, source-friendly prose with explicit paragraph breaks for example steps or result blocks.

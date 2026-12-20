@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
@@ -14,7 +15,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 class _HeapTree(Definition):
     def _get_content(self) -> str:
         return f"""
-A type of {TREE.key.get_reference(phrase="tree")} data structure that satisfies the heap property: the value of each
+A type of {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")} that
+satisfies the heap property: the value of each
 {NODE.key.get_reference(phrase="node")} is greater than or equal to (or less than or equal to) the values of its
 {CHILD.key.get_reference(phrase="children")}. This property allows for
 {EFFICIENCY.key.get_reference(phrase="efficient")} retrieval of the minimum (or maximum)
