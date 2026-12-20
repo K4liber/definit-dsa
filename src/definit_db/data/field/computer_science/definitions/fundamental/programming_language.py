@@ -12,6 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _ProgrammingLanguage(Definition):
+    forms = ("programming languages",)
+
+    plain_mentions = ("vocabulary",)
+
     def _get_content(self) -> str:
         return f"""
 A formal system of syntax and vocabulary used to write 

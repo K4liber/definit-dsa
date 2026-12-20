@@ -12,12 +12,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
 
 
 class _HeapOverflow(Definition):
+    plain_mentions = ("heap",)
+
     def _get_content(self) -> str:
         return f"""
-Heap overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more {HEAP_MEMORY.key.get_reference()} than is
-available. This typically happens when too much dynamic {MEMORY_ALLOCATION.key.get_reference()} occurs without proper
+Heap overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more {HEAP_MEMORY.key.get_reference(phrase="heap memory")} than is
+available. This typically happens when too much dynamic {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} occurs without proper
 {DEALLOCATION.key.get_reference()}, or when attempting to allocate a very large amount of
-{COMPUTER_MEMORY.key.get_reference()} at once. When heap overflow occurs, the
+{COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} at once. When heap overflow occurs, the
 {PROGRAM.key.get_reference(phrase="program")} may fail to allocate {COMPUTER_MEMORY.key.get_reference(phrase="memory")}
 and typically terminates with an error.
 

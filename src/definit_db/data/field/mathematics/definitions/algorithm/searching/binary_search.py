@@ -18,7 +18,7 @@ Binary Search is an {ALGORITHM.key.get_reference()} that finds the position of a
 Binary search requires the {SEQUENCE.key.get_reference("sequence")} to be {SORTING.key.get_reference(phrase="sorted")}.
 At each step it compares the target with the middle {ITEM.key.get_reference("element")} of the
 {INTERVAL.key.get_reference(phrase="interval")} and then continues the search on the left or right half, effectively
-using a {DIVIDE_AND_CONQUER.key.get_reference()} approach.
+using a {DIVIDE_AND_CONQUER.key.get_reference(phrase="divide and conquer")} approach.
 
 ---
 

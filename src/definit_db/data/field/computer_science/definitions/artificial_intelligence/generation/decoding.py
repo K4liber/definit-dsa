@@ -24,6 +24,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.randomness import
 
 
 class _Decoding(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Decoding is the process of choosing the {OUTPUT.key.get_reference(phrase="output")}

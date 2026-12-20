@@ -23,6 +23,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _TokenBudget(Definition):
+    plain_mentions = (
+        "limit",
+        "sets",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A token budget is a limit on the {NUMBER.key.get_reference(phrase="number")} of

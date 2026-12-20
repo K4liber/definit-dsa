@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _InDegree(Definition):
+    forms = ("in-degrees",)
+
     def _get_content(self) -> str:
         return f"""
 The in-degree of a {NODE.key.get_reference(phrase="node")} in a 

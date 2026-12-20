@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.tree.subtree import SUBTREE
 
 
 class _TreeRotation(Definition):
+    forms = ("rotation",)
+
     def _get_content(self) -> str:
         return f"""
 An {OPERATION.key.get_reference(phrase="operation")} on a {BINARY_TREE.key.get_reference(phrase="binary tree")} that

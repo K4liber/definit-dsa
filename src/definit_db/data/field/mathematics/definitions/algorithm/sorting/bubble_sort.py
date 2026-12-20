@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _BubbleSort(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Bubble Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that repeatedly steps through a

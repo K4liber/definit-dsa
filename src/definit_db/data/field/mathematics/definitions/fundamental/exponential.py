@@ -8,6 +8,10 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Exponential(Definition):
+    forms = ("exponentially", "exponentials")
+
+    plain_mentions = ("a*",)
+
     def _get_content(self) -> str:
         return f"""
 Growth or scaling where each step multiplies a quantity by the same {NUMBER.key.get_reference()}. A value is

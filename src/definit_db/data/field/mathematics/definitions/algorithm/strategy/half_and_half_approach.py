@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.parallelism import PARALLELISM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
@@ -15,14 +16,19 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 
 
 class _HalfAndHalfApproach(Definition):
+    plain_mentions = (
+        "balanced",
+        "reduced",
+    )
+
     def _get_content(self) -> str:
         return f"""
-A {ALGORITHM.key.get_reference()} design approach that solves a {PROBLEM.key.get_reference()} by dividing it 
-into two equal or nearly equal halves, solving each half independently (often using {RECURSION.key.get_reference()}), 
+A {ALGORITHM.key.get_reference()} design approach that {SOLUTION.key.get_reference(phrase="solves")} a {PROBLEM.key.get_reference()} by dividing it 
+into two equal or nearly equal halves, {SOLUTION.key.get_reference(phrase="solving")} each half independently (often using {RECURSION.key.get_reference()}), 
 and then combining the {SOLUTION.key.get_reference("solutions")} from both halves. This approach is particularly 
 {EFFICIENCY.key.get_reference(phrase="efficient")} for {PROBLEM.key.get_reference(phrase="problems")} where the 
 {SUBPROBLEM.key.get_reference("subproblems")} can be balanced and 
-solved in parallel or sequentially with reduced {COMPLEXITY.key.get_reference()}.
+{SOLUTION.key.get_reference(phrase="solved")} in {PARALLELISM.key.get_reference(phrase="parallel")} or sequentially with reduced {COMPLEXITY.key.get_reference()}.
 
 ---
 

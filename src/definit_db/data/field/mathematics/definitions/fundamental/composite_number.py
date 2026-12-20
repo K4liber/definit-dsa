@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.prime_number impo
 
 
 class _CompositeNumber(Definition):
+    forms = ("composite numbers",)
+
     def _get_content(self) -> str:
         return f"""
 A positive {INTEGER.key.get_reference("integer")} greater than 1 that is not a

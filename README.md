@@ -33,31 +33,52 @@ instead of stdout (requires the database to be generated first).
 
 ## Find missing references
 
-For every definition, builds all wordings that are equivalent to its name or to
-one of its aliases (any capitalisation, singular or plural, words joined by
-spaces, hyphens, underscores or nothing; acronyms keep their case) and searches
-every definition for them. A wording that is not linked to the definition is
-reported together with the text around it:
+Every definition declares the phrases that refer to it: its name, its aliases and
+the `forms` of its module, plurals and verb forms included
+(`forms = ("sorted", "sorts")`). Nothing is derived: a wording is searched for once
+it is declared, so a plural that nobody has written yet is not caught in a new
+definition until it is declared. A few words are too general to belong to a
+definition (`time`, `value`, `memory`): they are listed in
+`src/definit_db/data/everyday_words.py`, a reference may use one as a shorthand
+(`[time](mathematics/time_complexity)`), and they are not searched for.
 
 ```
 cd src
 uv run python -m definit_db.find_missing_references [--linkable] [--format report|list] [--context N] [--output PATH]
 ```
 
+The phrases of all definitions are inverted into `phrase -> definitions` and every
+definition is searched for them. A mention that is not a reference to one of the
+definitions it names is reported together with the text around it. A mention of a
+wording that means something else there (the verb "sets" for the definition `set`)
+stays plain text and is declared in the module of the definition that contains it
+(`plain_mentions = ("set",)`).
+
+The database follows three rules, and `test/test_reference_guardrail.py` fails when
+a definition breaks one:
+
+- a reference uses a phrase of the definition it points to, or an everyday word;
+- every mention of a phrase is a reference to one of its definitions or is declared
+  in `plain_mentions`;
+- the declarations are sound: no phrase is both an everyday word and a phrase of a
+  definition, no form repeats a phrase of its definition, and every declared plain
+  mention is used.
+
 The report has two parts: missing references that can be added, and mentions
 that would create a cycle (a definition has to be redefined before they can be
 added). `--linkable` keeps only the first part. `--format list` prints one
 `source -> target` line per missing reference instead of the Markdown report.
+What is wrong in the declarations comes first, under "Problems in the
+declarations".
 
 A mention is not left out because it would create a cycle: the definition it
 names is redefined so that the reference can be added. The field of a
 definition plays no role: a definition may reference definitions of any
 field.
 
-Inline code, a wording that is part of a longer wording ("model" in "language
-model"), a wording that is already inside a reference and the name or alias of
-the definition it is written in are not reported. The script does not know word
-senses, so it also lists wordings that mean something else (the verb "sets" for
-the definition `set`): check the text around each mention before adding a
-reference. It reads the definitions directly, so the database does not have to
-be generated first.
+Inline code, a phrase that is part of a longer phrase ("model" in "language
+model"), a phrase inside a reference whose wording is a phrase of the definition it
+points to, and a phrase of the definition it is written in are not reported. The
+script does not know word senses, so check the text around each mention before
+adding a reference or declaring it. It reads the definitions directly, so the
+database does not have to be generated first.

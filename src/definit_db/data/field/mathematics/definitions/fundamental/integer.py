@@ -8,6 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
 class _Integer(Definition):
+    forms = ("integers",)
+
+    plain_mentions = (
+        "negation",
+        "negations",
+    )
+
     def _get_content(self) -> str:
         return f"""
 An integer is the {NUMBER.key.get_reference()} zero (0), a positive

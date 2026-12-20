@@ -14,6 +14,8 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 
 
 class _Message(Definition):
+    forms = ("messages",)
+
     def _get_content(self) -> str:
         return f"""
 A message is a single unit of a conversation with a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}: a

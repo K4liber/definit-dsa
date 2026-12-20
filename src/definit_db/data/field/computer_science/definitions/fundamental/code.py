@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _Code(Definition):
+    plain_mentions = ("vocabulary",)
+
     def _get_content(self) -> str:
         return f"""
 The textual form of a {PROGRAM.key.get_reference()} written in a

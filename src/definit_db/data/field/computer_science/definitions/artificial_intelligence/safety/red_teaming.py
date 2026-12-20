@@ -24,6 +24,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _RedTeaming(Definition):
+    plain_mentions = ("call",)
+
     def _get_content(self) -> str:
         return f"""
 Red teaming is the practice of {TEST.key.get_reference(phrase="testing")} a

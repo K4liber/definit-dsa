@@ -20,6 +20,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _AgentLoop(Definition):
+    plain_mentions = (
+        "calls",
+        "cycle",
+        "limit",
+    )
+
     def _get_content(self) -> str:
         return f"""
 The agent loop is the cycle that an {AGENT.key.get_reference()} runs through again and again. The

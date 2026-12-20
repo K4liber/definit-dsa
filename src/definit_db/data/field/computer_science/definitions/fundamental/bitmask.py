@@ -10,6 +10,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Bitmask(Definition):
+    plain_mentions = (
+        "set",
+        "test",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} pattern 
@@ -19,7 +24,7 @@ whose {BIT.key.get_reference(phrase="bits")} are used with
 
 ---
 
-The bitmask 0010 can be combined with a bitwise {AND_OPERATOR.key.get_reference(phrase="AND operation")} on 0110 to test
+The bitmask 0010 can be combined with a {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {AND_OPERATOR.key.get_reference(phrase="AND operation")} on 0110 to test
 whether {BIT.key.get_reference(phrase="bit")} 1 is set: 0010 {AND_OPERATOR.key.get_reference(phrase="AND")} 0110 = 0010,
 which is nonzero, so {BIT.key.get_reference(phrase="bit")} 1 of 0110 is set.
 """

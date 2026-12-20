@@ -6,6 +6,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.plane import PLAN
 
 
 class _Angle(Definition):
+    forms = ("angles",)
+
+    plain_mentions = (
+        "in degrees",
+        "vertex",
+    )
+
     def _get_content(self) -> str:
         return f"""
 The amount of turn between two lines in a {PLANE.key.get_reference()} that meet at a common point, called the

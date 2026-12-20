@@ -10,6 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _RateLimit(Definition):
+    forms = ("rate limits",)
+
+    plain_mentions = ("limit",)
+
     def _get_content(self) -> str:
         return f"""
 A rate limit is a restriction on how often or how much a service may be used in a given time, for example a

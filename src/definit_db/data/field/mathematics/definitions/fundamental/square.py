@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Square(Definition):
+    forms = ("squares",)
+
     def _get_content(self) -> str:
         return f"""
 The square of a {NUMBER.key.get_reference(phrase="number")} is the {RESULT.key.get_reference(phrase="result")} of

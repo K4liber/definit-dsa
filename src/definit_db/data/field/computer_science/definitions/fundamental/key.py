@@ -12,6 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import
 
 
 class _Key(Definition):
+    forms = ("keys",)
+
+    plain_mentions = ("number",)
+
     def _get_content(self) -> str:
         return f"""
 A value used to identify, {SORTING.key.get_reference(phrase="sort")}, or look up
@@ -26,7 +30,7 @@ A value used to identify, {SORTING.key.get_reference(phrase="sort")}, or look up
 In a phone book, each person's name acts as a key: the entries are {SORTING.key.get_reference(phrase="sorted")}
 alphabetically by name, so 
 looking up "Smith" quickly narrows the search to the relevant section. In a {DATA.key.get_reference(phrase="data")} 
-record storing student grades, the student ID number serves as the key that 
+record {STORAGE.key.get_reference(phrase="storing")} student grades, the student ID number serves as the key that 
 {UNIQUENESS.key.get_reference(phrase="uniquely")} identifies each record.
 """
 

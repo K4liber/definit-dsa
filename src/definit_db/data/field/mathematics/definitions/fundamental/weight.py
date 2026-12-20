@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Weight(Definition):
+    forms = ("weighted", "weights")
+
     def _get_content(self) -> str:
         return f"""
 A {NUMBER.key.get_reference()} assigned to an {OBJECT.key.get_reference()} to express how much it counts compared

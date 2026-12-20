@@ -9,6 +9,10 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _Leaf(Definition):
+    forms = ("leaves",)
+
+    plain_mentions = ("branches",)
+
     def _get_content(self) -> str:
         return f"""
 A {NODE.key.get_reference(phrase="node")} in a {TREE.key.get_reference(phrase="tree")} that does not have 

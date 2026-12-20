@@ -8,18 +8,21 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 
 
 class _RandomAccessMemory(Definition):
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
-A type of {COMPUTER_MEMORY.key.get_reference()} that allows {DATA.key.get_reference()} to be read or written in almost
+A type of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} that allows {DATA.key.get_reference()} to be read or written in almost
 the same amount of time regardless of the physical location of the {DATA.key.get_reference(phrase="data")} within the
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")}. This enables fast access to any
-{COMPUTER_MEMORY.key.get_reference(phrase="memory")} location, making it suitable for storing
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} location, making it suitable for {STORAGE.key.get_reference(phrase="storing")}
 {DATA.key.get_reference(phrase="data")} that needs to be quickly accessed and modified during
 {PROGRAM.key.get_reference()} execution.
 

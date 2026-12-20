@@ -8,6 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Expression(Definition):
+    forms = ("expressions",)
+
+    plain_mentions = ("combination",)
+
     def _get_content(self) -> str:
         return f"""
 A combination of {OBJECT.key.get_reference(phrase="objects")} and

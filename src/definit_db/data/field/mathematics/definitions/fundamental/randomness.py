@@ -7,6 +7,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _Randomness(Definition):
+    forms = ("random",)
+
+    plain_mentions = (
+        "P",
+        "process",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Randomness is the quality of an outcome, event, or process that cannot be predicted with certainty.

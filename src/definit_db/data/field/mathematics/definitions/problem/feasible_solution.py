@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _FeasibleSolution(Definition):
+    plain_mentions = ("limit",)
+
     def _get_content(self) -> str:
         return f"""
 A {SOLUTION.key.get_reference()} to a {PROBLEM.key.get_reference()} 

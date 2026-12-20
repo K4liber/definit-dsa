@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _Descendant(Definition):
+    forms = ("descendants",)
+
     def _get_content(self) -> str:
         return f"""
 In a {TREE.key.get_reference(phrase="tree")}, a descendant of a {NODE.key.get_reference(phrase="node")} is any

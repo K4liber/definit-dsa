@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Permutation(Definition):
+    forms = ("ordering", "orderings", "permutations")
+
     def _get_content(self) -> str:
         return f"""
 A {REORDERING.key.get_reference("reordering")} of the {ITEM.key.get_reference(phrase="elements")} of a

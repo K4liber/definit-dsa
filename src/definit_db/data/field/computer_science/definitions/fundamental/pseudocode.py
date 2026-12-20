@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 
 
 class _Pseudocode(Definition):
+    plain_mentions = ("set",)
+
     def _get_content(self) -> str:
         return f"""
 An informal, human-readable description of the steps of an 

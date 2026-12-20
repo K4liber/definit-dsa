@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Temperature(Definition):
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
 Temperature is a setting that controls how {RANDOMNESS.key.get_reference(phrase="random")}

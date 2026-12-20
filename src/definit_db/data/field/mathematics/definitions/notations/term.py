@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Term(Definition):
+    forms = ("terms",)
+
     def _get_content(self) -> str:
         return f"""
 One of the parts of an {EXPRESSION.key.get_reference()} that are joined by addition or subtraction, or one of the

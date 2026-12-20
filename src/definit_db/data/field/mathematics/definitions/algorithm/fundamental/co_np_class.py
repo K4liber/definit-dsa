@@ -31,7 +31,7 @@ class _CoNPClass(Definition):
 A {COMPLEXITY.key.get_reference("complexity")} class in {COMPUTATION.key.get_reference("computational")}
 {COMPLEXITY_THEORY.key.get_reference("complexity theory")} that contains all decision
 {PROBLEM.key.get_reference("problems")} whose {COMPLEMENT_PROBLEM.key.get_reference("complement")} is in
-{NP_CLASS.key.get_reference("NP")}. A {PROBLEM.key.get_reference(phrase="problem")} is in Co-NP if the "no" instances
+{NP_CLASS.key.get_reference("NP")}. A {PROBLEM.key.get_reference(phrase="problem")} is in Co-NP if the "no" {INPUT_DATA.key.get_reference(phrase="instances")}
 can be verified by a {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} in
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time complexity")}. Equivalently, the
 {COMPLEMENT_PROBLEM.key.get_reference("complement")} of the {PROBLEM.key.get_reference(phrase="problem")} can be
@@ -39,12 +39,12 @@ can be verified by a {DETERMINISTIC_TURING_MACHINE.key.get_reference("determinis
 {NONDETERMINISTIC_TURING_MACHINE.key.get_reference("nondeterministic Turing machine")} in
 {TIME_COMPLEXITY.key.get_reference(phrase="time")} {BIG_O_NOTATION.key.get_reference("O(n^k)")} for some
 {CONSTANT.key.get_reference(phrase="constant")} k,
-where n is the size of the {INPUT_DATA.key.get_reference()}. Co-NP stands for
+where n is the size of the {INPUT_DATA.key.get_reference(phrase="input data")}. Co-NP stands for
 "{COMPLEMENT_PROBLEM.key.get_reference(phrase="Complement")} of {NP_CLASS.key.get_reference(phrase="NP")}."
 
 ---
 
-The {COMPLEMENT_PROBLEM.key.get_reference("complement")} of {SUBSET_SUM.key.get_reference()} - 
+The {COMPLEMENT_PROBLEM.key.get_reference("complement")} of {SUBSET_SUM.key.get_reference(phrase="subset sum")} - 
 
 "does NO {SUBSET.key.get_reference(phrase="subset")} of the {INTEGER.key.get_reference(phrase="integers")} sum to
 T?" is in Co-NP class.

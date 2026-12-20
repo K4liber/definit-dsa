@@ -14,15 +14,18 @@ from definit_db.data.field.computer_science.definitions.fundamental.floating_poi
     FLOATING_POINT_PRECISION,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Quantization(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Quantization is the process of reducing the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of the
 {NUMBER.key.get_reference(phrase="numbers")} in which the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of a
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} are stored, for example from 16
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} are {STORAGE.key.get_reference(phrase="stored")}, for example from 16
 {BIT.key.get_reference(phrase="bits")} per value to 8 {BIT.key.get_reference(phrase="bits")} or 4
 {BIT.key.get_reference(phrase="bits")}. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} then needs less
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and runs faster on the same {HARDWARE.key.get_reference()}, with a
@@ -35,7 +38,7 @@ cannot hold the original {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model
 A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with 7 billion
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} needs 14 GB of
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} when each {MODEL_PARAMETER.key.get_reference(phrase="parameter")}
-is stored as a 16-{BIT.key.get_reference(phrase="bit")} value. With 4-{BIT.key.get_reference(phrase="bit")} quantization
+is {STORAGE.key.get_reference(phrase="stored")} as a 16-{BIT.key.get_reference(phrase="bit")} value. With 4-{BIT.key.get_reference(phrase="bit")} quantization
 it needs about 3.5 GB, so it fits on a device with 4 GB of {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, while
 the quality
 of its answers changes only slightly.

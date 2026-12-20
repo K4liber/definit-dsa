@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _ArithmeticRightShift(Definition):
+    plain_mentions = ("shift",)
+
     def _get_content(self) -> str:
         return f"""
 A {BITWISE_OPERATION.key.get_reference("bitwise operation")} and a variant of
@@ -20,7 +22,7 @@ A {BITWISE_OPERATION.key.get_reference("bitwise operation")} and a variant of
 {INTEGER.key.get_reference("integers")}. Instead of filling the leftmost positions with zeros, it replicates the sign
 {BIT.key.get_reference(phrase="bit")}, maintaining the correct sign for negative
 {NUMBER.key.get_reference(phrase="numbers")} in
-{TWOS_COMPLEMENT.key.get_reference()} representation. This {OPERATION.key.get_reference()} effectively performs signed
+{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. This {OPERATION.key.get_reference()} effectively performs signed
 {INTEGER.key.get_reference(phrase="integer")}
 division by powers of 2.
 

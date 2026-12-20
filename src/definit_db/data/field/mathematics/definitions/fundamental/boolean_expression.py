@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _BooleanExpression(Definition):
+    forms = ("boolean expressions",)
+
     def _get_content(self) -> str:
         return f"""
 An {EXPRESSION.key.get_reference()} that evaluates to either true or false.

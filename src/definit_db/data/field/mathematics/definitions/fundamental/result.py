@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Result(Definition):
+    forms = ("results",)
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 A result is the {OBJECT.key.get_reference()} obtained at the end of a process, when what was being worked on is

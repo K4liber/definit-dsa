@@ -12,6 +12,10 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _RegularExpression(Definition):
+    forms = ("regular expressions",)
+
+    plain_mentions = ("reference",)
+
     def _get_content(self) -> str:
         return f"""
 A {SEQUENCE.key.get_reference(phrase="sequence")} of {CHARACTER.key.get_reference(phrase="characters")} that defines a

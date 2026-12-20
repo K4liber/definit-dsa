@@ -14,10 +14,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.definitions.problem.polynomial_reduction import POLYNOMIAL_REDUCTION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.reduction import REDUCTION
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _NPHardClass(Definition):
+    plain_mentions = ("tool",)
+
     def _get_content(self) -> str:
         return f"""
 A class of {PROBLEM.key.get_reference("problems")} in {COMPUTATION.key.get_reference("computational")}
@@ -33,9 +36,9 @@ A {PROBLEM.key.get_reference(phrase="problem")} is NP-Hard if every {PROBLEM.key
 {PROBLEM.key.get_reference(phrase="problems")} {EFFICIENCY.key.get_reference("efficiently")}. NP-Hard
 {PROBLEM.key.get_reference(phrase="problems")} are not necessarily in {NP_CLASS.key.get_reference(phrase="NP")}
 themselves - they may be even harder, with no way to verify {SOLUTION.key.get_reference("solutions")} quickly. The
-{POLYNOMIAL_REDUCTION.key.get_reference()} is used as a theoretical tool to prove hardness, not to
+{POLYNOMIAL_REDUCTION.key.get_reference(phrase="polynomial reduction")} is used as a theoretical tool to prove {COMPLEXITY.key.get_reference(phrase="hardness")}, not to
 {SOLUTION.key.get_reference("solve")} {PROBLEM.key.get_reference(phrase="problems")}. The size of the
-{INPUT_DATA.key.get_reference()} determines the {COMPLEXITY.key.get_reference(phrase="complexity")} of
+{INPUT_DATA.key.get_reference(phrase="input data")} determines the {COMPLEXITY.key.get_reference(phrase="complexity")} of
 {SOLUTION.key.get_reference("solving")} NP-Hard
 {PROBLEM.key.get_reference(phrase="problems")}.
 
@@ -45,20 +48,20 @@ Suppose {PROBLEM.key.get_reference()} H is NP-Hard. This means every {PROBLEM.ke
 {NP_CLASS.key.get_reference("NP")} can be {POLYNOMIAL_REDUCTION.key.get_reference("reduced")} to H in
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}:
 
-Every {NP_CLASS.key.get_reference(phrase="NP")} {PROBLEM.key.get_reference(phrase="problem")} → (poly-{TIME_COMPLEXITY.key.get_reference(phrase="time")} {POLYNOMIAL_REDUCTION.key.get_reference(phrase="reduction")}) → H
+Every {NP_CLASS.key.get_reference(phrase="NP")} {PROBLEM.key.get_reference(phrase="problem")} → (poly-{TIME_COMPLEXITY.key.get_reference(phrase="time")} {REDUCTION.key.get_reference(phrase="reduction")}) → H
 
 In practice, proving H is NP-Hard does not require constructing a separate
-{POLYNOMIAL_REDUCTION.key.get_reference(phrase="reduction")} from each {NP_CLASS.key.get_reference(phrase="NP")}
-{PROBLEM.key.get_reference()}. Because {POLYNOMIAL_REDUCTION.key.get_reference("reductions")} are transitive, it
-suffices to reduce a single already-known NP-Hard {PROBLEM.key.get_reference()} to H:
+{REDUCTION.key.get_reference(phrase="reduction")} from each {NP_CLASS.key.get_reference(phrase="NP")}
+{PROBLEM.key.get_reference()}. Because {REDUCTION.key.get_reference(phrase="reductions")} are transitive, it
+suffices to {REDUCTION.key.get_reference(phrase="reduce")} a single already-known NP-Hard {PROBLEM.key.get_reference()} to H:
 
-Known NP-Hard {PROBLEM.key.get_reference(phrase="problem")} → (poly-{TIME_COMPLEXITY.key.get_reference(phrase="time")} {POLYNOMIAL_REDUCTION.key.get_reference(phrase="reduction")}) → H
+Known NP-Hard {PROBLEM.key.get_reference(phrase="problem")} → (poly-{TIME_COMPLEXITY.key.get_reference(phrase="time")} {REDUCTION.key.get_reference(phrase="reduction")}) → H
 
 ↑
 
-All of {NP_CLASS.key.get_reference(phrase="NP")} already reduces to this
+All of {NP_CLASS.key.get_reference(phrase="NP")} already {REDUCTION.key.get_reference(phrase="reduces")} to this
 
-{NP_CLASS.key.get_reference(phrase="NP")}-hardness does not prove that an {EFFICIENCY.key.get_reference("efficient")}
+{NP_CLASS.key.get_reference(phrase="NP")}-{COMPLEXITY.key.get_reference(phrase="hardness")} does not prove that an {EFFICIENCY.key.get_reference("efficient")}
 {ALGORITHM.key.get_reference()} for H cannot exist. If one did exist, every {PROBLEM.key.get_reference()} in
 {NP_CLASS.key.get_reference("NP")} could be {POLYNOMIAL_REDUCTION.key.get_reference("reduced")} to H in
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")} and then
@@ -70,7 +73,7 @@ All of {NP_CLASS.key.get_reference(phrase="NP")} already reduces to this
 
 This consequence makes such an {ALGORITHM.key.get_reference(phrase="algorithm")} important, not logically impossible. H
 also does not need to be in {NP_CLASS.key.get_reference(phrase="NP")}:
-{NP_CLASS.key.get_reference(phrase="NP")}-hardness does not require H's own {SOLUTION.key.get_reference("solutions")} to
+{NP_CLASS.key.get_reference(phrase="NP")}-{COMPLEXITY.key.get_reference(phrase="hardness")} does not require H's own {SOLUTION.key.get_reference("solutions")} to
 be verifiable in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}.
 """
 

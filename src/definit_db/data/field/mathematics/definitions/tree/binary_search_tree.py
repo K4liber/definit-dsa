@@ -15,7 +15,7 @@ from definit_db.data.field.mathematics.definitions.tree.subtree import SUBTREE
 class _BinarySearchTree(Definition):
     def _get_content(self) -> str:
         return f"""
-A {BINARY_TREE.key.get_reference(phrase="binary_tree")} in which the {NODE.key.get_reference(phrase="nodes")} are kept
+A {BINARY_TREE.key.get_reference(phrase="binary tree")} in which the {NODE.key.get_reference(phrase="nodes")} are kept
 in {SORTING.key.get_reference(phrase="sorted")} {ORDER.key.get_reference(phrase="order")}: for every
 {NODE.key.get_reference(phrase="node")}, every {KEY.key.get_reference(phrase="key")} in its left
 {SUBTREE.key.get_reference(phrase="subtree")} is

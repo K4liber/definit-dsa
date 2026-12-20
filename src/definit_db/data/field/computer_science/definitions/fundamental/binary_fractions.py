@@ -10,11 +10,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.radix import RADI
 
 
 class _BinaryFractions(Definition):
+    forms = ("binary fraction",)
+
     def _get_content(self) -> str:
         return f"""
 A way to represent fractional {NUMBER.key.get_reference("numbers")} 
 using {BINARY_REPRESENTATION.key.get_reference("binary representation")}. In binary fractions, 
-{BIT.key.get_reference("bits")} to the right of a binary point represent negative powers of 2 
+{BIT.key.get_reference("bits")} to the right of a {BINARY_REPRESENTATION.key.get_reference(phrase="binary")} point represent negative powers of 2 
 (1/2, 1/4, 1/8, etc.), similar to how {DIGIT.key.get_reference(phrase="digits")} after a decimal point in
 {RADIX.key.get_reference(phrase="base")}-10 represent 
 negative powers of 10.

@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _Root(Definition):
+    forms = ("roots",)
+
     def _get_content(self) -> str:
         return f"""
 The root of a {TREE.key.get_reference("tree")} is the {UNIQUENESS.key.get_reference(phrase="unique")} 

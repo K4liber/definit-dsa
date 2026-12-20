@@ -8,6 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Iteration(Definition):
+    forms = ("iterates", "iterating", "iterations", "iteratively", "passes")
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 A single execution of a {SEQUENCE.key.get_reference()} of 

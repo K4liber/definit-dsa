@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _Set(Definition):
+    forms = ("sets",)
+
     def _get_content(self) -> str:
         return f"""
 A set is an unordered {COLLECTION.key.get_reference(phrase="collection")} of

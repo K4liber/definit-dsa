@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _PromptCaching(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Prompt caching is a technique in which the {RESULT.key.get_reference(phrase="result")} of processing a

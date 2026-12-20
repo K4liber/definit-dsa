@@ -9,12 +9,13 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     TRAINING_DATA,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
-from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Overfitting(Definition):
+    plain_mentions = ("condition",)
+
     def _get_content(self) -> str:
         return f"""
 Overfitting is the situation in which a

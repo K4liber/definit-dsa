@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.logical_operator 
 
 
 class _AndOperator(Definition):
+    forms = ("AND operation",)
+
     def _get_content(self) -> str:
         return f"""
 A {LOGICAL_OPERATOR.key.get_reference(phrase="logical operator")} that is true

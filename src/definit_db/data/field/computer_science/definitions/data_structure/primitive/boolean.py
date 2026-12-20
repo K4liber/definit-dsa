@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.fundament
     PRIMITIVE_DATA_TYPE,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
 
@@ -15,7 +16,7 @@ class _Boolean(Definition):
         return f"""
 Boolean (sometimes shortened to Bool) is a {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")} 
 that has one of two possible values usually denoted true and false. Boolean is a 
-{BIT_FIELD.key.get_reference(phrase="bit field")} that stores a single {BIT.key.get_reference(phrase="bit")} of 
+{BIT_FIELD.key.get_reference(phrase="bit field")} that {STORAGE.key.get_reference(phrase="stores")} a single {BIT.key.get_reference(phrase="bit")} of 
 {INFORMATION.key.get_reference(phrase="information")}.
 
 ---

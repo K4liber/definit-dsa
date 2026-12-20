@@ -22,15 +22,18 @@ from definit_db.data.field.computer_science.definitions.fundamental.dataset impo
 from definit_db.data.field.computer_science.definitions.fundamental.machine import MACHINE
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _Pretraining(Definition):
+    plain_mentions = ("range",)
+
     def _get_content(self) -> str:
         return f"""
 Pretraining is the first and largest phase in the {TRAINING.key.get_reference()} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}. The
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is trained on a massive
-{DATASET.key.get_reference()} of text to solve the task of
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TRAINING.key.get_reference(phrase="trained")} on a massive
+{DATASET.key.get_reference()} of text to {SOLUTION.key.get_reference(phrase="solve")} the task of
 {NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next token prediction")}. From its
 {TRAINING_DATA.key.get_reference(phrase="training data")} it learns the regularities of the language and a wide
 range of knowledge that is expressed in texts. After pretraining, the

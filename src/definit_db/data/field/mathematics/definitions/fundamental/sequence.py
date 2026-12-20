@@ -8,6 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _Sequence(Definition):
+    forms = ("sequences",)
+
+    plain_mentions = ("lists",)
+
     def _get_content(self) -> str:
         return f"""
 A {COLLECTION.key.get_reference(phrase="collection")} of {OBJECT.key.get_reference(phrase="objects")} in which

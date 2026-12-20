@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _Jailbreak(Definition):
+    forms = ("jailbreaks",)
+
     def _get_content(self) -> str:
         return f"""
 A jailbreak is a {PROMPT.key.get_reference()} that is written to make a

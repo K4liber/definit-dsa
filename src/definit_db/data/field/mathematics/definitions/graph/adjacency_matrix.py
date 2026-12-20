@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.matrix import MAT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
+from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _AdjacencyMatrix(Definition):
@@ -21,7 +22,7 @@ If the rows and columns correspond to the {NODE.key.get_reference(phrase="nodes"
 
 ---
 
-Consider three {NODE.key.get_reference(phrase="nodes")} labeled 1, 2, and 3. If there is an
+Consider three {NODE.key.get_reference(phrase="nodes")} {LABEL.key.get_reference(phrase="labeled")} 1, 2, and 3. If there is an
 {EDGE.key.get_reference(phrase="edge")} between {NODE.key.get_reference(phrase="node")} 1 and
 {NODE.key.get_reference(phrase="node")} 2, and between {NODE.key.get_reference(phrase="node")} 2 and
 {NODE.key.get_reference(phrase="node")} 3, the adjacency {MATRIX.key.get_reference(phrase="matrix")} would contain a 1

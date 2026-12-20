@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _LanguageModel(Definition):
+    forms = ("language models",)
+
     def _get_content(self) -> str:
         return f"""
 A language model is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that assigns a

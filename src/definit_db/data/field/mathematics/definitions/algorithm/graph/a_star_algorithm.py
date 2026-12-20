@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.heuristic import HEURISTIC
 from definit_db.data.field.mathematics.definitions.algorithm.graph.dijkstras_algorithm import DIJKSTRAS_ALGORITHM
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
@@ -19,6 +20,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _AStarAlgorithm(Definition):
+    plain_mentions = ("domain",)
+
     def _get_content(self) -> str:
         return f"""
 A {GREEDY_ALGORITHM.key.get_reference("greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
@@ -51,7 +54,7 @@ Candidate {PATH.key.get_reference(phrase="path")} 1: A -> B -> C -> D -> E has c
 Candidate {PATH.key.get_reference(phrase="path")} 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is 
 {OPTIMAL_SOLUTION.key.get_reference("optimal")}.
 
-Because this is a tiny example, we can compute those two {PATH.key.get_reference(phrase="path")} costs by hand at the
+Because this is a tiny example, we can {COMPUTATION.key.get_reference(phrase="compute")} those two {PATH.key.get_reference(phrase="path")} costs by hand at the
 start. That is only a quick sanity check. In general, the {ALGORITHM.key.get_reference()} does not know the best
 {PATH.key.get_reference(phrase="path")} cost in advance, so it must still explore step by step.
 

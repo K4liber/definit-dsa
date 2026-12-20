@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _ExtendedAscii(Definition):
+    plain_mentions = ("code",)
+
     def _get_content(self) -> str:
         return f"""
 An extension of the {ASCII.key.get_reference(phrase="ASCII")} 

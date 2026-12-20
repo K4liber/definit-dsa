@@ -10,6 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.weight import WEI
 
 
 class _UniformDistribution(Definition):
+    forms = ("uniformly distributed",)
+
+    plain_mentions = ("P",)
+
     def _get_content(self) -> str:
         return f"""
 A uniform distribution is a {DISTRIBUTION.key.get_reference()} in which all 

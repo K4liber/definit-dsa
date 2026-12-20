@@ -30,7 +30,7 @@ class _NPClass(Definition):
         return f"""
 A {COMPLEXITY.key.get_reference("complexity")} class in {COMPUTATION.key.get_reference(phrase="computational")}
 {COMPLEXITY_THEORY.key.get_reference("complexity theory")} that contains all decision
-{PROBLEM.key.get_reference("problems")} that can be solved by a
+{PROBLEM.key.get_reference("problems")} that can be {SOLUTION.key.get_reference(phrase="solved")} by a
 {NONDETERMINISTIC_TURING_MACHINE.key.get_reference("nondeterministic Turing machine")} in
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time complexity")}. Equivalently, a
 {PROBLEM.key.get_reference(phrase="problem")} is in NP if, given a proposed {SOLUTION.key.get_reference()}, there exists
@@ -38,12 +38,12 @@ a {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine"
 {SOLUTION.key.get_reference(phrase="solution")}'s correctness in {TIME_COMPLEXITY.key.get_reference(phrase="time")}
 {BIG_O_NOTATION.key.get_reference("O(n^k)")} for some {CONSTANT.key.get_reference(phrase="constant")} k, where n is
 the size of the
-{INPUT_DATA.key.get_reference()}. NP stands for "Nondeterministic {POLYNOMIAL.key.get_reference(phrase="Polynomial")}
+{INPUT_DATA.key.get_reference(phrase="input data")}. NP stands for "Nondeterministic {POLYNOMIAL.key.get_reference(phrase="Polynomial")}
 {TIME_COMPLEXITY.key.get_reference(phrase="time")}."
 
 ---
 
-{SUBSET_SUM.key.get_reference()}: given a {SET.key.get_reference(phrase="set")} of
+{SUBSET_SUM.key.get_reference(phrase="subset sum")}: given a {SET.key.get_reference(phrase="set")} of
 {INTEGER.key.get_reference("integers")} and a target T, 
 does any {SUBSET.key.get_reference()} sum to T?
 
@@ -54,7 +54,7 @@ many {SUBSET.key.get_reference("subsets")}.
 
 But verifying a proposed {SOLUTION.key.get_reference()} is easy — given the certificate {{4, 5}}:
 
-4 + 5 = 9, checked in O(n) {TIME_COMPLEXITY.key.get_reference("time")}.
+4 + 5 = 9, checked in {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} {TIME_COMPLEXITY.key.get_reference("time")}.
 
 Because {SOLUTION.key.get_reference("solutions")} can be verified in 
 {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")},

@@ -12,19 +12,22 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.vector_database import (
     VECTOR_DATABASE,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
 
 class _KnowledgeBase(Definition):
+    plain_mentions = ("product",)
+
     def _get_content(self) -> str:
         return f"""
 A knowledge base is a {COLLECTION.key.get_reference()} of {INFORMATION.key.get_reference()} that is
 prepared to be used by a system that answers questions: documents, articles, manuals, or entries in
 the form of questions and answers. A knowledge base for a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} system is usually prepared with
-{CHUNKING.key.get_reference()}. The chunks are turned into
-{TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and stored in a
+{CHUNKING.key.get_reference()}. The {CHUNKING.key.get_reference(phrase="chunks")} are turned into
+{TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and {STORAGE.key.get_reference(phrase="stored")} in a
 {VECTOR_DATABASE.key.get_reference(phrase="vector database")}, so that the part of the knowledge base
 that is relevant to a question can be found.
 

@@ -22,6 +22,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _PromptInjection(Definition):
+    plain_mentions = ("call",)
+
     def _get_content(self) -> str:
         return f"""
 Prompt injection is an attack in which a text that is meant as {DATA.key.get_reference()} contains

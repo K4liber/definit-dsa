@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _ComplementProblem(Definition):
+    forms = ("complement",)
+
     def _get_content(self) -> str:
         return f"""
 The complement problem of a decision {PROBLEM.key.get_reference()} is obtained by swapping its "yes" and "no" answers:

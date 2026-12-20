@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Subset(Definition):
+    forms = ("subsets",)
+
     def _get_content(self) -> str:
         return f"""
 A {SET.key.get_reference(phrase="set")} all of whose {ITEM.key.get_reference(phrase="elements")} are contained in

@@ -9,6 +9,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.variable import V
 
 
 class _Coefficient(Definition):
+    forms = ("coefficients",)
+
+    plain_mentions = ("factor",)
+
     def _get_content(self) -> str:
         return f"""
 A {CONSTANT.key.get_reference()} that multiplies a {VARIABLE.key.get_reference(phrase="variable")} or another factor

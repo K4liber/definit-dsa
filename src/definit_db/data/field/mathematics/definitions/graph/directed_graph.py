@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _DirectedGraph(Definition):
+    forms = ("directed",)
+
     def _get_content(self) -> str:
         return f"""
 A directed graph is a {GRAPH.key.get_reference(phrase="graph")} in which the {EDGE.key.get_reference(phrase="edges")}

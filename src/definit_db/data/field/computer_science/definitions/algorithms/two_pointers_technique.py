@@ -21,6 +21,8 @@ from definit_db.data.field.mathematics.definitions.problem.reduction import REDU
 
 
 class _TwoPointersTechnique(Definition):
+    plain_mentions = ("solving",)
+
     def _get_content(self) -> str:
         return f"""
 A {PROBLEM.key.get_reference(phrase="problem")}-solving {ALGORITHM.key.get_reference(phrase="algorithmic")} approach

@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
@@ -12,6 +13,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.iteration import 
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.radix import RADIX
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
@@ -27,13 +29,13 @@ by processing individual {DIGIT.key.get_reference(phrase="digits")} one position
 {DIGIT.key.get_reference(phrase="digit")} (LSD) to most or most to least
 (MSD).
 
-Instead of comparing {ITEM.key.get_reference(phrase="elements")} directly, it distributes them into buckets according to
+Instead of comparing {ITEM.key.get_reference(phrase="elements")} directly, it {PARTITIONING.key.get_reference(phrase="distributes")} them into buckets according to
 the current {DIGIT.key.get_reference(phrase="digit")} and then collects them in
 {ORDER.key.get_reference(phrase="order")}. When k (the {NUMBER.key.get_reference(phrase="number")} of
 {DIGIT.key.get_reference(phrase="digits")}) is treated as a {CONSTANT.key.get_reference(phrase="constant")}
 independent of
 n (the {NUMBER.key.get_reference(phrase="number")} of {ITEM.key.get_reference(phrase="elements")}), radix sort runs
-in O(n·k) = O(n) time — otherwise O(n·k)
+in O(n·k) = {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time — otherwise O(n·k)
 is no better than comparison-based {SORTING.key.get_reference(phrase="sorts")}.
 
 ---

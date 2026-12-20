@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Item(Definition):
+    forms = ("elements", "items")
+
     def _get_content(self) -> str:
         return f"""
 A single {OBJECT.key.get_reference("object")} considered as one of the members of a

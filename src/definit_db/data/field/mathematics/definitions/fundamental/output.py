@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Output(Definition):
+    forms = ("outputs",)
+
+    plain_mentions = ("machine",)
+
     def _get_content(self) -> str:
         return f"""
 The {RESULT.key.get_reference()} that something produces: what comes out at the end, after it has done its work. The

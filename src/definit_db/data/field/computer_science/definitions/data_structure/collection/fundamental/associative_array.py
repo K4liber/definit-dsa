@@ -17,6 +17,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.distinctness impo
 
 
 class _AssociativeArray(Definition):
+    forms = ("associative arrays", "maps")
+
+    plain_mentions = ("number",)
+
     def _get_content(self) -> str:
         return f"""
 An {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that 

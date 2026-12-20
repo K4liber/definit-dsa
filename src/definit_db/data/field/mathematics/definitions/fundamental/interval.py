@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Interval(Definition):
+    forms = ("intervals", "ranges")
+
     def _get_content(self) -> str:
         return f"""
 An interval is a {SET.key.get_reference(phrase="set")} of {REAL_NUMBER.key.get_reference(phrase="real numbers")}

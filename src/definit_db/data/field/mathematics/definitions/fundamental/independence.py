@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.relation import R
 
 
 class _Independence(Definition):
+    plain_mentions = ("P",)
+
     def _get_content(self) -> str:
         return f"""
 independence describes a {RELATION.key.get_reference(phrase="relationship")} 

@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Distribution(Definition):
+    forms = ("distributed", "distributions")
+
     def _get_content(self) -> str:
         return f"""
 A distribution describes how values (or outcomes) are spread over a {DOMAIN.key.get_reference(phrase="domain")}. 

@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _TopKSampling(Definition):
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
 Top-k sampling is a {SAMPLING.key.get_reference()} rule in which only the k most probable

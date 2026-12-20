@@ -9,6 +9,11 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 
 
 class _ArtificialIntelligence(Definition):
+    plain_mentions = (
+        "computer",
+        "messages",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Artificial intelligence (AI) is the ability of a {MACHINE.key.get_reference()} to perform tasks that are typically

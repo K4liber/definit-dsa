@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Hash(Definition):
+    forms = ("digests", "hash value", "hashes")
+
+    plain_mentions = ("code",)
+
     def _get_content(self) -> str:
         return f"""
 A hash (also called a 'digest') is a fixed-size value used as a compact representation of an

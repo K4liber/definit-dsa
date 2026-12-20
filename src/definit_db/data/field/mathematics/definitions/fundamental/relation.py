@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 
 
 class _Relation(Definition):
+    forms = ("relations", "relationship", "relationships")
+
     def _get_content(self) -> str:
         return f"""
 A relation (also called relationship) describes a connection or association between

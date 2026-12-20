@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Boundary(Definition):
+    forms = ("boundaries",)
+
     def _get_content(self) -> str:
         return f"""
 A {BOUND.key.get_reference()} that marks an endpoint of a {INTERVAL.key.get_reference(phrase="range")}, region, or

@@ -10,6 +10,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _HashFunction(Definition):
+    forms = ("hash functions",)
+
+    plain_mentions = (
+        "instance",
+        "map",
+        "maps",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {FUNCTION.key.get_reference(phrase="function")} that maps an {INPUT_DATA.key.get_reference(phrase="input")}

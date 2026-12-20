@@ -6,6 +6,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.object impor
 
 
 class _Operation(Definition):
+    forms = ("operate", "operates", "operations")
+
     def _get_content(self) -> str:
         return f"""
 An action that is carried out to accomplish a given task. In the most simple scenario, 

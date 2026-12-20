@@ -2,15 +2,18 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.reduction import REDUCTION
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _BaseCase(Definition):
+    forms = ("base cases",)
+
     def _get_content(self) -> str:
         return f"""
-The simplest instance of the {PROBLEM.key.get_reference()}, which can be 
+The simplest {INPUT_DATA.key.get_reference(phrase="instance")} of the {PROBLEM.key.get_reference()}, which can be 
 {SOLUTION.key.get_reference("solved")} directly without further {REDUCTION.key.get_reference()}.
 
 ---

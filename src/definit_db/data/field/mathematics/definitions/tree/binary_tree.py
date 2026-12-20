@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _BinaryTree(Definition):
+    plain_mentions = ("special case",)
+
     def _get_content(self) -> str:
         return f"""
 A {TREE.key.get_reference(phrase="tree")} in which each {NODE.key.get_reference(phrase="node")} has at most two

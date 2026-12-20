@@ -8,6 +8,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.isomorphism impor
 
 
 class _IsomorphicString(Definition):
+    plain_mentions = (
+        "map",
+        "mapping",
+        "maps",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Two {STRING.key.get_reference(phrase="strings")} are isomorphic when the

@@ -12,15 +12,15 @@ class _PerfectSquare(Definition):
 A non-negative {INTEGER.key.get_reference("integer")} that can be written as n² for
 some {INTEGER.key.get_reference(phrase="integer")} n.
 
-Equivalently, x is a perfect square if {SQUARE_ROOT.key.get_reference("the square root")} of x is an
+Equivalently, x is a perfect square if the {SQUARE_ROOT.key.get_reference(phrase="square root")} of x is an
 {INTEGER.key.get_reference(phrase="integer")}.
 
 ---
 
-9 is a perfect square because 9 = 3², and {SQUARE_ROOT.key.get_reference("the square root")} of 9
+9 is a perfect square because 9 = 3², and the {SQUARE_ROOT.key.get_reference(phrase="square root")} of 9
 is 3 — an {INTEGER.key.get_reference("integer")}.
 
-8 is not a perfect square because {SQUARE_ROOT.key.get_reference("the square root")} of 8 ≈ 2.83,
+8 is not a perfect square because the {SQUARE_ROOT.key.get_reference(phrase="square root")} of 8 ≈ 2.83,
 which is not an {INTEGER.key.get_reference("integer")}.
 """
 

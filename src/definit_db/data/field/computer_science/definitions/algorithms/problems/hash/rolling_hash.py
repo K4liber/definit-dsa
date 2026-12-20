@@ -2,7 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
@@ -18,10 +20,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.window import WIN
 
 
 class _RollingHash(Definition):
+    plain_mentions = (
+        "leaves",
+        "scale",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A rolling hash is an approach designed to enable {EFFICIENCY.key.get_reference(phrase="efficient")} execution of the 
-{HASH_FUNCTION.key.get_reference(phrase="hash function")} when the {INPUT_DATA.key.get_reference()} is modified 
+{HASH_FUNCTION.key.get_reference(phrase="hash function")} when the {INPUT_DATA.key.get_reference(phrase="input data")} is modified 
 incrementally, such as when a {WINDOW.key.get_reference(phrase="window")} of fixed size moves over a
 {SEQUENCE.key.get_reference(phrase="sequence")}.
 
@@ -34,7 +41,7 @@ a_{{k-1}}] is defined as a {POLYNOMIAL.key.get_reference(phrase="polynomial")} i
 When the {WINDOW.key.get_reference(phrase="window")} slides by one — the leftmost
 {ITEM.key.get_reference(phrase="element")} a_out leaves and a new {ITEM.key.get_reference(phrase="element")} a_in
 enters on the right —
-the new {HASH.key.get_reference(phrase="hash")} reuses the old one instead of recomputing from scratch:
+the new {HASH.key.get_reference(phrase="hash")} reuses the old one instead of {COMPUTATION.key.get_reference(phrase="recomputing")} from scratch:
 
   h_new = (b·(h_old − a_out·b^{{k-1}}) + a_in) mod m
 
@@ -42,13 +49,13 @@ So each slide costs only a {CONSTANT.key.get_reference(phrase="constant")}
 {NUMBER.key.get_reference(phrase="number")} of {OPERATION.key.get_reference(phrase="operations")} (subtract,
 multiply, add, mod) regardless of the
 {WINDOW.key.get_reference(phrase="window")} length k, instead of the k
-{PRODUCT.key.get_reference(phrase="multiplications")} and additions a full recompute would need.
+{PRODUCT.key.get_reference(phrase="multiplications")} and additions a full {COMPUTATION.key.get_reference(phrase="recompute")} would need.
 
 ---
 
 {WINDOW.key.get_reference(phrase="Window")} length k = 3, {RADIX.key.get_reference(phrase="base")} b = 10, modulus
 m = 1000, over the {SEQUENCE.key.get_reference(phrase="sequence")}
-[4, 7, 2, 9, 1]. A naive {HASH_FUNCTION.key.get_reference(phrase="hash function")} recomputes every
+[4, 7, 2, 9, 1]. A naive {HASH_FUNCTION.key.get_reference(phrase="hash function")} {COMPUTATION.key.get_reference(phrase="recomputes")} every
 {WINDOW.key.get_reference(phrase="window")} from
 scratch (k = 3 {PRODUCT.key.get_reference(phrase="multiplications")} + additions per
 {WINDOW.key.get_reference(phrase="window")}):
@@ -63,8 +70,8 @@ naive [2, 9, 1] → 2·100 + 9·10 + 1 = 291 -> (3 mults + 2 adds)
 total: 9 mults + 6 adds  over 3 {WINDOW.key.get_reference(phrase="windows")}
 
 
-A rolling hash computes the first {WINDOW.key.get_reference(phrase="window")} in full, then each later
-{WINDOW.key.get_reference(phrase="window")} in O(1) using the slide formula
+A rolling hash {COMPUTATION.key.get_reference(phrase="computes")} the first {WINDOW.key.get_reference(phrase="window")} in full, then each later
+{WINDOW.key.get_reference(phrase="window")} in {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} using the slide formula
 (b^{{k-1}} = 10^2 = 100 is precomputed once):
 
 
@@ -93,7 +100,7 @@ total: 5 mults + 4 adds over 3 {WINDOW.key.get_reference(phrase="windows")}
 
 The naive cost grows as O(k) per {WINDOW.key.get_reference(phrase="window")}, so over n positions it is O(n·k); the
 rolling hash pays O(k) once
-and then O(1) per slide, for O(n + k) total. As k grows, the savings scale accordingly.
+and then {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} per slide, for O(n + k) total. As k grows, the savings scale accordingly.
 """
 
 

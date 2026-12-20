@@ -11,6 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Map(Definition):
+    forms = ("maps",)
+
+    plain_mentions = ("models",)
+
     def _get_content(self) -> str:
         return f"""
 A {DATA_STRUCTURE.key.get_reference(phrase="data structure")} that associates each

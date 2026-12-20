@@ -11,6 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _Core(Definition):
+    forms = ("cores",)
+
+    plain_mentions = ("decoding",)
+
     def _get_content(self) -> str:
         return f"""
 An independent processing unit within a {PROCESSOR.key.get_reference()} that can execute

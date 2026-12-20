@@ -17,6 +17,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _ContextWindow(Definition):
+    plain_mentions = (
+        "leaves",
+        "limit",
+        "process",
+    )
+
     def _get_content(self) -> str:
         return f"""
 The context window is the maximum {NUMBER.key.get_reference(phrase="number")} of

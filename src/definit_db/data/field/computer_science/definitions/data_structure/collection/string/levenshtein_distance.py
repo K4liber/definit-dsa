@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
 
 
 class _LevenshteinDistance(Definition):
@@ -13,7 +14,7 @@ class _LevenshteinDistance(Definition):
         return f"""
 Levenshtein distance is the minimum {NUMBER.key.get_reference(phrase="number")} of
 single-{CHARACTER.key.get_reference(phrase="character")} {OPERATION.key.get_reference(phrase="operations")} needed to
-transform one {STRING.key.get_reference(phrase="string")} into another, where each
+{TRANSFORMATION.key.get_reference(phrase="transform")} one {STRING.key.get_reference(phrase="string")} into another, where each
 {OPERATION.key.get_reference(phrase="operation")} is an
 insertion, deletion, or substitution.
 

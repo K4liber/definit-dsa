@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Tokenization(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Tokenization is the process of splitting a {STRING.key.get_reference()} into {TOKEN.key.get_reference(phrase="tokens")}.

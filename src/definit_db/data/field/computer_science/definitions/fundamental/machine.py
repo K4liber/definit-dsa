@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _Machine(Definition):
+    forms = ("machines",)
+
     def _get_content(self) -> str:
         return f"""
 In computing, a machine is a physical or virtual {COMPUTER.key.get_reference(phrase="computer")}
@@ -22,7 +24,7 @@ that can run {PROGRAM.key.get_reference(phrase="programs")} and perform
 A laptop is a physical machine: its {HARDWARE.key.get_reference(phrase="hardware")} components, including a
 {PROCESSOR.key.get_reference(phrase="processor")} that executes {INSTRUCTION.key.get_reference(phrase="instructions")},
 work together to run {PROGRAM.key.get_reference(phrase="programs")}. A virtual machine is also a machine, but it is
-implemented in software that emulates physical {HARDWARE.key.get_reference(phrase="hardware")}, so
+implemented in {PROGRAM.key.get_reference(phrase="software")} that emulates physical {HARDWARE.key.get_reference(phrase="hardware")}, so
 {PROGRAM.key.get_reference(phrase="programs")} run on it as if it were real
 {HARDWARE.key.get_reference(phrase="hardware")}.
 """

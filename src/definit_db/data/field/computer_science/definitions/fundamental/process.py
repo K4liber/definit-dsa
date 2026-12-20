@@ -8,9 +8,14 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 from definit_db.data.field.computer_science.definitions.fundamental.disk import DISK
 from definit_db.data.field.computer_science.definitions.fundamental.operating_system import OPERATING_SYSTEM
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 
 
 class _Process(Definition):
+    forms = ("processes",)
+
+    plain_mentions = ("instance",)
+
     def _get_content(self) -> str:
         return f"""
 An instance of a {PROGRAM.key.get_reference(phrase="program")}
@@ -20,7 +25,7 @@ process receives its own region of {COMPUTER_MEMORY.key.get_reference(phrase="me
 
 ---
 
-A {PROGRAM.key.get_reference(phrase="program")} is static {CODE.key.get_reference(phrase="code")} stored on a
+A {PROGRAM.key.get_reference(phrase="program")} is static {CODE.key.get_reference(phrase="code")} {STORAGE.key.get_reference(phrase="stored")} on a
 {DISK.key.get_reference(phrase="disk")}, while a process is that {PROGRAM.key.get_reference(phrase="program")} in
 motion. Running the same {PROGRAM.key.get_reference(phrase="program")} twice creates two processes, each with its own
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and state, even though both came from the same

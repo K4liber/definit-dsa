@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Plane(Definition):
+    plain_mentions = ("finite",)
+
     def _get_content(self) -> str:
         return f"""
 A plane is a flat, two-dimensional surface that extends indefinitely. It is the geometric {OBJECT.key.get_reference()} 

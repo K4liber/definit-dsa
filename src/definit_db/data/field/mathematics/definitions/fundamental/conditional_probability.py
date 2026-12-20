@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _ConditionalProbability(Definition):
+    forms = ("conditional probabilities",)
+
+    plain_mentions = ("P",)
+
     def _get_content(self) -> str:
         return f"""
 The {PROBABILITY.key.get_reference()} of an event A

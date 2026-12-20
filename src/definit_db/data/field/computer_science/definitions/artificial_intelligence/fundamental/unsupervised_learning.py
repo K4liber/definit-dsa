@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.fundamental.clustering import CLUSTERING
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
@@ -21,7 +22,7 @@ class _UnsupervisedLearning(Definition):
         return f"""
 Unsupervised learning is the part of
 {MACHINE_LEARNING.key.get_reference(phrase="machine learning")} in which a
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is trained on a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is {TRAINING.key.get_reference(phrase="trained")} on a
 {DATASET.key.get_reference()} that has no {LABEL.key.get_reference(phrase="labels")}. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is not told which
 {OUTPUT.key.get_reference(phrase="output")} to produce. It looks for structure

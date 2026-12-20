@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.distribution impo
 
 
 class _Lopsided(Definition):
+    plain_mentions = ("computer",)
+
     def _get_content(self) -> str:
         return f"""
 A situation where something is unbalanced or heavily skewed toward one side.

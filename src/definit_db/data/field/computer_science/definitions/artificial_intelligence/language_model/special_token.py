@@ -27,6 +27,8 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 
 
 class _SpecialToken(Definition):
+    forms = ("special tokens",)
+
     def _get_content(self) -> str:
         return f"""
 A special token is a {TOKEN.key.get_reference()} that does not come from the text itself but has a fixed meaning for a

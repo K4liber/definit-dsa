@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.reordering import
 
 
 class _Anagram(Definition):
+    forms = ("anagrams",)
+
     def _get_content(self) -> str:
         return f"""
 An anagram is a {STRING.key.get_reference(phrase="string")} formed by

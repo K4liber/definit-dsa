@@ -10,6 +10,10 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _BalancedBinaryTree(Definition):
+    forms = ("balance", "balanced", "balances", "self-balancing")
+
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
 A type of {BINARY_TREE.key.get_reference(phrase="binary tree")} in which the depth of the two

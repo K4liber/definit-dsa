@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _OptimalSolution(Definition):
+    forms = ("optimal", "optimal solutions")
+
     def _get_content(self) -> str:
         return f"""
 A {SOLUTION.key.get_reference(phrase="solution")} that is the best among all possible

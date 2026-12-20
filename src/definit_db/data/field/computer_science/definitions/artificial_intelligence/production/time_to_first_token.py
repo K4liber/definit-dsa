@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _TimeToFirstToken(Definition):
+    plain_mentions = ("passes",)
+
     def _get_content(self) -> str:
         return f"""
 Time to first token is the time that passes between sending a {PROMPT.key.get_reference()} to a

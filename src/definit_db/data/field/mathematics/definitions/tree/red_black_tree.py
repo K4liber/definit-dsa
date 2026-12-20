@@ -18,6 +18,12 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _RedBlackTree(Definition):
+    plain_mentions = (
+        "arrangement",
+        "passes",
+        "type",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A type of {BALANCED_BINARY_TREE.key.get_reference(phrase="self-balancing")} 

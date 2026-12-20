@@ -8,6 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _InputData(Definition):
+    forms = ("inputs", "instance", "instances")
+
+    plain_mentions = (
+        "operates",
+        "processes",
+    )
+
     def _get_content(self) -> str:
         return f"""
 The input data of a {FUNCTION.key.get_reference()} is what the {FUNCTION.key.get_reference(phrase="function")}

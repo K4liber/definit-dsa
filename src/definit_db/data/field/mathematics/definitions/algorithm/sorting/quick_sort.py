@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.divide_and_conquer import DIVIDE_AND_CONQUER
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.subsequence import SUBSEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
 
@@ -14,8 +15,8 @@ class _QuickSort(Definition):
     def _get_content(self) -> str:
         return f"""
 QuickSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that uses a
-{DIVIDE_AND_CONQUER.key.get_reference()} approach to {SORTING.key.get_reference(phrase="sort")}
-{ITEM.key.get_reference("elements")}. It selects a 'pivot' {ITEM.key.get_reference(phrase="element")}, partitions the
+{DIVIDE_AND_CONQUER.key.get_reference(phrase="divide and conquer")} approach to {SORTING.key.get_reference(phrase="sort")}
+{ITEM.key.get_reference("elements")}. It selects a 'pivot' {ITEM.key.get_reference(phrase="element")}, {PARTITIONING.key.get_reference(phrase="partitions")} the
 other {ITEM.key.get_reference(phrase="elements")} into two {SUBSEQUENCE.key.get_reference("sub-sequences")} according to
 whether they are less than or greater than the pivot, and then {RECURSION.key.get_reference("recursively")}
 {SORTING.key.get_reference(phrase="sorts")} the {SUBSEQUENCE.key.get_reference(phrase="sub-sequences")}.

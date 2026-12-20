@@ -11,13 +11,17 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.real_world_performance import (
     REAL_WORLD_PERFORMANCE,
 )
-from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 
 
 class _RealLifeEfficiency(Definition):
+    plain_mentions = (
+        "factors",
+        "processes",
+    )
+
     def _get_content(self) -> str:
         return f"""
 real-life efficiency is {EFFICIENCY.key.get_reference("efficiency")} as observed in practice.
@@ -33,7 +37,7 @@ Two {ALGORITHM.key.get_reference("implementations")} of the same {ALGORITHM.key.
 {BIG_O_NOTATION.key.get_reference("O(n)")}, but their
 real-life {EFFICIENCY.key.get_reference("efficiency")} differs significantly:
 
-{ALGORITHM.key.get_reference(phrase="Implementation")} A: {COMPUTATION.key.get_reference("processes")} each
+{ALGORITHM.key.get_reference(phrase="Implementation")} A: processes each
 {ITEM.key.get_reference("element")} {IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place")}, using 2
 {OPERATION.key.get_reference("operations")} per
 {ITEM.key.get_reference(phrase="element")}.

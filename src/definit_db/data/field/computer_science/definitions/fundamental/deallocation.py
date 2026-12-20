@@ -10,11 +10,13 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 
 
 class _Deallocation(Definition):
+    forms = ("deallocated", "deallocating", "freed")
+
     def _get_content(self) -> str:
         return f"""
 The {OPERATION.key.get_reference()} of releasing a block of 
-{COMPUTER_MEMORY.key.get_reference()} that was previously reserved through 
-{MEMORY_ALLOCATION.key.get_reference()}, returning it to the pool of memory available for future use by a 
+{COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} that was previously reserved through 
+{MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")}, returning it to the pool of memory available for future use by a 
 {PROGRAM.key.get_reference()}.
 
 ---

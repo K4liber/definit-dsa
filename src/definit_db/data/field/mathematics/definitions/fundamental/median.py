@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Median(Definition):
+    forms = ("middle values",)
+
     def _get_content(self) -> str:
         return f"""
 The median of a {SEQUENCE.key.get_reference()} of {NUMBER.key.get_reference(phrase="values")}

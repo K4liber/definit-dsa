@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.computer_science.definitions.fundamental.hexadecimal_code import HEXADECIMAL_CODE
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
@@ -22,7 +23,7 @@ system.
 Radix 10 (decimal): {DIGIT.key.get_reference(phrase="digits")} 0–9. The {NUMBER.key.get_reference("number")} 42
 means 4×10 + 2.
 
-Radix 2  (binary):  {DIGIT.key.get_reference(phrase="digits")} 0–1. The {NUMBER.key.get_reference("number")} 101 means
+Radix 2  ({BINARY_REPRESENTATION.key.get_reference(phrase="binary")}):  {DIGIT.key.get_reference(phrase="digits")} 0–1. The {NUMBER.key.get_reference("number")} 101 means
 1×4 + 0×2 + 1 = 5.
 
 Radix 16 ({HEXADECIMAL_CODE.key.get_reference(phrase="hexadecimal")}): {DIGIT.key.get_reference(phrase="digits")} 0–9 and

@@ -6,6 +6,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Order(Definition):
+    forms = ("arrangement", "ordering", "orderings", "orders")
+
     def _get_content(self) -> str:
         return f"""
 Order is the arrangement of the {OBJECT.key.get_reference(phrase="objects")} of a group, fixing which of them comes

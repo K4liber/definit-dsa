@@ -26,6 +26,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _Tracing(Definition):
+    plain_mentions = ("path",)
+
     def _get_content(self) -> str:
         return f"""
 Tracing is the recording of everything that happens in one request to a

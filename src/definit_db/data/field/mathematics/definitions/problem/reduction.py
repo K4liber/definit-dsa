@@ -2,17 +2,21 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.relation import RELATION
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _Reduction(Definition):
+    forms = ("reduce", "reduces", "reductions")
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Reduction is a process of transforming a 
-{PROBLEM.key.get_reference()} into a simpler or smaller instance of the same or a 
-{RELATION.key.get_reference("related")} {PROBLEM.key.get_reference(phrase="problem")}, often to make it easier to find a 
+{PROBLEM.key.get_reference()} into a simpler or smaller {INPUT_DATA.key.get_reference(phrase="instance")} of the same or a 
+related {PROBLEM.key.get_reference(phrase="problem")}, often to make it easier to find a 
 {SOLUTION.key.get_reference(phrase="solution")}.
 
 ---

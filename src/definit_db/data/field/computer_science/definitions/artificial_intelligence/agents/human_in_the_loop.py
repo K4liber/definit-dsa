@@ -11,6 +11,11 @@ from definit_db.data.field.computer_science.definitions.fundamental.software_sys
 
 
 class _HumanInTheLoop(Definition):
+    plain_mentions = (
+        "calls",
+        "process",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Human-in-the-loop is a design in which a person has to approve or carry out one or more steps of a process before the

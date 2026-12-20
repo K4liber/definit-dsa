@@ -6,6 +6,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _SquareRoot(Definition):
+    forms = ("square roots",)
+
     def _get_content(self) -> str:
         return f"""
 The square root of a non-negative {NUMBER.key.get_reference("number")} x is a non-negative

@@ -20,6 +20,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _TextGeneration(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Text generation is the process in which a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} produces new text

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
@@ -9,7 +10,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.strategy.bottom_up_
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
-from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.base_case import BASE_CASE
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
@@ -19,11 +19,16 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 
 
 class _DivideAndConquer(Definition):
+    plain_mentions = (
+        "independence",
+        "type",
+    )
+
     def _get_content(self) -> str:
         return f"""
-A type of {ALGORITHM.key.get_reference()} that solves a {PROBLEM.key.get_reference()} by
+A type of {ALGORITHM.key.get_reference()} that {SOLUTION.key.get_reference(phrase="solves")} a {PROBLEM.key.get_reference()} by
 {RECURSION.key.get_reference("recursively")} breaking it down into smaller
-{SUBPROBLEM.key.get_reference("subproblems")}, solving each {SUBPROBLEM.key.get_reference(phrase="subproblem")}
+{SUBPROBLEM.key.get_reference("subproblems")}, {SOLUTION.key.get_reference(phrase="solving")} each {SUBPROBLEM.key.get_reference(phrase="subproblem")}
 independently, and then combining their {SOLUTION.key.get_reference("solutions")} to form a
 {SOLUTION.key.get_reference(phrase="solution")} to the original {PROBLEM.key.get_reference(phrase="problem")}. Divide
 and conquer {ALGORITHM.key.get_reference(phrase="algorithms")} often lead to
@@ -32,7 +37,7 @@ may or may not always produce the {OPTIMAL_SOLUTION.key.get_reference("optimal s
 
 ---
 
-{SORTING.key.get_reference(phrase="Sorting")} the {SEQUENCE.key.get_reference(phrase="array")} [5, 2, 8, 1] by
+{SORTING.key.get_reference(phrase="Sorting")} the {ARRAY.key.get_reference(phrase="array")} [5, 2, 8, 1] by
 {RECURSION.key.get_reference(phrase="recursively")} splitting it in half, {SORTING.key.get_reference(phrase="sorting")}
 each half independently, and {MERGE.key.get_reference(phrase="merging")} the
 {SORTING.key.get_reference(phrase="sorted")} halves back together:
@@ -71,7 +76,7 @@ Combine:
 [2, 5] + [1, 8] → [1, 2, 5, 8]
 
 
-Each {SUBPROBLEM.key.get_reference(phrase="subproblem")} ([5,2] and [8,1]) is solved entirely independently before the
+Each {SUBPROBLEM.key.get_reference(phrase="subproblem")} ([5,2] and [8,1]) is {SOLUTION.key.get_reference(phrase="solved")} entirely independently before the
 {RESULT.key.get_reference(phrase="results")} are combined — this independence is the hallmark of divide and conquer.
 """
 

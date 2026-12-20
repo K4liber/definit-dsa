@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem_space import 
 
 
 class _BidirectionalSearch(Definition):
+    plain_mentions = ("reduce",)
+
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference()} for finding a {PATH.key.get_reference()} between two

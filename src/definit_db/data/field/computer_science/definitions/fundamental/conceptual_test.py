@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.problem.criterion import CRIT
 
 
 class _ConceptualTest(Definition):
+    plain_mentions = ("model",)
+
     def _get_content(self) -> str:
         return f"""
 A {TEST.key.get_reference("test")} used to check understanding of an idea,

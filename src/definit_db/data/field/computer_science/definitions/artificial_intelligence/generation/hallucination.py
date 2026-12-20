@@ -14,6 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _Hallucination(Definition):
+    forms = ("hallucinations",)
+
+    plain_mentions = ("references",)
+
     def _get_content(self) -> str:
         return f"""
 A hallucination is a {COMPLETION.key.get_reference()} in which a

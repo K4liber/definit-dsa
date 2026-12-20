@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _CosineSimilarity(Definition):
+    plain_mentions = ("ranges",)
+
     def _get_content(self) -> str:
         return f"""
 Cosine similarity is a {METRIC.key.get_reference()} of how similar two {VECTOR.key.get_reference(phrase="vectors")}

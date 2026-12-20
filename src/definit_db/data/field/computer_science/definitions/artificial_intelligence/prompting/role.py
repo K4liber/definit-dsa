@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _Role(Definition):
+    forms = ("roles",)
+
     def _get_content(self) -> str:
         return f"""
 A role is the {LABEL.key.get_reference()} that says who is the author of a piece of text in

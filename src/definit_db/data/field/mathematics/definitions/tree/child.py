@@ -7,6 +7,10 @@ from definit_db.data.field.mathematics.definitions.tree.parent import PARENT
 
 
 class _Child(Definition):
+    forms = ("child nodes", "children")
+
+    plain_mentions = ("branches",)
+
     def _get_content(self) -> str:
         return f"""
 A child of a {NODE.key.get_reference(phrase="node")} is a

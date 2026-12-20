@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _PureFunction(Definition):
+    forms = ("pure functions",)
+
     def _get_content(self) -> str:
         return f"""
 A {FUNCTION.key.get_reference()} that always returns the same {RESULT.key.get_reference(phrase="result")} for the same

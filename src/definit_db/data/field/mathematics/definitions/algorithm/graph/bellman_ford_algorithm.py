@@ -12,6 +12,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
+from definit_db.data.field.mathematics.definitions.graph.directed_graph import DIRECTED_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
@@ -21,11 +22,16 @@ from definit_db.data.field.mathematics.definitions.graph.weighted_graph import W
 
 
 class _BellmanFordAlgorithm(Definition):
+    plain_mentions = (
+        "process",
+        "sets",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {ALGORITHM.key.get_reference()} that {COMPUTATION.key.get_reference("computes")} shortest
 {PATH.key.get_reference("paths")} from a single source {NODE.key.get_reference()} to all other
-{NODE.key.get_reference(phrase="nodes")} in a {WEIGHTED_GRAPH.key.get_reference()}. The
+{NODE.key.get_reference(phrase="nodes")} in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} {ITERATION.key.get_reference("iteratively")} applies
 {EDGE.key.get_reference(phrase="edge")}-relaxation {OPERATION.key.get_reference("operations")} on
 {EDGE.key.get_reference("edges")} by updating {GRAPH_DISTANCE.key.get_reference("distances")} if a shorter
@@ -39,7 +45,7 @@ for certain applications.
 
 ---
 
-We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and directed
+We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and {DIRECTED_GRAPH.key.get_reference(phrase="directed")}
 {WEIGHT.key.get_reference(phrase="weighted")} {EDGE.key.get_reference("edges")}
 (listed in the {ORDER.key.get_reference(phrase="order")} they are relaxed each {ITERATION.key.get_reference()}):
 

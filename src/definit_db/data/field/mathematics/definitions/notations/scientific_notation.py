@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.real_number impor
 
 
 class _ScientificNotation(Definition):
+    plain_mentions = ("sets",)
+
     def _get_content(self) -> str:
         return f"""
 A way of writing a {REAL_NUMBER.key.get_reference(phrase="real number")} as the

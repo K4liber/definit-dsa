@@ -16,6 +16,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Processor(Definition):
+    forms = ("processors",)
+
+    plain_mentions = ("cycle",)
+
     def _get_content(self) -> str:
         return f"""
 A {HARDWARE.key.get_reference()} component of a {COMPUTER.key.get_reference()} 

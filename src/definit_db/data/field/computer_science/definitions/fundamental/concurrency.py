@@ -7,7 +7,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.processor im
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
-from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 
@@ -22,7 +21,7 @@ allowing for more {EFFICIENCY.key.get_reference(phrase="efficient")} use of syst
 {RESOURCES.key.get_reference(phrase="resources")} and improved
 responsiveness. Concurrency enables {PROGRAM.key.get_reference(phrase="programs")} to handle multiple
 {OPERATION.key.get_reference(phrase="operations")} such as user {INPUT_DATA.key.get_reference(phrase="input")} or
-background {COMPUTATION.key.get_reference(phrase="processing")} at the same time.
+background processing at the same time.
 
 ---
 

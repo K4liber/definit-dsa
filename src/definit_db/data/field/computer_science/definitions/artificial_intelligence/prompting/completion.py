@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _Completion(Definition):
+    forms = ("completions",)
+
     def _get_content(self) -> str:
         return f"""
 A completion is the {OUTPUT.key.get_reference(phrase="output")} text that is produced for a

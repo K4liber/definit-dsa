@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _Label(Definition):
+    forms = ("labeled", "labels")
+
     def _get_content(self) -> str:
         return f"""
 A label is a name, {NUMBER.key.get_reference(phrase="number")}, or {SYMBOL.key.get_reference(phrase="symbol")}

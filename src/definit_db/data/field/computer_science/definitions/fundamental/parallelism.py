@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.quadrant import Q
 
 
 class _Parallelism(Definition):
+    forms = ("parallel",)
+
     def _get_content(self) -> str:
         return f"""
 A form of {CONCURRENCY.key.get_reference()} where multiple {OPERATION.key.get_reference("operations")} or tasks are

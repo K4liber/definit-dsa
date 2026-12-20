@@ -14,6 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.variation import 
 
 
 class _Determinism(Definition):
+    forms = ("deterministic",)
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Determinism is the property of a {FUNCTION.key.get_reference()} or process whereby its

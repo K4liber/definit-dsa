@@ -8,6 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Dataset(Definition):
+    forms = ("data sets", "datasets")
+
+    plain_mentions = (
+        "performance",
+        "testing",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {SET.key.get_reference(phrase="set")} of {DATA.key.get_reference(phrase="data")}, 

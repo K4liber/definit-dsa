@@ -10,6 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _RightShift(Definition):
+    forms = ("right shifts",)
+
+    plain_mentions = ("shifts",)
+
     def _get_content(self) -> str:
         return f"""
 A {BITWISE_OPERATION.key.get_reference("bitwise operation")} 

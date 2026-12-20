@@ -11,14 +11,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.metric import MET
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _Complexity(Definition):
+    forms = ("hardness",)
+
     def _get_content(self) -> str:
         return f"""
 A {METRIC.key.get_reference(phrase="measure")} of the {RESOURCES.key.get_reference(phrase="resources")} required by
 an {ALGORITHM.key.get_reference()} to
-solve a {PROBLEM.key.get_reference()}, typically expressed as a {FUNCTION.key.get_reference()} of the
+{SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference()}, typically expressed as a {FUNCTION.key.get_reference()} of the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
 Complexity quantifies how the {RESOURCES.key.get_reference(phrase="resource")} requirements grow as the
 {INPUT_DATA.key.get_reference(phrase="input")} size increases, helping to evaluate and compare

@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Peak(Definition):
+    forms = ("peaks",)
+
     def _get_content(self) -> str:
         return f"""
 A peak is an {ITEM.key.get_reference(phrase="element")} in a {SEQUENCE.key.get_reference(phrase="sequence")} whose value

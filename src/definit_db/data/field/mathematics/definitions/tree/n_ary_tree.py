@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _NAryTree(Definition):
+    plain_mentions = ("limit",)
+
     def _get_content(self) -> str:
         return f"""
 A {TREE.key.get_reference("tree")} in which each 

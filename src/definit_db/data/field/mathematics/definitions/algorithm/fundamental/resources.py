@@ -6,6 +6,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Resources(Definition):
+    forms = ("resource",)
+
     def _get_content(self) -> str:
         return f"""
 The things that are needed and used up to carry something out, such as time, space, or money. A method that

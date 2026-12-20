@@ -12,6 +12,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Training(Definition):
+    forms = ("trained",)
+
+    plain_mentions = (
+        "process",
+        "reduce",
+        "reduces",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Training is the process of improving a

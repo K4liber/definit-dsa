@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 
 
 class _AsymptoticEfficiency(Definition):
+    plain_mentions = ("scales",)
+
     def _get_content(self) -> str:
         return f"""
 A notion of {EFFICIENCY.key.get_reference("efficiency")} that focuses on the 
@@ -26,23 +28,23 @@ It is commonly expressed using {BIG_O_NOTATION.key.get_reference("Big O notation
 
 ---
 
-Compare two {ALGORITHM.key.get_reference("algorithms")}: one with O(n)
+Compare two {ALGORITHM.key.get_reference("algorithms")}: one with {BIG_O_NOTATION.key.get_reference(phrase="O(n)")}
 {RESOURCES.key.get_reference(phrase="resource")} usage and one with
-{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n")}):
+{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")}:
 
-When n = 10: O(n) is about 10 units, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n")}) is about 4
+When n = 10: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 10 units, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is about 4
 units.
 
-When n = 1 000: O(n) is about 1 000 units, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n")}) is
+When n = 1 000: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 1 000 units, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is
 about 10 units.
 
-When n = 1 000 000: O(n) is about 1 000 000 units, while
-{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n")}) is about 20 units.
+When n = 1 000 000: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 1 000 000 units, while
+{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is about 20 units.
 
 For small n the difference is negligible. As n grows, it becomes decisive — the
-{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n")})
+{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")}
 {ALGORITHM.key.get_reference(phrase="algorithm")} uses a tiny fraction of the
-{RESOURCES.key.get_reference(phrase="resources")} of the O(n) one. Asymptotic
+{RESOURCES.key.get_reference(phrase="resources")} of the {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} one. Asymptotic
 efficiency captures exactly this: how {RESOURCES.key.get_reference(phrase="resource")} usage scales as n grows without
 {BOUND.key.get_reference(phrase="bound")}.
 """

@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _KadanesAlgorithm(Definition):
+    plain_mentions = ("tracing",)
+
     def _get_content(self) -> str:
         return f"""
 Kadane's algorithm is an {ALGORITHM.key.get_reference(phrase="algorithm")} for finding a contiguous

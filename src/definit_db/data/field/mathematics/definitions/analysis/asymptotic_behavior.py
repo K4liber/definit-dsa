@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _AsymptoticBehavior(Definition):
+    forms = ("asymptotic", "asymptotic growth")
+
     def _get_content(self) -> str:
         return f"""
 The behavior of a {FUNCTION.key.get_reference()} as its {INPUT_DATA.key.get_reference("input")} approaches

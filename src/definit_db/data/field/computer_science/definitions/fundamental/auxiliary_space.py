@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _AuxiliarySpace(Definition):
+    plain_mentions = ("processes",)
+
     def _get_content(self) -> str:
         return f"""
 The extra {COMPUTER_MEMORY.key.get_reference(phrase="memory")} an

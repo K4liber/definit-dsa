@@ -6,6 +6,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Criterion(Definition):
+    forms = ("criteria",)
+
     def _get_content(self) -> str:
         return f"""
 A standard or principle by which something is judged or decided.

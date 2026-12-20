@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Number(Definition):
+    forms = ("numbers", "numeric", "numerical", "numerical value", "numerical values")
+
+    plain_mentions = ("measure",)
+
     def _get_content(self) -> str:
         return f"""
 A number is a mathematical {OBJECT.key.get_reference()} used to count or measure.

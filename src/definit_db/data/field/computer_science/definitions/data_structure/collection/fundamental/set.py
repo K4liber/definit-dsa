@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.fundament
 )
 from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.finite_set import FINITE_SET
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
@@ -17,9 +18,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _Set(Definition):
+    forms = ("sets",)
+
+    plain_mentions = (
+        "testing",
+        "tests",
+        "types",
+    )
+
     def _get_content(self) -> str:
         return f"""
-A set is an {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that can store 
+A set is an {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that can {STORAGE.key.get_reference(phrase="store")} 
 {DISTINCTNESS.key.get_reference(phrase="distinct")} values, without any particular
 {ORDER.key.get_reference(phrase="order")}. It is a {COMPUTER.key.get_reference(phrase="computer")} 
 implementation of the mathematical concept of a {FINITE_SET.key.get_reference(phrase="finite set")}. Unlike most 
@@ -28,7 +37,7 @@ other {COLLECTION.key.get_reference(phrase="collection")} types, rather than ret
 
 ---
 
-For example, a set might store the registered usernames {{"alice", "bob", "carol"}}. Adding "alice" again has no 
+For example, a set might {STORAGE.key.get_reference(phrase="store")} the registered usernames {{"alice", "bob", "carol"}}. Adding "alice" again has no 
 effect, since a value can appear at most once. The main {OPERATION.key.get_reference(phrase="operation")} is 
 testing whether a name belongs to the set: asking "is bob a member?" returns yes, while "is dan a member?" 
 returns no.

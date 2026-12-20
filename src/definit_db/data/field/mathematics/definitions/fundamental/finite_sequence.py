@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _FiniteSequence(Definition):
+    plain_mentions = ("finite",)
+
     def _get_content(self) -> str:
         return f"""
 A {SEQUENCE.key.get_reference(phrase="sequence")} that has a finite {NUMBER.key.get_reference(phrase="number")} of

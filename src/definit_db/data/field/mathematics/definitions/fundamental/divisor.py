@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.integer import IN
 
 
 class _Divisor(Definition):
+    forms = ("divisors", "factors")
+
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
 A divisor of a non-zero {INTEGER.key.get_reference(phrase="integer")} n is an

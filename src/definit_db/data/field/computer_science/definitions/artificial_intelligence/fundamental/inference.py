@@ -15,9 +15,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _Inference(Definition):
+    plain_mentions = (
+        "process",
+        "square",
+    )
+
     def _get_content(self) -> str:
         return f"""
-Inference is the process of running a trained
+Inference is the process of running a {TRAINING.key.get_reference(phrase="trained")}
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} on new
 {INPUT_DATA.key.get_reference(phrase="input")} to produce its {OUTPUT.key.get_reference(phrase="output")}. Unlike
 {TRAINING.key.get_reference()}, inference

@@ -9,6 +9,10 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _ConstantFactor(Definition):
+    forms = ("constant factors",)
+
+    plain_mentions = ("factor",)
+
     def _get_content(self) -> str:
         return f"""
 A {CONSTANT.key.get_reference()} that multiplies another quantity, such as a {TERM.key.get_reference()} or a

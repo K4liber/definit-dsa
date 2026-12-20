@@ -30,6 +30,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _ContextEngineering(Definition):
+    plain_mentions = ("product",)
+
     def _get_content(self) -> str:
         return f"""
 Context engineering is the practice of deciding what goes into the {CONTEXT.key.get_reference()} of a

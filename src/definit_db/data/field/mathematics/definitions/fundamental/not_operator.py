@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.unary_operation i
 
 
 class _NotOperator(Definition):
+    forms = ("negations",)
+
     def _get_content(self) -> str:
         return f"""
 A {UNARY_OPERATION.key.get_reference(phrase="unary operation")} and

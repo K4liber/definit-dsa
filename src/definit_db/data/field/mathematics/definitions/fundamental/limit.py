@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Limit(Definition):
+    forms = ("limits",)
+
     def _get_content(self) -> str:
         return f"""
 The value that a {FUNCTION.key.get_reference()} or {SEQUENCE.key.get_reference()} approaches as the 

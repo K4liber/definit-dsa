@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _SubsetSum(Definition):
+    forms = ("subset sums",)
+
     def _get_content(self) -> str:
         return f"""
 A decision {PROBLEM.key.get_reference()} that asks: given a 

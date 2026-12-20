@@ -18,6 +18,8 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _AsymptoticRuntime(Definition):
+    forms = ("runtime",)
+
     def _get_content(self) -> str:
         return f"""
 A time-focused case of {ASYMPTOTIC_EFFICIENCY.key.get_reference("asymptotic efficiency")} for an 
@@ -32,7 +34,7 @@ It is typically expressed as a {BIG_O_NOTATION.key.get_reference("Big O")}
 ---
 
 An {ALGORITHM.key.get_reference()} performs exactly 5n² + 3n + 100 {OPERATION.key.get_reference("operations")} 
-for an {INPUT_DATA.key.get_reference()} of size n.
+for an {INPUT_DATA.key.get_reference(phrase="input data")} of size n.
 
 Its asymptotic runtime is O(n²): the {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")} 5, the
 {LOWER_ORDER_TERM.key.get_reference(phrase="lower-order term")} 3n, and the

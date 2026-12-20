@@ -1,0 +1,20 @@
+"""The reference rules hold for the whole database: every mention of a definition is a reference or is declared.
+
+The rules and the declarations they rest on (``forms``, ``plain_mentions``, ``EVERYDAY_WORDS``) are described in
+``src/definit_db/find_missing_references.py``. ``check`` lists every violation; a new definition that mentions a
+definition without referencing it fails this test until the reference is added or the mention is declared.
+"""
+
+from definit_db.data.everyday_words import EVERYDAY_WORDS
+from definit_db.find_missing_references import check
+from definit_db.find_missing_references import load_definitions
+
+
+def test_every_mention_of_a_definition_is_a_reference_or_a_declared_plain_mention() -> None:
+    problems = check(load_definitions())
+    assert problems == [], "\n".join(problems)
+
+
+def test_everyday_words_are_lowercase_and_sorted() -> None:
+    assert list(EVERYDAY_WORDS) == sorted(set(EVERYDAY_WORDS))
+    assert all(word == word.lower() for word in EVERYDAY_WORDS)

@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _TopPSampling(Definition):
+    plain_mentions = ("p",)
+
     def _get_content(self) -> str:
         return f"""
 Top-p sampling (also called nucleus sampling) is a {SAMPLING.key.get_reference()} rule in which only the smallest group

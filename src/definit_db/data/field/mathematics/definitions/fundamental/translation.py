@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _Translation(Definition):
+    forms = ("shifts",)
+
     def _get_content(self) -> str:
         return f"""
 A {TRANSFORMATION.key.get_reference(phrase="transformation")} that moves every 

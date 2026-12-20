@@ -15,6 +15,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _Prompt(Definition):
+    forms = ("prompts",)
+
+    plain_mentions = (
+        "combination",
+        "process",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A prompt is the {INPUT_DATA.key.get_reference(phrase="input")} text that is given to a

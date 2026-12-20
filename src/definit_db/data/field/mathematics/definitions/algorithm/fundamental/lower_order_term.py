@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _LowerOrderTerm(Definition):
+    forms = ("lower-order terms",)
+
     def _get_content(self) -> str:
         return f"""
 A {TERM.key.get_reference()} of an {EXPRESSION.key.get_reference()} or {FUNCTION.key.get_reference()} that grows

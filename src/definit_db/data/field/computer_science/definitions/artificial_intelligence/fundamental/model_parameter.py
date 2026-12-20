@@ -6,18 +6,22 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     MACHINE_LEARNING_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
 class _ModelParameter(Definition):
+    forms = ("parameters", "weights")
+
     def _get_content(self) -> str:
         return f"""
-A model parameter is one of the {NUMBER.key.get_reference(phrase="numerical values")} stored inside a
+A model parameter is one of the {NUMBER.key.get_reference(phrase="numerical values")} {STORAGE.key.get_reference(phrase="stored")} inside a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}. Parameters are adjusted during
 {TRAINING.key.get_reference(phrase="training")} and
-stay fixed when the trained {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used. Together, the parameters
+stay fixed when the {TRAINING.key.get_reference(phrase="trained")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used. Together, the parameters
 encode what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has learned: they determine exactly how each
 {INPUT_DATA.key.get_reference(phrase="input")} is turned into an {OUTPUT.key.get_reference(phrase="output")}. The
 {NUMBER.key.get_reference(phrase="number")}
@@ -30,7 +34,7 @@ as `price = a * size + b` has two parameters: `a` and `b`. {TRAINING.key.get_ref
 values of `a` and `b` for which the
 predictions fit the known example prices best. Once {TRAINING.key.get_reference(phrase="training")} is finished, `a`
 and `b` are fixed, and every prediction is
-computed with the same values.
+{COMPUTATION.key.get_reference(phrase="computed")} with the same values.
 """
 
 

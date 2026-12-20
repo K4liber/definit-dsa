@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _MultimodalModel(Definition):
+    plain_mentions = ("processes",)
+
     def _get_content(self) -> str:
         return f"""
 A multimodal model is a

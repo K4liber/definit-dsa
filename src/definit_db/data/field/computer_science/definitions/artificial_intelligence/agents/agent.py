@@ -19,6 +19,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Agent(Definition):
+    forms = ("agents",)
+
+    plain_mentions = ("calls",)
+
     def _get_content(self) -> str:
         return f"""
 An agent is a {SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} in which a

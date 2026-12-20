@@ -23,7 +23,7 @@ to a regular {QUEUE.key.get_reference(phrase="queue")} but with an added feature
 {ITEM.key.get_reference(phrase="Elements")} with higher priority are served before 
 {ITEM.key.get_reference(phrase="elements")} with lower priority. 
 If two {ITEM.key.get_reference(phrase="elements")} have the same priority, they are served according to their 
-{FIRST_IN_FIRST_OUT.key.get_reference()} {ORDER.key.get_reference(phrase="order")}.
+{FIRST_IN_FIRST_OUT.key.get_reference(phrase="first in first out")} {ORDER.key.get_reference(phrase="order")}.
 
 ---
 

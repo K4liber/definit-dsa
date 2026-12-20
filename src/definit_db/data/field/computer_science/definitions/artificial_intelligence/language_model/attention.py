@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     EMBEDDING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 
 
@@ -24,7 +25,7 @@ Attention is a mechanism that lets a {MACHINE_LEARNING_MODEL.key.get_reference(p
 comparisons are turned into positive scores that add up to 1 (the attention
 {WEIGHT.key.get_reference(phrase="weights")}), and the new representation of the
 {TOKEN.key.get_reference(phrase="token")} is a {WEIGHT.key.get_reference(phrase="weighted")} average of all the
-{EMBEDDING.key.get_reference(phrase="embeddings")}, computed with these {WEIGHT.key.get_reference(phrase="weights")}.
+{EMBEDDING.key.get_reference(phrase="embeddings")}, {COMPUTATION.key.get_reference(phrase="computed")} with these {WEIGHT.key.get_reference(phrase="weights")}.
 {TOKEN.key.get_reference(phrase="Tokens")} that are relevant to the {TOKEN.key.get_reference(phrase="token")} get high
 {WEIGHT.key.get_reference(phrase="weights")} and influence it strongly;
 the others hardly influence it at all.

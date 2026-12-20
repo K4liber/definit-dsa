@@ -10,6 +10,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Bound(Definition):
+    forms = ("bounded", "bounds")
+
+    plain_mentions = (
+        "limit",
+        "reference",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A limit on the values that a {FUNCTION.key.get_reference()} or {EXPRESSION.key.get_reference()} can take. A bound 

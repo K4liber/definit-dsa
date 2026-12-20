@@ -12,9 +12,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _NondeterministicTuringMachine(Definition):
+    plain_mentions = (
+        "machine",
+        "model",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {TURING_MACHINE.key.get_reference("Turing machine")} where each {INSTRUCTION.key.get_reference()} can have multiple
@@ -25,7 +31,7 @@ several possible transitions, effectively exploring multiple {COMPUTATION.key.ge
 acceptance. It recognizes exactly the same languages as a {DETERMINISM.key.get_reference("deterministic")}
 {TURING_MACHINE.key.get_reference(phrase="Turing machine")}, but this branching can reach an accepting
 {PATH.key.get_reference(phrase="path")} in far fewer steps, which makes it a convenient model for reasoning about how
-hard a {PROBLEM.key.get_reference("problem")} is to solve.
+hard a {PROBLEM.key.get_reference("problem")} is to {SOLUTION.key.get_reference(phrase="solve")}.
 
 No physical device implements a nondeterministic Turing machine, and none ever will. The model assumes a device that can
 always guess the correct {PATH.key.get_reference("path")} and explore every possible future at once, which no real

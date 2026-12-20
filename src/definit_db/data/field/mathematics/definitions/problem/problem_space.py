@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _ProblemSpace(Definition):
+    forms = ("problem spaces",)
+
     def _get_content(self) -> str:
         return f"""
 The {SET.key.get_reference()} of all possible candidates for 

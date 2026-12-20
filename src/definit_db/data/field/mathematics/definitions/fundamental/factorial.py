@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.product import PR
 
 
 class _Factorial(Definition):
+    forms = ("factorials",)
+
     def _get_content(self) -> str:
         return f"""
 The factorial of a non-negative {INTEGER.key.get_reference("integer")} n, written n!, is the

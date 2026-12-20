@@ -13,10 +13,12 @@ from definit_db.data.field.mathematics.definitions.problem.recursion import RECU
 
 
 class _StackOverflow(Definition):
+    plain_mentions = ("stack",)
+
     def _get_content(self) -> str:
         return f"""
-stack overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more {STACK_MEMORY.key.get_reference()} than
-is available. This typically happens when the {CALL_STACK.key.get_reference()} grows too large, often due to excessive
+stack overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more {STACK_MEMORY.key.get_reference(phrase="stack memory")} than
+is available. This typically happens when the {CALL_STACK.key.get_reference(phrase="call stack")} grows too large, often due to excessive
 {FUNCTION.key.get_reference()} {RECURSION.key.get_reference()} or allocating too many local
 {VARIABLE.key.get_reference("variables")}. When stack overflow occurs, the {PROGRAM.key.get_reference(phrase="program")}
 usually
@@ -25,7 +27,7 @@ terminates with an error.
 ---
 
 For example, a {RECURSION.key.get_reference(phrase="recursive")} {FUNCTION.key.get_reference(phrase="function")} that
-{CALL.key.get_reference(phrase="calls")} itself on every step without ever reaching a {BASE_CASE.key.get_reference()}
+{CALL.key.get_reference(phrase="calls")} itself on every step without ever reaching a {BASE_CASE.key.get_reference(phrase="base case")}
 keeps adding entries to the
 {CALL_STACK.key.get_reference(phrase="call stack")}: one for the first {CALL.key.get_reference(phrase="call")},
 another for the

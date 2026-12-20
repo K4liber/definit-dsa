@@ -6,6 +6,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.angle import ANGL
 
 
 class _Perpendicular(Definition):
+    plain_mentions = (
+        "edge",
+        "parallel",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Two lines are perpendicular when they meet at an {ANGLE.key.get_reference()} of 90° (a right

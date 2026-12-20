@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _ProgrammingModel(Definition):
+    plain_mentions = ("model",)
+
     def _get_content(self) -> str:
         return f"""
 An abstraction that describes how {PROGRAM.key.get_reference(phrase="programs")} are structured and how

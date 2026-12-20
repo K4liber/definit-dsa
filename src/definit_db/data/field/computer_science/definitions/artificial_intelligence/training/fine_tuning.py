@@ -19,6 +19,13 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 
 
 class _FineTuning(Definition):
+    forms = ("fine-tuned",)
+
+    plain_mentions = (
+        "performance",
+        "products",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Fine-tuning is a {TRAINING.key.get_reference()} that continues the {PRETRAINING.key.get_reference()} of a

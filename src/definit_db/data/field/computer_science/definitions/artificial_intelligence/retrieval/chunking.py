@@ -18,15 +18,20 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.text_embedding import (
     TEXT_EMBEDDING,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Chunking(Definition):
+    forms = ("chunk", "chunks")
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Chunking is the process of splitting long texts into smaller pieces, called chunks, before the
-pieces are turned into {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and stored. Chunking
+pieces are turned into {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and {STORAGE.key.get_reference(phrase="stored")}. Chunking
 is needed because a {TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} represents a short text
 better than a long one, and because a text has to fit in the
 {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of a

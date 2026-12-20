@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _DirectedAcyclicGraph(Definition):
+    plain_mentions = ("mean",)
+
     def _get_content(self) -> str:
         return f"""
 A directed acyclic graph is a {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} with no 

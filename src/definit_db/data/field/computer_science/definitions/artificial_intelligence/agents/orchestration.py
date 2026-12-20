@@ -20,6 +20,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Orchestration(Definition):
+    plain_mentions = ("problems",)
+
     def _get_content(self) -> str:
         return f"""
 Orchestration is the coordination of the {AGENT.key.get_reference(phrase="agents")},

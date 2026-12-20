@@ -14,6 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Tool(Definition):
+    forms = ("tools",)
+
+    plain_mentions = ("set",)
+
     def _get_content(self) -> str:
         return f"""
 A tool is a {PROGRAM.key.get_reference()} or a service that a

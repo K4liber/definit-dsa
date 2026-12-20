@@ -8,6 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Bit(Definition):
+    forms = ("bits",)
+
+    plain_mentions = ("binary",)
+
     def _get_content(self) -> str:
         return f"""
 The bit (binary digit) is the smallest unit of {DATA.key.get_reference(phrase="data")} in computing, representing a

@@ -11,12 +11,13 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_c
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
-from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
 from definit_db.data.field.mathematics.definitions.fundamental.majority_element import MAJORITY_ELEMENT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
 class _BoyerMooreMajorityVote(Definition):
+    plain_mentions = ("sets",)
+
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference(phrase="algorithm")} that finds the
@@ -25,7 +26,7 @@ using a single {ITERATION.key.get_reference(phrase="pass")} through the {DATA.ke
 is an
 {IN_PLACE_ALGORITHM.key.get_reference(phrase="in-place algorithm")} that maintains two
 {VARIABLE.key.get_reference(phrase="variables")}: a candidate {ITEM.key.get_reference(phrase="element")} and a counter.
-The {ALGORITHM.key.get_reference(phrase="algorithm")} {LOOP.key.get_reference(phrase="iterates")} through the
+The {ALGORITHM.key.get_reference(phrase="algorithm")} {ITERATION.key.get_reference(phrase="iterates")} through the
 {SEQUENCE.key.get_reference(phrase="sequence")}; when the counter is zero it sets the current
 {ITEM.key.get_reference(phrase="element")} as the candidate, then increments the counter if the current
 {ITEM.key.get_reference(phrase="element")} matches the candidate or decrements it otherwise. It has a

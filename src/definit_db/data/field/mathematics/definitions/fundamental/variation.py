@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Variation(Definition):
+    plain_mentions = ("temperature",)
+
     def _get_content(self) -> str:
         return f"""
 A difference or change between {OBJECT.key.get_reference(phrase="objects")} of the same kind, or in the same

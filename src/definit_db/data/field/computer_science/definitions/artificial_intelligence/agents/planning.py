@@ -8,9 +8,12 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _Planning(Definition):
+    plain_mentions = ("calls",)
+
     def _get_content(self) -> str:
         return f"""
 Planning is the step in which an {AGENT.key.get_reference()} decides which actions it will take and in which
@@ -19,7 +22,7 @@ before it carries them out. A plan can be made once at the beginning, for exampl
 steps that the {AGENT.key.get_reference(phrase="agent")} writes for itself, or it can be changed after every action,
 when the {AGENT.key.get_reference(phrase="agent")} sees the {RESULT.key.get_reference(phrase="result")} of the
 previous step. Planning is what lets an
-{AGENT.key.get_reference(phrase="agent")} solve a task that needs many steps and several
+{AGENT.key.get_reference(phrase="agent")} {SOLUTION.key.get_reference(phrase="solve")} a task that needs many steps and several
 {TOOL.key.get_reference(phrase="tools")}.
 
 ---

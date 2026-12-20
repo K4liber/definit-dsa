@@ -4,11 +4,13 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
+from definit_db.data.field.mathematics.definitions.tree.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.leaf import LEAF
 from definit_db.data.field.mathematics.definitions.tree.root import ROOT
@@ -19,14 +21,14 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 class _BTree(Definition):
     def _get_content(self) -> str:
         return f"""
-A self-balancing {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")} 
+A {BALANCED_BINARY_TREE.key.get_reference(phrase="self-balancing")} {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")} 
 in which each 
 {NODE.key.get_reference(phrase="node")} can hold multiple {KEY.key.get_reference(phrase="keys")}, kept in
 {SORTING.key.get_reference(phrase="sorted")}
 {ORDER.key.get_reference(phrase="order")}, and have multiple
 {CHILD.key.get_reference(phrase="children")}. The {KEY.key.get_reference(phrase="keys")} of a
 {NODE.key.get_reference(phrase="node")}
-{PARTITIONING.key.get_reference(phrase="partition")} the values stored in its {CHILD.key.get_reference(phrase="child")}
+{PARTITIONING.key.get_reference(phrase="partition")} the values {STORAGE.key.get_reference(phrase="stored")} in its {CHILD.key.get_reference(phrase="child")}
 {SUBTREE.key.get_reference(phrase="subtrees")}, so that every {KEY.key.get_reference(phrase="key")} in a given
 {SUBTREE.key.get_reference(phrase="subtree")} falls within the {INTERVAL.key.get_reference(phrase="range")} marked
 by the surrounding {KEY.key.get_reference(phrase="keys")}. All

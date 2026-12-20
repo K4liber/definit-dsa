@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Reordering(Definition):
+    forms = ("permutations", "rearranging")
+
     def _get_content(self) -> str:
         return f"""
 A change in the {ORDER.key.get_reference(phrase="order")} of {ITEM.key.get_reference(phrase="items")} in a
@@ -16,7 +18,7 @@ A change in the {ORDER.key.get_reference(phrase="order")} of {ITEM.key.get_refer
 ---
 
 The {SEQUENCE.key.get_reference("sequence")} [1, 2, 3] can be reordered to [3, 1, 2] or [2, 3, 1].
-All three contain the same {ITEM.key.get_reference(phrase="items")} — only the arrangement differs.
+All three contain the same {ITEM.key.get_reference(phrase="items")} — only the {ORDER.key.get_reference(phrase="arrangement")} differs.
 """
 
 

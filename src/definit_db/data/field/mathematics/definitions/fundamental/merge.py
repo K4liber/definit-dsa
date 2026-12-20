@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Merge(Definition):
+    forms = ("merges",)
+
     def _get_content(self) -> str:
         return f"""
 Merge is an {OPERATION.key.get_reference()} that combines two {SEQUENCE.key.get_reference("sequences")} into a single

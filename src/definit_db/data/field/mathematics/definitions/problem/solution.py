@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _Solution(Definition):
+    forms = ("solutions", "solve", "solved", "solves", "solving")
+
     def _get_content(self) -> str:
         return f"""
 An answer to a {PROBLEM.key.get_reference(phrase="problem")} — a value, or a

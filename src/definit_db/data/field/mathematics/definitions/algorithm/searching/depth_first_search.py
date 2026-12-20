@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 
 
 class _DepthFirstSearch(Definition):
+    plain_mentions = ("backtracking",)
+
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference()} for traversing or searching a {GRAPH.key.get_reference()} structure. It explores as

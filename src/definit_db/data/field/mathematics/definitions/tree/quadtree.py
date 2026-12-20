@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _Quadtree(Definition):
+    plain_mentions = ("limit",)
+
     def _get_content(self) -> str:
         return f"""
 A quadtree is a {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")}

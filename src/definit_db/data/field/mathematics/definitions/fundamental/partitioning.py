@@ -11,6 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.union import UNIO
 
 
 class _Partitioning(Definition):
+    forms = ("distribute", "distributes", "partition", "partitions")
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 The process of dividing a {SET.key.get_reference()} into a {COLLECTION.key.get_reference()} of

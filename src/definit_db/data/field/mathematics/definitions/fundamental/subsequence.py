@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Subsequence(Definition):
+    forms = ("sub-sequences",)
+
     def _get_content(self) -> str:
         return f"""
 A {SEQUENCE.key.get_reference(phrase="sequence")} derived from another {SEQUENCE.key.get_reference(phrase="sequence")}

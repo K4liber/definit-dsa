@@ -11,6 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Sorting(Definition):
+    forms = ("ordering", "orderings", "sorted", "sorts")
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Sorting is an {ALGORITHM.key.get_reference(phrase="algorithmic")} process that arranges the 
@@ -39,5 +43,5 @@ SORTING = _Sorting(
         name="sorting",
         field=FieldName.MATHEMATICS,
     ),
-    aliases=["ordering", "sort"],
+    aliases=["sort"],
 )

@@ -24,6 +24,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Reranking(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Reranking is the process of putting a {LIST.key.get_reference()} of retrieved

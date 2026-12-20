@@ -14,6 +14,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Infinity(Definition):
+    plain_mentions = (
+        "limit",
+        "process",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Infinity is a mathematical concept representing something without an end or limit: a quantity, process, or

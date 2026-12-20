@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.language_model import (
     LANGUAGE_MODEL,
 )
@@ -19,7 +20,7 @@ class _InstructionTuning(Definition):
     def _get_content(self) -> str:
         return f"""
 Instruction tuning is a {FINE_TUNING.key.get_reference(phrase="fine-tuning")} in which a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} after {PRETRAINING.key.get_reference()} is trained on a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} after {PRETRAINING.key.get_reference()} is {TRAINING.key.get_reference(phrase="trained")} on a
 {DATASET.key.get_reference()} of pairs: an {INSTRUCTION.key.get_reference()} and a good answer to it. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns
 to follow an {INSTRUCTION.key.get_reference(phrase="instruction")} that is written in natural language, instead of only

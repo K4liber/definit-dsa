@@ -7,16 +7,21 @@ from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.subsequence import SUBSEQUENCE
+from definit_db.data.field.mathematics.definitions.fundamental.translation import TRANSLATION
 
 
 class _Window(Definition):
+    forms = ("windows",)
+
+    plain_mentions = ("right shifts",)
+
     def _get_content(self) -> str:
         return f"""
 A contiguous {SUBSEQUENCE.key.get_reference(phrase="subsequence")} of a {SEQUENCE.key.get_reference(phrase="sequence")}
 being examined as a unit. A window is defined by its two {BOUNDARY.key.get_reference(phrase="boundaries")} — a start and
 an end — and contains exactly the {ITEM.key.get_reference(phrase="items")} between them in their original
 {ORDER.key.get_reference(phrase="order")}. The
-{BOUNDARY.key.get_reference(phrase="boundaries")} may be moved to shift the window across the
+{BOUNDARY.key.get_reference(phrase="boundaries")} may be moved to {TRANSLATION.key.get_reference(phrase="shift")} the window across the
 {SEQUENCE.key.get_reference(phrase="sequence")}, changing which {ITEM.key.get_reference(phrase="items")} it covers
 without
 rebuilding it from scratch.

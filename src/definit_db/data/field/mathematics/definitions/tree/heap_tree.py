@@ -13,6 +13,11 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _HeapTree(Definition):
+    plain_mentions = (
+        "retrieval",
+        "type",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A type of {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")} that

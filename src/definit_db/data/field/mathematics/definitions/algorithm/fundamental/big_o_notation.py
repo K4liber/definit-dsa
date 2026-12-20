@@ -22,11 +22,13 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _BigONotation(Definition):
+    forms = ("O(1)", "O(n log n)", "O(n)", "O(n/2)", "O(n^2)", "O(n^k)")
+
     def _get_content(self) -> str:
         return f"""
-A mathematical notation used to describe the {ASYMPTOTIC_BEHAVIOR.key.get_reference()} of a 
-{FUNCTION.key.get_reference()}, particularly the {UPPER_BOUND.key.get_reference()} of 
-{TIME_COMPLEXITY.key.get_reference()} or {SPACE_COMPLEXITY.key.get_reference()} as the 
+A mathematical notation used to describe the {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of a 
+{FUNCTION.key.get_reference()}, particularly the {UPPER_BOUND.key.get_reference(phrase="upper bound")} of 
+{TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} or {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} as the 
 {INPUT_DATA.key.get_reference(phrase="input")} size grows. Big O notation characterizes the 
 {WORST_CASE.key.get_reference(phrase="worst-case")} growth rate, allowing comparison of 
 {ALGORITHM.key.get_reference(phrase="algorithm")} {EFFICIENCY.key.get_reference()} independent of 

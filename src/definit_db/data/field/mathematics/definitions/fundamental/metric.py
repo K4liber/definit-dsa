@@ -8,10 +8,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.scale import SCAL
 
 
 class _Metric(Definition):
+    forms = ("measures", "metrics")
+
     def _get_content(self) -> str:
         return f"""
 A quantifiable measure, expressed as a {NUMBER.key.get_reference(phrase="number")}, used to evaluate, compare, or
-describe something. A metric assigns a numerical value to each {OBJECT.key.get_reference(phrase="instance")}
+describe something. A metric assigns a {NUMBER.key.get_reference(phrase="numerical value")} to each {OBJECT.key.get_reference(phrase="instance")}
 being studied so that they can be compared on a common {SCALE.key.get_reference()}.
 
 ---

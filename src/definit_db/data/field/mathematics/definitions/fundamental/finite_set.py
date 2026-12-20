@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _FiniteSet(Definition):
+    forms = ("finite",)
+
     def _get_content(self) -> str:
         return f"""
 Finite set is a {SET.key.get_reference(phrase="set")} that has a finite {NUMBER.key.get_reference(phrase="number")} of

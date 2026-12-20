@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _Performance(Definition):
@@ -24,7 +25,7 @@ Performance is gauged by the {COMPLEXITY.key.get_reference()} of the
 
 ---
 
-Two {ALGORITHM.key.get_reference(phrase="algorithms")} may both solve the same {PROBLEM.key.get_reference()}, yet one
+Two {ALGORITHM.key.get_reference(phrase="algorithms")} may both {SOLUTION.key.get_reference(phrase="solve")} the same {PROBLEM.key.get_reference()}, yet one
 inspects every {ITEM.key.get_reference(phrase="element")} while the other skips ahead by halves; the second has better
 performance because its {RESOURCES.key.get_reference(phrase="resource")} usage grows more slowly as the
 {INPUT_DATA.key.get_reference(phrase="input")} grows.

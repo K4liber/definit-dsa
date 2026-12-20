@@ -25,6 +25,10 @@
 - `src/definit_db/data/field/index.py` is the only index. It imports every definition module (those of the `artificial_intelligence` category through their category index) and lists them in `DEFINITIONS`. A new definition is added there.
 - A definition module or a field package never imports the index: importing a definition then only loads the definitions it references, of any field. `uv run lint-imports --config ../.importlinter` (from `src/`) checks this.
 - The reference graph stays acyclic: when a reference would close a cycle, redefine one of the definitions so that the reference can be added, instead of leaving the mention as plain text.
+- Every definition declares the phrases that refer to it: its name, its aliases and `forms = (...)` right below the class line (plurals, verb forms, short forms). Nothing is derived: declare a wording before the checker searches for it.
+- A wording that means something else in a definition stays plain text and is declared there: `plain_mentions = (...)` below `forms`.
+- `EVERYDAY_WORDS` in `src/definit_db/data/everyday_words.py` lists words that are too general to belong to a definition (`time`, `value`, `memory`): a reference may use one as a shorthand, nothing searches for them, and a phrase is never both an everyday word and a phrase of a definition.
+- `cd src && uv run python -m definit_db.find_missing_references` must report nothing; `test/test_reference_guardrail.py` fails otherwise.
 
 ## Writing Examples
 

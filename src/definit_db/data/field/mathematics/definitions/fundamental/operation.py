@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Operation(Definition):
+    forms = ("operate", "operates", "operations")
+
     def _get_content(self) -> str:
         return f"""
 A mathematical action performed on one or more {OBJECT.key.get_reference(phrase="objects")} to produce a

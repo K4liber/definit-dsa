@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _Character(Definition):
+    forms = ("characters",)
+
     def _get_content(self) -> str:
         return f"""
 A single textual {SYMBOL.key.get_reference(phrase="symbol")}, such as a letter,

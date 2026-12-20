@@ -16,6 +16,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.metric import MET
 
 
 class _Benchmark(Definition):
+    plain_mentions = (
+        "measures",
+        "performance",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A benchmark is a standard {TEST.key.get_reference()} that is used to compare different

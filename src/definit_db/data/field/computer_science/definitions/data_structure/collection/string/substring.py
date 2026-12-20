@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.subsequence impor
 
 
 class _Substring(Definition):
+    forms = ("substrings",)
+
     def _get_content(self) -> str:
         return f"""
 A contiguous {SUBSEQUENCE.key.get_reference(phrase="subsequence")} of {CHARACTER.key.get_reference(phrase="characters")}

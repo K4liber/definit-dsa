@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Efficiency(Definition):
+    forms = ("efficient", "efficiently", "inefficiencies", "inefficient")
+
     def _get_content(self) -> str:
         return f"""
 Efficiency is how well a method uses its {RESOURCES.key.get_reference(phrase="resources")} to achieve a

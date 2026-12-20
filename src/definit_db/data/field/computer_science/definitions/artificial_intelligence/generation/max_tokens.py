@@ -15,6 +15,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _MaxTokens(Definition):
+    plain_mentions = (
+        "limit",
+        "limits",
+        "set",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Max tokens is a setting that limits the {NUMBER.key.get_reference(phrase="number")} of

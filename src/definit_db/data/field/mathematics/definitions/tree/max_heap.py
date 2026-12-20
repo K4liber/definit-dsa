@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.binary_heap import BINARY_HEAP
@@ -18,7 +19,7 @@ A {BINARY_HEAP.key.get_reference("binary heap")} in which the {KEY.key.get_refer
 {NODE.key.get_reference("node")} is greater than or equal to the {KEY.key.get_reference(phrase="keys")} of its
 {CHILD.key.get_reference("children")}.
 
-Equivalently, the maximum {ITEM.key.get_reference(phrase="element")} is stored at the {ROOT.key.get_reference("root")}.
+Equivalently, the maximum {ITEM.key.get_reference(phrase="element")} is {STORAGE.key.get_reference(phrase="stored")} at the {ROOT.key.get_reference("root")}.
 
 ---
 

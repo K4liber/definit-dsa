@@ -12,19 +12,23 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     ATTENTION,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.fundamental.parallelism import PARALLELISM
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.relation import RELATION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
 class _Transformer(Definition):
+    plain_mentions = ("processes",)
+
     def _get_content(self) -> str:
         return f"""
 A transformer is a {NEURAL_NETWORK.key.get_reference(phrase="neural network")} architecture that processes a
 {SEQUENCE.key.get_reference()} of {TOKEN.key.get_reference(phrase="tokens")} using {ATTENTION.key.get_reference()} as
 its main mechanism. In each layer, every {TOKEN.key.get_reference(phrase="token")} is related directly to every other
 {TOKEN.key.get_reference(phrase="token")} of the {SEQUENCE.key.get_reference(phrase="sequence")}, so the
-{TOKEN.key.get_reference(phrase="tokens")} are processed in parallel, and a relationship between distant
+{TOKEN.key.get_reference(phrase="tokens")} are processed in {PARALLELISM.key.get_reference(phrase="parallel")}, and a {RELATION.key.get_reference(phrase="relationship")} between distant
 {TOKEN.key.get_reference(phrase="tokens")} is captured in a single layer. Because
 {ATTENTION.key.get_reference(phrase="attention")} does not take the {ORDER.key.get_reference(phrase="order")} of the
 {TOKEN.key.get_reference(phrase="tokens")} into account, the position of each {TOKEN.key.get_reference(phrase="token")}
@@ -39,7 +43,7 @@ once. In every layer, each {TOKEN.key.get_reference(phrase="token")} can attend 
 representation of the last {TOKEN.key.get_reference(phrase="token")} gathers
 {INFORMATION.key.get_reference(phrase="information")} from the whole sentence.
 Stacking many such layers is what lets a large {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} capture
-complex relationships in a text.
+complex {RELATION.key.get_reference(phrase="relationships")} in a text.
 """
 
 

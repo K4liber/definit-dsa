@@ -23,6 +23,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Retrieval(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Retrieval is the process of finding the pieces of {DATA.key.get_reference()} that are relevant to a

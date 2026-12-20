@@ -16,6 +16,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _StopSequence(Definition):
+    forms = ("stop sequences",)
+
+    plain_mentions = ("list",)
+
     def _get_content(self) -> str:
         return f"""
 A stop sequence is a {TOKEN.key.get_reference()} or a {STRING.key.get_reference()} that ends

@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _DataType(Definition):
+    forms = ("data types", "types")
+
     def _get_content(self) -> str:
         return f"""
 Data type (or simply type) is a grouping of {DATA.key.get_reference(phrase="data")} values, usually specified by a

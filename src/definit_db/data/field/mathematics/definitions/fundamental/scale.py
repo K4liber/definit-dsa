@@ -7,6 +7,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Scale(Definition):
+    forms = ("scales",)
+
+    plain_mentions = (
+        "measure",
+        "reference",
+        "Temperature",
+    )
+
     def _get_content(self) -> str:
         return f"""
 An ordered {SET.key.get_reference(phrase="set")} of reference values that is used to measure and compare quantities.

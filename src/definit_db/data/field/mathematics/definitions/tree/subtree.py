@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _Subtree(Definition):
+    forms = ("subtrees",)
+
     def _get_content(self) -> str:
         return f"""
 A {TREE.key.get_reference(phrase="tree")} formed from a {NODE.key.get_reference(phrase="node")} and all its 

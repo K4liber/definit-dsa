@@ -7,6 +7,10 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _Uniqueness(Definition):
+    forms = ("unique", "uniquely")
+
+    plain_mentions = ("context",)
+
     def _get_content(self) -> str:
         return f"""
 Uniqueness means that there is exactly one

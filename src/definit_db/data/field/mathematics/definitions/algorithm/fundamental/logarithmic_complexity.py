@@ -16,6 +16,11 @@ from definit_db.data.field.mathematics.definitions.problem.problem_space import 
 
 
 class _LogarithmicComplexity(Definition):
+    plain_mentions = (
+        "reduce",
+        "reduces",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {TIME_COMPLEXITY.key.get_reference("time complexity")} classification where an {ALGORITHM.key.get_reference()}
@@ -33,7 +38,7 @@ logarithmically with the size of the {INPUT_DATA.key.get_reference("input")}. Ex
 
 ---
 
-Starting with a {PROBLEM_SPACE.key.get_reference()} of n = 1,024 and halving it at each {OPERATION.key.get_reference()}:
+Starting with a {PROBLEM_SPACE.key.get_reference(phrase="problem space")} of n = 1,024 and halving it at each {OPERATION.key.get_reference()}:
 
 Step 0: 1,024 {ITEM.key.get_reference(phrase="elements")}.
 
@@ -57,8 +62,8 @@ Step 9: 2 {ITEM.key.get_reference(phrase="elements")} (divide by 2).
 
 Step 10: 1 {ITEM.key.get_reference(phrase="element")}, done.
 
-{NUMBER.key.get_reference("10")} = log₂(1 024) {OPERATION.key.get_reference("operations")} to reduce the 
-entire {PROBLEM_SPACE.key.get_reference()}.
+10 = log₂(1 024) {OPERATION.key.get_reference("operations")} to reduce the 
+entire {PROBLEM_SPACE.key.get_reference(phrase="problem space")}.
 Doubling the {INPUT_DATA.key.get_reference("input")} to n = 2 048 adds just one more step (log₂(2 048) = 11).
 """
 

@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import
 
 
 class _Unicode(Definition):
+    plain_mentions = ("code",)
+
     def _get_content(self) -> str:
         return f"""
 A {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} standard that aims to provide a 

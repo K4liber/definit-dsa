@@ -8,6 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Index(Definition):
+    forms = ("indices",)
+
+    plain_mentions = (
+        "context",
+        "reference",
+    )
+
     def _get_content(self) -> str:
         return f"""
 An {INTEGER.key.get_reference()} value that identifies the position of an {ITEM.key.get_reference(phrase="element")}

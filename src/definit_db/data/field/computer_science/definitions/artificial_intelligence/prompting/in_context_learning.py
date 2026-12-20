@@ -19,6 +19,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     FEW_SHOT_PROMPTING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _InContextLearning(Definition):
@@ -39,7 +40,7 @@ style, followed by a new question. The {MACHINE_LEARNING_MODEL.key.get_reference
 same style, although this style is not in its
 {TRAINING_DATA.key.get_reference(phrase="training data")} and its
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} were not changed. Everything that the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} uses to solve the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} uses to {SOLUTION.key.get_reference(phrase="solve")} the
 task is in the {CONTEXT.key.get_reference(phrase="context")}.
 """
 

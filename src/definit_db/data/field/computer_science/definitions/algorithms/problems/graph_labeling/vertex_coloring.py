@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 
 
 class _VertexColoring(Definition):
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
 A specific type of {GRAPH_COLORING.key.get_reference(phrase="graph coloring")} where the goal is to ensure that 

@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Multiset(Definition):
+    forms = ("multisets",)
+
     def _get_content(self) -> str:
         return f"""
 A multiset is a {COLLECTION.key.get_reference(phrase="collection")}, similar to a {SET.key.get_reference(phrase="set")},

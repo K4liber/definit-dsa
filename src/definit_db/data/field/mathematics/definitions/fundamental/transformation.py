@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 
 
 class _Transformation(Definition):
+    forms = ("transformations", "transforms")
+
     def _get_content(self) -> str:
         return f"""
 An {OPERATION.key.get_reference(phrase="operation")} applied to an 

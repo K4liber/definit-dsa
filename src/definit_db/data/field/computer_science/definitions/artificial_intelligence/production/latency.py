@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Latency(Definition):
+    plain_mentions = ("passes",)
+
     def _get_content(self) -> str:
         return f"""
 Latency is the time that passes between a request and the response to it. For a

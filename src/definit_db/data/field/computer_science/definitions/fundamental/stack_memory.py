@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 from definit_db.data.field.computer_science.definitions.fundamental.deallocation import DEALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
@@ -15,11 +16,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _StackMemory(Definition):
+    plain_mentions = ("stack",)
+
     def _get_content(self) -> str:
         return f"""
-A region of {COMPUTER_MEMORY.key.get_reference()} used for static {MEMORY_ALLOCATION.key.get_reference()} during
-{PROGRAM.key.get_reference()} execution. It stores {DATA.key.get_reference()} in a
-{LAST_IN_FIRST_OUT.key.get_reference()} {ORDER.key.get_reference(phrase="order")}, automatically allocating and
+A region of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} used for static {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} during
+{PROGRAM.key.get_reference()} execution. It {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference()} in a
+{LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically allocating and
 {DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are called
 and return. The stack manages local {VARIABLE.key.get_reference("variables")} and
 {FUNCTION.key.get_reference(phrase="function")} {CALL.key.get_reference(phrase="call")}

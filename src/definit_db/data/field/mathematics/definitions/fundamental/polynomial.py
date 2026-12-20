@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.variable import V
 
 
 class _Polynomial(Definition):
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
 A mathematical {EXPRESSION.key.get_reference()} consisting of {VARIABLE.key.get_reference(phrase="variables")} and

@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
 class _RealNumber(Definition):
+    forms = ("real numbers",)
+
     def _get_content(self) -> str:
         return f"""
 A {NUMBER.key.get_reference(phrase="number")} that can represent a

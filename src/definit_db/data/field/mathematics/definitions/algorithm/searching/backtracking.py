@@ -26,7 +26,7 @@ follows the search pattern of {DEPTH_FIRST_SEARCH.key.get_reference(phrase="dept
 
 ---
 
-Solving the eight-queens {PROBLEM.key.get_reference(phrase="problem")}, placing eight queens on a chessboard so that
+{SOLUTION.key.get_reference(phrase="Solving")} the eight-queens {PROBLEM.key.get_reference(phrase="problem")}, placing eight queens on a chessboard so that
 no two share a row, column, or diagonal,
 illustrates backtracking: a queen is placed in each column in turn, and if a placement violates the row, column, or
 diagonal {CONSTRAINT.key.get_reference()}, that row is skipped and the next row in the same column is tried. When no row

@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.square import SQU
 
 
 class _ReverseEngineering(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 The process of analyzing a {PROGRAM.key.get_reference("program")} or 

@@ -10,6 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _Axis(Definition):
+    forms = ("axes",)
+
+    plain_mentions = ("reference",)
+
     def _get_content(self) -> str:
         return f"""
 An axis is a reference line about which a geometric or coordinate space is organized. Positions may be measured

@@ -18,6 +18,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _EvalDataset(Definition):
+    plain_mentions = ("product",)
+
     def _get_content(self) -> str:
         return f"""
 An eval dataset is a {DATASET.key.get_reference()} that is used for an

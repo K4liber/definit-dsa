@@ -8,6 +8,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _SoftwareSystem(Definition):
+    plain_mentions = (
+        "processes",
+        "product",
+        "store",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {SET.key.get_reference(phrase="set")} of {PROGRAM.key.get_reference("programs")} designed to work together as a

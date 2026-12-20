@@ -26,6 +26,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _RetrievalAugmentedGeneration(Definition):
+    plain_mentions = ("reduces",)
+
     def _get_content(self) -> str:
         return f"""
 Retrieval-augmented generation (RAG) is a technique in which the {INFORMATION.key.get_reference()} that is relevant to a

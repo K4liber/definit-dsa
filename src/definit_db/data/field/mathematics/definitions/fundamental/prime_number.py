@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.integer import IN
 
 
 class _PrimeNumber(Definition):
+    forms = ("prime numbers", "primes")
+
     def _get_content(self) -> str:
         return f"""
 A positive {INTEGER.key.get_reference("integer")} greater than 1 that has

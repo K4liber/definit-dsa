@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Product(Definition):
+    forms = ("multiplications", "products")
+
     def _get_content(self) -> str:
         return f"""
 The {RESULT.key.get_reference(phrase="result")} of applying the multiplication

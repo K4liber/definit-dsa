@@ -13,12 +13,13 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_c
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
 
 
 class _InPlaceAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
-An {ALGORITHM.key.get_reference(phrase="algorithm")} that transforms a 
+An {ALGORITHM.key.get_reference(phrase="algorithm")} that {TRANSFORMATION.key.get_reference(phrase="transforms")} a 
 {DATA_STRUCTURE.key.get_reference(phrase="data structure")} using only a
 {CONSTANT.key.get_reference(phrase="constant")} amount of 
 {AUXILIARY_SPACE.key.get_reference(phrase="auxiliary space")}, meaning it 

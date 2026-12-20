@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Token(Definition):
+    forms = ("tokens",)
+
     def _get_content(self) -> str:
         return f"""
 A token is the basic unit of text that a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} works with. It is

@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.embedding import (
     EMBEDDING,
 )
@@ -12,11 +13,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _TextEmbedding(Definition):
+    plain_mentions = ("mean",)
+
     def _get_content(self) -> str:
         return f"""
 A text embedding is an {EMBEDDING.key.get_reference()} of a whole piece of text, such as a sentence, a
 paragraph, or a document. It is produced by a
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that was trained to turn
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that was {TRAINING.key.get_reference(phrase="trained")} to turn
 texts into {VECTOR.key.get_reference(phrase="vectors")} in such a way that texts with a similar meaning
 get text embeddings that are close to each other. Comparing text embeddings finds texts with a similar
 meaning, also when they do not share a single word.

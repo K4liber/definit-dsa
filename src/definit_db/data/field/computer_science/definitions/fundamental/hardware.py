@@ -10,11 +10,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _Hardware(Definition):
+    plain_mentions = (
+        "keys",
+        "process",
+        "type",
+    )
+
     def _get_content(self) -> str:
         return f"""
 hardware refers to the physical, tangible components of a {COMPUTER.key.get_reference()} —
 the parts that can be touched. Hardware is contrasted with
-{PROGRAM.key.get_reference(phrase="programs")} (software), which are the intangible
+{PROGRAM.key.get_reference(phrase="programs")} ({PROGRAM.key.get_reference(phrase="software")}), which are the intangible
 {INSTRUCTION.key.get_reference(phrase="instructions")} the hardware executes to process 
 {DATA.key.get_reference(phrase="data")}.
 

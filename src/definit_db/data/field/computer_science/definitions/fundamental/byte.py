@@ -7,11 +7,14 @@ from definit_db.data.field.computer_science.definitions.fundamental.binary_repre
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
 from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
 
 class _Byte(Definition):
+    forms = ("bytes",)
+
     def _get_content(self) -> str:
         return f"""
 A unit of digital {INFORMATION.key.get_reference(phrase="information")} consisting of eight 
@@ -21,7 +24,7 @@ architectures and is commonly used to represent a single {CHARACTER.key.get_refe
 
 ---
 
-A single byte can store 256 {DISTINCTNESS.key.get_reference(phrase="distinct")} values (2^8), ranging from 00000000
+A single byte can {STORAGE.key.get_reference(phrase="store")} 256 {DISTINCTNESS.key.get_reference(phrase="distinct")} values (2^8), ranging from 00000000
 to 11111111 in 
 {BINARY_REPRESENTATION.key.get_reference(phrase="binary")}. For example, the byte 01000001 represents the decimal 
 value 65.

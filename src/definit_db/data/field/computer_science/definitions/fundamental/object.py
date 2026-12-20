@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Object(Definition):
+    forms = ("instances", "objects")
+
     def _get_content(self) -> str:
         return f"""
 A concrete realization of a {DATA_STRUCTURE.key.get_reference(phrase="data structure")}.

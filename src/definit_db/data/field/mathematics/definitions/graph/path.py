@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _Path(Definition):
+    forms = ("paths",)
+
     def _get_content(self) -> str:
         return f"""
 A path in a {GRAPH.key.get_reference(phrase="graph")} is a {SEQUENCE.key.get_reference(phrase="sequence")} of

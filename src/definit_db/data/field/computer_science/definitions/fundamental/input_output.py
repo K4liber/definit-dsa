@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _InputOutput(Definition):
+    plain_mentions = ("key",)
+
     def _get_content(self) -> str:
         return f"""
 Input output (I/O) is the transfer of {DATA.key.get_reference(phrase="data")} between 

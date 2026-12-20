@@ -10,6 +10,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Probability(Definition):
+    forms = ("probabilities",)
+
+    plain_mentions = (
+        "bag",
+        "P",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Probability is a {METRIC.key.get_reference(phrase="measure")} that quantifies the likelihood of
@@ -20,7 +27,7 @@ how likely different {OBJECT.key.get_reference(phrase="objects")} or outcomes ar
 ---
 
 A bag contains 3 red balls and 2 blue balls (5 total). The probability of each outcome when
-drawing one ball at random:
+one ball is drawn:
 
 P(red)  = 3/5 = 0.6
 

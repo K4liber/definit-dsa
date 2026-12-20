@@ -5,11 +5,14 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Bug(Definition):
+    forms = ("bugs",)
+
     def _get_content(self) -> str:
         return f"""
 An error or defect in a {SOFTWARE_SYSTEM.key.get_reference("software system")}, 
@@ -18,7 +21,7 @@ behave incorrectly or produce unexpected {RESULT.key.get_reference(phrase="resul
 
 ---
 
-A {PROGRAM.key.get_reference(phrase="program")} meant to compute the average of exam scores contains the
+A {PROGRAM.key.get_reference(phrase="program")} meant to {COMPUTATION.key.get_reference(phrase="compute")} the average of exam scores contains the
 {INSTRUCTION.key.get_reference(phrase="instruction")} "divide by the count minus one" instead of "divide by the count".
 This bug makes every reported average too large, so the {PROGRAM.key.get_reference(phrase="program")} silently produces
 incorrect {RESULT.key.get_reference(phrase="results")} rather than failing visibly.

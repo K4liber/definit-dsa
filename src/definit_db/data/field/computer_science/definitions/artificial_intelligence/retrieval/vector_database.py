@@ -14,13 +14,16 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.vector import VECTOR
 
 
 class _VectorDatabase(Definition):
+    forms = ("vector databases",)
+
     def _get_content(self) -> str:
         return f"""
-A vector database is a database that stores {VECTOR.key.get_reference(phrase="vectors")} together with
+A vector database is a database that {STORAGE.key.get_reference(phrase="stores")} {VECTOR.key.get_reference(phrase="vectors")} together with
 other {DATA.key.get_reference(phrase="data")} and is built for
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")}. It uses special
 {DATA_STRUCTURE.key.get_reference(phrase="data structures")}, so that the closest
@@ -28,13 +31,13 @@ other {DATA.key.get_reference(phrase="data")} and is built for
 {STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}. It can also filter the
 {VECTOR.key.get_reference(phrase="vectors")} by other {DATA.key.get_reference(phrase="data")} that is
 {STORAGE.key.get_reference(phrase="stored")} with
-them, such as a date or a category, before the search. Vector databases are used to store
+them, such as a date or a category, before the search. Vector databases are used to {STORAGE.key.get_reference(phrase="store")}
 {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and to search them by meaning.
 
 ---
 
-An application stores 2 million help articles. For each article, it computes the
-{TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} and stores the
+An application {STORAGE.key.get_reference(phrase="stores")} 2 million help articles. For each article, it {COMPUTATION.key.get_reference(phrase="computes")} the
+{TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} and {STORAGE.key.get_reference(phrase="stores")} the
 {EMBEDDING.key.get_reference(phrase="embedding")} together with the title and the
 address of the article in a vector database. When a user asks a question, the application sends the
 {EMBEDDING.key.get_reference(phrase="embedding")} of the

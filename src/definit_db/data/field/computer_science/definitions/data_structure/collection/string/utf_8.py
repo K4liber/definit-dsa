@@ -14,6 +14,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.byte import 
 
 
 class _Utf8(Definition):
+    plain_mentions = ("code",)
+
     def _get_content(self) -> str:
         return f"""
 A {UTF.key.get_reference(phrase="UTF")} {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} scheme that

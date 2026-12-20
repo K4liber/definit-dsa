@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
@@ -11,9 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _DataStructure(Definition):
+    forms = ("data structures",)
+
     def _get_content(self) -> str:
         return f"""
-A way of organizing and storing {DATA.key.get_reference(phrase="data")} so it can be 
+A way of organizing and {STORAGE.key.get_reference(phrase="storing")} {DATA.key.get_reference(phrase="data")} so it can be 
 accessed and modified {EFFICIENCY.key.get_reference(phrase="efficiently")}. A data structure contains a value or group 
 of values and the {FUNCTION.key.get_reference(phrase="functions")} or 
 {OPERATION.key.get_reference(phrase="operations")} that can be applied to the {DATA.key.get_reference(phrase="data")}.

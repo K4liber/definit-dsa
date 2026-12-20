@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGI
 
 
 class _Ascii(Definition):
+    forms = ("ASCII",)
+
     def _get_content(self) -> str:
         return f"""
 ASCII is a {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} standard that uses 7 

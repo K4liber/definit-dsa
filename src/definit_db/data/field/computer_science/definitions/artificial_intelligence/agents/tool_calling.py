@@ -19,6 +19,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _ToolCalling(Definition):
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Tool calling is the process in which a

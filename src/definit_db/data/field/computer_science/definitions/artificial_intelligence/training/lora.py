@@ -21,6 +21,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Lora(Definition):
+    plain_mentions = (
+        "base",
+        "leaves",
+    )
+
     def _get_content(self) -> str:
         return f"""
 LoRA (low-rank adaptation) is a method of {FINE_TUNING.key.get_reference(phrase="fine-tuning")} that leaves the
@@ -45,7 +50,7 @@ A base {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has 7 billion
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")}. A LoRA
 {FINE_TUNING.key.get_reference(phrase="fine-tuning")} of it adds a small {NUMBER.key.get_reference(phrase="number")}
 of new values, often less than one
-percent of the original count, and only these values are trained. The {RESULT.key.get_reference(phrase="result")} is
+percent of the original count, and only these values are {TRAINING.key.get_reference(phrase="trained")}. The {RESULT.key.get_reference(phrase="result")} is
 a small file. The base
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} stays
 unchanged, and it can be combined with many such files, one for each task.

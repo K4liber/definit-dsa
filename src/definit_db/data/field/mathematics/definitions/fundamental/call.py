@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Call(Definition):
+    forms = ("calling", "calls")
+
     def _get_content(self) -> str:
         return f"""
 A single use of a {FUNCTION.key.get_reference()}: the {FUNCTION.key.get_reference(phrase="function")} starts with

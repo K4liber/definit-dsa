@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _PrimitiveDataType(Definition):
+    forms = ("primitive data types",)
+
     def _get_content(self) -> str:
         return f"""
 A basic {DATA_TYPE.key.get_reference(phrase="data type")} whose values are atomic and 

@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _Null(Definition):
+    plain_mentions = ("set",)
+
     def _get_content(self) -> str:
         return f"""
 A special value that represents "no value" or 

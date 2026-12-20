@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _MultiAgentSystem(Definition):
+    plain_mentions = ("lists",)
+
     def _get_content(self) -> str:
         return f"""
 A multi-agent system is a {SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} in which several

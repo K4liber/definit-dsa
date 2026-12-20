@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.information impor
 
 
 class _AgentMemory(Definition):
+    plain_mentions = ("term",)
+
     def _get_content(self) -> str:
         return f"""
 Agent memory is the {INFORMATION.key.get_reference()} that an {AGENT.key.get_reference()} keeps between the
@@ -31,8 +33,8 @@ earlier experiences that may be useful again.
 ---
 
 A user tells a personal assistant {AGENT.key.get_reference(phrase="agent")} `I am vegetarian`. The
-{AGENT.key.get_reference(phrase="agent")} stores this fact in its long-term memory. A week later, the user
-asks `Suggest a restaurant`. The application puts the stored fact into the {CONTEXT.key.get_reference(phrase="context")}
+{AGENT.key.get_reference(phrase="agent")} {STORAGE.key.get_reference(phrase="stores")} this fact in its long-term memory. A week later, the user
+asks `Suggest a restaurant`. The application puts the {STORAGE.key.get_reference(phrase="stored")} fact into the {CONTEXT.key.get_reference(phrase="context")}
 before the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers, so the
 {AGENT.key.get_reference(phrase="agent")} suggests only vegetarian restaurants. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself does not remember anything. The application does.

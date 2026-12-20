@@ -6,6 +6,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.boolean_expressio
 
 
 class _Condition(Definition):
+    forms = ("conditions",)
+
     def _get_content(self) -> str:
         return f"""
 A {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} that is checked at a given moment and is either

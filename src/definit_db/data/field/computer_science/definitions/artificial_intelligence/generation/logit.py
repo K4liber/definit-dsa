@@ -12,12 +12,15 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.vocabulary import (
     VOCABULARY,
 )
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
 
 class _Logit(Definition):
+    forms = ("logits",)
+
     def _get_content(self) -> str:
         return f"""
 A logit is the raw score that a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gives to one possible
@@ -32,7 +35,7 @@ in the {VOCABULARY.key.get_reference()}: a higher logit means that the
 
 ---
 
-After the text `The capital of France is`, a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} may compute
+After the text `The capital of France is`, a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} may {COMPUTATION.key.get_reference(phrase="compute")}
 the logits 9.2 for ` Paris`, 6.1 for ` France` and -3.4
 for ` banana`. The scores only tell which {TOKEN.key.get_reference(phrase="token")} is more likely than which other
 {TOKEN.key.get_reference(phrase="token")}; they are turned into

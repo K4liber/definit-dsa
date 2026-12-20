@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _Symmetry(Definition):
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
 Symmetry is a {RELATION.key.get_reference(phrase="relation")} between an {OBJECT.key.get_reference(phrase="object")} and

@@ -14,21 +14,24 @@ from definit_db.data.field.mathematics.definitions.fundamental.function import F
 
 
 class _MemoryManagement(Definition):
+    plain_mentions = ("balanced",)
+
     def _get_content(self) -> str:
         return f"""
 The {OPERATION.key.get_reference()} of controlling how a {PROGRAM.key.get_reference()} 
-uses {COMPUTER_MEMORY.key.get_reference()}.
+uses {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}.
 
-It includes when and how {MEMORY_ALLOCATION.key.get_reference("memory is allocated")} and 
+It includes when and how {COMPUTER_MEMORY.key.get_reference("memory")} is
+{MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} and 
 {DEALLOCATION.key.get_reference(phrase="freed")}, and aims to use memory 
 {EFFICIENCY.key.get_reference(phrase="efficiently")} and safely.
 
 ---
 
 For example, a {PROGRAM.key.get_reference(phrase="program")} typically relies on two regions with different rules: the
-{STACK_MEMORY.key.get_reference()} is managed automatically (memory is claimed when a
+{STACK_MEMORY.key.get_reference(phrase="stack memory")} is managed automatically (memory is claimed when a
 {FUNCTION.key.get_reference(phrase="function")} is called and released when it returns), while the
-{HEAP_MEMORY.key.get_reference()} is managed explicitly by the {PROGRAM.key.get_reference(phrase="program")}, which must
+{HEAP_MEMORY.key.get_reference(phrase="heap memory")} is managed explicitly by the {PROGRAM.key.get_reference(phrase="program")}, which must
 request blocks and later release them. Good memory management keeps each region balanced so the
 {PROGRAM.key.get_reference(phrase="program")} neither runs out of memory nor holds on to memory it no longer needs.
 """

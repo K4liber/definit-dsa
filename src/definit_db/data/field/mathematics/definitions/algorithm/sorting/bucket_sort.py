@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -26,7 +27,7 @@ BucketSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} th
 produce the final {SORTING.key.get_reference(phrase="sorted")}
 {SEQUENCE.key.get_reference("sequence")}. Bucket sort can be very {EFFICIENCY.key.get_reference(phrase="efficient")}
 when {INPUT_DATA.key.get_reference(phrase="input")} is
-{UNIFORM_DISTRIBUTION.key.get_reference(phrase="uniformly distributed")}; in some cases it can achieve linear time and
+{UNIFORM_DISTRIBUTION.key.get_reference(phrase="uniformly distributed")}; in some cases it can achieve {TIME_COMPLEXITY.key.get_reference(phrase="linear time")} and
 approach the {OPTIMAL_SOLUTION.key.get_reference("optimal solution")} for specific
 {DISTRIBUTION.key.get_reference(phrase="distributions")}.
 

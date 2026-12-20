@@ -27,7 +27,7 @@ It works by {ITERATION.key.get_reference(phrase="iteratively")} marking multiple
 {NUMBER.key.get_reference(phrase="number")}'s
 {SQUARE.key.get_reference()} exceeds n, since any {COMPOSITE_NUMBER.key.get_reference(phrase="composite number")} up to
 n must be divisible by a {PRIME_NUMBER.key.get_reference(phrase="prime number")} no greater than its
-own {SQUARE_ROOT.key.get_reference()}.
+own {SQUARE_ROOT.key.get_reference(phrase="square root")}.
 
 The {INPUT_DATA.key.get_reference(phrase="input")} {BOUND.key.get_reference(phrase="bound")} n is typically a 
 {NATURAL_NUMBER.key.get_reference(phrase="natural number")}.

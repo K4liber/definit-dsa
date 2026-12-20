@@ -10,6 +10,13 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _GreedyAlgorithm(Definition):
+    forms = ("greedy algorithms",)
+
+    plain_mentions = (
+        "map",
+        "type",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A type of {ALGORITHM.key.get_reference()} that builds up a {SOLUTION.key.get_reference()} piece by piece, always 

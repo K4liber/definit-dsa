@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.tree.parent import PARENT
 
 
 class _Tree(Definition):
+    plain_mentions = ("loop",)
+
     def _get_content(self) -> str:
         return f"""
 A tree is a {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")} with the restriction that 

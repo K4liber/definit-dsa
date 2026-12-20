@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.one_dimensional_dynamic_programming import (
     ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING,
@@ -24,7 +25,7 @@ Multidimensional Dynamic Programming is a form of
 {DYNAMIC_PROGRAMMING.key.get_reference(phrase="dynamic programming")} where each 
 {SUBPROBLEM.key.get_reference(phrase="subproblem")} state is identified by multiple 
 {INDEX.key.get_reference(phrase="indices")}. Unlike 
-{ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, it stores states across a 
+{ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, it {STORAGE.key.get_reference(phrase="stores")} states across a 
 multi-{AXIS.key.get_reference(phrase="axis")} structure such as a {MATRIX.key.get_reference()}.
 
 ---
@@ -32,7 +33,7 @@ multi-{AXIS.key.get_reference(phrase="axis")} structure such as a {MATRIX.key.ge
 Count the {NUMBER.key.get_reference(phrase="number")} of {PATH.key.get_reference(phrase="paths")} from (0,0) to
 (2,2) in a {MATRIX.key.get_reference(phrase="grid")}, moving only right or down.
 Each {SUBPROBLEM.key.get_reference()} state is identified by two {INDEX.key.get_reference(phrase="indices")} (i, j)
-and stored in a {MATRIX.key.get_reference()}:
+and {STORAGE.key.get_reference(phrase="stored")} in a {MATRIX.key.get_reference()}:
 
 dp[i][j] = {NUMBER.key.get_reference(phrase="number")} of {PATH.key.get_reference(phrase="paths")} to reach cell
 (i, j).

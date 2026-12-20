@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
 class _NaturalNumber(Definition):
+    forms = ("natural numbers",)
+
     def _get_content(self) -> str:
         return f"""
 A natural {NUMBER.key.get_reference("number")} is a {NUMBER.key.get_reference(phrase="number")} used for counting:

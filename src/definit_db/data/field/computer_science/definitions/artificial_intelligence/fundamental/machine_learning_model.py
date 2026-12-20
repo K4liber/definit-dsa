@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -10,11 +11,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _MachineLearningModel(Definition):
+    forms = ("machine learning models", "models")
+
     def _get_content(self) -> str:
         return f"""
 A machine learning model is a {FUNCTION.key.get_reference()} that turns {INPUT_DATA.key.get_reference(phrase="input")}
 {DATA.key.get_reference()} into a prediction, and whose behavior comes from examples instead of being written by hand:
-the patterns found in the examples are stored inside the model as
+the patterns found in the examples are {STORAGE.key.get_reference(phrase="stored")} inside the model as
 {NUMBER.key.get_reference(phrase="numbers")}, and running
 the model on new {INPUT_DATA.key.get_reference(phrase="input")} is a {COMPUTATION.key.get_reference()} that returns its
 prediction.

@@ -13,10 +13,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _BitwiseOperation(Definition):
+    forms = ("bitwise", "bitwise operations")
+
     def _get_content(self) -> str:
         return f"""
 An {OPERATION.key.get_reference()} that acts on individual {BIT.key.get_reference("bits")} within a
-{BINARY_REPRESENTATION.key.get_reference()}. Bitwise operations work directly on the
+{BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")}. Bitwise operations work directly on the
 {BIT.key.get_reference(phrase="bits")} of {DATA.key.get_reference()}, allowing for
 {EFFICIENCY.key.get_reference(phrase="efficient")} manipulation and comparison
 at the lowest level of representation.

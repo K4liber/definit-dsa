@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _SystemPrompt(Definition):
+    plain_mentions = ("translation",)
+
     def _get_content(self) -> str:
         return f"""
 A system prompt is a {MESSAGE.key.get_reference()} that gives a

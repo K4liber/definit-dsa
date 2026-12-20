@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Vector(Definition):
+    forms = ("vectors",)
+
     def _get_content(self) -> str:
         return f"""
 An ordered {SEQUENCE.key.get_reference("sequence")} of

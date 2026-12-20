@@ -15,16 +15,17 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     VOCABULARY,
 )
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
 
 class _NextTokenPrediction(Definition):
     def _get_content(self) -> str:
         return f"""
 Next-token prediction is the task of predicting which {TOKEN.key.get_reference()} follows a given
-{CONTEXT.key.get_reference()}. A {LANGUAGE_MODEL.key.get_reference(phrase="language model")} solves it by computing a
+{CONTEXT.key.get_reference()}. A {LANGUAGE_MODEL.key.get_reference(phrase="language model")} {SOLUTION.key.get_reference(phrase="solves")} it by computing a
 {PROBABILITY.key.get_reference()} for every {TOKEN.key.get_reference(phrase="token")} in the
 {VOCABULARY.key.get_reference()}, using only the {TOKEN.key.get_reference(phrase="tokens")} that come before. It is the
-task a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is trained on: during {TRAINING.key.get_reference()},
+task a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is {TRAINING.key.get_reference(phrase="trained")} on: during {TRAINING.key.get_reference()},
 the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is shown texts and learns to give a high
 {PROBABILITY.key.get_reference(phrase="probability")} to the
 {TOKEN.key.get_reference(phrase="token")} that actually comes next.

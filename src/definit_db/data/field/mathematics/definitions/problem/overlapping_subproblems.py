@@ -7,10 +7,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.recursion import RECURSION
+from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.subproblem import SUBPROBLEM
 
 
 class _OverlappingSubProblems(Definition):
+    forms = ("overlapping subproblem",)
+
     def _get_content(self) -> str:
         return f"""
 A {PROBLEM.key.get_reference()} is said to have overlapping {SUBPROBLEM.key.get_reference(phrase="subproblems")} if the
@@ -26,18 +29,18 @@ expands as:
 
 F(5) = F(4) + F(3)
 
-a) solving F(4):
+a) {SOLUTION.key.get_reference(phrase="solving")} F(4):
 
-F(4) = F(3) + F(2) → F(3) and F(2) solved here
+F(4) = F(3) + F(2) → F(3) and F(2) {SOLUTION.key.get_reference(phrase="solved")} here
 
-F(3) = F(2) + F(1) → F(2) and F(1) solved here
+F(3) = F(2) + F(1) → F(2) and F(1) {SOLUTION.key.get_reference(phrase="solved")} here
 
-b) and on the other {BRANCH.key.get_reference(phrase="branch")} of F(5), solving F(3):
+b) and on the other {BRANCH.key.get_reference(phrase="branch")} of F(5), {SOLUTION.key.get_reference(phrase="solving")} F(3):
 
-F(3) = F(2) + F(1) → F(3), F(2), and F(1) solved AGAIN
+F(3) = F(2) + F(1) → F(3), F(2), and F(1) {SOLUTION.key.get_reference(phrase="solved")} AGAIN
 
 So the {SUBPROBLEM.key.get_reference(phrase="subproblems")} "find F(3)", "find F(2)", and "find F(1)" are each 
-solved more than once — they overlap across separate {BRANCH.key.get_reference(phrase="branches")} of the
+{SOLUTION.key.get_reference(phrase="solved")} more than once — they overlap across separate {BRANCH.key.get_reference(phrase="branches")} of the
 {RECURSION.key.get_reference(phrase="recursion")}.
 """
 

@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _PatienceSorting(Definition):
+    plain_mentions = ("processes",)
+
     def _get_content(self) -> str:
         return f"""
 Patience sorting is a {SORTING.key.get_reference(phrase="sorting")} {ALGORITHM.key.get_reference()} that processes a

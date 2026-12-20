@@ -16,7 +16,7 @@ class _Queue(Definition):
     def _get_content(self) -> str:
         return f"""
 Queue is a {DATA_STRUCTURE.key.get_reference(phrase="data structure")} providing 
-{FIRST_IN_FIRST_OUT.key.get_reference()} semantics. Serves as a {COLLECTION.key.get_reference(phrase="collection")} 
+{FIRST_IN_FIRST_OUT.key.get_reference(phrase="first in first out")} semantics. Serves as a {COLLECTION.key.get_reference(phrase="collection")} 
 of {ITEM.key.get_reference(phrase="elements")} with two main {OPERATION.key.get_reference(phrase="operations")}:
 
 - Enqueue, which adds an {ITEM.key.get_reference(phrase="element")} to the rear of the queue, and

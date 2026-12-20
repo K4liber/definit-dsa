@@ -12,6 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _Embedding(Definition):
+    forms = ("embeddings",)
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 An embedding is a {VECTOR.key.get_reference()} of {NUMBER.key.get_reference(phrase="numbers")} that represents an

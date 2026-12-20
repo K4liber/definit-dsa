@@ -12,6 +12,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.pointer impo
 
 
 class _DeepCopy(Definition):
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
 An {OPERATION.key.get_reference(phrase="operation")} that creates a new {OBJECT.key.get_reference(phrase="object")} with

@@ -11,6 +11,14 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _HybridSearch(Definition):
+    plain_mentions = (
+        "balances",
+        "numbers",
+        "problem",
+        "problems",
+        "product",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Hybrid search is a search that combines a search by exact words with a

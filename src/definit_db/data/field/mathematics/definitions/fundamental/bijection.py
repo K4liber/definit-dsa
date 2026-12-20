@@ -11,6 +11,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import
 
 
 class _Bijection(Definition):
+    plain_mentions = (
+        "mapping",
+        "maps",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A bijection is a {FUNCTION.key.get_reference(phrase="function")} between two {SET.key.get_reference(phrase="sets")} that
@@ -24,7 +29,7 @@ preserves {UNIQUENESS.key.get_reference(phrase="uniqueness")} in both directions
 
 The {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1 is a bijection from the 
 {SET.key.get_reference(phrase="set")} of {INTEGER.key.get_reference(phrase="integers")} to itself: every
-{INTEGER.key.get_reference(phrase="integer")} n maps to a unique {INTEGER.key.get_reference(phrase="integer")} n+1,
+{INTEGER.key.get_reference(phrase="integer")} n maps to a {UNIQUENESS.key.get_reference(phrase="unique")} {INTEGER.key.get_reference(phrase="integer")} n+1,
 and every 
 {INTEGER.key.get_reference(phrase="integer")} is reached by exactly one
 {INPUT_DATA.key.get_reference(phrase="input")}.

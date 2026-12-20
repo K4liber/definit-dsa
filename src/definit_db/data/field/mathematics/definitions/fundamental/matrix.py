@@ -8,6 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _Matrix(Definition):
+    forms = ("matrices",)
+
+    plain_mentions = ("arrangement",)
+
     def _get_content(self) -> str:
         return f"""
 A rectangular arrangement of {NUMBER.key.get_reference("numbers")} 

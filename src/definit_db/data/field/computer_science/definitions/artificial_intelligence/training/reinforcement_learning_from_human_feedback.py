@@ -27,9 +27,9 @@ Reinforcement learning from human feedback (RLHF) is a {TRAINING.key.get_referen
 {REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")} with a reward that comes from human
 judgments. People compare pairs of {COMPLETION.key.get_reference(phrase="completions")} and say which one is better.
 From these comparisons, a second {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reward
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, is trained to predict which
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, is {TRAINING.key.get_reference(phrase="trained")} to predict which
 {COMPLETION.key.get_reference(phrase="completion")} people prefer. The
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then trained to produce
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then {TRAINING.key.get_reference(phrase="trained")} to produce
 {COMPLETION.key.get_reference(phrase="completions")} that the reward
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates as high.
 
@@ -38,8 +38,8 @@ From these comparisons, a second {MACHINE_LEARNING_MODEL.key.get_reference(phras
 For the {PROMPT.key.get_reference()} `Explain how rain forms`, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces two answers, A and B. A person judges A as clearer
 than B. Many thousands of such comparisons are collected, and a reward
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is trained on them. The
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then trained with
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TRAINING.key.get_reference(phrase="trained")} on them. The
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} is then {TRAINING.key.get_reference(phrase="trained")} with
 {REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")}: it produces answers, the reward
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates them, and the
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the

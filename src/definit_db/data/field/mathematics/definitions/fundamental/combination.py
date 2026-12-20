@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Combination(Definition):
+    forms = ("combinations",)
+
     def _get_content(self) -> str:
         return f"""
 A way of selecting {OBJECT.key.get_reference("objects")} from a 

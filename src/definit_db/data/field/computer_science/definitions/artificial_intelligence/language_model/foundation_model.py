@@ -18,10 +18,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _FoundationModel(Definition):
+    forms = ("foundation models",)
+
     def _get_content(self) -> str:
         return f"""
 A foundation model is a large
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that is trained on a massive and general
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that is {TRAINING.key.get_reference(phrase="trained")} on a massive and general
 {SET.key.get_reference(phrase="set")}
 of {TRAINING_DATA.key.get_reference(phrase="training data")} and can be adapted to many different tasks. It is not built
 for one task. The same {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can be used as it is, or it can be

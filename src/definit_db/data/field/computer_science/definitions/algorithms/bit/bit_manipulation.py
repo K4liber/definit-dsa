@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.or_operator impor
 
 
 class _BitManipulation(Definition):
+    plain_mentions = ("set",)
+
     def _get_content(self) -> str:
         return f"""
 A technique that uses {BITWISE_OPERATION.key.get_reference(phrase="bitwise operations")} 
@@ -27,9 +29,9 @@ to perform direct {OPERATION.key.get_reference(phrase="operations")} on individu
 ---
 
 To check whether the third {BIT.key.get_reference(phrase="bit")} of `1010` is set, a mask `0100` is applied with a
-bitwise {AND_OPERATOR.key.get_reference(phrase="AND")}: `1010 AND 0100` yields `0000`, so the
+{BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {AND_OPERATOR.key.get_reference(phrase="AND")}: `1010 AND 0100` yields `0000`, so the
 {BIT.key.get_reference("bit")} is 0. To set that same
-{BIT.key.get_reference("bit")}, a mask `0100` is applied with a bitwise {OR_OPERATOR.key.get_reference(phrase="OR")}:
+{BIT.key.get_reference("bit")}, a mask `0100` is applied with a {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {OR_OPERATOR.key.get_reference(phrase="OR")}:
 `1010 OR 0100` yields `1110`, turning the
 {BIT.key.get_reference(phrase="bit")} on without changing the others.
 """

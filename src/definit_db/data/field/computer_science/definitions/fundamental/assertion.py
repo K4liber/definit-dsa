@@ -6,14 +6,16 @@ from definit_db.data.field.computer_science.definitions.fundamental.code import 
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.test import TEST
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
-from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 
 
 class _Assertion(Definition):
+    forms = ("assertions",)
+
     def _get_content(self) -> str:
         return f"""
 A statement in {CODE.key.get_reference()} that checks whether a 
-{CRITERION.key.get_reference("condition")} holds.
+{CONDITION.key.get_reference(phrase="condition")} holds.
 
 Assertions are commonly used in {TEST.key.get_reference("tests")} to detect unexpected states.
 

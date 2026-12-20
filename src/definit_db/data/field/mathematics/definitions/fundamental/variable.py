@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _Variable(Definition):
+    forms = ("variables",)
+
     def _get_content(self) -> str:
         return f"""
 A {SYMBOL.key.get_reference()} that stands for a value that is not fixed: the value may be unknown, may be chosen

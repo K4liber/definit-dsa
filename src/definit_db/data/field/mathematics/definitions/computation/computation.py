@@ -11,6 +11,22 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Computation(Definition):
+    forms = (
+        "calculating",
+        "computational",
+        "computationally",
+        "computations",
+        "compute",
+        "computed",
+        "computes",
+        "precompute",
+        "recompute",
+        "recomputes",
+        "recomputing",
+    )
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Computation is the process of transforming {INPUT_DATA.key.get_reference("input")} into {OUTPUT.key.get_reference()} by

@@ -25,6 +25,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _LargeLanguageModel(Definition):
+    forms = ("large language models",)
+
+    plain_mentions = ("scale",)
+
     def _get_content(self) -> str:
         return f"""
 A large language model (LLM) is a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that has a very large

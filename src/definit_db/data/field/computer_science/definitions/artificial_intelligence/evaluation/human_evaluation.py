@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.problem.criterion import CRIT
 
 
 class _HumanEvaluation(Definition):
+    plain_mentions = ("measure",)
+
     def _get_content(self) -> str:
         return f"""
 Human evaluation is an {EVALUATION.key.get_reference(phrase="evaluation")} in which people judge the

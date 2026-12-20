@@ -15,6 +15,13 @@ from definit_db.data.field.mathematics.definitions.problem.criterion import CRIT
 
 
 class _TestCase(Definition):
+    forms = ("test cases",)
+
+    plain_mentions = (
+        "evaluation",
+        "instance",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A single instance of a {TEST.key.get_reference("test")}, defined by a specific

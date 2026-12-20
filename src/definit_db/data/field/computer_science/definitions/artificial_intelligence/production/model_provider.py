@@ -16,6 +16,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.hardware imp
 
 
 class _ModelProvider(Definition):
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
 A model provider is a service that makes {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning models")}

@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.integer import IN
 
 
 class _LogicalRightShift(Definition):
+    plain_mentions = ("shift",)
+
     def _get_content(self) -> str:
         return f"""
 A {BITWISE_OPERATION.key.get_reference("bitwise operation")} 

@@ -9,6 +9,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Exponent(Definition):
+    plain_mentions = (
+        "base",
+        "factor",
+    )
+
     def _get_content(self) -> str:
         return f"""
 An exponent is the {NUMBER.key.get_reference()} that says how many times a base is used as a factor in a

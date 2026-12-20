@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
@@ -16,9 +17,11 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _IntervalTree(Definition):
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
-A type of {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} that stores
+A type of {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} that {STORAGE.key.get_reference(phrase="stores")}
 {INTERVAL.key.get_reference(phrase="intervals")} as its {KEY.key.get_reference(phrase="keys")}, ordered by each
 {INTERVAL.key.get_reference(phrase="interval")}'s start point. Each {NODE.key.get_reference(phrase="node")} is
 additionally annotated with the largest end point found anywhere in its
@@ -31,7 +34,7 @@ guarantee {EFFICIENCY.key.get_reference(phrase="efficient")} search
 
 ---
 
-Storing the {INTERVAL.key.get_reference(phrase="intervals")} [1, 5], [3, 8], [10, 15], and [20, 25] in an interval tree,
+{STORAGE.key.get_reference(phrase="Storing")} the {INTERVAL.key.get_reference(phrase="intervals")} [1, 5], [3, 8], [10, 15], and [20, 25] in an interval tree,
 ordered by start point, could produce a {TREE.key.get_reference(phrase="tree")} whose
 {ROOT.key.get_reference(phrase="root")} is [10, 15] ({SUBTREE.key.get_reference(phrase="subtree")}
 annotation 25), with [3, 8] ({SUBTREE.key.get_reference(phrase="subtree")} annotation 8) as its left
@@ -50,7 +53,7 @@ Since the left {CHILD.key.get_reference(phrase="child")}'s annotation (8) is les
 far as 9, so that whole {SUBTREE.key.get_reference(phrase="subtree")} is skipped without being visited. The search
 continues into the right
 {CHILD.key.get_reference(phrase="child")} [20, 25], which also does not contain 9 and has no
-{CHILD.key.get_reference(phrase="children")} left to check, so it correctly concludes that no stored
+{CHILD.key.get_reference(phrase="children")} left to check, so it correctly concludes that no {STORAGE.key.get_reference(phrase="stored")}
 {INTERVAL.key.get_reference(phrase="interval")} overlaps 9.
 """
 

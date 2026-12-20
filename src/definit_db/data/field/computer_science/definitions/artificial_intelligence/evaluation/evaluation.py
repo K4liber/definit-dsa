@@ -20,6 +20,10 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _Evaluation(Definition):
+    forms = ("evaluations",)
+
+    plain_mentions = ("process",)
+
     def _get_content(self) -> str:
         return f"""
 Evaluation is the process of measuring how well a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, or a
