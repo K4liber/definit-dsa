@@ -4,9 +4,9 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.binary_fractions import BINARY_FRACTIONS
 from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
+from definit_db.data.field.computer_science.definitions.fundamental.float import FLOAT
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.real_number import REAL_NUMBER
 
 
@@ -17,8 +17,7 @@ class _FloatingPointPrecision(Definition):
 
     def _get_content(self) -> str:
         return f"""
-The limited accuracy with which a floating-point
-{NUMBER.key.get_reference(phrase="number")} can represent a
+The limited accuracy with which a {FLOAT.key.get_reference(phrase="floating-point number")} can represent a
 {REAL_NUMBER.key.get_reference(phrase="real number")}, which causes rounding errors in
 {COMPUTATION.key.get_reference(phrase="computations")}.
 

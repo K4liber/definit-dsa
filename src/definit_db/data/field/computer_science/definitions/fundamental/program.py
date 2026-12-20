@@ -12,7 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Program(Definition):
-    forms = ("programs", "software")
+    forms = (
+        "programs",
+        "software",
+        "programming",
+    )
 
     def _get_content(self) -> str:
         return f"""

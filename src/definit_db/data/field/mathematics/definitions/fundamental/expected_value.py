@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.distribution impo
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
+from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 
 
 class _ExpectedValue(Definition):
@@ -14,7 +15,7 @@ class _ExpectedValue(Definition):
         return f"""
 The long-run average value of a {RANDOMNESS.key.get_reference(phrase="random")} outcome.
 
-For a {DISTRIBUTION.key.get_reference("distribution")}, the expected value is {COMPUTATION.key.get_reference(phrase="computed")} by weighting each
+For a {DISTRIBUTION.key.get_reference("distribution")}, the expected value is {COMPUTATION.key.get_reference(phrase="computed")} by {WEIGHT.key.get_reference(phrase="weighting")} each
 possible value by its {PROBABILITY.key.get_reference()} and summing the {RESULT.key.get_reference(phrase="results")}.
 
 ---

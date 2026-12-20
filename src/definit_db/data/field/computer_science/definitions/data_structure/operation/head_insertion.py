@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _HeadInsertion(Definition):
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
 Head insertion, also called prepending, is an {OPERATION.key.get_reference(phrase="operation")} that adds an

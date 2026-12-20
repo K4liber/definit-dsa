@@ -7,7 +7,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Operation(Definition):
-    forms = ("operate", "operates", "operations")
+    forms = (
+        "operate",
+        "operates",
+        "operations",
+        "operating",
+    )
 
     def _get_content(self) -> str:
         return f"""

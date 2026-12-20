@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
@@ -19,7 +20,7 @@ class _PatienceSorting(Definition):
 Patience sorting is a {SORTING.key.get_reference(phrase="sorting")} {ALGORITHM.key.get_reference()} that processes a
 {SEQUENCE.key.get_reference(phrase="sequence")} by dealing its {ITEM.key.get_reference(phrase="elements")} into piles:
 each {ITEM.key.get_reference(phrase="element")} is placed on the leftmost pile whose top is greater than or equal to the
-{ITEM.key.get_reference(phrase="element")}. If no such pile exists, a new pile is started. The piles are then merged to
+{ITEM.key.get_reference(phrase="element")}. If no such pile exists, a new pile is started. The piles are then {MERGE.key.get_reference(phrase="merged")} to
 produce the {SORTING.key.get_reference(phrase="sorted")} {SEQUENCE.key.get_reference(phrase="sequence")}.
 
 ---
@@ -28,7 +29,7 @@ produce the {SORTING.key.get_reference(phrase="sorted")} {SEQUENCE.key.get_refer
 
 Step 1 — Deal: place each {ITEM.key.get_reference(phrase="element")} on the leftmost pile whose top ≥ it; if none, start
 a new pile.
-Piles are listed bottom → top (rightmost entry is the top, the only value used for placement).
+Piles are {LIST.key.get_reference(phrase="listed")} bottom → top (rightmost entry is the top, the only value used for placement).
 
 
 Place 5 → no piles → pile 1: [5] | tops: [5]

@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.call_stack import CALL_STACK
+from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.stack_memory import STACK_MEMORY
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
@@ -19,7 +20,7 @@ class _StackOverflow(Definition):
         return f"""
 stack overflow occurs when a {PROGRAM.key.get_reference()} attempts to use more {STACK_MEMORY.key.get_reference(phrase="stack memory")} than
 is available. This typically happens when the {CALL_STACK.key.get_reference(phrase="call stack")} grows too large, often due to excessive
-{FUNCTION.key.get_reference()} {RECURSION.key.get_reference()} or allocating too many local
+{FUNCTION.key.get_reference()} {RECURSION.key.get_reference()} or {MEMORY_ALLOCATION.key.get_reference(phrase="allocating")} too many local
 {VARIABLE.key.get_reference("variables")}. When stack overflow occurs, the {PROGRAM.key.get_reference(phrase="program")}
 usually
 terminates with an error.

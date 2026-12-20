@@ -14,7 +14,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Overfitting(Definition):
-    plain_mentions = ("condition",)
+    forms = ("overfit",)
+    plain_mentions = (
+        "called",
+        "condition",
+    )
 
     def _get_content(self) -> str:
         return f"""

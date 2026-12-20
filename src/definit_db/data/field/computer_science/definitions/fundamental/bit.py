@@ -10,7 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _Bit(Definition):
     forms = ("bits",)
 
-    plain_mentions = ("binary",)
+    plain_mentions = (
+        "binary",
+        "computing",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -9,7 +9,10 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _Node(Definition):
     forms = ("nodes",)
 
-    plain_mentions = ("context",)
+    plain_mentions = (
+        "called",
+        "context",
+    )
 
     def _get_content(self) -> str:
         return f"""

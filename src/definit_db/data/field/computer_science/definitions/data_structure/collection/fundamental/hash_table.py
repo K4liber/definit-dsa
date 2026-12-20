@@ -36,7 +36,7 @@ through a {HASH.key.get_reference(phrase="hash")}
 {FUNCTION.key.get_reference(phrase="function")} that produces an {INDEX.key.get_reference(phrase="index")} such as 42.
 The pair ("Alice", "555-0100") is then {STORAGE.key.get_reference(phrase="stored")} at position 42 in the underlying
 {ARRAY.key.get_reference(phrase="array")}. To retrieve Alice's number later, the same
-{KEY.key.get_reference(phrase="key")} is hashed again to obtain
+{KEY.key.get_reference(phrase="key")} is {HASH.key.get_reference(phrase="hashed")} again to obtain
 {INDEX.key.get_reference(phrase="index")} 42, and the value is read directly from that position, making lookup very fast
 on average.
 """

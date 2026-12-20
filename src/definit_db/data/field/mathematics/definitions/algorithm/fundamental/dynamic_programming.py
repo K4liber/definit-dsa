@@ -18,6 +18,7 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 
 
 class _DynamicProgramming(Definition):
+    forms = ("dp",)
     plain_mentions = ("type",)
 
     def _get_content(self) -> str:

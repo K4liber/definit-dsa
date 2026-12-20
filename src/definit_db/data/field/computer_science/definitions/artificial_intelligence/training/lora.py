@@ -30,7 +30,7 @@ class _Lora(Definition):
         return f"""
 LoRA (low-rank adaptation) is a method of {FINE_TUNING.key.get_reference(phrase="fine-tuning")} that leaves the
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the
-{PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} unchanged and trains only a small
+{PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} unchanged and {TRAINING.key.get_reference(phrase="trains")} only a small
 {NUMBER.key.get_reference(phrase="number")} of new
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")}. The new
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} are organized as pairs of small

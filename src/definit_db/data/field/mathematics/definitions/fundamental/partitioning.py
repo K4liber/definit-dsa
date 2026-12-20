@@ -11,7 +11,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.union import UNIO
 
 
 class _Partitioning(Definition):
-    forms = ("distribute", "distributes", "partition", "partitions")
+    forms = (
+        "distribute",
+        "distributes",
+        "partition",
+        "partitions",
+        "distributing",
+        "partitioned",
+    )
 
     plain_mentions = ("process",)
 

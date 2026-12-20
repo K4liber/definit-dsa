@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.axis import AXIS
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -12,7 +13,7 @@ class _Vector(Definition):
 
     def _get_content(self) -> str:
         return f"""
-An ordered {SEQUENCE.key.get_reference("sequence")} of
+An {ORDER.key.get_reference(phrase="ordered")} {SEQUENCE.key.get_reference("sequence")} of
 {NUMBER.key.get_reference("numbers")}, often used to represent a point or a direction in space.
 
 ---

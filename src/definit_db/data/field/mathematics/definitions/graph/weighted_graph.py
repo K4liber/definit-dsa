@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _WeightedGraph(Definition):
     forms = ("weighted graphs",)
 
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
 A {GRAPH.key.get_reference()} in which each {EDGE.key.get_reference()} has an associated

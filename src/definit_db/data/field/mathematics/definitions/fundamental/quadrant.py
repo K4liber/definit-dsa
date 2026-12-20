@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.cartesian_plane i
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.perpendicular import PERPENDICULAR
 from definit_db.data.field.mathematics.definitions.fundamental.plane import PLANE
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.square import SQUARE
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
@@ -21,7 +22,7 @@ class _Quadrant(Definition):
 A quadrant is one of the four regions produced by dividing a two-dimensional {PLANE.key.get_reference()} with two
 {PERPENDICULAR.key.get_reference(phrase="perpendicular")} lines (typically the horizontal and vertical
 {AXIS.key.get_reference(phrase="axes")} through a
-common center). The four resulting
+common center). The four {RESULT.key.get_reference(phrase="resulting")}
 regions together form a {PARTITIONING.key.get_reference(phrase="partition")} of the original
 {PLANE.key.get_reference(phrase="plane")}: they are non-overlapping and cover it completely.
 

@@ -17,7 +17,10 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _PolynomialReduction(Definition):
     forms = ("reduced",)
 
-    plain_mentions = ("type",)
+    plain_mentions = (
+        "called",
+        "type",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -27,7 +30,7 @@ is polynomially reducible to {PROBLEM.key.get_reference()} B if there exists a
 {POLYNOMIAL.key.get_reference("polynomial")}-{TIME_COMPLEXITY.key.get_reference("time")} computable
 {FUNCTION.key.get_reference()} that {TRANSFORMATION.key.get_reference(phrase="transforms")} any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an
 equivalent {INPUT_DATA.key.get_reference(phrase="instance")} of B — meaning A's answer is "yes" if and only if the
-transformed B {INPUT_DATA.key.get_reference(phrase="instance")}'s answer is "yes". This is written A ≤ₚ B and is
+{TRANSFORMATION.key.get_reference(phrase="transformed")} B {INPUT_DATA.key.get_reference(phrase="instance")}'s answer is "yes". This is written A ≤ₚ B and is
 interpreted as "A is no harder than B": an {EFFICIENCY.key.get_reference(phrase="efficient")} solver for B can be
 used to {SOLUTION.key.get_reference(phrase="solve")}
 A via the {TRANSFORMATION.key.get_reference(phrase="transformation")}.

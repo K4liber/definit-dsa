@@ -12,9 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 class _Set(Definition):
     forms = ("sets",)
 
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
-A set is an unordered {COLLECTION.key.get_reference(phrase="collection")} of
+A set is an {ORDER.key.get_reference(phrase="unordered")} {COLLECTION.key.get_reference(phrase="collection")} of
 {DISTINCTNESS.key.get_reference(phrase="distinct")} things. These things are called
 {ITEM.key.get_reference(phrase="elements")} or members of the
 set and are typically mathematical {OBJECT.key.get_reference(phrase="objects")} of any kind.

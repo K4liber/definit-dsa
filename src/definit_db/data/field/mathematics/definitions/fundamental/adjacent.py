@@ -9,6 +9,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Adjacent(Definition):
+    forms = (
+        "neighbor",
+        "neighbors",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Two {OBJECT.key.get_reference(phrase="objects")} are adjacent when they are next to each other according to

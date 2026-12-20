@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.agent import AGENT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.planning import PLANNING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.agents.tool import TOOL
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
@@ -21,7 +22,7 @@ class _HumanInTheLoop(Definition):
 Human-in-the-loop is a design in which a person has to approve or carry out one or more steps of a process before the
 process continues. In a {SOFTWARE_SYSTEM.key.get_reference(phrase="software system")} with an
 {AGENT.key.get_reference()}, the {AGENT.key.get_reference(phrase="agent")} stops before an action that is risky or hard
-to undo, such as a payment or sending an email. It shows the planned action to the person and continues only when the
+to undo, such as a payment or sending an email. It shows the {PLANNING.key.get_reference(phrase="planned")} action to the person and continues only when the
 person approves. Human-in-the-loop catches the mistakes of the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} before they have real
 consequences.

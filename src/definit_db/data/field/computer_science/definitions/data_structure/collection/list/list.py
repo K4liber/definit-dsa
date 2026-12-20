@@ -13,13 +13,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _List(Definition):
-    forms = ("lists", "sequences")
+    forms = (
+        "lists",
+        "sequences",
+        "listed",
+    )
 
     plain_mentions = ("leaves",)
 
     def _get_content(self) -> str:
         return f"""
-An ordered {COLLECTION.key.get_reference(phrase="collection")}. Also known as a 
+An {ORDER.key.get_reference(phrase="ordered")} {COLLECTION.key.get_reference(phrase="collection")}. Also known as a 
 {SEQUENCE.key.get_reference(phrase="sequence")}. One can add, remove, and pop any
 {ITEM.key.get_reference(phrase="element")} from the list. A list can {STORAGE.key.get_reference(phrase="store")}
 {ITEM.key.get_reference(phrase="elements")} of different {DATA_TYPE.key.get_reference(phrase="types")}.

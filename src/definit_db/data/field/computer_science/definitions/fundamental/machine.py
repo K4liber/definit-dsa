@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 class _Machine(Definition):
     forms = ("machines",)
 
+    plain_mentions = ("computing",)
+
     def _get_content(self) -> str:
         return f"""
 In computing, a machine is a physical or virtual {COMPUTER.key.get_reference(phrase="computer")}

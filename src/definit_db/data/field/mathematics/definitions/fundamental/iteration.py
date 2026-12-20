@@ -8,7 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Iteration(Definition):
-    forms = ("iterates", "iterating", "iterations", "iteratively", "passes")
+    forms = (
+        "iterates",
+        "iterating",
+        "iterations",
+        "iteratively",
+        "passes",
+    )
 
     plain_mentions = ("process",)
 

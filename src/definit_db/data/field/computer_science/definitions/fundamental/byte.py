@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.computer_mem
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 
 
 class _Byte(Definition):
@@ -24,7 +25,7 @@ architectures and is commonly used to represent a single {CHARACTER.key.get_refe
 
 ---
 
-A single byte can {STORAGE.key.get_reference(phrase="store")} 256 {DISTINCTNESS.key.get_reference(phrase="distinct")} values (2^8), ranging from 00000000
+A single byte can {STORAGE.key.get_reference(phrase="store")} 256 {DISTINCTNESS.key.get_reference(phrase="distinct")} values (2^8), {INTERVAL.key.get_reference(phrase="ranging")} from 00000000
 to 11111111 in 
 {BINARY_REPRESENTATION.key.get_reference(phrase="binary")}. For example, the byte 01000001 represents the decimal 
 value 65.

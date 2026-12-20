@@ -38,7 +38,7 @@ significantly reduces redundant {COMPUTATION.key.get_reference(phrase="computati
 
 ---
 
-Computing the {FIBONACCI.key.get_reference()} {TERM.key.get_reference(phrase="term")} "F30" through naive
+{COMPUTATION.key.get_reference(phrase="Computing")} the {FIBONACCI.key.get_reference()} {TERM.key.get_reference(phrase="term")} "F30" through naive
 {RECURSION.key.get_reference("recursion")} 
 {COMPUTATION.key.get_reference(phrase="recomputes")} "F28" many times, since every {CALL.key.get_reference(phrase="call")} to "Fn" independently
 {CALL.key.get_reference(phrase="calls")} "Fn-1"

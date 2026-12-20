@@ -21,7 +21,7 @@ class _OffByOne(Definition):
         return f"""
 A common error in {ALGORITHM.key.get_reference("algorithms")} where a {LOOP.key.get_reference()}
 {ITERATION.key.get_reference(phrase="iterates")} one time too many or one time too few, or where an
-{INDEX.key.get_reference()} is off by one position. This often occurs when using zero-based indexing or when defining
+{INDEX.key.get_reference()} is off by one position. This often occurs when using zero-based {INDEX.key.get_reference(phrase="indexing")} or when defining
 {LOOP.key.get_reference(phrase="loop")} {BOUNDARY.key.get_reference(phrase="boundaries")} incorrectly. Off-by-one errors
 can lead to incorrect {RESULT.key.get_reference(phrase="results")} or missing the first or last
 {ITEM.key.get_reference(phrase="element")} of a

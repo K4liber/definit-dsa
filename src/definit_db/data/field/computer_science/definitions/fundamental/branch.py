@@ -12,7 +12,10 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 
 
 class _Branch(Definition):
-    forms = ("branches",)
+    forms = (
+        "branches",
+        "branching",
+    )
 
     def _get_content(self) -> str:
         return f"""

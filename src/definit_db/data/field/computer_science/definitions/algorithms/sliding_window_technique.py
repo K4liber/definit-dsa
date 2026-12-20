@@ -45,7 +45,7 @@ of size 3 slides one position at a time:
 
 The maximum sum is 9, from the {SUBARRAY.key.get_reference(phrase="subarray")} [5, 1, 3]. At each step the
 {WINDOW.key.get_reference(phrase="window")} drops its leftmost value and adds the next value on the right, so each sum
-is updated from the previous one instead of recomputed.
+is updated from the previous one instead of {COMPUTATION.key.get_reference(phrase="recomputed")}.
 """
 
 

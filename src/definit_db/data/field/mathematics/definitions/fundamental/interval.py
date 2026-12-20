@@ -7,7 +7,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Interval(Definition):
-    forms = ("intervals", "ranges")
+    forms = (
+        "intervals",
+        "ranges",
+        "ranging",
+    )
 
     def _get_content(self) -> str:
         return f"""

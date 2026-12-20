@@ -6,7 +6,12 @@ from definit_db.data.field.computer_science.definitions.fundamental.object impor
 
 
 class _Operation(Definition):
-    forms = ("operate", "operates", "operations")
+    forms = (
+        "operate",
+        "operates",
+        "operations",
+        "operating",
+    )
 
     def _get_content(self) -> str:
         return f"""

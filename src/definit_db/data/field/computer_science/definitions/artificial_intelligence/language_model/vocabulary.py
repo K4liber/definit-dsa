@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Vocabulary(Definition):
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
 A vocabulary is the fixed {SET.key.get_reference()} of all {TOKEN.key.get_reference(phrase="tokens")} that a

@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 
 
 class _PretrainedModel(Definition):
+    plain_mentions = ("pretrained",)
+
     def _get_content(self) -> str:
         return f"""
 A pretrained model is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} that has already
@@ -30,7 +32,7 @@ saves the cost of the {TRAINING.key.get_reference(phrase="training")}, which is 
 ---
 
 A team needs a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that answers questions about legal documents.
-It does not train a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} from scratch, which would take months
+It does not {TRAINING.key.get_reference(phrase="train")} a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} from scratch, which would take months
 and a large amount of {COMPUTATION.key.get_reference(phrase="computation")}. It takes a pretrained
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")},
 runs it on a few legal questions, and decides whether to fine-tune it on legal documents or to use it as it is.

@@ -23,7 +23,7 @@ A region of {STACK_MEMORY.key.get_reference(phrase="stack memory")} that tracks 
 {FUNCTION.key.get_reference(phrase="function")} {CALL.key.get_reference(phrase="call")}, including where to return
 after the
 {FUNCTION.key.get_reference(phrase="function")} completes. When a {FUNCTION.key.get_reference(phrase="function")} is
-called, its {INFORMATION.key.get_reference(phrase="information")} is added to the call stack, and when it returns, that
+{CALL.key.get_reference(phrase="called")}, its {INFORMATION.key.get_reference(phrase="information")} is added to the call stack, and when it returns, that
 {INFORMATION.key.get_reference(phrase="information")} is removed in {LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")}
 {ORDER.key.get_reference(phrase="order")}.
 
@@ -32,7 +32,7 @@ called, its {INFORMATION.key.get_reference(phrase="information")} is added to th
 For example, when `main` {CALL.key.get_reference(phrase="calls")} `compute`, which
 {CALL.key.get_reference(phrase="calls")} `save`, the call stack grows bottom-up as `main`, then `compute`,
 then `save`. When `save` returns, its entry is the first removed; `compute` then becomes the top again and resumes. The
-most recently called {FUNCTION.key.get_reference(phrase="function")} is always the first to return, which is exactly the
+most recently {CALL.key.get_reference(phrase="called")} {FUNCTION.key.get_reference(phrase="function")} is always the first to return, which is exactly the
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last-in-first-out")} rule.
 """
 

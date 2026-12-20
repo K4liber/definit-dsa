@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     SEMANTIC_SEARCH,
 )
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
+from definit_db.data.field.mathematics.definitions.fundamental.merge import MERGE
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
@@ -27,7 +28,7 @@ Hybrid search is a search that combines a search by exact words with a
 that contain the exact {TERM.key.get_reference(phrase="terms")} of the query, such as names or product numbers. The
 {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")} finds {RESULT.key.get_reference(phrase="results")}
 with a similar meaning, also when
-they use other words. The {RESULT.key.get_reference(phrase="results")} of the two searches are merged into one
+they use other words. The {RESULT.key.get_reference(phrase="results")} of the two searches are {MERGE.key.get_reference(phrase="merged")} into one
 {LIST.key.get_reference()}, usually
 with a method that balances the two rankings.
 

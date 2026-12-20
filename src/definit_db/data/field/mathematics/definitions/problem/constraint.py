@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
@@ -12,7 +11,11 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 
 
 class _Constraint(Definition):
-    forms = ("constrained", "constraints")
+    forms = (
+        "constrained",
+        "constraints",
+        "constrains",
+    )
 
     plain_mentions = ("operate",)
 
@@ -20,7 +23,7 @@ class _Constraint(Definition):
         return f"""
 A {CONDITION.key.get_reference(phrase="condition")} or restriction that must be satisfied by any valid
 {SOLUTION.key.get_reference()} to a {PROBLEM.key.get_reference()}. Constraints define
-{BOUND.key.get_reference("bounds")} and limitations within which a {SOLUTION.key.get_reference(phrase="solution")} must
+limitations within which a {SOLUTION.key.get_reference(phrase="solution")} must
 operate, determining which {SOLUTION.key.get_reference(phrase="solutions")} are acceptable and which are not.
 
 ---

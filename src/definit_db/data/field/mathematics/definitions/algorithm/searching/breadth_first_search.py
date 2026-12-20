@@ -22,7 +22,7 @@ An {ALGORITHM.key.get_reference()} for traversing or searching a {GRAPH.key.get_
 at the next depth level. The {ALGORITHM.key.get_reference(phrase="algorithm")} starts at a given
 {NODE.key.get_reference(phrase="node")} and systematically visits all
 {ADJACENT.key.get_reference(phrase="neighboring")}
-{NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited neighbors of those neighbors, and so on. This
+{NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited {ADJACENT.key.get_reference(phrase="neighbors")} of those {ADJACENT.key.get_reference(phrase="neighbors")}, and so on. This
 level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in
 {TERM.key.get_reference(phrase="terms")} of
 {NUMBER.key.get_reference(phrase="number")} of
@@ -37,9 +37,9 @@ BFS (Breadth-First Search) from {NODE.key.get_reference("node")} A:
 
 Level 0: [A]
 
-Level 1: [B, C] (neighbors of A)
+Level 1: [B, C] ({ADJACENT.key.get_reference(phrase="neighbors")} of A)
 
-Level 2: [D, E] (unvisited neighbors of B)
+Level 2: [D, E] (unvisited {ADJACENT.key.get_reference(phrase="neighbors")} of B)
 
 
 Visit {ORDER.key.get_reference(phrase="order")}: A, B, C, D, E

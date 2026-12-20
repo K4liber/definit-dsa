@@ -10,6 +10,7 @@ from definit_db.find_missing_references import build_list
 from definit_db.find_missing_references import build_report
 from definit_db.find_missing_references import canonical
 from definit_db.find_missing_references import check
+from definit_db.find_missing_references import everyday_words
 from definit_db.find_missing_references import find_missing_references
 from definit_db.find_missing_references import forms
 from definit_db.find_missing_references import main
@@ -37,6 +38,11 @@ def _definition(
     definition.forms = tuple(declared_forms)
     definition.plain_mentions = tuple(declared_plain_mentions)
     return definition
+
+
+def _checked(definitions: list[Definition]) -> list[str]:
+    """``check`` with the words of the definitions as everyday words: only the other rules can speak."""
+    return check(definitions, everyday_words(definitions))
 
 
 def _found(definitions: list[Definition]) -> list[tuple[str, str, str]]:
@@ -331,6 +337,7 @@ def test_build_list_is_one_line_per_missing_reference() -> None:
 def test_main_writes_the_report_to_a_file(tmp_path: Path, monkeypatch) -> None:
     output = tmp_path / "missing" / "report.txt"
     monkeypatch.setattr("definit_db.find_missing_references.load_definitions", lambda: _tree_definitions())
+    monkeypatch.setattr("definit_db.find_missing_references.EVERYDAY_WORDS", everyday_words(_tree_definitions()))
     assert main(argv=["--format", "list", "--output", str(output)]) == 0
     assert (
         output.read_text(encoding="utf-8").splitlines()
@@ -358,7 +365,7 @@ def test_check_is_empty_when_the_rules_hold() -> None:
         _definition(name="cache", content="It saves [time](mathematics/time_complexity) and keeps a lookup."),
         _definition(name="time_complexity", content="The time an algorithm needs."),
     ]
-    assert check(definitions) == []
+    assert _checked(definitions) == []
 
 
 def test_check_reports_an_undeclared_mention_once() -> None:
@@ -366,7 +373,7 @@ def test_check_reports_an_undeclared_mention_once() -> None:
         _definition(name="matrix", content="An arrangement of numbers."),
         _definition(name="permutation", content="", aliases=("arrangement",)),
     ]
-    assert check(definitions) == [
+    assert _checked(definitions) == [
         "mathematics/matrix: 'arrangement' names mathematics/permutation: add the reference, or declare it in"
         " plain_mentions"
     ]
@@ -374,12 +381,14 @@ def test_check_reports_an_undeclared_mention_once() -> None:
 
 def test_check_reports_a_phrase_that_is_both_a_form_and_an_everyday_word() -> None:
     definitions = [_definition(name="efficiency", content="", declared_forms=("time",))]
-    assert check(definitions) == ["mathematics/efficiency: 'time' is a phrase of the definition and an everyday word"]
+    assert check(definitions, ("time",)) == [
+        "mathematics/efficiency: 'time' is a phrase of the definition and an everyday word"
+    ]
 
 
 def test_check_reports_a_form_that_repeats_a_phrase_of_the_definition() -> None:
     definitions = [_definition(name="element", content="", aliases=("item",), declared_forms=("element",))]
-    assert check(definitions) == ["mathematics/element: the form 'element' repeats a phrase of the definition"]
+    assert _checked(definitions) == ["mathematics/element: the form 'element' repeats a phrase of the definition"]
 
 
 def test_check_reports_a_reference_whose_phrase_is_not_a_phrase_of_its_definition() -> None:
@@ -389,12 +398,15 @@ def test_check_reports_a_reference_whose_phrase_is_not_a_phrase_of_its_definitio
         _definition(name="merge_sort", content="It orders a list."),
         _definition(name="sorting", content="Sorted output."),
     ]
-    assert check(definitions) == [f"mathematics/quick_sort: the reference [sorts](mathematics/sorting) {neither}"]
+    # Nothing is declared: "sorts" is no wording of sorting, and "sorted" and "orders" are ordinary words.
+    assert check(definitions, ("it", "list", "orders", "output", "sorted")) == [
+        f"mathematics/quick_sort: the reference [sorts](mathematics/sorting) {neither}"
+    ]
 
-    # Declared as forms of sorting, both wordings are phrases of it: the reference is sound, and the
+    # Declared as forms of sorting, the wordings are phrases of it: the reference is sound, and the
     # plain mention is now a missing reference.
     definitions[2] = _definition(name="sorting", content="Sorted output.", declared_forms=("sorts", "orders"))
-    assert check(definitions) == [
+    assert check(definitions, ("it", "list", "output", "sorted")) == [
         "mathematics/merge_sort: 'orders' names mathematics/sorting: add the reference, or declare it in plain_mentions"
     ]
 
@@ -404,7 +416,7 @@ def test_check_reports_a_plain_mention_that_is_not_used() -> None:
         _definition(name="matrix", content="Numbers in rows.", declared_plain_mentions=("ordering",)),
         _definition(name="permutation", content="", aliases=("arrangement", "ordering")),
     ]
-    assert check(definitions) == [
+    assert _checked(definitions) == [
         "mathematics/matrix: 'ordering' is declared a plain mention, but the content has no unlinked mention of it"
     ]
 
@@ -414,4 +426,67 @@ def test_check_lets_a_reference_use_an_everyday_word_as_shorthand() -> None:
         _definition(name="cache", content="It saves [time](mathematics/time_complexity)."),
         _definition(name="time_complexity", content="The time an algorithm needs."),
     ]
-    assert check(definitions) == []
+    assert _checked(definitions) == []
+
+
+def test_everyday_words_are_the_words_no_definition_declares() -> None:
+    definitions = [
+        _definition(
+            name="binary_search",
+            content="It [searches](mathematics/binary_search) a sorted list: `x_1`, 42, 2^n.",
+            declared_forms=("searches",),
+        ),
+        _definition(name="list", content="Lists keep items.", field="computer_science"),
+        _definition(name="AND", content="AND is true when a and b are true.", aliases=("XOR",)),
+    ]
+    # Words of the contents (inline code left out) and of the names, aliases and forms; a phrase of a
+    # definition that is one word is left out, however it is capitalised ("searches", "list", "xor").
+    # An acronym keeps its case: "and" stays an everyday word because the content also writes it in small
+    # letters, "xor" does not.
+    assert everyday_words(definitions) == (
+        "and",
+        "are",
+        "binary",
+        "is",
+        "it",
+        "items",
+        "keep",
+        "lists",
+        "search",
+        "sorted",
+        "true",
+        "when",
+    )
+
+
+def test_check_reports_a_word_that_is_in_no_list() -> None:
+    definitions = [_definition(name="widget", content="A frobnicator twirls Widgets twice.")]
+    unlisted = "is a new word that is neither a phrase of a definition nor an everyday word"
+    assert check(definitions, ("a", "twice")) == [
+        "mathematics/widget: 'frobnicator' " + unlisted,
+        "mathematics/widget: 'twirls' " + unlisted,
+        "mathematics/widget: 'widgets' " + unlisted,
+    ]
+    assert check(definitions, ("a", "frobnicator", "twirls", "widgets", "twice")) == []
+
+
+def test_numbers_single_letters_and_identifiers_are_not_words() -> None:
+    definitions = [_definition(name="formula", content="In O(n): 2^n, a₁, a_out and bisect_left(5).")]
+    assert check(definitions, ("in", "and")) == []
+
+
+def test_words_of_a_reference_of_inline_code_and_of_a_declared_phrase_are_not_required() -> None:
+    definitions = [
+        _definition(
+            name="cache",
+            content="It [saves](mathematics/caching) `slots` for [sorted](mathematics/sorting) lists.",
+        ),
+        _definition(name="caching", content=""),
+        _definition(name="sorting", content="", declared_forms=("sorted",)),
+    ]
+    assert check(definitions, ("it", "saves", "for", "lists")) == []
+    # The wording of a reference is still a phrase of its definition or an everyday word.
+    assert check(definitions, ("it", "for", "lists")) == [
+        "mathematics/cache: the reference [saves](mathematics/caching) uses a phrase that is neither a phrase"
+        " of that definition nor an everyday word"
+    ]

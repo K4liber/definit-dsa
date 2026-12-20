@@ -14,6 +14,7 @@ class _GreedyAlgorithm(Definition):
 
     plain_mentions = (
         "map",
+        "plan",
         "type",
     )
 

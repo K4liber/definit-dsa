@@ -13,6 +13,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
@@ -34,7 +35,7 @@ descriptions of the available {TOOL.key.get_reference(phrase="tools")}. It choos
 {TOOL.key.get_reference(phrase="tool")}, or it writes the final {COMPLETION.key.get_reference()}. The
 {PROGRAM.key.get_reference()} executes the action and adds the {RESULT.key.get_reference(phrase="result")} to the
 {CONTEXT.key.get_reference(phrase="context")}. Then the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
-is called again with the longer
+is {CALL.key.get_reference(phrase="called")} again with the longer
 {CONTEXT.key.get_reference(phrase="context")}. Each {ITERATION.key.get_reference()} of the {LOOP.key.get_reference()} is
 one step of the {AGENT.key.get_reference(phrase="agent")}. The {LOOP.key.get_reference(phrase="loop")} ends when the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gives a final answer, or when a limit, such as a maximum

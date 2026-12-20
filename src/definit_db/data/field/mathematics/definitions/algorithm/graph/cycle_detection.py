@@ -21,7 +21,7 @@ An {ALGORITHM.key.get_reference()} for determining whether a {GRAPH.key.get_refe
 while tracking visited {NODE.key.get_reference("nodes")} and the current {PATH.key.get_reference()}. If a
 {NODE.key.get_reference(phrase="node")} is encountered that is already in the current
 {PATH.key.get_reference(phrase="path")}, a {CYCLE.key.get_reference(phrase="cycle")} has been detected. Different
-approaches are used for {DIRECTED_GRAPH.key.get_reference("directed")} versus undirected
+approaches are used for {DIRECTED_GRAPH.key.get_reference("directed")} versus {DIRECTED_GRAPH.key.get_reference(phrase="undirected")}
 {GRAPH.key.get_reference(phrase="graphs")}.
 
 ---

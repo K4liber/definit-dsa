@@ -11,7 +11,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Sorting(Definition):
-    forms = ("ordering", "orderings", "sorted", "sorts")
+    forms = (
+        "ordering",
+        "orderings",
+        "sorted",
+        "sorts",
+        "unsorted",
+    )
 
     plain_mentions = ("process",)
 

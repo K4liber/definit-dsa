@@ -12,7 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _TopPSampling(Definition):
-    plain_mentions = ("p",)
+    plain_mentions = (
+        "called",
+        "p",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -8,7 +8,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _Label(Definition):
-    forms = ("labeled", "labels")
+    forms = (
+        "labeled",
+        "labels",
+        "labeling",
+        "labelling",
+        "unlabeled",
+    )
 
     def _get_content(self) -> str:
         return f"""

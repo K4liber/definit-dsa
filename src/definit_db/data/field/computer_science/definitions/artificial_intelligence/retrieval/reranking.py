@@ -37,7 +37,7 @@ first {RETRIEVAL.key.get_reference()} uses a fast method that returns many candi
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} on
 {EMBEDDING.key.get_reference(phrase="embeddings")}. A slower and more accurate
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reranker, then reads each candidate
-together with the query and gives it a score for how well it answers the query. The candidates are ordered by these
+together with the query and gives it a score for how well it answers the query. The candidates are {ORDER.key.get_reference(phrase="ordered")} by these
 scores, and only the best few of them are used.
 
 ---

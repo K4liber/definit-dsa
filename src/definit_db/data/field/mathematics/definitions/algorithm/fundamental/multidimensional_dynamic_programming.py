@@ -19,6 +19,8 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 
 
 class _MultidimensionalDynamicProgramming(Definition):
+    plain_mentions = ("dp",)
+
     def _get_content(self) -> str:
         return f"""
 Multidimensional Dynamic Programming is a form of 

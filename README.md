@@ -35,12 +35,22 @@ instead of stdout (requires the database to be generated first).
 
 Every definition declares the phrases that refer to it: its name, its aliases and
 the `forms` of its module, plurals and verb forms included
-(`forms = ("sorted", "sorts")`). Nothing is derived: a wording is searched for once
-it is declared, so a plural that nobody has written yet is not caught in a new
-definition until it is declared. A few words are too general to belong to a
-definition (`time`, `value`, `memory`): they are listed in
-`src/definit_db/data/everyday_words.py`, a reference may use one as a shorthand
-(`[time](mathematics/time_complexity)`), and they are not searched for.
+(`forms = ("sorted", "sorts")`). A form names the concept in another grammatical
+shape: `unsorted` for `sorting`, `neighbors` for `adjacent`, `linked` for `edge`.
+A word that only shares its spelling with the word of a definition and is another
+word in the contents is an everyday word, not a form: the verb "means" for the
+alias `mean` of the expected value, "based on" for the alias `base` of the radix,
+"scaling" in `exponential` for the measurement `scale`. Nothing is derived: a
+wording is searched for once it is declared, so a plural that nobody has written
+yet is not caught in a new definition until it is declared. Every other word of a
+content is an everyday word: all of them are listed in
+`src/definit_db/data/everyday_words.py`, no phrase of a definition is among them
+(an acronym keeps its case: `AND` is a definition and `and` is an everyday word),
+a reference may use one as a shorthand (`[time](mathematics/time_complexity)`),
+and they are not searched for. A word that is in neither list is reported as a new
+word: add it to the everyday words when it is an ordinary word, and give it a
+definition when it is a specialized word. A word is a run of at least two letters,
+whatever its capitalisation; numbers, single letters and inline code are not words.
 
 ```
 cd src
@@ -54,12 +64,14 @@ wording that means something else there (the verb "sets" for the definition `set
 stays plain text and is declared in the module of the definition that contains it
 (`plain_mentions = ("set",)`).
 
-The database follows three rules, and `test/test_reference_guardrail.py` fails when
+The database follows four rules, and `test/test_reference_guardrail.py` fails when
 a definition breaks one:
 
 - a reference uses a phrase of the definition it points to, or an everyday word;
 - every mention of a phrase is a reference to one of its definitions or is declared
   in `plain_mentions`;
+- every word of a content is part of a phrase of a definition or is an everyday
+  word;
 - the declarations are sound: no phrase is both an everyday word and a phrase of a
   definition, no form repeats a phrase of its definition, and every declared plain
   mention is used.

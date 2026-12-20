@@ -8,7 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.scale import SCAL
 
 
 class _Metric(Definition):
-    forms = ("measures", "metrics")
+    forms = (
+        "measures",
+        "metrics",
+    )
 
     def _get_content(self) -> str:
         return f"""

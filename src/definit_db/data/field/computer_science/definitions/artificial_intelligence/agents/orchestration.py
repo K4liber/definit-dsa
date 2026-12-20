@@ -27,7 +27,7 @@ class _Orchestration(Definition):
 Orchestration is the coordination of the {AGENT.key.get_reference(phrase="agents")},
 {TOOL.key.get_reference(phrase="tools")}, and {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 {CALL.key.get_reference(phrase="calls")} in a system. The orchestration decides which
-{AGENT.key.get_reference(phrase="agent")} or {TOOL.key.get_reference(phrase="tool")} is called, with which
+{AGENT.key.get_reference(phrase="agent")} or {TOOL.key.get_reference(phrase="tool")} is {CALL.key.get_reference(phrase="called")}, with which
 {INPUT_DATA.key.get_reference(phrase="input")}, in which {ORDER.key.get_reference(phrase="order")}, and what happens
 with the {RESULT.key.get_reference(phrase="result")}. The orchestration can
 be a fixed {SEQUENCE.key.get_reference()} of steps that the programmer writes as a {PROGRAM.key.get_reference()}. It can
@@ -44,7 +44,7 @@ about technical problems go to an {AGENT.key.get_reference(phrase="agent")} with
 {MESSAGE.key.get_reference(phrase="messages")} are answered by a single {CALL.key.get_reference(phrase="call")} to
 a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. The orchestration decides which way each
 {MESSAGE.key.get_reference(phrase="message")} goes before any
-{AGENT.key.get_reference(phrase="agent")} is called.
+{AGENT.key.get_reference(phrase="agent")} is {CALL.key.get_reference(phrase="called")}.
 """
 
 

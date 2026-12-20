@@ -7,7 +7,12 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _Edge(Definition):
-    forms = ("directed edge", "edges", "links")
+    forms = (
+        "directed edge",
+        "edges",
+        "links",
+        "linked",
+    )
 
     def _get_content(self) -> str:
         return f"""

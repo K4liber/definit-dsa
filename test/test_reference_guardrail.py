@@ -1,8 +1,9 @@
 """The reference rules hold for the whole database: every mention of a definition is a reference or is declared.
 
 The rules and the declarations they rest on (``forms``, ``plain_mentions``, ``EVERYDAY_WORDS``) are described in
-``src/definit_db/find_missing_references.py``. ``check`` lists every violation; a new definition that mentions a
-definition without referencing it fails this test until the reference is added or the mention is declared.
+``src/definit_db/find_missing_references.py``. ``check`` lists every violation: a new definition fails this test
+until every definition it mentions is referenced or declared, and every word it uses is a phrase of a definition
+or an everyday word.
 """
 
 from definit_db.data.everyday_words import EVERYDAY_WORDS

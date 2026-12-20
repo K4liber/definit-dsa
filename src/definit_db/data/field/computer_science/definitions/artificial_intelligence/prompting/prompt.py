@@ -15,7 +15,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _Prompt(Definition):
-    forms = ("prompts",)
+    forms = (
+        "prompts",
+        "prompting",
+    )
 
     plain_mentions = (
         "combination",

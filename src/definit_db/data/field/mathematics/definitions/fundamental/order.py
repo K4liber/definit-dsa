@@ -6,7 +6,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Order(Definition):
-    forms = ("arrangement", "ordering", "orderings", "orders")
+    forms = (
+        "arrangement",
+        "ordering",
+        "orderings",
+        "orders",
+        "ordered",
+        "unordered",
+    )
 
     def _get_content(self) -> str:
         return f"""

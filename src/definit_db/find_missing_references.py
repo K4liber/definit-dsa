@@ -1,9 +1,17 @@
 """Find mentions of definition phrases that are not linked to the definition.
 
 Every definition declares the phrases that refer to it: its name, its aliases and the ``forms`` of
-its module, plurals and verb forms included (``forms = ("sorted", "sorts")``). Nothing is derived.
-A few words are too general to belong to a definition (``time``, ``value``): they are in
-``EVERYDAY_WORDS``, they may be used inside a reference as shorthand, and they are not searched for.
+its module, plurals and verb forms included (``forms = ("sorted", "sorts")``). A form names the
+concept in another grammatical shape: ``unsorted`` for ``sorting``, ``linked`` for ``edge``. A word
+that only shares its spelling with the word of a definition and is another word in the contents is
+an everyday word, not a form: the verb ``means`` for the alias ``mean`` of the expected value.
+Nothing is derived.
+Every other word of a content is an everyday word: the everyday words are listed in
+``EVERYDAY_WORDS``, a reference may use one as a shorthand (``time`` for ``time complexity``), and
+they are not searched for. A word that is neither a phrase of a definition nor an everyday word is
+reported: it is added to the everyday words when it is an ordinary word, and it gets a definition
+when it is specialized. A word is a run of at least two letters, whatever its capitalisation; numbers,
+single letters and inline code are not words.
 
 The phrases of all definitions are inverted into ``phrase -> definitions``. Every definition
 content is searched for them. A mention is linked when it sits inside a reference to the
@@ -28,6 +36,7 @@ reference definitions of any field.
 
 - a phrase used in a reference is a phrase of the definition it points to, or an everyday word;
 - every mention of a phrase is a reference or a declared plain mention;
+- every word of a content is part of a phrase of a definition or is an everyday word;
 - the declarations are sound: no phrase is both a phrase of a definition and an everyday word,
   no form repeats a phrase of its definition, and every declared plain mention is used.
 
@@ -42,6 +51,8 @@ import argparse
 import re
 import sys
 import textwrap
+from collections import defaultdict
+from collections.abc import Collection
 from collections.abc import Iterator
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -65,6 +76,9 @@ _TOKEN = re.compile(r"(?P<word>\w+)|(?P<separator>[\s-]+)|(?P<other>.)", re.S)
 _MARKUP = re.compile(r"\[(?P<phrase>[^\[\]\n]*)\]\((?P<target>[^()\s]+)\)|(?P<code>`[^`\n]*`)")
 
 Key = tuple[str, str]
+
+# Runs of spaces, hyphens and underscores separate the words of a phrase.
+_SEPARATORS = re.compile(r"[\s\-]+")
 
 
 class Status(StrEnum):
@@ -205,6 +219,58 @@ def canonical(phrase: str) -> Key:
         spaced += piece[0]
         joined += piece[1]
     return spaced, joined
+
+
+def _words(text: str) -> Iterator[str]:
+    """The words of a text, in lowercase: runs of letters of at least two letters.
+
+    Numbers, single letters and marks are not words, and neither is an identifier written with
+    underscores ("bisect_left"). A hyphen and a space separate words.
+    """
+    for token in _TOKEN.finditer(text):
+        if token["word"] is not None:
+            word = token.group()
+            if len(word) > 1 and word.isalpha():
+                yield word.lower()
+
+
+def _written_lowercase(text: str) -> Iterator[str]:
+    """The words of a text as they are written when they are not capitalised as a whole ("and", not "AND")."""
+    for token in _TOKEN.finditer(text):
+        word = token.group()
+        if token["word"] is not None and len(word) > 1 and word.isalpha() and not word.isupper():
+            yield word.lower()
+
+
+def everyday_words(definitions: Sequence[Definition]) -> tuple[str, ...]:
+    """Every word of the definitions that is not a phrase of one, in alphabetical order.
+
+    The words are taken from the contents (references included, inline code left out) and from the
+    names, aliases and forms of the definitions. A phrase of a definition that is one word is not an
+    everyday word, whatever its case: ``XOR`` is a definition, so "xor" is no everyday word. One
+    exception: the contents write ``and``, ``or`` and ``not`` as ordinary words although ``AND``,
+    ``OR`` and ``NOT`` are definitions, because an acronym keeps its case. A word that the contents
+    only write in capitals is therefore left out, a word that they also write in small letters stays.
+    """
+    words: set[str] = set()
+    written: set[str] = set()
+    spellings: dict[str, set[str]] = defaultdict(set)  # lowercase word -> how a one-word phrase is written
+    for definition in definitions:
+        masked = _prepare(definition.content).masked
+        words.update(_words(masked))
+        written.update(_written_lowercase(masked))
+        for phrase in phrases(definition):
+            words.update(_words(phrase.replace("_", " ")))
+            word = phrase.strip()
+            if len(word) > 1 and word.isalpha():
+                spellings[word.lower()].add(word)
+
+    def everyday(word: str) -> bool:
+        if word not in spellings:
+            return True
+        return all(_kept(form) for form in spellings[word]) and word in written
+
+    return tuple(sorted(word for word in words if everyday(word)))
 
 
 def _invert(definitions: Sequence[Definition]) -> _Phrases:
@@ -388,9 +454,12 @@ def _status(
     return Status.CYCLE
 
 
-def _find(definitions: Sequence[Definition], context: int) -> tuple[Report, set[tuple[str, Key]]]:
-    """The unlinked phrases, and the declared plain mentions that decided one."""
+def _find(
+    definitions: Sequence[Definition], context: int, everyday_words: Collection[str] = EVERYDAY_WORDS
+) -> tuple[Report, set[tuple[str, Key]], list[tuple[str, str]]]:
+    """The unlinked phrases, the declared plain mentions that decided one, and the words that are in no list."""
     definitions = list(definitions)
+    everyday = frozenset(everyday_words)
     order = {definition.key: index for index, definition in enumerate(definitions)}
     inventory = _invert(definitions)
     referenced = _referenced(definitions)
@@ -398,8 +467,11 @@ def _find(definitions: Sequence[Definition], context: int) -> tuple[Report, set[
 
     findings: list[Finding] = []
     decided: set[tuple[str, Key]] = set()
+    unlisted: list[tuple[str, str]] = []
     for source in definitions:
         text = _prepare(source.content)
+        # What is not prose: the phrases of references (declared or everyday words) and inline code.
+        covered = [(link_start, link_end) for link_start, link_end, _ in text.links] + list(text.gaps)
         matches = [
             _Match(start=start, end=end, definition=definition, order=order[definition.key])
             for start, end, definitions_of_phrase in _mentions(text.masked, inventory)
@@ -414,6 +486,7 @@ def _find(definitions: Sequence[Definition], context: int) -> tuple[Report, set[
         plain = {canonical(wording) for wording in plain_mentions(source)}
         for group in _grouped(_longest(matches)):
             start, end = group[0].start, group[0].end
+            covered.append((start, end))  # a phrase of a definition, linked, declared or reported below
             if any(start < gap_end and gap_start < end for gap_start, gap_end in text.gaps):
                 continue  # the phrase runs over a reference or inline code: it only hides shorter phrases
             if any(link_start == start and link_end == end for link_start, link_end, _ in text.links):
@@ -444,7 +517,11 @@ def _find(definitions: Sequence[Definition], context: int) -> tuple[Report, set[
                     end=end,
                 )
             )
-    return Report(definition_count=len(definitions), findings=tuple(findings)), decided
+        for token in _TOKEN.finditer(text.masked):
+            if token["word"] is None or any(first <= token.start() and token.end() <= last for first, last in covered):
+                continue
+            unlisted.extend((source.key.uid, word) for word in _words(token.group()) if word not in everyday)
+    return Report(definition_count=len(definitions), findings=tuple(findings)), decided, unlisted
 
 
 def find_missing_references(definitions: Sequence[Definition], context: int = _DEFAULT_CONTEXT) -> Report:
@@ -455,11 +532,13 @@ def find_missing_references(definitions: Sequence[Definition], context: int = _D
     return _find(definitions, context)[0]
 
 
-def _check(definitions: Sequence[Definition], context: int) -> tuple[list[str], Report]:
-    """The violations of the rules on declarations and references, and the phrases that are not decided."""
+def _check(
+    definitions: Sequence[Definition], context: int, everyday_words: Collection[str]
+) -> tuple[list[str], Report]:
+    """The violations of the rules, and the phrases that are not decided."""
     definitions = list(definitions)
     inventory = _invert(definitions)
-    everyday = {canonical(word) for word in EVERYDAY_WORDS}
+    everyday = {canonical(word) for word in everyday_words}
     keys = {definition.key.uid: definition.key for definition in definitions}
     problems: list[str] = []
 
@@ -489,7 +568,7 @@ def _check(definitions: Sequence[Definition], context: int) -> tuple[list[str], 
                     " a phrase of that definition nor an everyday word"
                 )
 
-    report, decided = _find(definitions, context)
+    report, decided, unlisted = _find(definitions, context, everyday_words)
     for definition in definitions:
         for wording in plain_mentions(definition):
             if (definition.key.uid, canonical(wording)) not in decided:
@@ -497,6 +576,10 @@ def _check(definitions: Sequence[Definition], context: int) -> tuple[list[str], 
                     f"{definition.key.uid}: {wording!r} is declared a plain mention,"
                     " but the content has no unlinked mention of it"
                 )
+    problems.extend(
+        f"{uid}: {word!r} is a new word that is neither a phrase of a definition nor an everyday word"
+        for uid, word in unlisted
+    )
     return problems, report
 
 
@@ -506,9 +589,12 @@ def _line(finding: Finding) -> str:
     return f"{finding.source.uid}: {finding.wording!r} names {targets}: {rule}, or declare it in plain_mentions"
 
 
-def check(definitions: Sequence[Definition]) -> list[str]:
-    """One line per violation of the reference rules; empty when the database is in order."""
-    problems, report = _check(definitions, _DEFAULT_CONTEXT)
+def check(definitions: Sequence[Definition], everyday_words: Collection[str] = EVERYDAY_WORDS) -> list[str]:
+    """One line per violation of the reference rules; empty when the definitions are in order.
+
+    ``everyday_words`` are the words a content may use as they are, ``EVERYDAY_WORDS`` by default.
+    """
+    problems, report = _check(definitions, _DEFAULT_CONTEXT, everyday_words)
     return problems + [_line(finding) for finding in report.findings]
 
 
@@ -628,7 +714,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     definitions = load_definitions()
-    problems, report = _check(definitions, args.context)
+    problems, report = _check(definitions, args.context, EVERYDAY_WORDS)
     text = (
         build_list(report=report, linkable_only=args.linkable)
         if args.format == "list"

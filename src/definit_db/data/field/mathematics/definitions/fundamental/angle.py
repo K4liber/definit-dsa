@@ -9,6 +9,7 @@ class _Angle(Definition):
     forms = ("angles",)
 
     plain_mentions = (
+        "called",
         "in degrees",
         "vertex",
     )

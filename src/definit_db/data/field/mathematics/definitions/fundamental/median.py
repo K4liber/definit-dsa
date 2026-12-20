@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -13,7 +14,7 @@ class _Median(Definition):
     def _get_content(self) -> str:
         return f"""
 The median of a {SEQUENCE.key.get_reference()} of {NUMBER.key.get_reference(phrase="values")}
-is the middle value when the {NUMBER.key.get_reference(phrase="values")} are ordered.
+is the middle value when the {NUMBER.key.get_reference(phrase="values")} are {ORDER.key.get_reference(phrase="ordered")}.
 
 If there is an even {NUMBER.key.get_reference(phrase="number")} of {NUMBER.key.get_reference(phrase="values")}, the
 median is typically taken to be the average of the two middle values.

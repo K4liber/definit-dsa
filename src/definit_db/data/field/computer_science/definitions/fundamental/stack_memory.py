@@ -22,8 +22,8 @@ class _StackMemory(Definition):
         return f"""
 A region of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} used for static {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} during
 {PROGRAM.key.get_reference()} execution. It {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference()} in a
-{LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically allocating and
-{DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are called
+{LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically {MEMORY_ALLOCATION.key.get_reference(phrase="allocating")} and
+{DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are {CALL.key.get_reference(phrase="called")}
 and return. The stack manages local {VARIABLE.key.get_reference("variables")} and
 {FUNCTION.key.get_reference(phrase="function")} {CALL.key.get_reference(phrase="call")}
 {DATA.key.get_reference(phrase="data")}.

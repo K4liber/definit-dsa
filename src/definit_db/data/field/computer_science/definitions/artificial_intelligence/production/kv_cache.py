@@ -24,6 +24,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 class _KvCache(Definition):
     plain_mentions = (
+        "called",
         "key",
         "keys",
     )

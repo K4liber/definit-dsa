@@ -8,6 +8,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _Reflection(Definition):
+    forms = (
+        "mirror",
+        "mirrors",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {TRANSFORMATION.key.get_reference(phrase="transformation")} that produces a

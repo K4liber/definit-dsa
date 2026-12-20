@@ -4,20 +4,24 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.axis import AXIS
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.perpendicular import PERPENDICULAR
 from definit_db.data.field.mathematics.definitions.fundamental.plane import PLANE
 
 
 class _CartesianPlane(Definition):
-    plain_mentions = ("combination",)
+    plain_mentions = (
+        "called",
+        "combination",
+    )
 
     def _get_content(self) -> str:
         return f"""
 A {PLANE.key.get_reference()} organized by two {PERPENDICULAR.key.get_reference(phrase="perpendicular")}
 {AXIS.key.get_reference(phrase="axes")} — conventionally a
 horizontal x-{AXIS.key.get_reference(phrase="axis")} and a vertical y-{AXIS.key.get_reference(phrase="axis")}
-intersecting at a common origin. Each point in the {PLANE.key.get_reference(phrase="plane")} is identified by an ordered
+intersecting at a common origin. Each point in the {PLANE.key.get_reference(phrase="plane")} is identified by an {ORDER.key.get_reference(phrase="ordered")}
 pair of {NUMBER.key.get_reference(phrase="numbers")} called coordinates, which give its signed distance from each
 {AXIS.key.get_reference(phrase="axis")}.
 

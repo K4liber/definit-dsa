@@ -13,7 +13,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _MemoryAllocation(Definition):
-    forms = ("allocated", "memory allocations")
+    forms = (
+        "allocated",
+        "memory allocations",
+        "allocate",
+        "allocates",
+        "allocating",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -72,7 +72,7 @@ total: 9 mults + 6 adds  over 3 {WINDOW.key.get_reference(phrase="windows")}
 
 A rolling hash {COMPUTATION.key.get_reference(phrase="computes")} the first {WINDOW.key.get_reference(phrase="window")} in full, then each later
 {WINDOW.key.get_reference(phrase="window")} in {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} using the slide formula
-(b^{{k-1}} = 10^2 = 100 is precomputed once):
+(b^{{k-1}} = 10^2 = 100 is {COMPUTATION.key.get_reference(phrase="precomputed")} once):
 
 
 h([4, 7, 2]) = 472 (initial: 3 mults + 2 adds)

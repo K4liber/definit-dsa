@@ -26,7 +26,7 @@ class _Benchmark(Definition):
 A benchmark is a standard {TEST.key.get_reference()} that is used to compare different
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning models")} or systems with each other. It has a fixed
 {DATASET.key.get_reference()} and a fixed way of scoring, and every
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is tested in the same way. This makes it possible to rank
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TEST.key.get_reference(phrase="tested")} in the same way. This makes it possible to rank
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} with the {METRIC.key.get_reference(phrase="metrics")} of the
 benchmark, for example on knowledge, reasoning, or writing {CODE.key.get_reference()}. A benchmark measures the
 performance on its own tasks. A high score does not guarantee that a

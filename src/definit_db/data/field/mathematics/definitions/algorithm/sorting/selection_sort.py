@@ -17,7 +17,7 @@ class _SelectionSort(Definition):
         return f"""
 SelectionSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that
 {SORTING.key.get_reference(phrase="sorts")} an {SEQUENCE.key.get_reference("sequence")} by repeatedly finding the
-minimum (or maximum) {ITEM.key.get_reference(phrase="element")} from the unsorted part and moving it to the beginning
+minimum (or maximum) {ITEM.key.get_reference(phrase="element")} from the {SORTING.key.get_reference(phrase="unsorted")} part and moving it to the beginning
 (or end). This process is repeated until the entire {SEQUENCE.key.get_reference(phrase="sequence")} is
 {SORTING.key.get_reference(phrase="sorted")}.
 
@@ -25,17 +25,17 @@ minimum (or maximum) {ITEM.key.get_reference(phrase="element")} from the unsorte
 
 {SORTING.key.get_reference(phrase="Sort")} [4, 1, 3, 2] in ascending {ORDER.key.get_reference(phrase="order")}. At
 each step, find the minimum of the
-unsorted part and
+{SORTING.key.get_reference(phrase="unsorted")} part and
 swap it into the next {SORTING.key.get_reference(phrase="sorted")} position:
 
 
-[4, 1, 3, 2]; unsorted: [4,1,3,2]; min=1 → swap with pos 0 → [1, 4, 3, 2]
+[4, 1, 3, 2]; {SORTING.key.get_reference(phrase="unsorted")}: [4,1,3,2]; min=1 → swap with pos 0 → [1, 4, 3, 2]
 
-[1, 4, 3, 2]; unsorted: [4,3,2]; min=2 → swap with pos 1 → [1, 2, 3, 4]
+[1, 4, 3, 2]; {SORTING.key.get_reference(phrase="unsorted")}: [4,3,2]; min=2 → swap with pos 1 → [1, 2, 3, 4]
 
-[1, 2, 3, 4]; unsorted: [3,4]; min=3 → already at pos 2 → [1, 2, 3, 4]
+[1, 2, 3, 4]; {SORTING.key.get_reference(phrase="unsorted")}: [3,4]; min=3 → already at pos 2 → [1, 2, 3, 4]
 
-[1, 2, 3, 4]; unsorted: [4]; single {ITEM.key.get_reference(phrase="element")} → done
+[1, 2, 3, 4]; {SORTING.key.get_reference(phrase="unsorted")}: [4]; single {ITEM.key.get_reference(phrase="element")} → done
 
 
 {RESULT.key.get_reference(phrase="Result")}: [1, 2, 3, 4]

@@ -8,7 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Index(Definition):
-    forms = ("indices",)
+    forms = (
+        "indices",
+        "indexing",
+    )
 
     plain_mentions = (
         "context",

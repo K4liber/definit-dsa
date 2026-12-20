@@ -18,6 +18,7 @@ class _MaxTokens(Definition):
     plain_mentions = (
         "limit",
         "limits",
+        "planned",
         "set",
     )
 

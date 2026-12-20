@@ -26,7 +26,10 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 class _Chunking(Definition):
     forms = ("chunk", "chunks")
 
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "called",
+        "process",
+    )
 
     def _get_content(self) -> str:
         return f"""

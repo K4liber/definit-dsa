@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 class _ModelParameter(Definition):
     forms = ("parameters", "weights")
 
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
 A model parameter is one of the {NUMBER.key.get_reference(phrase="numerical values")} {STORAGE.key.get_reference(phrase="stored")} inside a

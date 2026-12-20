@@ -11,7 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _TwosComplement(Definition):
-    plain_mentions = ("circuit",)
+    plain_mentions = (
+        "circuit",
+        "computing",
+    )
 
     def _get_content(self) -> str:
         return f"""

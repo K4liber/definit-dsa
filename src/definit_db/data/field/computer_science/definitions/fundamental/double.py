@@ -18,7 +18,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.real_number impor
 
 
 class _Double(Definition):
-    plain_mentions = ("finite",)
+    plain_mentions = (
+        "allocates",
+        "finite",
+    )
 
     def _get_content(self) -> str:
         return f"""

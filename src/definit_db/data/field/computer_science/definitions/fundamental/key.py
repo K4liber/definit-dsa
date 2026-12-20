@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.storage impo
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import UNIQUENESS
 
 
@@ -22,7 +23,7 @@ A value used to identify, {SORTING.key.get_reference(phrase="sort")}, or look up
 {DATA.key.get_reference(phrase="data")} within a
 {DATA_STRUCTURE.key.get_reference(phrase="data structure")}. A key serves as a distinguishing
 {ITEM.key.get_reference(phrase="item")} that determines where {DATA.key.get_reference(phrase="data")} is
-{STORAGE.key.get_reference(phrase="stored")} or how it is ordered, enabling
+{STORAGE.key.get_reference(phrase="stored")} or how it is {ORDER.key.get_reference(phrase="ordered")}, enabling
 {EFFICIENCY.key.get_reference(phrase="efficient")} search, insertion, and deletion.
 
 ---

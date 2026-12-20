@@ -7,7 +7,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 
 
 class _Transformation(Definition):
-    forms = ("transformations", "transforms")
+    forms = (
+        "transformations",
+        "transforms",
+        "transforming",
+        "transformed",
+    )
 
     def _get_content(self) -> str:
         return f"""

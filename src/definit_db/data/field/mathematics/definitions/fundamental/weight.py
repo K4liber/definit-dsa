@@ -7,7 +7,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Weight(Definition):
-    forms = ("weighted", "weights")
+    forms = (
+        "weighted",
+        "weights",
+        "weighting",
+    )
 
     def _get_content(self) -> str:
         return f"""

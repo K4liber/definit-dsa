@@ -8,7 +8,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Reordering(Definition):
-    forms = ("permutations", "rearranging")
+    forms = (
+        "permutations",
+        "rearranging",
+        "reordered",
+    )
 
     def _get_content(self) -> str:
         return f"""

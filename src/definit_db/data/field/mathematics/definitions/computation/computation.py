@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
 
 
 class _Computation(Definition):
@@ -23,13 +24,16 @@ class _Computation(Definition):
         "recompute",
         "recomputes",
         "recomputing",
+        "computing",
+        "precomputed",
+        "recomputed",
     )
 
     plain_mentions = ("process",)
 
     def _get_content(self) -> str:
         return f"""
-Computation is the process of transforming {INPUT_DATA.key.get_reference("input")} into {OUTPUT.key.get_reference()} by
+Computation is the process of {TRANSFORMATION.key.get_reference(phrase="transforming")} {INPUT_DATA.key.get_reference("input")} into {OUTPUT.key.get_reference()} by
 carrying out a {SEQUENCE.key.get_reference()} of well-defined {INSTRUCTION.key.get_reference("instructions")} according
 to fixed rules.
 

@@ -10,7 +10,13 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _BalancedBinaryTree(Definition):
-    forms = ("balance", "balanced", "balances", "self-balancing")
+    forms = (
+        "balance",
+        "balanced",
+        "balances",
+        "self-balancing",
+        "balancing",
+    )
 
     plain_mentions = ("type",)
 

@@ -12,6 +12,10 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _Planning(Definition):
+    forms = (
+        "plan",
+        "planned",
+    )
     plain_mentions = ("calls",)
 
     def _get_content(self) -> str:

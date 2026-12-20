@@ -12,7 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 class _BinaryRepresentation(Definition):
     forms = ("binary",)
 
-    plain_mentions = ("types",)
+    plain_mentions = (
+        "called",
+        "types",
+    )
 
     def _get_content(self) -> str:
         return f"""

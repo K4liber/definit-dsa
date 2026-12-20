@@ -21,6 +21,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.hardware imp
 
 
 class _OpenWeightModel(Definition):
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
 An open-weight model is a

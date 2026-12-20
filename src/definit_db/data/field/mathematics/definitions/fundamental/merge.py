@@ -11,7 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Merge(Definition):
-    forms = ("merges",)
+    forms = (
+        "merges",
+        "merged",
+    )
 
     def _get_content(self) -> str:
         return f"""

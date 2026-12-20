@@ -26,6 +26,7 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _Pretraining(Definition):
+    forms = ("pretrained",)
     plain_mentions = ("range",)
 
     def _get_content(self) -> str:

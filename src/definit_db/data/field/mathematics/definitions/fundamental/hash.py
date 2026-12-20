@@ -6,9 +6,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Hash(Definition):
-    forms = ("digests", "hash value", "hashes")
+    forms = (
+        "digests",
+        "hash value",
+        "hashes",
+        "hashed",
+    )
 
-    plain_mentions = ("code",)
+    plain_mentions = (
+        "called",
+        "code",
+    )
 
     def _get_content(self) -> str:
         return f"""

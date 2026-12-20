@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.branch import BRANCH
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
@@ -29,7 +30,7 @@ read, the machine can "choose" among
 several possible transitions, effectively exploring multiple {COMPUTATION.key.get_reference("computational")}
 {PATH.key.get_reference("paths")} simultaneously and accepting if any {PATH.key.get_reference(phrase="path")} leads to
 acceptance. It recognizes exactly the same languages as a {DETERMINISM.key.get_reference("deterministic")}
-{TURING_MACHINE.key.get_reference(phrase="Turing machine")}, but this branching can reach an accepting
+{TURING_MACHINE.key.get_reference(phrase="Turing machine")}, but this {BRANCH.key.get_reference(phrase="branching")} can reach an accepting
 {PATH.key.get_reference(phrase="path")} in far fewer steps, which makes it a convenient model for reasoning about how
 hard a {PROBLEM.key.get_reference("problem")} is to {SOLUTION.key.get_reference(phrase="solve")}.
 

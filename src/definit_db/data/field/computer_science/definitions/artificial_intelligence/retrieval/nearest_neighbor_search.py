@@ -12,6 +12,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     TEXT_EMBEDDING,
 )
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
 from definit_db.data.field.mathematics.definitions.fundamental.vector import VECTOR
@@ -29,7 +30,7 @@ example the {COSINE_SIMILARITY.key.get_reference(phrase="cosine similarity")}. I
 {ALGORITHM.key.get_reference()} compares the given {VECTOR.key.get_reference(phrase="vector")} with every
 {VECTOR.key.get_reference(phrase="vector")} of the {COLLECTION.key.get_reference(phrase="collection")} and selects the
 closest ones. This is slow for large {COLLECTION.key.get_reference(phrase="collections")}. Therefore, approximate
-variants are used, which find almost always nearly the same neighbors, but much faster.
+variants are used, which find almost always nearly the same {ADJACENT.key.get_reference(phrase="neighbors")}, but much faster.
 
 ---
 

@@ -14,7 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.variable import V
 
 
 class _Polynomial(Definition):
-    plain_mentions = ("type",)
+    plain_mentions = (
+        "called",
+        "type",
+    )
 
     def _get_content(self) -> str:
         return f"""

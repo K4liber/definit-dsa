@@ -8,7 +8,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Call(Definition):
-    forms = ("calling", "calls")
+    forms = (
+        "calling",
+        "calls",
+        "called",
+    )
 
     def _get_content(self) -> str:
         return f"""

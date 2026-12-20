@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _HammingWeight(Definition):
+    plain_mentions = ("called",)
+
     def _get_content(self) -> str:
         return f"""
 The Hamming weight of a {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} is the 

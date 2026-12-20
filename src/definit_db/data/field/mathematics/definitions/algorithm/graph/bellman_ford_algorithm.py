@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.graph.dijkstras_algorithm import DIJKSTRAS_ALGORITHM
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
@@ -47,7 +48,7 @@ for certain applications.
 
 We have {NODE.key.get_reference(phrase="nodes")} A, B, C, D, E and {DIRECTED_GRAPH.key.get_reference(phrase="directed")}
 {WEIGHT.key.get_reference(phrase="weighted")} {EDGE.key.get_reference("edges")}
-(listed in the {ORDER.key.get_reference(phrase="order")} they are relaxed each {ITERATION.key.get_reference()}):
+({LIST.key.get_reference(phrase="listed")} in the {ORDER.key.get_reference(phrase="order")} they are relaxed each {ITERATION.key.get_reference()}):
 
 (B, C) = -4
 
@@ -69,7 +70,7 @@ V ({NUMBER.key.get_reference(phrase="number")} of {NODE.key.get_reference(phrase
 {ALGORITHM.key.get_reference(phrase="algorithm")}
 performs at most V-1 = 4 {ITERATION.key.get_reference("iterations")}.
 
-{ITERATION.key.get_reference(phrase="Iteration")} 1 applies relaxations in the listed
+{ITERATION.key.get_reference(phrase="Iteration")} 1 applies relaxations in the {LIST.key.get_reference(phrase="listed")}
 {EDGE.key.get_reference(phrase="edge")} {ORDER.key.get_reference(phrase="order")}.
 
 Relax B->C with {WEIGHT.key.get_reference(phrase="weight")} -4: dist[C] = min(∞, ∞ + (-4)) = ∞, because dist[B] is

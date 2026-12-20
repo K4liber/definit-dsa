@@ -3,11 +3,14 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
+from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
@@ -17,22 +20,24 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 
 
 class _OneDimensionalDynamicProgramming(Definition):
+    plain_mentions = ("dp",)
+
     def _get_content(self) -> str:
         return f"""
 1D Dynamic Programming is a form of {DYNAMIC_PROGRAMMING.key.get_reference(phrase="dynamic programming")} where each 
 {SUBPROBLEM.key.get_reference(phrase="subproblem")} state can be represented by a single {INDEX.key.get_reference()} 
 over a {SEQUENCE.key.get_reference()}. It is often used when the {RECURRENCE.key.get_reference()} depends on earlier 
-positions in one ordered dimension.
+positions in one {ORDER.key.get_reference(phrase="ordered")} dimension.
 
 ---
 
-Computing the {FIBONACCI.key.get_reference(phrase="Fibonacci")} {NUMBER.key.get_reference(phrase="number")} F(6)
+{COMPUTATION.key.get_reference(phrase="Computing")} the {FIBONACCI.key.get_reference(phrase="Fibonacci")} {NUMBER.key.get_reference(phrase="number")} F(6)
 using a 1D 
 {TABLE.key.get_reference(phrase="table")}, where each {SUBPROBLEM.key.get_reference()} state is a single 
 {INDEX.key.get_reference()} i:
 
 
-dp = [0] * 7 ← allocate a {SEQUENCE.key.get_reference()} of length 7
+dp = [0] * 7 ← {MEMORY_ALLOCATION.key.get_reference(phrase="allocate")} a {SEQUENCE.key.get_reference()} of length 7
 
 dp[0] = 0 ← {BASE_CASE.key.get_reference(phrase="base case")}
 
@@ -49,7 +54,7 @@ dp[5] = dp[4] + dp[3] = 5
 dp[6] = dp[5] + dp[4] = 8
 
 
-Each entry depends only on the two preceding {INDEX.key.get_reference(phrase="indices")} — a single ordered dimension —
+Each entry depends only on the two preceding {INDEX.key.get_reference(phrase="indices")} — a single {ORDER.key.get_reference(phrase="ordered")} dimension —
 so one {ARRAY.key.get_reference(phrase="array")} is sufficient to {STORAGE.key.get_reference(phrase="store")} all
 {SUBPROBLEM.key.get_reference(phrase="subproblem")}
 {RESULT.key.get_reference(phrase="results")}.

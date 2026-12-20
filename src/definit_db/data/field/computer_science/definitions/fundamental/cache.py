@@ -14,6 +14,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.table import TABL
 
 
 class _Cache(Definition):
+    forms = ("cached",)
     plain_mentions = ("reduce",)
 
     def _get_content(self) -> str:

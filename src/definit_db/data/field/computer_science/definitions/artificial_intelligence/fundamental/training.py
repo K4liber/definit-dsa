@@ -12,9 +12,14 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Training(Definition):
-    forms = ("trained",)
+    forms = (
+        "trained",
+        "train",
+        "trains",
+    )
 
     plain_mentions = (
+        "called",
         "process",
         "reduce",
         "reduces",

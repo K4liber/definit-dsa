@@ -6,9 +6,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Result(Definition):
-    forms = ("results",)
+    forms = (
+        "results",
+        "resulting",
+    )
 
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "listed",
+        "process",
+    )
 
     def _get_content(self) -> str:
         return f"""

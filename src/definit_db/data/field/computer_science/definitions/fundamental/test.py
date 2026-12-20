@@ -13,7 +13,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Test(Definition):
-    forms = ("testing", "tests")
+    forms = (
+        "testing",
+        "tests",
+        "tested",
+    )
 
     plain_mentions = ("passes",)
 

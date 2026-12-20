@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.parallelism 
 from definit_db.data.field.computer_science.definitions.fundamental.programming_model import PROGRAMMING_MODEL
 from definit_db.data.field.computer_science.definitions.fundamental.worker import WORKER
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
 
@@ -27,7 +28,7 @@ intermediate {KEY.key.get_reference(phrase="key")}/value pairs (conceptually a
 {MAP.key.get_reference(phrase="map")}).
 - reduce: aggregate the intermediate values for each {KEY.key.get_reference(phrase="key")}.
 
-MapReduce enables {PARALLELISM.key.get_reference()} by distributing the {MAP.key.get_reference(phrase="map")} and reduce
+MapReduce enables {PARALLELISM.key.get_reference()} by {PARTITIONING.key.get_reference(phrase="distributing")} the {MAP.key.get_reference(phrase="map")} and reduce
 work across many {WORKER.key.get_reference(phrase="workers")}.
 
 ---

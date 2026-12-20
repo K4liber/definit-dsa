@@ -17,7 +17,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.distinctness impo
 
 
 class _AssociativeArray(Definition):
-    forms = ("associative arrays", "maps")
+    forms = (
+        "associative arrays",
+        "maps",
+    )
 
     plain_mentions = ("number",)
 

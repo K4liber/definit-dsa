@@ -19,7 +19,7 @@ class _Axis(Definition):
 An axis is a reference line about which a geometric or coordinate space is organized. Positions may be measured
 along an axis (as coordinates are along the x-axis and y-axis of a {PLANE.key.get_reference()}), and
 {TRANSFORMATION.key.get_reference(phrase="transformations")} may be defined with respect to an axis (as a
-{REFLECTION.key.get_reference(phrase="reflection")} mirrors points across it). An axis is itself an
+{REFLECTION.key.get_reference(phrase="reflection")} {REFLECTION.key.get_reference(phrase="mirrors")} points across it). An axis is itself an
 {OBJECT.key.get_reference(phrase="object")} of the space.
 
 ---

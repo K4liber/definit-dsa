@@ -55,7 +55,7 @@ P[j+1] - P[i] → {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} per query.
 For example, sum of {ITEM.key.get_reference(phrase="elements")} at {INDEX.key.get_reference(phrase="indices")} 1 to
 3 = P[4] - P[1] = 9 - 3 = 6  ✓  (1 + 4 + 1 = 6)
 
-The precomputed {ARRAY.key.get_reference(phrase="array")} costs {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} extra
+The {COMPUTATION.key.get_reference(phrase="precomputed")} {ARRAY.key.get_reference(phrase="array")} costs {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} extra
 {SPACE_COMPLEXITY.key.get_reference("space")} but reduces each query's
 {TIME_COMPLEXITY.key.get_reference("time complexity")} from {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}.
 """

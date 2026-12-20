@@ -10,7 +10,14 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 
 
 class _Deallocation(Definition):
-    forms = ("deallocated", "deallocating", "freed")
+    forms = (
+        "deallocated",
+        "deallocating",
+        "freed",
+        "deallocate",
+        "deallocates",
+        "free",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -21,7 +28,7 @@ The {OPERATION.key.get_reference()} of releasing a block of
 
 ---
 
-For example, after a {PROGRAM.key.get_reference(phrase="program")} allocates a block to hold a temporary
+For example, after a {PROGRAM.key.get_reference(phrase="program")} {MEMORY_ALLOCATION.key.get_reference(phrase="allocates")} a block to hold a temporary
 {DATA.key.get_reference("buffer")} and finishes using it, it deallocates the block so the same memory can be reused for
 a later allocation. Forgetting to deallocate blocks that are no longer needed gradually exhausts the available memory.
 """

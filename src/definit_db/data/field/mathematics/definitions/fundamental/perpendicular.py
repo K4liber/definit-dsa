@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.angle import ANGL
 
 class _Perpendicular(Definition):
     plain_mentions = (
+        "called",
         "edge",
         "parallel",
     )

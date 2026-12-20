@@ -19,10 +19,10 @@ class _LinkedList(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {LIST.key.get_reference(phrase="list")} implemented as an ordered {COLLECTION.key.get_reference(phrase="collection")}
+A {LIST.key.get_reference(phrase="list")} implemented as an {ORDER.key.get_reference(phrase="ordered")} {COLLECTION.key.get_reference(phrase="collection")}
 of {ITEM.key.get_reference(phrase="elements")}. Each {ITEM.key.get_reference(phrase="element")} is {STORAGE.key.get_reference(phrase="stored")} in a
 {NODE.key.get_reference(phrase="node")} that contains a {POINTER.key.get_reference(phrase="reference")} to the next
-{NODE.key.get_reference(phrase="node")}. Linked lists can be singly linked or doubly linked, depending on whether each
+{NODE.key.get_reference(phrase="node")}. Linked lists can be singly {EDGE.key.get_reference(phrase="linked")} or doubly {EDGE.key.get_reference(phrase="linked")}, depending on whether each
 {NODE.key.get_reference(phrase="node")} has a {POINTER.key.get_reference(phrase="reference")} to the next
 {NODE.key.get_reference(phrase="node")} only or both the next and previous {NODE.key.get_reference(phrase="nodes")}.
 

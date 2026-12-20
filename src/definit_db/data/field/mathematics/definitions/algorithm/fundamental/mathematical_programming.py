@@ -15,6 +15,7 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _MathematicalProgramming(Definition):
     plain_mentions = (
         "limits",
+        "plan",
         "products",
     )
 

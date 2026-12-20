@@ -60,7 +60,7 @@ sum(5) = 5 + 10 = 15
 "->" indicates a recursive {CALL.key.get_reference(phrase="call")}. {NUMBER.key.get_reference(phrase="Number")} of
 arrows indicates depth of recursion. The
 {BASE_CASE.key.get_reference(phrase="base case")} is reached when the {FUNCTION.key.get_reference(phrase="function")} is
-called with 1 (no further recursive {CALL.key.get_reference(phrase="calls")} are made).
+{CALL.key.get_reference(phrase="called")} with 1 (no further recursive {CALL.key.get_reference(phrase="calls")} are made).
 """
 
 

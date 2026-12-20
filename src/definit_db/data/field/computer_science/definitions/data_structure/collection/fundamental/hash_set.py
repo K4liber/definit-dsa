@@ -32,7 +32,7 @@ can usually be performed {EFFICIENCY.key.get_reference(phrase="efficiently")}.
 ---
 
 For example, a hash set of registered usernames {{"alice", "bob", "carol"}} {STORAGE.key.get_reference(phrase="stores")} only the names themselves, with no
-associated values. To check whether "bob" is already registered, the name is hashed to locate a position in the
+associated values. To check whether "bob" is already registered, the name is {HASH.key.get_reference(phrase="hashed")} to locate a position in the
 underlying {ARRAY.key.get_reference(phrase="array")}, and the {STORAGE.key.get_reference(phrase="stored")} {ITEM.key.get_reference(phrase="element")} at that
 position is compared directly. Adding "alice" a second time is detected and ignored, keeping each name present at most
 once.

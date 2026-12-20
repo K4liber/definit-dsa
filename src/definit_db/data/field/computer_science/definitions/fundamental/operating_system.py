@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.disk import 
 from definit_db.data.field.computer_science.definitions.fundamental.file_storage import FILE_STORAGE
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.computer_science.definitions.fundamental.input_output import INPUT_OUTPUT
+from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
@@ -19,7 +20,7 @@ class _OperatingSystem(Definition):
         return f"""
 An operating {SOFTWARE_SYSTEM.key.get_reference(phrase="system")} that manages a
 {COMPUTER.key.get_reference(phrase="computer")}'s {HARDWARE.key.get_reference(phrase="hardware")} and
-{PROGRAM.key.get_reference(phrase="software")} {RESOURCES.key.get_reference(phrase="resources")}. It allocates
+{PROGRAM.key.get_reference(phrase="software")} {RESOURCES.key.get_reference(phrase="resources")}. It {MEMORY_ALLOCATION.key.get_reference(phrase="allocates")}
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} to running {PROGRAM.key.get_reference(phrase="programs")},
 schedules their use of the {HARDWARE.key.get_reference(phrase="hardware")}, and provides services they rely on, such as
 {FILE_STORAGE.key.get_reference(phrase="file storage")} and {INPUT_OUTPUT.key.get_reference(phrase="input/output")}.

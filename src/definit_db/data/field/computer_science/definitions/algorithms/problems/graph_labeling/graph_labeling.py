@@ -21,9 +21,9 @@ represented by {INTEGER.key.get_reference(phrase="integers")}, to {EDGE.key.get_
 ---
 
 In a {GRAPH.key.get_reference(phrase="graph")} with three {NODE.key.get_reference(phrase="nodes")} connected in a
-triangle, one labeling assigns the {INTEGER.key.get_reference(phrase="integer")} 1 to the first
+triangle, one {LABEL.key.get_reference(phrase="labeling")} assigns the {INTEGER.key.get_reference(phrase="integer")} 1 to the first
 {NODE.key.get_reference(phrase="node")}, 2 to the second, and 3 to the third, while another assigns 0, 0, and 1. Each
-assignment is a valid labeling; whether it satisfies a given rule depends on the specific
+assignment is a valid {LABEL.key.get_reference(phrase="labeling")}; whether it satisfies a given rule depends on the specific
 {PROBLEM.key.get_reference(phrase="problem")}, such as requiring {ADJACENT.key.get_reference(phrase="adjacent")}
 {NODE.key.get_reference(phrase="nodes")} to
 receive different {LABEL.key.get_reference(phrase="labels")}.
