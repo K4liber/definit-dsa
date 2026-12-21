@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.window import WIN
 
 
 class _SlidingWindowTechnique(Definition):
+    plain_mentions = ("processing",)
+
     def _get_content(self) -> str:
         return f"""
 The sliding window technique is an {ALGORITHM.key.get_reference(phrase="algorithmic")} pattern for processing a

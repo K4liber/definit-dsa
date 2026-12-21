@@ -18,7 +18,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 class _HashSet(Definition):
     forms = ("sets",)
 
-    plain_mentions = ("tests",)
+    plain_mentions = (
+        "based",
+        "tests",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -11,10 +11,10 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
-from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
+from definit_db.data.field.mathematics.definitions.graph.weighted_graph import WEIGHTED_GRAPH
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
@@ -26,7 +26,7 @@ class _AStarAlgorithm(Definition):
         return f"""
 A {GREEDY_ALGORITHM.key.get_reference("greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
 {PATH.key.get_reference()} between two {NODE.key.get_reference("nodes")} in a
-{WEIGHT.key.get_reference(phrase="weighted")} {GRAPH.key.get_reference()}. It
+{WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}. It
 extends {DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")} by using a
 {HEURISTIC.key.get_reference("heuristic function")} to estimate the {GRAPH_DISTANCE.key.get_reference("distance")} from
 the current {NODE.key.get_reference(phrase="node")} to the goal {NODE.key.get_reference(phrase="node")}, allowing it to

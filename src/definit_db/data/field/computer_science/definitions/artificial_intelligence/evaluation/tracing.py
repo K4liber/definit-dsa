@@ -26,6 +26,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _Tracing(Definition):
+    forms = ("trace",)
     plain_mentions = ("path",)
 
     def _get_content(self) -> str:

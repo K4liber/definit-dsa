@@ -13,6 +13,11 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 
 
 class _Streaming(Definition):
+    forms = (
+        "stream",
+        "streams",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Streaming is a way of delivering the {COMPLETION.key.get_reference()} of a

@@ -12,7 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _RightShift(Definition):
     forms = ("right shifts",)
 
-    plain_mentions = ("shifts",)
+    plain_mentions = (
+        "Shifting",
+        "shifts",
+    )
 
     def _get_content(self) -> str:
         return f"""

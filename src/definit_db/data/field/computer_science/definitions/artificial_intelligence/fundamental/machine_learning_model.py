@@ -14,6 +14,7 @@ class _MachineLearningModel(Definition):
     forms = (
         "machine learning models",
         "models",
+        "modeled",
     )
 
     def _get_content(self) -> str:

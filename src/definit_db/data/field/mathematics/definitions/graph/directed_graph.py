@@ -12,7 +12,10 @@ class _DirectedGraph(Definition):
     forms = (
         "directed",
         "undirected",
+        "direct",
     )
+
+    plain_mentions = ("meaning",)
 
     def _get_content(self) -> str:
         return f"""

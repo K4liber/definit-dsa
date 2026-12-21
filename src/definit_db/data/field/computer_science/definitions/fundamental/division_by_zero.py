@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.operation im
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.divisor import DIVISOR
 from definit_db.data.field.mathematics.definitions.fundamental.numeral_system import NUMERAL_SYSTEM
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
@@ -28,7 +29,7 @@ A {PROGRAM.key.get_reference(phrase="program")} that divides 100 by a
 {VARIABLE.key.get_reference(phrase="variable")} `count` will trigger a division-by-zero
 {BUG.key.get_reference(phrase="error")} when `count` is 0. Without protection, the
 {PROGRAM.key.get_reference(phrase="program")} crashes at that line; with a guard such as an
-{ASSERTION.key.get_reference(phrase="assertion")} or a conditional
+{ASSERTION.key.get_reference(phrase="assertion")} or a {CONDITION.key.get_reference(phrase="conditional")}
 check, the {BUG.key.get_reference(phrase="error")} can be caught and handled gracefully instead.
 """
 

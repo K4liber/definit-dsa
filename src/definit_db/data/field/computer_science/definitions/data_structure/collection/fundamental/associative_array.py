@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval import RETRIEVAL
 from definit_db.data.field.computer_science.definitions.data_structure.collection.fundamental.collection import (
     COLLECTION,
 )
@@ -20,9 +19,14 @@ class _AssociativeArray(Definition):
     forms = (
         "associative arrays",
         "maps",
+        "mapped",
     )
 
-    plain_mentions = ("number",)
+    plain_mentions = (
+        "based",
+        "modeled",
+        "number",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -31,7 +35,7 @@ An {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that
 {COLLECTION.key.get_reference(phrase="collection")} of {KEY.key.get_reference(phrase="key")}-value pairs, where each 
 {KEY.key.get_reference(phrase="key")} is {DISTINCTNESS.key.get_reference(phrase="distinct")} and is used to access 
 the corresponding value. Associative arrays allow for {EFFICIENCY.key.get_reference(phrase="efficient")} 
-{OPERATION.key.get_reference(phrase="operations")}: {RETRIEVAL.key.get_reference(phrase="retrieval")}, insertion, and
+{OPERATION.key.get_reference(phrase="operations")}: retrieval, insertion, and
 deletion of values based on their 
 {KEY.key.get_reference(phrase="keys")}.
 

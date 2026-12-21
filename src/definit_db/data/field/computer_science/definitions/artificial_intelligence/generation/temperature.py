@@ -16,7 +16,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Temperature(Definition):
-    plain_mentions = ("leaves",)
+    plain_mentions = (
+        "leaves",
+        "setting",
+    )
 
     def _get_content(self) -> str:
         return f"""

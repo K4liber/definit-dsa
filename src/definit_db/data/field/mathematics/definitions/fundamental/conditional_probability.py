@@ -8,7 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 class _ConditionalProbability(Definition):
     forms = ("conditional probabilities",)
 
-    plain_mentions = ("P",)
+    plain_mentions = (
+        "P",
+        "unconditional",
+    )
 
     def _get_content(self) -> str:
         return f"""

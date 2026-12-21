@@ -27,6 +27,8 @@ class _Computation(Definition):
         "computing",
         "precomputed",
         "recomputed",
+        "calculate",
+        "computable",
     )
 
     plain_mentions = ("process",)

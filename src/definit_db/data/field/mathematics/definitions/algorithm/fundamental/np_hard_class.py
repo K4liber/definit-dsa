@@ -19,7 +19,10 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _NPHardClass(Definition):
-    plain_mentions = ("tool",)
+    plain_mentions = (
+        "means",
+        "tool",
+    )
 
     def _get_content(self) -> str:
         return f"""

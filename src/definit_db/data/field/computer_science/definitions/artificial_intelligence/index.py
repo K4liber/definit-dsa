@@ -205,6 +205,9 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     ZERO_SHOT_PROMPTING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.chunking import CHUNKING
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.context_retrieval import (
+    CONTEXT_RETRIEVAL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.cosine_similarity import (
     COSINE_SIMILARITY,
 )
@@ -219,7 +222,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     NEAREST_NEIGHBOR_SEARCH,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.reranking import RERANKING
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval import RETRIEVAL
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval_augmented_generation import (
     RETRIEVAL_AUGMENTED_GENERATION,
 )
@@ -352,7 +354,7 @@ artificial_intelligence_index: list[Definition] = [
     VECTOR_DATABASE,
     CHUNKING,
     KNOWLEDGE_BASE,
-    RETRIEVAL,
+    CONTEXT_RETRIEVAL,
     RERANKING,
     RETRIEVAL_AUGMENTED_GENERATION,
     GROUNDING,

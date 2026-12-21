@@ -5,6 +5,8 @@ from definit_db.data.field import FieldName
 
 
 class _TradeOff(Definition):
+    plain_mentions = ("reducing",)
+
     def _get_content(self) -> str:
         return """
 A situation in which improving one desirable outcome requires accepting a worse outcome in another.

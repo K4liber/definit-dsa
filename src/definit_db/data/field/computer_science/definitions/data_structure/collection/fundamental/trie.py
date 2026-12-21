@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval import RETRIEVAL
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.string import STRING
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
@@ -17,8 +16,10 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _Trie(Definition):
+    forms = ("tries",)
     plain_mentions = (
         "branch",
+        "means",
         "passes",
         "type",
     )
@@ -33,7 +34,7 @@ used to {STORAGE.key.get_reference(phrase="store")} a dynamic
 {ROOT.key.get_reference(phrase="root")} to a
 {NODE.key.get_reference(phrase="node")} represents a prefix shared by every {STRING.key.get_reference(phrase="string")}
 that passes through it. The main advantage of a trie is {EFFICIENCY.key.get_reference(phrase="efficient")}
-{RETRIEVAL.key.get_reference(phrase="retrieval")} of
+retrieval of
 {STRING.key.get_reference(phrase="strings")} with common prefixes.
 
 ---

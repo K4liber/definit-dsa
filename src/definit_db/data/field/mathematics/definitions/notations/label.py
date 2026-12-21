@@ -16,6 +16,11 @@ class _Label(Definition):
         "unlabeled",
     )
 
+    plain_mentions = (
+        "meaning",
+        "refer",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A label is a name, {NUMBER.key.get_reference(phrase="number")}, or {SYMBOL.key.get_reference(phrase="symbol")}

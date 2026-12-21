@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Context(Definition):
+    plain_mentions = ("based",)
+
     def _get_content(self) -> str:
         return f"""
 The context is the {SEQUENCE.key.get_reference()} of {TOKEN.key.get_reference(phrase="tokens")} that a

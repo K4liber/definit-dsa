@@ -16,7 +16,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _BoyerMooreMajorityVote(Definition):
-    plain_mentions = ("sets",)
+    plain_mentions = (
+        "sets",
+        "unset",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -10,6 +10,7 @@ class _Randomness(Definition):
     forms = ("random",)
 
     plain_mentions = (
+        "modeled",
         "P",
         "process",
     )

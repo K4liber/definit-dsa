@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.composite_number import COMPOSITE_NUMBER
+from definit_db.data.field.mathematics.definitions.fundamental.divisor import DIVISOR
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.natural_number import NATURAL_NUMBER
@@ -26,7 +27,7 @@ It works by {ITERATION.key.get_reference(phrase="iteratively")} marking multiple
 {PRIME_NUMBER.key.get_reference(phrase="prime")}. Marking can stop as soon as the next unmarked
 {NUMBER.key.get_reference(phrase="number")}'s
 {SQUARE.key.get_reference()} exceeds n, since any {COMPOSITE_NUMBER.key.get_reference(phrase="composite number")} up to
-n must be divisible by a {PRIME_NUMBER.key.get_reference(phrase="prime number")} no greater than its
+n must be {DIVISOR.key.get_reference(phrase="divisible")} by a {PRIME_NUMBER.key.get_reference(phrase="prime number")} no greater than its
 own {SQUARE_ROOT.key.get_reference(phrase="square root")}.
 
 The {INPUT_DATA.key.get_reference(phrase="input")} {BOUND.key.get_reference(phrase="bound")} n is typically a 

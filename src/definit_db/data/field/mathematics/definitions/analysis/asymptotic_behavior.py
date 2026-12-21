@@ -13,7 +13,11 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _AsymptoticBehavior(Definition):
-    forms = ("asymptotic", "asymptotic growth")
+    forms = (
+        "asymptotic",
+        "asymptotic growth",
+        "asymptotically",
+    )
 
     def _get_content(self) -> str:
         return f"""

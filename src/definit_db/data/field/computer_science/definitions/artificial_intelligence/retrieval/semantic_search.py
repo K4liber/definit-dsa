@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _SemanticSearch(Definition):
+    plain_mentions = ("meaning",)
+
     def _get_content(self) -> str:
         return f"""
 Semantic search is a search that finds {RESULT.key.get_reference(phrase="results")} by their meaning instead of by

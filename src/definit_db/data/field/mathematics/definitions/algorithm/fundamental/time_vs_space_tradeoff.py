@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.auxiliary_space import AUXILIARY_SPACE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.asymptotic_runtime import ASYMPTOTIC_RUNTIME
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
@@ -16,7 +17,11 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _TimeVsSpaceTradeOff(Definition):
-    plain_mentions = ("reduces",)
+    plain_mentions = (
+        "direct",
+        "reduces",
+        "reducing",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -32,14 +37,14 @@ Suppose we need to answer many queries of the form "is value x in this fixed {CO
 
 Option A — {COMPUTATION.key.get_reference("recompute")} on every query (time-heavy):
 
-Extra {SPACE_COMPLEXITY.key.get_reference("space")}: {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}
+{AUXILIARY_SPACE.key.get_reference(phrase="Extra space")}: {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}
 
 Time per query: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} — scan all n values each time
 
 Option B — {COMPUTATION.key.get_reference("precompute")} a {LOOKUP_TABLE.key.get_reference(phrase="lookup table")} 
 ({SPACE_COMPLEXITY.key.get_reference(phrase="space")}-heavy):
 
-Extra {SPACE_COMPLEXITY.key.get_reference("space")}: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} — {STORAGE.key.get_reference(phrase="store")} every value up front
+{AUXILIARY_SPACE.key.get_reference(phrase="Extra space")}: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} — {STORAGE.key.get_reference(phrase="store")} every value up front
 
 Time per query: {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} — direct lookup
 

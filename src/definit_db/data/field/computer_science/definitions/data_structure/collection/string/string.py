@@ -14,6 +14,7 @@ class _String(Definition):
     forms = ("strings",)
 
     plain_mentions = (
+        "decoded",
         "map",
         "variable",
     )

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.divisor import DIVISOR
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
@@ -15,7 +16,7 @@ A standard or principle by which something is judged or decided.
 ---
 
 To decide whether a {NUMBER.key.get_reference(phrase="number")} is even, the criterion is whether it is 
-divisible by 2: 4 satisfies this criterion, while 7 does not.
+{DIVISOR.key.get_reference(phrase="divisible")} by 2: 4 satisfies this criterion, while 7 does not.
 """
 
 

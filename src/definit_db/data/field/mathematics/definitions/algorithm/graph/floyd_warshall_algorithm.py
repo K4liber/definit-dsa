@@ -16,13 +16,14 @@ from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
+from definit_db.data.field.mathematics.definitions.graph.weighted_graph import WEIGHTED_GRAPH
 
 
 class _FloydWarshallAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference()} that finds the shortest {PATH.key.get_reference("paths")} between all pairs of
-{NODE.key.get_reference("nodes")} in a {WEIGHT.key.get_reference(phrase="weighted")} {GRAPH.key.get_reference()}. The
+{NODE.key.get_reference("nodes")} in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} uses {DYNAMIC_PROGRAMMING.key.get_reference("dynamic programming")} by
 {ITERATION.key.get_reference("iteratively")} considering each {NODE.key.get_reference(phrase="node")} as an intermediate
 {NODE.key.get_reference(phrase="node")} and updating the {GRAPH_DISTANCE.key.get_reference("distances")} between all
@@ -37,7 +38,7 @@ all-pairs shortest {PATH.key.get_reference(phrase="paths")} are needed.
 
 ---
 
-Consider a {DIRECTED_GRAPH.key.get_reference(phrase="directed")} {WEIGHT.key.get_reference(phrase="weighted")} {GRAPH.key.get_reference()} with four
+Consider a {DIRECTED_GRAPH.key.get_reference(phrase="directed")} {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with four
 {NODE.key.get_reference("nodes")} "A", "B", 
 "C", and "D" and the {EDGE.key.get_reference("edges")} "A→B"="3", "A→D"="7", "B→A"="8", "B→C"="2", "C→A"="5", 
 "C→D"="1", "D→A"="2". The initial {GRAPH_DISTANCE.key.get_reference("distance")} values are:

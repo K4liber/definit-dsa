@@ -16,9 +16,13 @@ class _BalancedBinaryTree(Definition):
         "balances",
         "self-balancing",
         "balancing",
+        "rebalances",
     )
 
-    plain_mentions = ("type",)
+    plain_mentions = (
+        "means",
+        "type",
+    )
 
     def _get_content(self) -> str:
         return f"""

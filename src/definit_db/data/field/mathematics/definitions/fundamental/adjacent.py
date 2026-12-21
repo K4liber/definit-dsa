@@ -14,6 +14,8 @@ class _Adjacent(Definition):
         "neighbors",
     )
 
+    plain_mentions = ("direct",)
+
     def _get_content(self) -> str:
         return f"""
 Two {OBJECT.key.get_reference(phrase="objects")} are adjacent when they are next to each other according to

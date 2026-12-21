@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.relation import R
 
 
 class _Isomorphism(Definition):
+    forms = ("isomorphic",)
+
     def _get_content(self) -> str:
         return f"""
 An isomorphism is a structure-preserving {BIJECTION.key.get_reference(phrase="bijection")} between two 

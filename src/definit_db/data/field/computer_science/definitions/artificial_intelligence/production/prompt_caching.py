@@ -12,7 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _PromptCaching(Definition):
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "process",
+        "processed",
+        "processing",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -12,7 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _RateLimit(Definition):
     forms = ("rate limits",)
 
-    plain_mentions = ("limit",)
+    plain_mentions = (
+        "limit",
+        "processed",
+    )
 
     def _get_content(self) -> str:
         return f"""

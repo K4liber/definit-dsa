@@ -14,7 +14,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.or_operator impor
 
 
 class _BitManipulation(Definition):
-    plain_mentions = ("set",)
+    plain_mentions = (
+        "direct",
+        "set",
+        "setting",
+    )
 
     def _get_content(self) -> str:
         return f"""

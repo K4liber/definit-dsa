@@ -18,6 +18,7 @@ class _Mantissa(Definition):
     plain_mentions = (
         "allocated",
         "called",
+        "limited",
         "scale",
         "sets",
     )

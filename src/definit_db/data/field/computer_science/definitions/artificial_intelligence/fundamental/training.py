@@ -16,10 +16,12 @@ class _Training(Definition):
         "trained",
         "train",
         "trains",
+        "retraining",
     )
 
     plain_mentions = (
         "called",
+        "measured",
         "process",
         "reduce",
         "reduces",

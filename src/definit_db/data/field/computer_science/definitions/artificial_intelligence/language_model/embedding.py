@@ -14,7 +14,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 class _Embedding(Definition):
     forms = ("embeddings",)
 
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "meaning",
+        "measured",
+        "process",
+    )
 
     def _get_content(self) -> str:
         return f"""

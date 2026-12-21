@@ -18,7 +18,7 @@ class _DeepCopy(Definition):
         return f"""
 An {OPERATION.key.get_reference(phrase="operation")} that creates a new {OBJECT.key.get_reference(phrase="object")} with
 the same value as an existing {OBJECT.key.get_reference(phrase="object")}, including independent copies of the nested
-{DATA_STRUCTURE.key.get_reference(phrase="data structures")} it refers to. The copy uses separate
+{DATA_STRUCTURE.key.get_reference(phrase="data structures")} it {POINTER.key.get_reference(phrase="refers")} to. The copy uses separate
 {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocations")}, so changing nested
 {DATA.key.get_reference(phrase="data")} through one {OBJECT.key.get_reference(phrase="object")} does not change the
 other {OBJECT.key.get_reference(phrase="object")} through shared {POINTER.key.get_reference(phrase="pointers")}.

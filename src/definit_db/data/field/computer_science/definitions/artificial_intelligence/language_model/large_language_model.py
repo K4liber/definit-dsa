@@ -27,7 +27,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 class _LargeLanguageModel(Definition):
     forms = ("large language models",)
 
-    plain_mentions = ("scale",)
+    plain_mentions = (
+        "based",
+        "scale",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -6,7 +6,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.integer import IN
 
 
 class _Divisor(Definition):
-    forms = ("divisors", "factors")
+    forms = (
+        "divisors",
+        "factors",
+        "divisible",
+    )
 
     plain_mentions = ("leaves",)
 

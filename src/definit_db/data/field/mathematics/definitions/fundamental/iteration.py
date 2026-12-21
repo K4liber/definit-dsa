@@ -14,6 +14,8 @@ class _Iteration(Definition):
         "iterations",
         "iteratively",
         "passes",
+        "passed",
+        "passing",
     )
 
     plain_mentions = ("process",)

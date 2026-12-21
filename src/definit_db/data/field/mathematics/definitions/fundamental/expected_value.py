@@ -11,6 +11,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.weight import WEI
 
 
 class _ExpectedValue(Definition):
+    forms = (
+        "means",
+        "meaning",
+        "meant",
+    )
+
     def _get_content(self) -> str:
         return f"""
 The long-run average value of a {RANDOMNESS.key.get_reference(phrase="random")} outcome.

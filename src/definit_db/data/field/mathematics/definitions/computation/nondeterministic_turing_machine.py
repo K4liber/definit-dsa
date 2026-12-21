@@ -6,6 +6,9 @@ from definit_db.data.field.computer_science.definitions.fundamental.branch impor
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.computation.deterministic_turing_machine import (
+    DETERMINISTIC_TURING_MACHINE,
+)
 from definit_db.data.field.mathematics.definitions.computation.turing_machine import TURING_MACHINE
 from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -29,8 +32,7 @@ possible next states and actions. Given the current state and the {SYMBOL.key.ge
 read, the machine can "choose" among
 several possible transitions, effectively exploring multiple {COMPUTATION.key.get_reference("computational")}
 {PATH.key.get_reference("paths")} simultaneously and accepting if any {PATH.key.get_reference(phrase="path")} leads to
-acceptance. It recognizes exactly the same languages as a {DETERMINISM.key.get_reference("deterministic")}
-{TURING_MACHINE.key.get_reference(phrase="Turing machine")}, but this {BRANCH.key.get_reference(phrase="branching")} can reach an accepting
+acceptance. It recognizes exactly the same languages as a {DETERMINISTIC_TURING_MACHINE.key.get_reference(phrase="deterministic Turing machine")}, but this {BRANCH.key.get_reference(phrase="branching")} can reach an accepting
 {PATH.key.get_reference(phrase="path")} in far fewer steps, which makes it a convenient model for reasoning about how
 hard a {PROBLEM.key.get_reference("problem")} is to {SOLUTION.key.get_reference(phrase="solve")}.
 
@@ -46,7 +48,7 @@ buildable device.
 A {TURING_MACHINE.key.get_reference("Turing machine")} that, upon reading "0", may either write "1" and move
 right or instead halt — two different transitions allowed for the same (state,
 {SYMBOL.key.get_reference(phrase="symbol")}) pair — is
-nondeterministic. Conceptually it follows both {INSTRUCTION.key.get_reference("instructions")} at once and
+{DETERMINISM.key.get_reference(phrase="nondeterministic")}. Conceptually it follows both {INSTRUCTION.key.get_reference("instructions")} at once and
 accepts the {INPUT_DATA.key.get_reference(phrase="input")} if any of the explored
 {PATH.key.get_reference(phrase="paths")} accepts.
 """

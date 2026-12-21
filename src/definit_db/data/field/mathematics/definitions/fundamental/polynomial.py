@@ -14,6 +14,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.variable import V
 
 
 class _Polynomial(Definition):
+    forms = ("polynomially",)
     plain_mentions = (
         "called",
         "type",

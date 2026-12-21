@@ -17,6 +17,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _OffByOne(Definition):
     forms = ("off-by-one errors",)
 
+    plain_mentions = (
+        "based",
+        "meant",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A common error in {ALGORITHM.key.get_reference("algorithms")} where a {LOOP.key.get_reference()}

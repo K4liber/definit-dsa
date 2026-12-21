@@ -15,7 +15,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Vocabulary(Definition):
-    plain_mentions = ("called",)
+    plain_mentions = (
+        "called",
+        "passed",
+    )
 
     def _get_content(self) -> str:
         return f"""

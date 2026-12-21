@@ -9,7 +9,10 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _Uniqueness(Definition):
     forms = ("unique", "uniquely")
 
-    plain_mentions = ("context",)
+    plain_mentions = (
+        "context",
+        "means",
+    )
 
     def _get_content(self) -> str:
         return f"""

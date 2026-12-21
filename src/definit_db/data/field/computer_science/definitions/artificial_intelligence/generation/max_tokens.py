@@ -20,6 +20,7 @@ class _MaxTokens(Definition):
         "limits",
         "planned",
         "set",
+        "setting",
     )
 
     def _get_content(self) -> str:

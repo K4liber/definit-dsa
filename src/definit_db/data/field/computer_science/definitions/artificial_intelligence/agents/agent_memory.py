@@ -15,7 +15,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.information impor
 
 
 class _AgentMemory(Definition):
-    plain_mentions = ("term",)
+    plain_mentions = (
+        "limited",
+        "term",
+    )
 
     def _get_content(self) -> str:
         return f"""

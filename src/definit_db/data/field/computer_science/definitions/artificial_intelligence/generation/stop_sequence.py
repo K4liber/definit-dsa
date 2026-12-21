@@ -18,7 +18,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 class _StopSequence(Definition):
     forms = ("stop sequences",)
 
-    plain_mentions = ("list",)
+    plain_mentions = (
+        "list",
+        "Setting",
+    )
 
     def _get_content(self) -> str:
         return f"""

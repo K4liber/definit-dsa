@@ -21,7 +21,10 @@ from definit_db.data.field.mathematics.definitions.problem.reduction import REDU
 
 
 class _TwoPointersTechnique(Definition):
-    plain_mentions = ("solving",)
+    plain_mentions = (
+        "based",
+        "solving",
+    )
 
     def _get_content(self) -> str:
         return f"""

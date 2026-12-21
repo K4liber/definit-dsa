@@ -16,7 +16,7 @@ exactly two positive {DIVISOR.key.get_reference(phrase="divisors")}: 1 and itsel
 
 ---
 
-2, 3, 5, 7, and 11 are prime numbers — each is only divisible by 1 and itself.
+2, 3, 5, 7, and 11 are prime numbers — each is only {DIVISOR.key.get_reference(phrase="divisible")} by 1 and itself.
 
 4 is not a prime number because it has three {DIVISOR.key.get_reference(phrase="divisors")}: 1, 2, and 4.
 1 is not a prime number because it has only one {DIVISOR.key.get_reference(phrase="divisor")}, not two.

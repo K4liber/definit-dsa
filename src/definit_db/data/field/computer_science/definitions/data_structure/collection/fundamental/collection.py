@@ -10,7 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 class _Collection(Definition):
     forms = ("collections",)
 
-    plain_mentions = ("variable",)
+    plain_mentions = (
+        "processed",
+        "variable",
+    )
 
     def _get_content(self) -> str:
         return f"""

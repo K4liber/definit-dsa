@@ -15,6 +15,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.weight import WEI
 
 
 class _Attention(Definition):
+    plain_mentions = (
+        "meaning",
+        "processed",
+        "refers",
+    )
+
     def _get_content(self) -> str:
         return f"""
 Attention is a mechanism that lets a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} decide, for each

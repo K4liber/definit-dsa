@@ -8,19 +8,20 @@ from definit_db.data.field.mathematics.definitions.fundamental.iteration import 
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
-from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
+from definit_db.data.field.mathematics.definitions.graph.weighted_graph import WEIGHTED_GRAPH
 
 
 class _DijkstrasAlgorithm(Definition):
+    plain_mentions = ("processed",)
+
     def _get_content(self) -> str:
         return f"""
 A {GREEDY_ALGORITHM.key.get_reference(phrase="greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
 {PATH.key.get_reference("paths")} from a single source {NODE.key.get_reference()} to all other
-{NODE.key.get_reference(phrase="nodes")} in a {WEIGHT.key.get_reference(phrase="weighted")}
-{GRAPH.key.get_reference()} with non-negative
+{NODE.key.get_reference(phrase="nodes")} in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with non-negative
 {EDGE.key.get_reference("edge")} {WEIGHT.key.get_reference(phrase="weights")}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} maintains a
 {SET.key.get_reference(phrase="set")} of

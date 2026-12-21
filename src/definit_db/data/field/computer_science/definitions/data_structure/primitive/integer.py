@@ -17,8 +17,7 @@ class _Integer(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")} that represents whole
-{NUMBER.key.get_reference(phrase="numbers")}, i.e. {MATH_INTEGER.key.get_reference(phrase="integers")} {STORAGE.key.get_reference(phrase="stored")} using a
+A {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")} that represents {MATH_INTEGER.key.get_reference(phrase="whole numbers")}, i.e. {MATH_INTEGER.key.get_reference(phrase="integers")} {STORAGE.key.get_reference(phrase="stored")} using a
 fixed {NUMBER.key.get_reference(phrase="number")} of {BIT.key.get_reference(phrase="bits")}. Integers can be positive,
 negative, or zero.
 

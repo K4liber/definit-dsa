@@ -10,13 +10,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Radix(Definition):
+    forms = ("based",)
+
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
-A radix is the base of a positional {NUMBER.key.get_reference("number")} system. It is the count of
+A radix is the base of a positional notation. It is the count of
 {DISTINCTNESS.key.get_reference(phrase="distinct")} {DIGIT.key.get_reference(phrase="digits")}, including zero, used
 to represent
 {NUMBER.key.get_reference(phrase="numbers")} in that
-system.
+notation.
 
 ---
 

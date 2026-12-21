@@ -11,7 +11,10 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 class _ConstantFactor(Definition):
     forms = ("constant factors",)
 
-    plain_mentions = ("factor",)
+    plain_mentions = (
+        "Doubling",
+        "factor",
+    )
 
     def _get_content(self) -> str:
         return f"""

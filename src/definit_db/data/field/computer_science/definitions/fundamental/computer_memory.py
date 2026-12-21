@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _ComputerMemory(Definition):
+    plain_mentions = ("processed",)
+
     def _get_content(self) -> str:
         return f"""
 A {HARDWARE.key.get_reference()} component that {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference()} for immediate use by a

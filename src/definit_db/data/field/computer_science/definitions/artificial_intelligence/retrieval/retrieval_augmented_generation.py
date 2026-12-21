@@ -16,29 +16,34 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.context_retrieval import (
+    CONTEXT_RETRIEVAL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.knowledge_base import (
     KNOWLEDGE_BASE,
 )
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval import RETRIEVAL
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _RetrievalAugmentedGeneration(Definition):
-    plain_mentions = ("reduces",)
+    plain_mentions = (
+        "based",
+        "reduces",
+    )
 
     def _get_content(self) -> str:
         return f"""
 Retrieval-augmented generation (RAG) is a technique in which the {INFORMATION.key.get_reference()} that is relevant to a
-request is first found with {RETRIEVAL.key.get_reference()} from a
+request is first found with {CONTEXT_RETRIEVAL.key.get_reference(phrase="context retrieval")} from a
 {KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")} and then given to a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} in the {PROMPT.key.get_reference()}, together with the
 request. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers based on the retrieved
 {INFORMATION.key.get_reference(phrase="information")} and not only on
 what it learned during {TRAINING.key.get_reference()}. RAG makes it possible to use private
 {INFORMATION.key.get_reference(phrase="information")} and {INFORMATION.key.get_reference(phrase="information")} that
-changes often, without retraining the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. It also reduces
+changes often, without {TRAINING.key.get_reference(phrase="retraining")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. It also reduces
 {HALLUCINATION.key.get_reference(phrase="hallucinations")}
 about the retrieved {INFORMATION.key.get_reference(phrase="information")}, because the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} does not have to recall it.

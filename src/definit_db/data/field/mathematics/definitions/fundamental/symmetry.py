@@ -13,6 +13,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _Symmetry(Definition):
+    forms = ("symmetric",)
     plain_mentions = ("leaves",)
 
     def _get_content(self) -> str:

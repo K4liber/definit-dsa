@@ -22,7 +22,11 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _Evaluation(Definition):
     forms = ("evaluations",)
 
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "measuring",
+        "process",
+        "settings",
+    )
 
     def _get_content(self) -> str:
         return f"""

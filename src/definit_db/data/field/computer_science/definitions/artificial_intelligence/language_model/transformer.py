@@ -20,7 +20,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Transformer(Definition):
-    plain_mentions = ("processes",)
+    plain_mentions = (
+        "processed",
+        "processes",
+        "Stacking",
+    )
 
     def _get_content(self) -> str:
         return f"""

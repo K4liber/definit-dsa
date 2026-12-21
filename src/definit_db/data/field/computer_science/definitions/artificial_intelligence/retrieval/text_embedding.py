@@ -13,7 +13,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _TextEmbedding(Definition):
-    plain_mentions = ("mean",)
+    plain_mentions = (
+        "mean",
+        "meaning",
+    )
 
     def _get_content(self) -> str:
         return f"""

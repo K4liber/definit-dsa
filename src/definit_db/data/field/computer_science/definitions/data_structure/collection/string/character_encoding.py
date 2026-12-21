@@ -10,6 +10,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _CharacterEncoding(Definition):
+    plain_mentions = (
+        "mapped",
+        "means",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A method of representing {CHARACTER.key.get_reference(phrase="characters")} as

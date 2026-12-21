@@ -11,6 +11,7 @@ class _Angle(Definition):
     plain_mentions = (
         "called",
         "in degrees",
+        "measured",
         "vertex",
     )
 

@@ -16,7 +16,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _MapReduce(Definition):
-    plain_mentions = ("reduce",)
+    plain_mentions = (
+        "processing",
+        "reduce",
+    )
 
     def _get_content(self) -> str:
         return f"""

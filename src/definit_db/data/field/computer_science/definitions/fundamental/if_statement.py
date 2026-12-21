@@ -10,7 +10,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _IfStatement(Definition):
-    plain_mentions = ("temperature",)
+    plain_mentions = (
+        "direct",
+        "temperature",
+    )
 
     def _get_content(self) -> str:
         return f"""

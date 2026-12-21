@@ -10,7 +10,10 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 class _Exponential(Definition):
     forms = ("exponentially", "exponentials")
 
-    plain_mentions = ("a*",)
+    plain_mentions = (
+        "a*",
+        "scaling",
+    )
 
     def _get_content(self) -> str:
         return f"""

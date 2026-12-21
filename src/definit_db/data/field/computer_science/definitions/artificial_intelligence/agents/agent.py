@@ -19,7 +19,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Agent(Definition):
-    forms = ("agents",)
+    forms = (
+        "agents",
+        "agentic",
+    )
 
     plain_mentions = ("calls",)
 

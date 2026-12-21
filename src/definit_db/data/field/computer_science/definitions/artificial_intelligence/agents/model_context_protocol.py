@@ -12,6 +12,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 
 
 class _ModelContextProtocol(Definition):
+    plain_mentions = ("coding",)
+
     def _get_content(self) -> str:
         return f"""
 Model Context Protocol (MCP) is an open standard that describes how an application connects a

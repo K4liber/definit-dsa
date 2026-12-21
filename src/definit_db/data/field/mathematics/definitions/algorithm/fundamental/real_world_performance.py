@@ -22,6 +22,7 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _RealWorldPerformance(Definition):
     plain_mentions = (
         "factors",
+        "refers",
         "scales",
     )
 
@@ -48,7 +49,7 @@ Consider two {ALGORITHM.key.get_reference(phrase="algorithms")} {SOLUTION.key.ge
 O(n²), {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")} of 1
 
 
-Theoretical {COMPLEXITY.key.get_reference()} says A is asymptotically better. Yet for small
+Theoretical {COMPLEXITY.key.get_reference()} says A is {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotically")} better. Yet for small
 {INPUT_DATA.key.get_reference("inputs")} A is actually slower:
 
 

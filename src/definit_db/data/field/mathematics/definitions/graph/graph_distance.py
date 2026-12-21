@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 
 
 class _GraphDistance(Definition):
+    plain_mentions = ("direct",)
+
     def _get_content(self) -> str:
         return f"""
 A {METRIC.key.get_reference(phrase="measure")} of the shortest {PATH.key.get_reference(phrase="path")} between two 

@@ -24,6 +24,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.randomness import
 
 
 class _Decoding(Definition):
+    forms = ("decoded",)
     plain_mentions = ("process",)
 
     def _get_content(self) -> str:

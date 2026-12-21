@@ -13,7 +13,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _ArithmeticRightShift(Definition):
-    plain_mentions = ("shift",)
+    plain_mentions = (
+        "shift",
+        "shifted",
+        "shifting",
+    )
 
     def _get_content(self) -> str:
         return f"""

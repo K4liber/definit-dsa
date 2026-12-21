@@ -21,6 +21,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 class _Logit(Definition):
     forms = ("logits",)
 
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
 A logit is the raw score that a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gives to one possible

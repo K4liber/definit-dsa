@@ -14,6 +14,7 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 class _HybridSearch(Definition):
     plain_mentions = (
         "balances",
+        "meaning",
         "numbers",
         "problem",
         "problems",

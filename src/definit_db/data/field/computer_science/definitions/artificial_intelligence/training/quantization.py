@@ -19,7 +19,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Quantization(Definition):
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "process",
+        "reducing",
+    )
 
     def _get_content(self) -> str:
         return f"""

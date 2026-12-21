@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.edge_case im
 from definit_db.data.field.computer_science.definitions.fundamental.test_case import TEST_CASE
 from definit_db.data.field.mathematics.definitions.fundamental.boundary import BOUNDARY
 from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
+from definit_db.data.field.mathematics.definitions.fundamental.divisor import DIVISOR
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 
@@ -28,7 +29,7 @@ Special cases may be related to {EDGE_CASE.key.get_reference("edge cases")}, but
 ---
 
 Within the broad category "{INTEGER.key.get_reference(phrase="integer")}", the special case "even
-{INTEGER.key.get_reference(phrase="integer")}" adds the {CONDITION.key.get_reference(phrase="condition")} "divisible
+{INTEGER.key.get_reference(phrase="integer")}" adds the {CONDITION.key.get_reference(phrase="condition")} "{DIVISOR.key.get_reference(phrase="divisible")}
 by 2". A {FUNCTION.key.get_reference()} written for all {INTEGER.key.get_reference(phrase="integers")} may need separate
 handling for the even special case — for example, an {INTEGER.key.get_reference(phrase="integer")} is even exactly when
 its last {BIT.key.get_reference(phrase="binary digit")} is 0, so the check can be done with a single

@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _Complexity(Definition):
     forms = ("hardness",)
 
+    plain_mentions = ("direct",)
+
     def _get_content(self) -> str:
         return f"""
 A {METRIC.key.get_reference(phrase="measure")} of the {RESOURCES.key.get_reference(phrase="resources")} required by

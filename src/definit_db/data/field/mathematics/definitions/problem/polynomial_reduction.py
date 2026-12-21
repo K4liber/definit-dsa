@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
@@ -19,6 +20,9 @@ class _PolynomialReduction(Definition):
 
     plain_mentions = (
         "called",
+        "meaning",
+        "means",
+        "polynomially",
         "type",
     )
 
@@ -26,8 +30,8 @@ class _PolynomialReduction(Definition):
         return f"""
 A polynomial reduction (also called a many-one {REDUCTION.key.get_reference(phrase="reduction")} or Karp reduction) is a
 type of {REDUCTION.key.get_reference()} used in {COMPLEXITY_THEORY.key.get_reference(phrase="complexity theory")}. {PROBLEM.key.get_reference()} A
-is polynomially reducible to {PROBLEM.key.get_reference()} B if there exists a
-{POLYNOMIAL.key.get_reference("polynomial")}-{TIME_COMPLEXITY.key.get_reference("time")} computable
+is polynomially {REDUCTION.key.get_reference(phrase="reducible")} to {PROBLEM.key.get_reference()} B if there exists a
+{POLYNOMIAL.key.get_reference("polynomial")}-{TIME_COMPLEXITY.key.get_reference("time")} {COMPUTATION.key.get_reference(phrase="computable")}
 {FUNCTION.key.get_reference()} that {TRANSFORMATION.key.get_reference(phrase="transforms")} any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an
 equivalent {INPUT_DATA.key.get_reference(phrase="instance")} of B — meaning A's answer is "yes" if and only if the
 {TRANSFORMATION.key.get_reference(phrase="transformed")} B {INPUT_DATA.key.get_reference(phrase="instance")}'s answer is "yes". This is written A ≤ₚ B and is
@@ -47,7 +51,7 @@ Suppose we want to show that {PROBLEM.key.get_reference()} A {REDUCTION.key.get_
 
 If f runs in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")} and
 preserves the yes/no answer, then A ≤ₚ B. This means B is at least as hard as A: if B were
-{EFFICIENCY.key.get_reference(phrase="efficiently")} solvable, A would be too (apply f first, then {SOLUTION.key.get_reference(phrase="solve")} B).
+{EFFICIENCY.key.get_reference(phrase="efficiently")} {SOLUTION.key.get_reference(phrase="solvable")}, A would be too (apply f first, then {SOLUTION.key.get_reference(phrase="solve")} B).
 """
 
 

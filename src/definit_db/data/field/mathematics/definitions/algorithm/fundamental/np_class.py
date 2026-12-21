@@ -14,6 +14,7 @@ from definit_db.data.field.mathematics.definitions.computation.nondeterministic_
     NONDETERMINISTIC_TURING_MACHINE,
 )
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
+from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
 from definit_db.data.field.mathematics.definitions.fundamental.exponential import EXPONENTIAL
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
@@ -38,14 +39,14 @@ a {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine"
 {SOLUTION.key.get_reference(phrase="solution")}'s correctness in {TIME_COMPLEXITY.key.get_reference(phrase="time")}
 {BIG_O_NOTATION.key.get_reference("O(n^k)")} for some {CONSTANT.key.get_reference(phrase="constant")} k, where n is
 the size of the
-{INPUT_DATA.key.get_reference(phrase="input data")}. NP stands for "Nondeterministic {POLYNOMIAL.key.get_reference(phrase="Polynomial")}
+{INPUT_DATA.key.get_reference(phrase="input data")}. NP stands for "{DETERMINISM.key.get_reference(phrase="Nondeterministic")} {POLYNOMIAL.key.get_reference(phrase="Polynomial")}
 {TIME_COMPLEXITY.key.get_reference(phrase="time")}."
 
 ---
 
 {SUBSET_SUM.key.get_reference(phrase="subset sum")}: given a {SET.key.get_reference(phrase="set")} of
 {INTEGER.key.get_reference("integers")} and a target T, 
-does any {SUBSET.key.get_reference()} sum to T?
+does any {SUBSET_SUM.key.get_reference(phrase="subset sum")} to T?
 
 {INPUT_DATA.key.get_reference(phrase="Input")}: {{3, 1, 4, 1, 5}}, T = 9.
 

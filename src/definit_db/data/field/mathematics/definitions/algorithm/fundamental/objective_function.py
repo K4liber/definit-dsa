@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _ObjectiveFunction(Definition):
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
 A {FUNCTION.key.get_reference()} that represents the goal or objective 

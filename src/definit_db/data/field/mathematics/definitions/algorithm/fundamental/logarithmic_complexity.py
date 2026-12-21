@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem_space import 
 
 class _LogarithmicComplexity(Definition):
     plain_mentions = (
+        "doubling",
+        "means",
         "reduce",
         "reduces",
     )

@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _Fibonacci(Definition):
+    plain_mentions = ("refers",)
+
     def _get_content(self) -> str:
         return f"""
 Fibonacci commonly refers to the Fibonacci 

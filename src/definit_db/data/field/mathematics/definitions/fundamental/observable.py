@@ -5,6 +5,8 @@ from definit_db.data.field import FieldName
 
 
 class _Observable(Definition):
+    plain_mentions = ("measured",)
+
     def _get_content(self) -> str:
         return f"""
 A property, quantity, or phenomenon that can be perceived, detected, or measured. As an adjective, "observable" 

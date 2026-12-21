@@ -10,7 +10,13 @@ from definit_db.data.field.mathematics.definitions.fundamental.information impor
 
 
 class _Pointer(Definition):
-    forms = ("pointers", "references")
+    forms = (
+        "pointers",
+        "references",
+        "refers",
+        "referred",
+        "refer",
+    )
 
     plain_mentions = ("temperature",)
 

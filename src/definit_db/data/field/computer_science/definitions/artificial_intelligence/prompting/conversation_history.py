@@ -18,6 +18,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _ConversationHistory(Definition):
+    plain_mentions = ("refers",)
+
     def _get_content(self) -> str:
         return f"""
 The conversation history is the {SEQUENCE.key.get_reference()} of all {MESSAGE.key.get_reference(phrase="messages")}

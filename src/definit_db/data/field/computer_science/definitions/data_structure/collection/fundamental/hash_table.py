@@ -10,7 +10,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.data_structu
 from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
-from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
@@ -19,7 +18,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.index import INDE
 class _HashTable(Definition):
     forms = ("hash tables",)
 
-    plain_mentions = ("number",)
+    plain_mentions = (
+        "number",
+        "passed",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -32,8 +34,7 @@ into an {ARRAY.key.get_reference(phrase="array")} of buckets or slots, from whic
 ---
 
 For example, to {STORAGE.key.get_reference(phrase="store")} a phone book in a hash table, the {KEY.key.get_reference(phrase="key")} "Alice" is passed
-through a {HASH.key.get_reference(phrase="hash")}
-{FUNCTION.key.get_reference(phrase="function")} that produces an {INDEX.key.get_reference(phrase="index")} such as 42.
+through a {HASH_FUNCTION.key.get_reference(phrase="hash function")} that produces an {INDEX.key.get_reference(phrase="index")} such as 42.
 The pair ("Alice", "555-0100") is then {STORAGE.key.get_reference(phrase="stored")} at position 42 in the underlying
 {ARRAY.key.get_reference(phrase="array")}. To retrieve Alice's number later, the same
 {KEY.key.get_reference(phrase="key")} is {HASH.key.get_reference(phrase="hashed")} again to obtain

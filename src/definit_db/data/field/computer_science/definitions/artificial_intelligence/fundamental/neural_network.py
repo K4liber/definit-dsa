@@ -20,7 +20,9 @@ class _NeuralNetwork(Definition):
     forms = ("neural networks",)
 
     plain_mentions = (
+        "passed",
         "passes",
+        "passing",
         "scales",
     )
 

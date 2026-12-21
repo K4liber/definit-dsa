@@ -12,7 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 class _Axis(Definition):
     forms = ("axes",)
 
-    plain_mentions = ("reference",)
+    plain_mentions = (
+        "measured",
+        "measuring",
+        "reference",
+    )
 
     def _get_content(self) -> str:
         return f"""

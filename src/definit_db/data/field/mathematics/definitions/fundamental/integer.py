@@ -8,11 +8,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
 class _Integer(Definition):
-    forms = ("integers",)
+    forms = (
+        "integers",
+        "whole numbers",
+    )
 
     plain_mentions = (
         "negation",
         "negations",
+        "referred",
     )
 
     def _get_content(self) -> str:

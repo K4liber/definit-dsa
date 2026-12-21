@@ -13,7 +13,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 class _Core(Definition):
     forms = ("cores",)
 
-    plain_mentions = ("decoding",)
+    plain_mentions = (
+        "decoding",
+        "processing",
+        "stream",
+    )
 
     def _get_content(self) -> str:
         return f"""

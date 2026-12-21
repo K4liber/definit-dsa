@@ -19,6 +19,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _RadixSort(Definition):
+    plain_mentions = (
+        "based",
+        "processing",
+    )
+
     def _get_content(self) -> str:
         return f"""
 {RADIX.key.get_reference("Radix")} {SORTING.key.get_reference(phrase="Sort")} is a {SORTING.key.get_reference()}

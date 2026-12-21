@@ -10,7 +10,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _Limit(Definition):
-    forms = ("limits",)
+    forms = (
+        "limits",
+        "limited",
+        "limiting",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -18,6 +18,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _Tokenizer(Definition):
+    forms = ("tokenized",)
     plain_mentions = ("maps",)
 
     def _get_content(self) -> str:

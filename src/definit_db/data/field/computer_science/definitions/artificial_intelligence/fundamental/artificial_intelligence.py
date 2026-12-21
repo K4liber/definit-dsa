@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 
 class _ArtificialIntelligence(Definition):
     plain_mentions = (
+        "based",
         "computer",
         "messages",
     )

@@ -14,7 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.variation import 
 
 
 class _Determinism(Definition):
-    forms = ("deterministic",)
+    forms = (
+        "deterministic",
+        "nondeterministic",
+    )
 
     plain_mentions = ("process",)
 

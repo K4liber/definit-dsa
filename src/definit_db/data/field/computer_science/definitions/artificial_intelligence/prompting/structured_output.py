@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.table import TABL
 
 
 class _StructuredOutput(Definition):
+    plain_mentions = ("processed",)
+
     def _get_content(self) -> str:
         return f"""
 Structured output is a {COMPLETION.key.get_reference()} of a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}

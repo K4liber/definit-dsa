@@ -14,6 +14,7 @@ class _Index(Definition):
     )
 
     plain_mentions = (
+        "based",
         "context",
         "reference",
     )

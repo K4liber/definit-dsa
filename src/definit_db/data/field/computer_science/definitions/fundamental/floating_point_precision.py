@@ -13,7 +13,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.real_number impor
 class _FloatingPointPrecision(Definition):
     forms = ("precision",)
 
-    plain_mentions = ("finite",)
+    plain_mentions = (
+        "finite",
+        "limited",
+    )
 
     def _get_content(self) -> str:
         return f"""

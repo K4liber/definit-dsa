@@ -12,6 +12,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _Code(Definition):
+    forms = (
+        "coded",
+        "coding",
+    )
     plain_mentions = ("vocabulary",)
 
     def _get_content(self) -> str:

@@ -30,7 +30,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _ContextEngineering(Definition):
-    plain_mentions = ("product",)
+    plain_mentions = (
+        "limited",
+        "product",
+    )
 
     def _get_content(self) -> str:
         return f"""

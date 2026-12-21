@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 class _Bug(Definition):
     forms = ("bugs",)
 
+    plain_mentions = ("meant",)
+
     def _get_content(self) -> str:
         return f"""
 An error or defect in a {SOFTWARE_SYSTEM.key.get_reference("software system")}, 

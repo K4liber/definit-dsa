@@ -13,6 +13,7 @@ class _Hardware(Definition):
     plain_mentions = (
         "keys",
         "process",
+        "refers",
         "type",
     )
 

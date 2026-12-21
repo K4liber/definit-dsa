@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _InPlaceAlgorithm(Definition):
+    plain_mentions = ("meaning",)
+
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference(phrase="algorithm")} that {TRANSFORMATION.key.get_reference(phrase="transforms")} a 

@@ -7,7 +7,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.distribution impo
 
 
 class _Lopsided(Definition):
-    plain_mentions = ("computer",)
+    plain_mentions = (
+        "computer",
+        "refers",
+    )
 
     def _get_content(self) -> str:
         return f"""

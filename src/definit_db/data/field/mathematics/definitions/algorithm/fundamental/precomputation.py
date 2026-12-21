@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
+from definit_db.data.field.computer_science.definitions.fundamental.auxiliary_space import AUXILIARY_SPACE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
@@ -55,8 +56,7 @@ P[j+1] - P[i] → {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} per query.
 For example, sum of {ITEM.key.get_reference(phrase="elements")} at {INDEX.key.get_reference(phrase="indices")} 1 to
 3 = P[4] - P[1] = 9 - 3 = 6  ✓  (1 + 4 + 1 = 6)
 
-The {COMPUTATION.key.get_reference(phrase="precomputed")} {ARRAY.key.get_reference(phrase="array")} costs {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} extra
-{SPACE_COMPLEXITY.key.get_reference("space")} but reduces each query's
+The {COMPUTATION.key.get_reference(phrase="precomputed")} {ARRAY.key.get_reference(phrase="array")} costs {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} {AUXILIARY_SPACE.key.get_reference(phrase="extra space")} but reduces each query's
 {TIME_COMPLEXITY.key.get_reference("time complexity")} from {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}.
 """
 

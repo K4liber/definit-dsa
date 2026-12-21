@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.trade_off import 
 
 
 class _Throughput(Definition):
+    plain_mentions = ("measured",)
+
     def _get_content(self) -> str:
         return f"""
 Throughput is the {NUMBER.key.get_reference(phrase="number")} of units of work that a system completes in

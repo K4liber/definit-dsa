@@ -38,7 +38,7 @@ the size of the
 {INPUT_DATA.key.get_reference(phrase="input data")}. In other words, there is a {COMPUTATION.key.get_reference()} that produces a correct
 {SOLUTION.key.get_reference()} in {POLYNOMIAL.key.get_reference(phrase="polynomial")}
 {TIME_COMPLEXITY.key.get_reference(phrase="time")}. {PROBLEM.key.get_reference(phrase="Problems")} in P are considered
-{EFFICIENCY.key.get_reference(phrase="efficiently")} solvable or tractable.
+{EFFICIENCY.key.get_reference(phrase="efficiently")} {SOLUTION.key.get_reference(phrase="solvable")} or tractable.
 
 ---
 

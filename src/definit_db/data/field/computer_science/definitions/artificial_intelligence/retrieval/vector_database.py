@@ -21,6 +21,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 class _VectorDatabase(Definition):
     forms = ("vector databases",)
 
+    plain_mentions = ("meaning",)
+
     def _get_content(self) -> str:
         return f"""
 A vector database is a database that {STORAGE.key.get_reference(phrase="stores")} {VECTOR.key.get_reference(phrase="vectors")} together with

@@ -18,7 +18,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 class _Processor(Definition):
     forms = ("processors",)
 
-    plain_mentions = ("cycle",)
+    plain_mentions = (
+        "cycle",
+        "processing",
+        "referred",
+    )
 
     def _get_content(self) -> str:
         return f"""

@@ -14,6 +14,8 @@ class _Call(Definition):
         "called",
     )
 
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
 A single use of a {FUNCTION.key.get_reference()}: the {FUNCTION.key.get_reference(phrase="function")} starts with

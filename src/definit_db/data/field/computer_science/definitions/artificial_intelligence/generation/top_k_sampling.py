@@ -9,7 +9,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.probability impor
 
 
 class _TopKSampling(Definition):
-    plain_mentions = ("leaves",)
+    plain_mentions = (
+        "leaves",
+        "scaled",
+    )
 
     def _get_content(self) -> str:
         return f"""

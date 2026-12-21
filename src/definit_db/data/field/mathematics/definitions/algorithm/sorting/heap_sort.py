@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting imp
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.tree.heap_tree import HEAP_TREE
+from definit_db.data.field.mathematics.definitions.tree.max_heap import MAX_HEAP
 from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 
 
@@ -22,7 +23,7 @@ then repeatedly extracts the {ROOT.key.get_reference(phrase="root")} (the maximu
 
 ---
 
-{SORTING.key.get_reference(phrase="Sorting")} [4, 1, 3, 2] using a max-{HEAP_TREE.key.get_reference(phrase="heap")}:
+{SORTING.key.get_reference(phrase="Sorting")} [4, 1, 3, 2] using a {MAX_HEAP.key.get_reference(phrase="max-heap")}:
 
 
 Build {HEAP_TREE.key.get_reference(phrase="heap")}:  [4, 2, 3, 1]

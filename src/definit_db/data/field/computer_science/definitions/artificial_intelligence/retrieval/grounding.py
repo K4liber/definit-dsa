@@ -13,7 +13,9 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval import RETRIEVAL
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.context_retrieval import (
+    CONTEXT_RETRIEVAL,
+)
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
 
@@ -28,7 +30,7 @@ Grounding is the degree to which a {COMPLETION.key.get_reference()} of a
 was given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in its {CONTEXT.key.get_reference()}. A
 {COMPLETION.key.get_reference(phrase="completion")} is
 grounded when every statement in it can be found in the given {INFORMATION.key.get_reference(phrase="information")}, for
-example in documents that were found for the request with {RETRIEVAL.key.get_reference()}. Grounding is a
+example in documents that were found for the request with {CONTEXT_RETRIEVAL.key.get_reference(phrase="context retrieval")}. Grounding is a
 {METRIC.key.get_reference(phrase="measure")} for {HALLUCINATION.key.get_reference(phrase="hallucinations")}: it is
 checked by comparing the {COMPLETION.key.get_reference(phrase="completion")} with the given
 {INFORMATION.key.get_reference(phrase="information")}, by a person or by a

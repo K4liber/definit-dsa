@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -15,7 +16,10 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _Recursion(Definition):
     forms = ("recursing", "recursive", "recursively")
 
-    plain_mentions = ("evaluations",)
+    plain_mentions = (
+        "evaluations",
+        "function calling",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -27,10 +31,10 @@ simpler {INPUT_DATA.key.get_reference(phrase="inputs")} until reaching a {BASE_C
 
 ---
 
-To calculate a sum of a {LIST.key.get_reference(phrase="list")} of {NUMBER.key.get_reference(phrase="numbers")} from 1
+To {COMPUTATION.key.get_reference(phrase="calculate")} a sum of a {LIST.key.get_reference(phrase="list")} of {NUMBER.key.get_reference(phrase="numbers")} from 1
 to n, the recursive
 {FUNCTION.key.get_reference(phrase="function")} adds
-n to the sum of the {NUMBER.key.get_reference(phrase="numbers")} from 1 to n-1. To calculate a sum up to n-1, the
+n to the sum of the {NUMBER.key.get_reference(phrase="numbers")} from 1 to n-1. To {COMPUTATION.key.get_reference(phrase="calculate")} a sum up to n-1, the
 {FUNCTION.key.get_reference(phrase="function")} {CALL.key.get_reference(phrase="calls")} itself with n-1. The
 {BASE_CASE.key.get_reference(phrase="base case")} is when n equals 1, at which point the sum is simply 1.
 

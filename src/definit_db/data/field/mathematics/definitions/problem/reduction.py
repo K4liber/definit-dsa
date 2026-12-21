@@ -13,6 +13,8 @@ class _Reduction(Definition):
         "reduce",
         "reduces",
         "reductions",
+        "reducing",
+        "reducible",
     )
 
     plain_mentions = ("process",)

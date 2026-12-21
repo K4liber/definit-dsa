@@ -6,7 +6,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.boolean_expressio
 
 
 class _Condition(Definition):
-    forms = ("conditions",)
+    forms = (
+        "conditions",
+        "conditional",
+        "unconditional",
+    )
 
     def _get_content(self) -> str:
         return f"""

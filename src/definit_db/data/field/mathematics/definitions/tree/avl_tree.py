@@ -34,7 +34,7 @@ Insert the {ITEM.key.get_reference(phrase="elements")} "1", "2", and "3" in
 {ORDER.key.get_reference(phrase="order")} into an AVL {TREE.key.get_reference(phrase="tree")}. After inserting "3",
 the {NODE.key.get_reference(phrase="node")} "1" would have a left {SUBTREE.key.get_reference(phrase="subtree")} of
 height 0 and a right {SUBTREE.key.get_reference(phrase="subtree")} of height 2 - a difference of two, violating the
-{BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} rule. The {TREE.key.get_reference(phrase="tree")} rebalances by performing a
+{BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} rule. The {TREE.key.get_reference(phrase="tree")} {BALANCED_BINARY_TREE.key.get_reference(phrase="rebalances")} by performing a
 {TREE_ROTATION.key.get_reference(phrase="rotation")} so that "2"
 becomes the {ROOT.key.get_reference(phrase="root")} with "1" and "3" as its
 {CHILD.key.get_reference(phrase="children")}, restoring the height difference to at

@@ -12,6 +12,7 @@ class _InputData(Definition):
 
     plain_mentions = (
         "operates",
+        "processed",
         "processes",
     )
 

@@ -8,7 +8,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _Translation(Definition):
-    forms = ("shifts",)
+    forms = (
+        "shifts",
+        "shifted",
+        "shifting",
+    )
 
     def _get_content(self) -> str:
         return f"""

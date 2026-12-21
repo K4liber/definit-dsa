@@ -10,7 +10,12 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _Set(Definition):
-    forms = ("sets",)
+    forms = (
+        "sets",
+        "setting",
+        "unset",
+        "settings",
+    )
 
     plain_mentions = ("called",)
 

@@ -19,6 +19,7 @@ class _HashCollision(Definition):
 
     plain_mentions = (
         "key",
+        "processed",
         "table",
     )
 

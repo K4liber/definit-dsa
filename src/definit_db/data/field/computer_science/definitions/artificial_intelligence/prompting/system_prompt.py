@@ -16,7 +16,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _SystemPrompt(Definition):
-    plain_mentions = ("translation",)
+    plain_mentions = (
+        "meant",
+        "translation",
+    )
 
     def _get_content(self) -> str:
         return f"""

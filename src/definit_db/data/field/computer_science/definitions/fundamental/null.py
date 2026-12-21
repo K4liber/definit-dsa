@@ -19,7 +19,7 @@ class _Null(Definition):
 A special value that represents "no value" or 
 "no {OBJECT.key.get_reference(phrase="object")}".
 
-It is often used to indicate that a {POINTER.key.get_reference(phrase="pointer")} does not refer to
+It is often used to indicate that a {POINTER.key.get_reference(phrase="pointer")} does not {POINTER.key.get_reference(phrase="refer")} to
 a valid {COMPUTER_MEMORY.key.get_reference(phrase="memory")} location (i.e., it points to nothing).
 
 ---

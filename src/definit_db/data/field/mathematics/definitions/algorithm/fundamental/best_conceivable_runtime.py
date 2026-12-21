@@ -18,6 +18,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _BestConceivableRuntime(Definition):
+    plain_mentions = ("based",)
+
     def _get_content(self) -> str:
         return f"""
 best conceivable runtime (BCR) is the theoretical best {TIME_COMPLEXITY.key.get_reference("time complexity")} that any

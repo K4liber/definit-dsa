@@ -8,7 +8,14 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _Solution(Definition):
-    forms = ("solutions", "solve", "solved", "solves", "solving")
+    forms = (
+        "solutions",
+        "solve",
+        "solved",
+        "solves",
+        "solving",
+        "solvable",
+    )
 
     def _get_content(self) -> str:
         return f"""

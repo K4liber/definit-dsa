@@ -11,7 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.real_number impor
 
 
 class _Float(Definition):
-    forms = ("floating-point number",)
+    forms = (
+        "floating-point number",
+        "floating",
+    )
 
     def _get_content(self) -> str:
         return f"""

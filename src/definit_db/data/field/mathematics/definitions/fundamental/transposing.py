@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 
 
 class _Transposing(Definition):
+    forms = ("transpose",)
+
     def _get_content(self) -> str:
         return f"""
 Transposing is an {OPERATION.key.get_reference(phrase="operation")} on a {MATRIX.key.get_reference(phrase="matrix")}

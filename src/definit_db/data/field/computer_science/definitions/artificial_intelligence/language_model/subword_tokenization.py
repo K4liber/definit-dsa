@@ -30,7 +30,7 @@ words. Frequent words stay whole, and rare words are split into frequent parts. 
 
 With subword tokenization, the frequent word `playing` stays one {TOKEN.key.get_reference()}, while the rare
 word `unplayable` is split into `un`, `play`, and `able`. All three parts are frequent and already in the
-{VOCABULARY.key.get_reference(phrase="vocabulary")}, so the word can be tokenized although the
+{VOCABULARY.key.get_reference(phrase="vocabulary")}, so the word can be {TOKENIZER.key.get_reference(phrase="tokenized")} although the
 {TOKENIZER.key.get_reference()} has never seen it.
 """
 

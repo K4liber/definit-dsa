@@ -12,6 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _Concurrency(Definition):
+    plain_mentions = (
+        "processing",
+        "streams",
+    )
+
     def _get_content(self) -> str:
         return f"""
 The ability of a {PROGRAM.key.get_reference()} to execute multiple tasks or {OPERATION.key.get_reference("operations")}

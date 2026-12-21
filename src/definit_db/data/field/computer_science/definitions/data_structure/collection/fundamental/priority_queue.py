@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _PriorityQueue(Definition):
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
 A priority queue is an {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that 

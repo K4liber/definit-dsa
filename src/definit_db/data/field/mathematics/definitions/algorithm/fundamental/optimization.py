@@ -15,7 +15,10 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 class _Optimization(Definition):
     forms = ("optimized", "optimizing")
 
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "process",
+        "reducing",
+    )
 
     def _get_content(self) -> str:
         return f"""

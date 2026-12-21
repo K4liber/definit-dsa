@@ -11,7 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 
 
 class _BitField(Definition):
-    plain_mentions = ("set",)
+    plain_mentions = (
+        "set",
+        "Setting",
+    )
 
     def _get_content(self) -> str:
         return f"""

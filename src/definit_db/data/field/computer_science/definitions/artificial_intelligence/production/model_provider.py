@@ -16,7 +16,10 @@ from definit_db.data.field.computer_science.definitions.fundamental.hardware imp
 
 
 class _ModelProvider(Definition):
-    plain_mentions = ("leaves",)
+    plain_mentions = (
+        "leaves",
+        "means",
+    )
 
     def _get_content(self) -> str:
         return f"""

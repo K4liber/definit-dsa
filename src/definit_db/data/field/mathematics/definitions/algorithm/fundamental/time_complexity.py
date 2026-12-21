@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _TimeComplexity(Definition):
     forms = ("linear-time",)
 
+    plain_mentions = ("direct",)
+
     def _get_content(self) -> str:
         return f"""
 A {METRIC.key.get_reference(phrase="measure")} of {COMPLEXITY.key.get_reference()} that quantifies the amount of

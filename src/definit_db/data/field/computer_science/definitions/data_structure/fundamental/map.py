@@ -11,7 +11,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Map(Definition):
-    forms = ("maps",)
+    forms = (
+        "maps",
+        "mapped",
+    )
 
     plain_mentions = ("models",)
 

@@ -15,7 +15,7 @@ class _Storage(Definition):
     def _get_content(self) -> str:
         return f"""
 The process of keeping {DATA.key.get_reference(phrase="data")} or {INFORMATION.key.get_reference(phrase="information")} 
-in a medium so that it can be accessed, retrieved, or modified later.
+in a medium so that it can be accessed, read back, or modified later.
 
 ---
 

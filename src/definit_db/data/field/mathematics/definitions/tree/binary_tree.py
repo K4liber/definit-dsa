@@ -9,7 +9,10 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _BinaryTree(Definition):
-    plain_mentions = ("special case",)
+    plain_mentions = (
+        "referred",
+        "special case",
+    )
 
     def _get_content(self) -> str:
         return f"""

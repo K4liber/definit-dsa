@@ -12,6 +12,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Stack(Definition):
+    forms = (
+        "stacked",
+        "stacking",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A stack is a {DATA_STRUCTURE.key.get_reference(phrase="data structure")} in which the 

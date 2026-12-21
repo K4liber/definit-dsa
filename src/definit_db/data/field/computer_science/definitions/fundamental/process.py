@@ -12,7 +12,11 @@ from definit_db.data.field.computer_science.definitions.fundamental.storage impo
 
 
 class _Process(Definition):
-    forms = ("processes",)
+    forms = (
+        "processes",
+        "processed",
+        "processing",
+    )
 
     plain_mentions = ("instance",)
 

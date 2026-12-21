@@ -8,10 +8,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Scale(Definition):
-    forms = ("scales",)
+    forms = (
+        "scales",
+        "scaled",
+        "scaling",
+    )
 
     plain_mentions = (
         "measure",
+        "measured",
         "reference",
         "Temperature",
     )

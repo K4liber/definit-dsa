@@ -17,6 +17,8 @@ class _Backtracking(Definition):
         "backtracks",
     )
 
+    plain_mentions = ("tries",)
+
     def _get_content(self) -> str:
         return f"""
 Backtracking is an {ALGORITHM.key.get_reference(phrase="algorithmic")} technique that explores a

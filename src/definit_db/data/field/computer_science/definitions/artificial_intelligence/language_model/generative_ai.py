@@ -21,6 +21,8 @@ from definit_db.data.field.computer_science.definitions.fundamental.code import 
 
 
 class _GenerativeAi(Definition):
+    plain_mentions = ("based",)
+
     def _get_content(self) -> str:
         return f"""
 Generative AI is the part of

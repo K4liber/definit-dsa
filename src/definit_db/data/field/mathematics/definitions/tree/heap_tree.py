@@ -13,10 +13,7 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _HeapTree(Definition):
-    plain_mentions = (
-        "retrieval",
-        "type",
-    )
+    plain_mentions = ("type",)
 
     def _get_content(self) -> str:
         return f"""

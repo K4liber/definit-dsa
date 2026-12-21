@@ -14,7 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 class _ProgrammingLanguage(Definition):
     forms = ("programming languages",)
 
-    plain_mentions = ("vocabulary",)
+    plain_mentions = (
+        "means",
+        "vocabulary",
+    )
 
     def _get_content(self) -> str:
         return f"""

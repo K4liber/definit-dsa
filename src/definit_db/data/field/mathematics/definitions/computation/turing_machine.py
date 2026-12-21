@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.infinity import INFINITY
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
@@ -13,6 +14,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.table import TABL
 
 class _TuringMachine(Definition):
     plain_mentions = (
+        "based",
         "finite",
         "machine",
         "model",
@@ -22,7 +24,7 @@ class _TuringMachine(Definition):
     def _get_content(self) -> str:
         return f"""
 A mathematical model of {COMPUTATION.key.get_reference()} that defines an
-abstract machine. It consists of an infinite tape divided into cells, a head that can read and write
+abstract machine. It consists of an {INFINITY.key.get_reference(phrase="infinite")} tape divided into cells, a head that can read and write
 {SYMBOL.key.get_reference(phrase="symbols")} on
 the tape, a state register that {STORAGE.key.get_reference(phrase="stores")} the machine's current state, and a finite
 {TABLE.key.get_reference(phrase="table")} of

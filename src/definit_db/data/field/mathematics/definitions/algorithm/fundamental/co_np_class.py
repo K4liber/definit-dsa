@@ -26,6 +26,8 @@ from definit_db.data.field.mathematics.definitions.problem.subset_sum import SUB
 
 
 class _CoNPClass(Definition):
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
 A {COMPLEXITY.key.get_reference("complexity")} class in {COMPUTATION.key.get_reference("computational")}

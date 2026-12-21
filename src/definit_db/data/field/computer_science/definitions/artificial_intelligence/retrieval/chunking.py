@@ -28,7 +28,9 @@ class _Chunking(Definition):
 
     plain_mentions = (
         "called",
+        "meaning",
         "process",
+        "setting",
     )
 
     def _get_content(self) -> str:

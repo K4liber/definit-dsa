@@ -22,25 +22,24 @@ from definit_db.data.field.mathematics.definitions.fundamental.collection import
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
-class _Retrieval(Definition):
-    plain_mentions = ("process",)
+class _ContextRetrieval(Definition):
+    plain_mentions = ("passed",)
 
     def _get_content(self) -> str:
         return f"""
-Retrieval is the process of finding the pieces of {DATA.key.get_reference()} that are relevant to a
-query and returning them from a larger {COLLECTION.key.get_reference()}. In a
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} system, retrieval selects the content that
-is given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in its {CONTEXT.key.get_reference()}, for
-example with a
+Context retrieval is the step of a
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} system that finds the pieces of {DATA.key.get_reference()} that
+are relevant to a query and gives them to the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in its {CONTEXT.key.get_reference()}, for example with a
 {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")} over a
 {KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")}. The {RESULT.key.get_reference(phrase="result")} of the
-retrieval is a
+context retrieval is a
 {LIST.key.get_reference()} of pieces, usually ranked by relevance, and only the first few of them are
 used.
 
 ---
 
-A user asks `What is the return policy for shoes?`. The retrieval compares the question with 100,000
+A user asks `What is the return policy for shoes?`. The context retrieval compares the question with 100,000
 {CHUNKING.key.get_reference(phrase="chunks")} of the documents of the company and returns the 5
 {CHUNKING.key.get_reference(phrase="chunks")} that deal with returns. Only these 5
 {CHUNKING.key.get_reference(phrase="chunks")} are passed to the
@@ -49,10 +48,9 @@ A user asks `What is the return policy for shoes?`. The retrieval compares the q
 """
 
 
-RETRIEVAL = _Retrieval(
+CONTEXT_RETRIEVAL = _ContextRetrieval(
     key=DefinitionKey(
-        name="retrieval",
+        name="context retrieval",
         field=FieldName.COMPUTER_SCIENCE,
     ),
-    aliases=("information retrieval",),
 )

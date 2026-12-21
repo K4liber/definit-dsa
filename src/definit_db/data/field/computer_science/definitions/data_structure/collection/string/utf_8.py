@@ -14,7 +14,10 @@ from definit_db.data.field.computer_science.definitions.fundamental.byte import 
 
 
 class _Utf8(Definition):
-    plain_mentions = ("code",)
+    plain_mentions = (
+        "code",
+        "meaning",
+    )
 
     def _get_content(self) -> str:
         return f"""

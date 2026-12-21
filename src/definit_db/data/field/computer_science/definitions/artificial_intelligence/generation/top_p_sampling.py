@@ -15,6 +15,7 @@ class _TopPSampling(Definition):
     plain_mentions = (
         "called",
         "p",
+        "scaled",
     )
 
     def _get_content(self) -> str:

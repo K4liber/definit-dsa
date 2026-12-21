@@ -17,7 +17,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.number import NUM
 
 
 class _TimeToFirstToken(Definition):
-    plain_mentions = ("passes",)
+    plain_mentions = (
+        "measured",
+        "passes",
+        "processed",
+    )
 
     def _get_content(self) -> str:
         return f"""

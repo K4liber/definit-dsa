@@ -14,8 +14,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Infinity(Definition):
+    forms = ("infinite",)
     plain_mentions = (
         "limit",
+        "limited",
         "process",
     )
 

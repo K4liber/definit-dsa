@@ -11,10 +11,12 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.embedding import (
     EMBEDDING,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.context_retrieval import (
+    CONTEXT_RETRIEVAL,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.nearest_neighbor_search import (
     NEAREST_NEIGHBOR_SEARCH,
 )
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.retrieval import RETRIEVAL
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.semantic_search import (
     SEMANTIC_SEARCH,
 )
@@ -24,7 +26,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 
 class _Reranking(Definition):
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "passed",
+        "Passing",
+        "process",
+    )
 
     def _get_content(self) -> str:
         return f"""
@@ -33,7 +39,7 @@ Reranking is the process of putting a {LIST.key.get_reference()} of retrieved
 {ORDER.key.get_reference(phrase="order")} with a more
 accurate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, so that the most relevant
 {RESULT.key.get_reference(phrase="results")} come first. The
-first {RETRIEVAL.key.get_reference()} uses a fast method that returns many candidates, for example a
+first {CONTEXT_RETRIEVAL.key.get_reference(phrase="context retrieval")} uses a fast method that returns many candidates, for example a
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} on
 {EMBEDDING.key.get_reference(phrase="embeddings")}. A slower and more accurate
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, the reranker, then reads each candidate

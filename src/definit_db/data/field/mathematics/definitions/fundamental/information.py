@@ -8,7 +8,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.randomness import
 
 
 class _Information(Definition):
-    plain_mentions = ("process",)
+    plain_mentions = (
+        "process",
+        "refers",
+    )
 
     def _get_content(self) -> str:
         return f"""

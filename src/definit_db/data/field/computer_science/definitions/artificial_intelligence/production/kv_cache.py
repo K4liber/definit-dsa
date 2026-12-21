@@ -27,6 +27,8 @@ class _KvCache(Definition):
         "called",
         "key",
         "keys",
+        "processed",
+        "processing",
     )
 
     def _get_content(self) -> str:

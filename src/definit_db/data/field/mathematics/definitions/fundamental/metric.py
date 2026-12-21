@@ -11,7 +11,11 @@ class _Metric(Definition):
     forms = (
         "measures",
         "metrics",
+        "measured",
+        "measuring",
     )
+
+    plain_mentions = ("direct",)
 
     def _get_content(self) -> str:
         return f"""

@@ -9,7 +9,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _ReversePolishNotation(Definition):
-    plain_mentions = ("called",)
+    plain_mentions = (
+        "called",
+        "means",
+    )
 
     def _get_content(self) -> str:
         return f"""

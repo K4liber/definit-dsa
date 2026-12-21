@@ -1,11 +1,16 @@
 """Find mentions of definition phrases that are not linked to the definition.
 
 Every definition declares the phrases that refer to it: its name, its aliases and the ``forms`` of
-its module, plurals and verb forms included (``forms = ("sorted", "sorts")``). A form names the
-concept in another grammatical shape: ``unsorted`` for ``sorting``, ``linked`` for ``edge``. A word
-that only shares its spelling with the word of a definition and is another word in the contents is
-an everyday word, not a form: the verb ``means`` for the alias ``mean`` of the expected value.
-Nothing is derived.
+its module. A word that is an inflection of the word of a definition is a form of it, whatever it
+means in a content (``scaling`` for ``scale``, ``based`` for the alias ``base``, ``unsorted`` for
+``sorting``): it is never an everyday word, and each of its mentions is a reference or a declared
+plain mention. A word that is only derived from the word of a definition and is another word
+(``perform`` for ``performance``) is an everyday word; it is declared as a form when it names the
+concept somewhere (``isomorphic`` for ``isomorphism``). Nothing is searched for before it is
+declared, but the check recognizes an inflection that is not declared yet and names the definition
+it belongs to: a new word that looks like a form (``queues``), an everyday word that looks like one
+(``scaling``) and a plural of a longer phrase that nobody declared (``whole numbers`` for the alias
+``whole number``) are reported together with that definition, so that the form is declared.
 Every other word of a content is an everyday word: the everyday words are listed in
 ``EVERYDAY_WORDS``, a reference may use one as a shorthand (``time`` for ``time complexity``), and
 they are not searched for. A word that is neither a phrase of a definition nor an everyday word is
@@ -19,7 +24,9 @@ definition. A phrase that is not linked is a missing reference, unless it is inl
 a longer phrase of another definition ("model" in "language model"), already inside a reference
 ("rotation" in a reference to ``tree_rotation``), a phrase of the definition it is written in, or
 declared in the ``plain_mentions`` of the definition (``plain_mentions = ("ordering",)``): a wording
-that means something else there.
+that means something else there. A phrase that runs over the markup of a reference to another
+definition is a mention ("hash [function](function)" for ``hash function``); a reference to the
+definition the phrase names covers it, in whole or in part ("function [calls](call)").
 
 The report groups the missing references by the definition that mentions them, one
 ``source -> target`` line per phrase with the text around each mention, in two parts:
@@ -38,7 +45,11 @@ reference definitions of any field.
 - every mention of a phrase is a reference or a declared plain mention;
 - every word of a content is part of a phrase of a definition or is an everyday word;
 - the declarations are sound: no phrase is both a phrase of a definition and an everyday word,
-  no form repeats a phrase of its definition, and every declared plain mention is used.
+  no everyday word looks like an inflection of the word of a definition, no form repeats a phrase
+  of its definition, and every declared plain mention is used.
+
+A new word, an everyday word and a phrase that looks like an inflection of a definition that is not
+declared is reported with the definition it belongs to.
 
 Run it with:
 
@@ -124,6 +135,7 @@ class _Match:
     end: int
     definition: Definition
     order: int
+    forms: tuple[tuple[Definition, str], ...] = ()  # a plural of a longer phrase that is not declared, else empty
 
 
 @dataclass(frozen=True)
@@ -133,8 +145,8 @@ class _Text:
     ``masked`` has the length of the content with references reduced to their phrase and
     inline code blanked. ``display`` is the content with references reduced to their phrase.
     ``offsets`` maps every character of ``masked`` to its position in ``display``, ``links``
-    lists the references as ``(start, end, target)`` in ``masked`` and ``gaps`` the blanked
-    spans, i.e. everything of a reference but its phrase, and inline code.
+    lists the references as ``(start, end, target)`` in ``masked``, ``gaps`` the blanked spans,
+    i.e. everything of a reference but its phrase, and inline code, and ``code`` the inline code.
     """
 
     masked: str
@@ -142,6 +154,7 @@ class _Text:
     offsets: list[int]
     links: list[tuple[int, int, str]]
     gaps: list[tuple[int, int]]
+    code: list[tuple[int, int]]
 
 
 @dataclass(frozen=True)
@@ -149,7 +162,10 @@ class _Phrases:
     """The phrases of the definitions, inverted.
 
     ``keys`` holds the keys of every phrase of a definition, ``starts`` the keys a phrase can
-    start with and ``width`` the number of tokens of the longest phrase.
+    start with and ``width`` the number of tokens of the longest phrase. ``singles`` holds, by
+    lowercase word, the definitions whose name or alias is that word as written, and ``inflected``
+    the definitions whose longer name or alias appears in a content with its last word in the
+    plural although that plural is not declared as a form.
     """
 
     by_spaced: dict[str, tuple[Definition, ...]]
@@ -157,6 +173,8 @@ class _Phrases:
     keys: dict[DefinitionKey, frozenset[Key]]
     starts: frozenset[str]
     width: int
+    singles: dict[str, tuple[tuple[Definition, str], ...]]
+    inflected: dict[str, tuple[tuple[Definition, str], ...]]
 
 
 def forms(definition: Definition) -> tuple[str, ...]:
@@ -273,12 +291,180 @@ def everyday_words(definitions: Sequence[Definition]) -> tuple[str, ...]:
     return tuple(sorted(word for word in words if everyday(word)))
 
 
+_VOWELS = frozenset("aeiou")
+
+# Plurals that no ending rule sees.
+_IRREGULAR_PLURALS = {
+    "child": ("children",),
+    "person": ("people",),
+    "man": ("men",),
+    "woman": ("women",),
+    "tooth": ("teeth",),
+    "foot": ("feet",),
+    "mouse": ("mice",),
+    "ox": ("oxen",),
+    "die": ("dice",),
+    "axis": ("axes",),
+    "basis": ("bases",),
+    "analysis": ("analyses",),
+    "index": ("indices",),
+    "matrix": ("matrices",),
+    "vertex": ("vertices",),
+    "criterion": ("criteria",),
+    "datum": ("data",),
+    "medium": ("media",),
+    "focus": ("foci",),
+    "leaf": ("leaves",),
+    "half": ("halves",),
+    "life": ("lives",),
+    "self": ("selves",),
+}
+
+# Verb forms that no ending rule sees.
+_IRREGULAR_VERBS = {
+    "be": ("am", "is", "are", "was", "were", "been", "being"),
+    "have": ("has", "had"),
+    "do": ("does", "did", "done"),
+    "go": ("goes", "went", "gone"),
+    "make": ("made",),
+    "know": ("knew", "known"),
+    "take": ("took", "taken"),
+    "see": ("saw", "seen"),
+    "give": ("gave", "given"),
+    "find": ("found",),
+    "tell": ("told",),
+    "think": ("thought",),
+    "come": ("came",),
+    "get": ("got", "gotten"),
+    "say": ("said",),
+    "feel": ("felt",),
+    "leave": ("left",),
+    "mean": ("meant",),
+    "keep": ("kept",),
+    "hold": ("held",),
+    "write": ("wrote", "written"),
+    "run": ("ran",),
+    "bring": ("brought",),
+    "buy": ("bought",),
+    "teach": ("taught",),
+    "catch": ("caught",),
+    "seek": ("sought",),
+    "sell": ("sold",),
+    "pay": ("paid",),
+    "meet": ("met",),
+    "send": ("sent",),
+    "build": ("built",),
+    "spend": ("spent",),
+    "lose": ("lost",),
+    "win": ("won",),
+    "sit": ("sat",),
+    "stand": ("stood",),
+    "begin": ("began", "begun"),
+    "break": ("broke", "broken"),
+    "speak": ("spoke", "spoken"),
+    "choose": ("chose", "chosen"),
+    "freeze": ("froze", "frozen"),
+    "drive": ("drove", "driven"),
+    "ride": ("rode", "ridden"),
+    "rise": ("rose", "risen"),
+    "eat": ("ate", "eaten"),
+    "fall": ("fell", "fallen"),
+    "forget": ("forgot", "forgotten"),
+    "hide": ("hid", "hidden"),
+    "bite": ("bit", "bitten"),
+    "draw": ("drew", "drawn"),
+    "fly": ("flew", "flown"),
+    "grow": ("grew", "grown"),
+    "throw": ("threw", "thrown"),
+    "sing": ("sang", "sung"),
+    "drink": ("drank", "drunk"),
+    "swim": ("swam", "swum"),
+    "sink": ("sank", "sunk"),
+}
+
+# A word that spells like an inflection of the word of a definition and is another word: the past of "try", not
+# of ``trie``.
+_OTHER_WORDS = frozenset({"tried"})
+
+
+@lru_cache(maxsize=None)
+def _endings(word: str) -> frozenset[str]:
+    """The words a plural or a verb form ``word`` can be built from by its ending.
+
+    "queue" for ``queues``, "scal" and "scale" for ``scaling``, "sort" for ``unsorted``; nothing for a word that
+    is too short to strip.
+    """
+    words: set[str] = set()
+    size = len(word)
+    if size > 3:
+        if word.endswith(("ies", "ied")):
+            words.add(word[:-3] + "y")
+        if word.endswith("es"):
+            words.add(word[:-2])
+        if word.endswith("s") and not word.endswith("ss"):
+            words.add(word[:-1])
+    if size > 4 and word.endswith("ed"):
+        words.update((word[:-2], word[:-1]))
+        if word[-3] == word[-4] and word[-3] not in _VOWELS:
+            words.add(word[:-3])
+    if size > 5 and word.endswith("ing"):
+        words.update((word[:-3], word[:-3] + "e", word[:-2]))
+        if word[-4] == word[-5] and word[-4] not in _VOWELS:
+            words.add(word[:-4])
+    return frozenset(words)
+
+
+@lru_cache(maxsize=None)
+def _bases(word: str) -> frozenset[str]:
+    """The words ``word`` looks like a form of.
+
+    ``word`` itself, the word a plural or a verb form is built from (``based``, ``scaling``, ``tries``), the
+    word an irregular form belongs to (``meant``, ``children``), and the word a negation is built from
+    (``unsorted``, ``nondeterministic``).
+    """
+    bases = {word, *_endings(word)}
+    for prefix in ("un", "non"):
+        rest = word[len(prefix) :]
+        if word.startswith(prefix) and len(rest) > 2:
+            bases.update((rest, *_endings(rest)))
+    bases.update(base for base, forms in _IRREGULAR_PLURALS.items() if word in forms)
+    bases.update(base for base, forms in _IRREGULAR_VERBS.items() if word in forms)
+    return frozenset(bases)
+
+
+def _pluralizable(word: str) -> bool:
+    """Whether the plural of a word is worth looking for: a last word that ends in "s" is plural already
+    ("boolean expressions"), unless it ends like "class", "status", "basis" or "alias"."""
+    return not word.endswith("s") or word.endswith(("ss", "us", "is", "as"))
+
+
+def _plural(word: str) -> tuple[str, ...]:
+    """The plural of a word, regular or from the table above."""
+    if word in _IRREGULAR_PLURALS:
+        return _IRREGULAR_PLURALS[word]
+    if word.endswith(("s", "x", "z", "ch", "sh")):
+        return (word + "es",)
+    if word.endswith("y") and word[-2] not in _VOWELS:
+        return (word[:-1] + "ies",)
+    return (word + "s",)
+
+
+def _looks_like(word: str, inventory: _Phrases) -> tuple[tuple[Definition, str], ...]:
+    """The definitions whose one-word name or alias ``word`` looks like a form of, with that word as written."""
+    if word in _OTHER_WORDS:
+        return ()
+    found = [pair for base in sorted(_bases(word)) for pair in inventory.singles.get(base, ())]
+    return tuple(dict.fromkeys(found))
+
+
 def _invert(definitions: Sequence[Definition]) -> _Phrases:
     spaced: dict[str, list[Definition]] = {}
     joined: dict[str, list[Definition]] = {}
     keys: dict[DefinitionKey, set[Key]] = {definition.key: set() for definition in definitions}
     starts: set[str] = set()
     width = 1
+    singles: dict[str, list[tuple[Definition, str]]] = {}
+    inflected: dict[str, list[tuple[Definition, str]]] = {}
 
     for definition in definitions:
         for phrase in phrases(definition):
@@ -291,6 +477,18 @@ def _invert(definitions: Sequence[Definition]) -> _Phrases:
             tokens = [match.group() for match in _TOKEN.finditer(phrase.replace("_", " "))]
             starts.add(_first(tokens[0]))
             width = max(width, len(tokens))
+            words = key[0].split(" ")
+            word = phrase.strip()
+            if phrase not in (definition.key.name, *definition.aliases):
+                continue  # what an inflection is looked for: a name or an alias, not a form built from one
+            # A name or an alias of one word that is not an acronym ("AND" is not the word "and").
+            if len(words) == 1 and len(word) > 1 and word.isalpha() and not _kept(word):
+                # by the word and by what its endings strip, so that "unsorted" finds "sorting" through "sort"
+                for base in {words[0], *_endings(words[0])}:
+                    singles.setdefault(base, []).append((definition, word))
+            elif len(words) > 1 and _pluralizable(words[-1]):
+                for plural in _plural(words[-1]):
+                    inflected.setdefault(" ".join([*words[:-1], plural]), []).append((definition, phrase))
 
     return _Phrases(
         by_spaced={key: tuple(dict.fromkeys(found)) for key, found in spaced.items()},
@@ -298,13 +496,22 @@ def _invert(definitions: Sequence[Definition]) -> _Phrases:
         keys={key: frozenset(found) for key, found in keys.items()},
         starts=frozenset(starts),
         width=width,
+        singles={word: tuple(dict.fromkeys(found)) for word, found in singles.items()},
+        # a plural that is declared as a form is a phrase like any other
+        inflected={key: tuple(dict.fromkeys(found)) for key, found in inflected.items() if key not in spaced},
     )
 
 
-def _mentions(masked: str, inventory: _Phrases) -> list[tuple[int, int, tuple[Definition, ...]]]:
-    """Every phrase of a definition in a masked content: ``(start, end, definitions)``, shortest first."""
+def _mentions(
+    masked: str, inventory: _Phrases
+) -> list[tuple[int, int, tuple[Definition, ...], tuple[tuple[Definition, str], ...]]]:
+    """Every phrase of a definition in a masked content: ``(start, end, definitions, forms)``, shortest first.
+
+    ``forms`` is empty for a declared phrase. For the undeclared plural of a longer name or alias it holds
+    that name or alias with its definition, and ``definitions`` is empty.
+    """
     tokens = list(_TOKEN.finditer(masked))
-    found: list[tuple[int, int, tuple[Definition, ...]]] = []
+    found: list[tuple[int, int, tuple[Definition, ...], tuple[tuple[Definition, str], ...]]] = []
     for index, token in enumerate(tokens):
         head = _key(token.group())[1]
         # A phrase starts with this token, or ("hashmap") with a word it begins with.
@@ -320,10 +527,13 @@ def _mentions(masked: str, inventory: _Phrases) -> list[tuple[int, int, tuple[De
             spaced += piece[0]
             joined += piece[1]
             definitions = inventory.by_spaced.get(spaced, ())
+            forms: tuple[tuple[Definition, str], ...] = ()
             if adjacent:
                 definitions = (*definitions, *inventory.by_joined.get(joined, ()))
-            if definitions:
-                found.append((token.start(), match.end(), tuple(dict.fromkeys(definitions))))
+            if not definitions:
+                forms = inventory.inflected.get(spaced, ())
+            if definitions or forms:
+                found.append((token.start(), match.end(), tuple(dict.fromkeys(definitions)), forms))
             adjacent = adjacent and match["separator"] is None
     return found
 
@@ -334,6 +544,7 @@ def _prepare(content: str) -> _Text:
     offsets: list[int] = []
     links: list[tuple[int, int, str]] = []
     gaps: list[tuple[int, int]] = []
+    code: list[tuple[int, int]] = []
 
     def append(searched: str, shown: str) -> None:
         for position, char in enumerate(searched):
@@ -348,6 +559,7 @@ def _prepare(content: str) -> _Text:
         markup = match.group()
         if match.group("code") is not None:
             gaps.append((len(masked), len(masked) + len(markup)))
+            code.append((len(masked), len(masked) + len(markup)))
             append(" " * len(markup), markup)
         else:
             gaps.append((len(masked), len(masked) + 1))
@@ -362,7 +574,14 @@ def _prepare(content: str) -> _Text:
         position = match.end()
     plain = content[position:]
     append(plain, plain)
-    return _Text(masked="".join(masked), display="".join(display), offsets=offsets, links=links, gaps=gaps)
+    return _Text(
+        masked="".join(masked),
+        display="".join(display),
+        offsets=offsets,
+        links=links,
+        gaps=gaps,
+        code=code,
+    )
 
 
 def _snippet(text: _Text, start: int, end: int, context: int) -> str:
@@ -456,8 +675,11 @@ def _status(
 
 def _find(
     definitions: Sequence[Definition], context: int, everyday_words: Collection[str] = EVERYDAY_WORDS
-) -> tuple[Report, set[tuple[str, Key]], list[tuple[str, str]]]:
-    """The unlinked phrases, the declared plain mentions that decided one, and the words that are in no list."""
+) -> tuple[
+    Report, set[tuple[str, Key]], list[tuple[str, str]], list[tuple[str, str, tuple[tuple[Definition, str], ...]]]
+]:
+    """The unlinked phrases, the declared plain mentions that decided one, the words that are in no list, and the
+    plurals of longer phrases that nobody declared with the name or alias they come from."""
     definitions = list(definitions)
     everyday = frozenset(everyday_words)
     order = {definition.key: index for index, definition in enumerate(definitions)}
@@ -468,15 +690,25 @@ def _find(
     findings: list[Finding] = []
     decided: set[tuple[str, Key]] = set()
     unlisted: list[tuple[str, str]] = []
+    undeclared: list[tuple[str, str, tuple[tuple[Definition, str], ...]]] = []
     for source in definitions:
         text = _prepare(source.content)
         # What is not prose: the phrases of references (declared or everyday words) and inline code.
         covered = [(link_start, link_end) for link_start, link_end, _ in text.links] + list(text.gaps)
-        matches = [
-            _Match(start=start, end=end, definition=definition, order=order[definition.key])
-            for start, end, definitions_of_phrase in _mentions(text.masked, inventory)
-            for definition in definitions_of_phrase
-        ]
+        matches: list[_Match] = []
+        plurals: list[_Match] = []
+        for start, end, definitions_of_phrase, plural_forms in _mentions(text.masked, inventory):
+            # A plural that is not declared names no definition yet: it is reported with the phrase it comes from.
+            for definition in definitions_of_phrase or tuple(definition for definition, _ in plural_forms):
+                match = _Match(
+                    start=start,
+                    end=end,
+                    definition=definition,
+                    order=order[definition.key],
+                    forms=plural_forms,
+                )
+                (plurals if plural_forms else matches).append(match)
+        matches = _longest(matches)
         # References whose phrase is a phrase of the definition they point to.
         named = [
             (link_start, link_end)
@@ -484,11 +716,34 @@ def _find(
             if target in keys and canonical(text.masked[link_start:link_end]) in inventory.keys[keys[target]]
         ]
         plain = {canonical(wording) for wording in plain_mentions(source)}
-        for group in _grouped(_longest(matches)):
+        for group in _grouped(_longest(plurals)):
+            start, end = group[0].start, group[0].end
+            if any(other.start < start and end < other.end for other in matches):
+                continue  # part of a longer phrase of a definition
+            if any(start < code_end and code_start < end for code_start, code_end in text.code):
+                continue  # the wording runs over inline code
+            if any(link_start <= start and end <= link_end for link_start, link_end, _ in text.links):
+                continue  # inside a reference: a longer phrase of some definition is referenced there
+            key = canonical(text.masked[start:end])
+            if key in plain:
+                # declared: the wording is not that phrase here. Its words are still checked on their own.
+                decided.add((source.key.uid, key))
+                continue
+            covered.append((start, end))
+            targets = {match.definition.key.uid for match in group}
+            if any(
+                link_start < end and start < link_end and target in targets
+                for link_start, link_end, target in text.links
+            ):
+                continue  # the reference to that definition covers part of the wording
+            if any(match.definition is source for match in group):
+                continue
+            undeclared.append((source.key.uid, " ".join(text.masked[start:end].split()), group[0].forms))
+        for group in _grouped(matches):
             start, end = group[0].start, group[0].end
             covered.append((start, end))  # a phrase of a definition, linked, declared or reported below
-            if any(start < gap_end and gap_start < end for gap_start, gap_end in text.gaps):
-                continue  # the phrase runs over a reference or inline code: it only hides shorter phrases
+            if any(start < code_end and code_start < end for code_start, code_end in text.code):
+                continue  # the phrase runs over inline code: it only hides shorter phrases
             if any(link_start == start and link_end == end for link_start, link_end, _ in text.links):
                 continue  # the phrase is a reference, to whichever definition
             if any(link_start < start and end < link_end for link_start, link_end in named):
@@ -498,10 +753,9 @@ def _find(
             candidates = tuple(dict.fromkeys(match.definition.key for match in group))
             uids = {key.uid for key in candidates}
             if any(
-                link_start <= start and end <= link_end and target in uids
-                for link_start, link_end, target in text.links
+                link_start < end and start < link_end and target in uids for link_start, link_end, target in text.links
             ):
-                continue
+                continue  # a reference to one of those definitions covers the phrase or a part of it
             key = canonical(text.masked[start:end])
             if key in plain:
                 decided.add((source.key.uid, key))  # declared: the wording means something else here
@@ -521,7 +775,12 @@ def _find(
             if token["word"] is None or any(first <= token.start() and token.end() <= last for first, last in covered):
                 continue
             unlisted.extend((source.key.uid, word) for word in _words(token.group()) if word not in everyday)
-    return Report(definition_count=len(definitions), findings=tuple(findings)), decided, unlisted
+    return (
+        Report(definition_count=len(definitions), findings=tuple(findings)),
+        decided,
+        unlisted,
+        undeclared,
+    )
 
 
 def find_missing_references(definitions: Sequence[Definition], context: int = _DEFAULT_CONTEXT) -> Report:
@@ -554,6 +813,16 @@ def _check(
                 problems.append(f"{uid}: the form {phrase!r} repeats a phrase of the definition")
             declared.add(key)
 
+    for word in sorted(set(everyday_words)):
+        # An inflection of the word of a definition is a form of it, not an everyday word.
+        for definition, written in _looks_like(word, inventory):
+            if canonical(word) not in inventory.keys[definition.key]:
+                problems.append(
+                    f"the everyday word {word!r} looks like a form of {written!r} ({definition.key.uid}):"
+                    " an inflection of the word of a definition is declared in the forms of that definition,"
+                    " not an everyday word"
+                )
+
     for definition in definitions:
         uid = definition.key.uid
         for match in _MARKUP.finditer(definition.content):
@@ -568,7 +837,7 @@ def _check(
                     " a phrase of that definition nor an everyday word"
                 )
 
-    report, decided, unlisted = _find(definitions, context, everyday_words)
+    report, decided, unlisted, undeclared = _find(definitions, context, everyday_words)
     for definition in definitions:
         for wording in plain_mentions(definition):
             if (definition.key.uid, canonical(wording)) not in decided:
@@ -576,10 +845,26 @@ def _check(
                     f"{definition.key.uid}: {wording!r} is declared a plain mention,"
                     " but the content has no unlinked mention of it"
                 )
-    problems.extend(
-        f"{uid}: {word!r} is a new word that is neither a phrase of a definition nor an everyday word"
-        for uid, word in unlisted
-    )
+    for uid, wording, plural_forms in dict.fromkeys(undeclared):
+        definition, written = plural_forms[0]
+        problems.append(
+            f"{uid}: {wording!r} looks like a form of {written!r} ({definition.key.uid}) that is not declared:"
+            " add it to the forms of that definition and reference the mention, or declare it in plain_mentions"
+            " when it means something else here"
+        )
+    for uid, word in dict.fromkeys(unlisted):
+        line = f"{uid}: {word!r} is a new word that is neither a phrase of a definition nor an everyday word"
+        looks = _looks_like(word, inventory)
+        if looks:  # the word probably belongs to a definition: name it, so that the form is declared
+            definition, written = looks[0]
+            others = [f"{other!r} ({candidate.key.uid})" for candidate, other in looks[1:]]
+            line += (
+                f"; it looks like a form of {written!r} ({definition.key.uid})"
+                + (f" or of {' or '.join(others)}" if others else "")
+                + ": declare it in the forms of that definition and reference the mention, or add it to the"
+                " everyday words when it is another word here"
+            )
+        problems.append(line)
     return problems, report
 
 
@@ -722,7 +1007,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     if problems:  # what is wrong in the declarations comes first: it hides or fakes mentions
         text = "\n".join(
-            ["# Problems in the declarations", "", *[f"- {problem}" for problem in problems], "", text.rstrip("\n")]
+            [
+                "# Problems in the declarations and in the words",
+                "",
+                *[f"- {problem}" for problem in problems],
+                "",
+                text.rstrip("\n"),
+            ]
         )
 
     if args.output is None:

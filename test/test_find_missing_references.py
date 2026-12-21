@@ -354,7 +354,7 @@ def test_main_prints_the_problems_of_the_declarations_first(tmp_path: Path, monk
     output = tmp_path / "report.txt"
     assert main(argv=["--output", str(output)]) == 0
     text = output.read_text(encoding="utf-8")
-    assert text.startswith("# Problems in the declarations\n")
+    assert text.startswith("# Problems in the declarations and in the words\n")
     assert "- mathematics/sorting: the reference [sorts](mathematics/sorting) uses a phrase that is neither" in text
     assert "- mathematics/list: the reference [items](mathematics/item) points to an unknown definition" in text
 
@@ -396,17 +396,17 @@ def test_check_reports_a_reference_whose_phrase_is_not_a_phrase_of_its_definitio
     definitions = [
         _definition(name="quick_sort", content="It [sorts](mathematics/sorting) a list."),
         _definition(name="merge_sort", content="It orders a list."),
-        _definition(name="sorting", content="Sorted output."),
+        _definition(name="sorting", content="Orderly output."),
     ]
-    # Nothing is declared: "sorts" is no wording of sorting, and "sorted" and "orders" are ordinary words.
-    assert check(definitions, ("it", "list", "orders", "output", "sorted")) == [
+    # Nothing is declared: "sorts" is no wording of sorting, and "orders" is an ordinary word.
+    assert check(definitions, ("it", "list", "orders", "output", "orderly")) == [
         f"mathematics/quick_sort: the reference [sorts](mathematics/sorting) {neither}"
     ]
 
     # Declared as forms of sorting, the wordings are phrases of it: the reference is sound, and the
     # plain mention is now a missing reference.
-    definitions[2] = _definition(name="sorting", content="Sorted output.", declared_forms=("sorts", "orders"))
-    assert check(definitions, ("it", "list", "output", "sorted")) == [
+    definitions[2] = _definition(name="sorting", content="Orderly output.", declared_forms=("sorts", "orders"))
+    assert check(definitions, ("it", "list", "output", "orderly")) == [
         "mathematics/merge_sort: 'orders' names mathematics/sorting: add the reference, or declare it in plain_mentions"
     ]
 
@@ -465,9 +465,183 @@ def test_check_reports_a_word_that_is_in_no_list() -> None:
     assert check(definitions, ("a", "twice")) == [
         "mathematics/widget: 'frobnicator' " + unlisted,
         "mathematics/widget: 'twirls' " + unlisted,
-        "mathematics/widget: 'widgets' " + unlisted,
+        "mathematics/widget: 'widgets' " + unlisted + "; it looks like a form of 'widget' (mathematics/widget):"
+        " declare it in the forms of that definition and reference the mention, or add it to the everyday words"
+        " when it is another word here",
     ]
-    assert check(definitions, ("a", "frobnicator", "twirls", "widgets", "twice")) == []
+    assert check(definitions, ("a", "frobnicator", "twirls", "widgets", "twice")) == [
+        "the everyday word 'widgets' looks like a form of 'widget' (mathematics/widget): an inflection of the word"
+        " of a definition is declared in the forms of that definition, not an everyday word"
+    ]
+
+
+def test_a_word_that_looks_like_a_form_names_the_definition() -> None:
+    definitions = [
+        _definition(name="queue", content="A line of elements."),
+        _definition(name="scheduler", content="Priority queues serve the elements."),
+    ]
+    everyday = ("a", "line", "of", "elements", "priority", "serve", "the")
+    # a plural that nobody declared fails the check once, and the failure says where it belongs
+    assert check(definitions, everyday) == [
+        "mathematics/scheduler: 'queues' is a new word that is neither a phrase of a definition nor an everyday"
+        " word; it looks like a form of 'queue' (mathematics/queue): declare it in the forms of that definition"
+        " and reference the mention, or add it to the everyday words when it is another word here"
+    ]
+    # adding it to the everyday words is not a way out
+    assert check(definitions, (*everyday, "queues")) == [
+        "the everyday word 'queues' looks like a form of 'queue' (mathematics/queue): an inflection of the word"
+        " of a definition is declared in the forms of that definition, not an everyday word"
+    ]
+    # the form is declared: the mention is a reference or is declared plain, like any other
+    definitions[0].forms = ("queues",)
+    assert check(definitions, everyday) == [
+        "mathematics/scheduler: 'queues' names mathematics/queue: add the reference, or declare it in plain_mentions"
+    ]
+    linked = [
+        definitions[0],
+        _definition(name="scheduler", content="Priority [queues](mathematics/queue) serve the elements."),
+    ]
+    assert _checked(linked) == []
+
+
+def test_an_everyday_word_that_looks_like_a_form_is_reported() -> None:
+    definitions = [
+        _definition(name="scale", content="A set of reference values."),
+        _definition(name="exponential", content="Growth or scaling by a factor."),
+    ]
+    everyday = ("a", "set", "of", "reference", "values", "growth", "or", "by", "factor")
+    assert check(definitions, (*everyday, "scaling")) == [
+        "the everyday word 'scaling' looks like a form of 'scale' (mathematics/scale): an inflection of the word"
+        " of a definition is declared in the forms of that definition, not an everyday word"
+    ]
+    definitions[0].forms = ("scaling",)
+    assert check(definitions, everyday) == [
+        "mathematics/exponential: 'scaling' names mathematics/scale: add the reference, or declare it in plain_mentions"
+    ]
+    declared = [
+        definitions[0],
+        _definition(name="exponential", content="Growth or scaling by a factor.", declared_plain_mentions=("scaling",)),
+    ]
+    assert check(declared, everyday) == []
+
+
+def test_a_derived_word_and_a_known_homograph_are_everyday_words() -> None:
+    definitions = [
+        _definition(name="pointer", content="An address."),
+        _definition(name="performance", content="How fast."),
+        _definition(name="trie", content="A tree of characters."),
+        _definition(name="text", content="A point performs what was tried there."),
+    ]
+    everyday = (
+        "an",
+        "address",
+        "how",
+        "fast",
+        "a",
+        "tree",
+        "of",
+        "characters",
+        "point",
+        "performs",
+        "what",
+        "was",
+        "there",
+        "tried",
+    )
+    assert check(definitions, everyday) == []
+
+
+def test_an_irregular_form_is_recognized() -> None:
+    definitions = [
+        _definition(name="expected value", aliases=("mean",), content="An average."),
+        _definition(name="child", content="A node below another."),
+        _definition(name="off by one", content="A loop meant to visit every node leaves one out."),
+        _definition(name="family", content="Two children stay."),
+    ]
+    everyday = (
+        "a",
+        "an",
+        "average",
+        "node",
+        "below",
+        "another",
+        "loop",
+        "to",
+        "visit",
+        "every",
+        "leaves",
+        "one",
+        "out",
+        "two",
+        "stay",
+    )
+    unlisted = " is a new word that is neither a phrase of a definition nor an everyday word; it looks like a form of"
+    assert check(definitions, everyday) == [
+        "mathematics/off_by_one: 'meant'" + unlisted + " 'mean' (mathematics/expected_value): declare it in the forms"
+        " of that definition and reference the mention, or add it to the everyday words when it is another word here",
+        "mathematics/family: 'children'" + unlisted + " 'child' (mathematics/child): declare it in the forms"
+        " of that definition and reference the mention, or add it to the everyday words when it is another word here",
+    ]
+
+
+def test_an_undeclared_plural_of_a_longer_phrase_is_reported_with_that_phrase() -> None:
+    definitions = [
+        _definition(name="hash table", content="A table of buckets.", field="computer_science"),
+        _definition(name="lookup", content="Hash tables are fast."),
+    ]
+    everyday = ("a", "table", "of", "buckets", "fast", "are")
+    assert check(definitions, everyday) == [
+        "mathematics/lookup: 'Hash tables' looks like a form of 'hash table' (computer_science/hash_table) that is"
+        " not declared: add it to the forms of that definition and reference the mention, or declare it in"
+        " plain_mentions when it means something else here"
+    ]
+    # declared as a form, the plural is a phrase like any other
+    definitions[0].forms = ("hash tables",)
+    assert check(definitions, everyday) == [
+        "mathematics/lookup: 'Hash tables' names computer_science/hash_table: add the reference, or declare it in"
+        " plain_mentions"
+    ]
+    # a reference to that definition covers the wording, even in part; a declared plain wording is fine as it is
+    definitions[0].forms = ()
+    covered = [
+        definitions[0],
+        _definition(name="lookup", content="Hash [tables](computer_science/hash_table) are fast."),
+    ]
+    assert check(covered, (*everyday, "tables")) == []
+    plain = [
+        definitions[0],
+        _definition(name="lookup", content="Hash tables are fast.", declared_plain_mentions=("hash tables",)),
+    ]
+    # the words of the wording are still words of the content: both have to be everyday words here
+    unlisted = " is a new word that is neither a phrase of a definition nor an everyday word"
+    assert check(plain, everyday) == [
+        "mathematics/lookup: 'hash'" + unlisted,
+        "mathematics/lookup: 'tables'" + unlisted,
+    ]
+    assert check(plain, (*everyday, "hash", "tables")) == []
+
+
+def test_a_phrase_over_an_inner_reference_to_another_definition_is_a_mention() -> None:
+    definitions = [
+        _definition(name="hash", content="A value."),
+        _definition(name="function", content="A mapping."),
+        _definition(name="hash function", content="It maps keys to indexes."),
+        _definition(
+            name="hash table",
+            content="A key goes through a [hash](mathematics/hash) [function](mathematics/function).",
+        ),
+    ]
+    everyday = ("a", "value", "mapping", "it", "maps", "keys", "to", "indexes", "key", "goes", "through")
+    assert check(definitions, everyday) == [
+        "mathematics/hash_table: 'hash function' names mathematics/hash_function: add the reference, or declare it"
+        " in plain_mentions"
+    ]
+    # a reference to the definition the phrase names covers it, even in part
+    partly = [
+        _definition(name="call", aliases=("function call",), content="A jump.", declared_forms=("calls",)),
+        _definition(name="stack", content="It tracks function [calls](mathematics/call)."),
+    ]
+    assert check(partly, ("a", "jump", "it", "tracks")) == []
 
 
 def test_numbers_single_letters_and_identifiers_are_not_words() -> None:
