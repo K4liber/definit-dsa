@@ -816,7 +816,7 @@ describe('Definition routing (sel param)', () => {
   }, 20000);
 
   it('does not create a history entry when re-selecting the same definition', async () => {
-    await renderApp();
+    await renderApp(['/?sel=mathematics/object']);
 
     fireEvent.click(getGraphNodeButtonByTitle('observable')!);
     await waitFor(() => {
@@ -825,7 +825,7 @@ describe('Definition routing (sel param)', () => {
     // Second click on the same node: no additional history entry.
     fireEvent.click(getGraphNodeButtonByTitle('observable')!);
 
-    // Going back once must land on the initial entry (auto-selected object),
+    // Going back once must land on the initial entry (object),
     // not on a duplicate observable entry.
     routerNavigate!(-1);
     await waitFor(

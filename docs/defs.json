@@ -1733,14 +1733,33 @@
       "level": 3
     },
     {
+      "id": "mathematics/circumference",
+      "title": "circumference",
+      "content": "# circumference\r\n\r\n\r\nThe circumference of a circle is the distance once around it.\r\n\r\n---\r\n\r\nIf you walk half the way around a circle and cover 10 units, the circumference is 20 units.\r\n\r\n",
+      "aliases": [],
+      "deps": [],
+      "level": 0
+    },
+    {
+      "id": "mathematics/diameter",
+      "title": "diameter",
+      "content": "# diameter\r\n\r\n\r\nThe diameter of a circle is the distance straight across it through its center.\r\n\r\n---\r\n\r\nIf the center is 5 units from the circle, the diameter is 5 + 5 = 10 units.\r\n\r\n",
+      "aliases": [],
+      "deps": [],
+      "level": 0
+    },
+    {
       "id": "mathematics/pi",
       "title": "pi",
-      "content": "# pi (π)\r\n\r\n\r\nThe number π is the ratio of a circle's circumference to its diameter. Its value is\r\napproximately 3.14159; its decimal expansion never terminates or repeats.\r\n\r\n---\r\n\r\nFor any circle, dividing the circumference by the diameter always gives the same number\r\nπ ≈ 3.14159, regardless of the circle's size. This invariance is what makes π universal rather than a property of any\r\nparticular circle.\r\n\r\n",
+      "content": "# pi (π)\r\n\r\n\r\nThe number π is the ratio of a circle's [circumference](mathematics/circumference) to its\r\n[diameter](mathematics/diameter). Its value is\r\napproximately 3.14159; its decimal expansion never terminates or repeats.\r\n\r\n---\r\n\r\nFor a circle with a [diameter](mathematics/diameter) of 10 units and a [circumference](mathematics/circumference)\r\nof approximately 31.4159 units, the ratio is approximately 31.4159 / 10 = 3.14159.\r\n\r\n",
       "aliases": [
         "π"
       ],
-      "deps": [],
-      "level": 0
+      "deps": [
+        "mathematics/circumference",
+        "mathematics/diameter"
+      ],
+      "level": 1
     },
     {
       "id": "mathematics/natural_number",
@@ -1752,7 +1771,7 @@
       "deps": [
         "mathematics/pi"
       ],
-      "level": 1
+      "level": 2
     },
     {
       "id": "mathematics/integer",
@@ -1765,7 +1784,7 @@
         "mathematics/natural_number",
         "mathematics/pi"
       ],
-      "level": 2
+      "level": 3
     },
     {
       "id": "mathematics/fibonacci",
@@ -1804,7 +1823,7 @@
         "mathematics/item",
         "mathematics/sequence"
       ],
-      "level": 3
+      "level": 4
     },
     {
       "id": "mathematics/limit",
@@ -1879,7 +1898,7 @@
         "mathematics/integer",
         "mathematics/square_root"
       ],
-      "level": 3
+      "level": 4
     },
     {
       "id": "mathematics/divisor",
@@ -1891,7 +1910,7 @@
       "deps": [
         "mathematics/integer"
       ],
-      "level": 3
+      "level": 4
     },
     {
       "id": "mathematics/criterion",
@@ -1901,7 +1920,7 @@
       "deps": [
         "mathematics/divisor"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/complement_problem",
@@ -1928,7 +1947,7 @@
         "mathematics/criterion",
         "mathematics/problem"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/problem_space",
@@ -2029,7 +2048,7 @@
         "mathematics/integer",
         "mathematics/divisor"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/composite_number",
@@ -2041,7 +2060,7 @@
         "mathematics/prime_number",
         "mathematics/divisor"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/prime_factorization",
@@ -2056,7 +2075,7 @@
         "mathematics/prime_number",
         "mathematics/reordering"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/factorial",
@@ -2208,7 +2227,7 @@
         "mathematics/integer",
         "mathematics/pi"
       ],
-      "level": 3
+      "level": 4
     },
     {
       "id": "mathematics/irrational",
@@ -2222,7 +2241,7 @@
         "mathematics/integer",
         "mathematics/pi"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/interval",
@@ -2400,7 +2419,7 @@
         "mathematics/adjacent",
         "mathematics/index"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/histogram",
@@ -2424,16 +2443,18 @@
         "mathematics/index",
         "mathematics/item"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/mathematical_constant",
       "title": "mathematical_constant",
-      "content": "# mathematical constant\r\n\r\n\r\nA [constant](mathematics/constant) whose value follows from a mathematical definition and is therefore the same\r\neverywhere: it does not depend on the situation in which it is used and it does not change over time. Well-known\r\nexamples are [π](mathematics/pi) (≈ 3.14159), e (≈ 2.71828), and the golden ratio (≈ 1.61803).\r\n\r\n---\r\n\r\nThe ratio of a circle's circumference to its diameter is a mathematical constant: it equals\r\n[π](mathematics/pi) for every circle,\r\nwhether the circle is drawn on paper or is the size of a planet. In contrast, the [constant](mathematics/constant)\r\n\"number of days in a week\" is not a mathematical constant, because its value\r\ncomes from a convention and not from\r\na mathematical definition.\r\n\r\n",
+      "content": "# mathematical constant\r\n\r\n\r\nA [constant](mathematics/constant) whose value follows from a mathematical definition and is therefore the same\r\neverywhere: it does not depend on the situation in which it is used and it does not change over time. Well-known\r\nexamples are [π](mathematics/pi) (≈ 3.14159), e (≈ 2.71828), and the golden ratio (≈ 1.61803).\r\n\r\n---\r\n\r\nThe ratio of a circle's [circumference](mathematics/circumference) to its [diameter](mathematics/diameter)\r\nis a mathematical constant: it equals\r\n[π](mathematics/pi) for every circle,\r\nwhether the circle is drawn on paper or is the size of a planet. In contrast, the [constant](mathematics/constant)\r\n\"number of days in a week\" is not a mathematical constant, because its value\r\ncomes from a convention and not from\r\na mathematical definition.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/constant",
-        "mathematics/pi"
+        "mathematics/pi",
+        "mathematics/circumference",
+        "mathematics/diameter"
       ],
       "level": 5
     },
@@ -2450,7 +2471,7 @@
         "mathematics/order",
         "mathematics/index"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/transformation",
@@ -10329,6 +10350,14 @@
       "target": "mathematics/sequence"
     },
     {
+      "source": "mathematics/pi",
+      "target": "mathematics/circumference"
+    },
+    {
+      "source": "mathematics/pi",
+      "target": "mathematics/diameter"
+    },
+    {
       "source": "mathematics/natural_number",
       "target": "mathematics/pi"
     },
@@ -11223,6 +11252,14 @@
     {
       "source": "mathematics/mathematical_constant",
       "target": "mathematics/pi"
+    },
+    {
+      "source": "mathematics/mathematical_constant",
+      "target": "mathematics/circumference"
+    },
+    {
+      "source": "mathematics/mathematical_constant",
+      "target": "mathematics/diameter"
     },
     {
       "source": "mathematics/subsequence",
@@ -21187,6 +21224,7 @@
         "mathematics/call",
         "mathematics/cartesian_plane",
         "mathematics/child",
+        "mathematics/circumference",
         "mathematics/co_np_class",
         "mathematics/coefficient",
         "mathematics/collection",
@@ -21215,6 +21253,7 @@
         "mathematics/descendant",
         "mathematics/determinism",
         "mathematics/deterministic_turing_machine",
+        "mathematics/diameter",
         "mathematics/digit",
         "mathematics/dijkstras_algorithm",
         "mathematics/directed_acyclic_graph",

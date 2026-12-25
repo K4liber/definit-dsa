@@ -305,6 +305,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUN
 from definit_db.data.field.mathematics.definitions.fundamental.boundary import BOUNDARY
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.cartesian_plane import CARTESIAN_PLANE
+from definit_db.data.field.mathematics.definitions.fundamental.circumference import CIRCUMFERENCE
 from definit_db.data.field.mathematics.definitions.fundamental.coefficient import COEFFICIENT
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION as MATHEMATICS_COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.combination import COMBINATION
@@ -317,6 +318,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.constant import C
 from definit_db.data.field.mathematics.definitions.fundamental.control_structure import CONTROL_STRUCTURE
 from definit_db.data.field.mathematics.definitions.fundamental.cosine import COSINE
 from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
+from definit_db.data.field.mathematics.definitions.fundamental.diameter import DIAMETER
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
@@ -763,6 +765,8 @@ DEFINITIONS: list[Definition] = [
     MAJORITY_ELEMENT,
     PALINDROME,
     MATHEMATICAL_CONSTANT,
+    CIRCUMFERENCE,
+    DIAMETER,
     PI,
     SUBSEQUENCE,
     WINDOW,

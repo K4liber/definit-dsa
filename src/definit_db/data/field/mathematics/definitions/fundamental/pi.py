@@ -2,19 +2,21 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.circumference import CIRCUMFERENCE
+from definit_db.data.field.mathematics.definitions.fundamental.diameter import DIAMETER
 
 
 class _Pi(Definition):
     def _get_content(self) -> str:
-        return """
-The number π is the ratio of a circle's circumference to its diameter. Its value is
+        return f"""
+The number π is the ratio of a circle's {CIRCUMFERENCE.key.get_reference()} to its
+{DIAMETER.key.get_reference()}. Its value is
 approximately 3.14159; its decimal expansion never terminates or repeats.
 
 ---
 
-For any circle, dividing the circumference by the diameter always gives the same number
-π ≈ 3.14159, regardless of the circle's size. This invariance is what makes π universal rather than a property of any
-particular circle.
+For a circle with a {DIAMETER.key.get_reference()} of 10 units and a {CIRCUMFERENCE.key.get_reference()}
+of approximately 31.4159 units, the ratio is approximately 31.4159 / 10 = 3.14159.
 """
 
 

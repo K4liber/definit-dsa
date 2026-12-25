@@ -18,5 +18,5 @@ def test_groups_content() -> None:
     groups = {group.name: group for group in get_groups()}
 
     assert set(groups) == {"Data Structures and Algorithms", "LLM-based systems"}
-    assert len(groups["Data Structures and Algorithms"].definitions) == 403
+    assert len(groups["Data Structures and Algorithms"].definitions) == 405
     assert len(groups["LLM-based systems"].definitions) == 108

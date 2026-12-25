@@ -254,9 +254,9 @@ test('routes to a definition and goes back to the previous one', async ({ page }
 
   // Clicking a second node pushes another history entry.
   await page.waitForTimeout(1000); // camera refocus after selection
-  await nodeCircle(page, 'trade_off').click();
-  await expect(page).toHaveURL(/sel=mathematics%2Ftrade_off/);
-  await expect(page.getByRole('heading', { level: 3, name: 'trade_off' })).toBeVisible();
+  await nodeCircle(page, 'mathematics/problem').click();
+  await expect(page).toHaveURL(/sel=mathematics%2Fproblem/);
+  await expect(page.getByRole('heading', { level: 3, name: 'problem' })).toBeVisible();
 
   // Browser back returns to the previously viewed definition.
   await page.goBack();
@@ -265,8 +265,8 @@ test('routes to a definition and goes back to the previous one', async ({ page }
 
   // Browser forward returns to the next definition again.
   await page.goForward();
-  await expect(page).toHaveURL(/sel=mathematics%2Ftrade_off/);
-  await expect(page.getByRole('heading', { level: 3, name: 'trade_off' })).toBeVisible();
+  await expect(page).toHaveURL(/sel=mathematics%2Fproblem/);
+  await expect(page.getByRole('heading', { level: 3, name: 'problem' })).toBeVisible();
 });
 
 test('opens a shared definition link directly', async ({ page }) => {
