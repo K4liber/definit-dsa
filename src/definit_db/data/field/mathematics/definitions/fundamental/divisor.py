@@ -2,13 +2,13 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.factor import FACTOR
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 
 
 class _Divisor(Definition):
     forms = (
         "divisors",
-        "factors",
         "divisible",
     )
 
@@ -22,7 +22,8 @@ A divisor of a non-zero {INTEGER.key.get_reference(phrase="integer")} n is an
 dividing n by d leaves no
 remainder.
 
-Common equivalent wordings: "d is a divisor of n", "d divides n", "n is divisible by d", and "d is a factor of n".
+In n = d × k, both d and k are {INTEGER.key.get_reference("integer")}
+{FACTOR.key.get_reference("factors")} of n.
 
 ---
 
@@ -38,5 +39,4 @@ DIVISOR = _Divisor(
         name="divisor",
         field=FieldName.MATHEMATICS,
     ),
-    aliases=("factor",),
 )

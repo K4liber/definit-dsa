@@ -329,6 +329,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.expected_value im
 from definit_db.data.field.mathematics.definitions.fundamental.exponent import EXPONENT
 from definit_db.data.field.mathematics.definitions.fundamental.exponential import EXPONENTIAL
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
+from definit_db.data.field.mathematics.definitions.fundamental.factor import FACTOR
 from definit_db.data.field.mathematics.definitions.fundamental.factorial import FACTORIAL
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.finite_sequence import FINITE_SEQUENCE
@@ -714,6 +715,7 @@ DEFINITIONS: list[Definition] = [
     COMBINATION,
     BINOMIAL_COEFFICIENT,
     PRODUCT,
+    FACTOR,
     REORDERING,
     DISTINCTNESS,
     UNIQUENESS,

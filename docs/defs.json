@@ -495,11 +495,23 @@
       "level": 4
     },
     {
-      "id": "mathematics/exponent",
-      "title": "exponent",
-      "content": "# exponent\r\n\r\n\r\nAn exponent is the number that says how many times a base is used as a factor in a\r\n[product](mathematics/product). It is written above and to the right of the base: in b^n the exponent is n and the\r\nbase is b, so 10^3 = 10 × 10 × 10. A negative exponent indicates taking the\r\n[reciprocal](mathematics/reciprocal) of the base raised to the positive exponent: 10^-2 = 1 / (10 × 10).\r\n\r\n---\r\n\r\nIn 2^5 the exponent is 5 and the base is 2: the base is used as a factor five times, 2 × 2 × 2 × 2 × 2 = 32.\r\nIn 10^-3 the exponent is -3: 1 / (10 × 10 × 10) = 0.001. In 5^0 the exponent is 0, and the\r\n[result](mathematics/result) is 1.\r\n\r\n",
+      "id": "mathematics/factor",
+      "title": "factor",
+      "content": "# factor\r\n\r\n\r\nA factor is one of the numbers or [expressions](mathematics/expression) multiplied\r\ntogether to form a [product](mathematics/product).\r\n\r\n---\r\n\r\nIn 3 × 4 = 12, the factors are 3 and 4, and the [product](mathematics/product) is 12.\r\nIn 2 × (x + 1), the factors are 2 and the entire [expression](mathematics/expression) (x + 1).\r\n\r\n",
       "aliases": [],
       "deps": [
+        "mathematics/expression",
+        "mathematics/product"
+      ],
+      "level": 4
+    },
+    {
+      "id": "mathematics/exponent",
+      "title": "exponent",
+      "content": "# exponent\r\n\r\n\r\nAn exponent is the number that says how many times a base is used as a [factor](mathematics/factor) in a\r\n[product](mathematics/product). It is written above and to the right of the base: in b^n the exponent is n and the\r\nbase is b, so 10^3 = 10 × 10 × 10. A negative exponent indicates taking the\r\n[reciprocal](mathematics/reciprocal) of the base raised to the positive exponent: 10^-2 = 1 / (10 × 10).\r\n\r\n---\r\n\r\nIn 2^5 the exponent is 5 and the base is 2: the base is used as a [factor](mathematics/factor)\r\nfive times, 2 × 2 × 2 × 2 × 2 = 32.\r\nIn 10^-3 the exponent is -3: 1 / (10 × 10 × 10) = 0.001. In 5^0 the exponent is 0, and the\r\n[result](mathematics/result) is 1.\r\n\r\n",
+      "aliases": [],
+      "deps": [
+        "mathematics/factor",
         "mathematics/product",
         "mathematics/reciprocal",
         "mathematics/result"
@@ -726,12 +738,13 @@
     {
       "id": "mathematics/constant_factor",
       "title": "constant_factor",
-      "content": "# constant factor\r\n\r\n\r\nA [constant](mathematics/constant) that multiplies another quantity, such as a [term](mathematics/term) or a\r\n[function](mathematics/function). Because the factor stays the same, it changes only the size of the\r\n[result](mathematics/result), not how fast the [result](mathematics/result)\r\ngrows when the multiplied quantity grows.\r\n\r\n---\r\n\r\nIn f(n) = 5n² the constant factor is 5: for every n, f(n) is 5 times as large as n². Doubling n makes both n² and\r\n5n² about four times larger, so the constant factor does not change how f(n) grows with n.\r\n\r\n",
+      "content": "# constant factor\r\n\r\n\r\nA [constant](mathematics/constant) that multiplies another quantity, such as a [term](mathematics/term) or a\r\n[function](mathematics/function). Because the [factor](mathematics/factor) stays the same,\r\nit changes only the size of the\r\n[result](mathematics/result), not how fast the [result](mathematics/result)\r\ngrows when the multiplied quantity grows.\r\n\r\n---\r\n\r\nIn f(n) = 5n² the constant factor is 5: for every n, f(n) is 5 times as large as n². Doubling n makes both n² and\r\n5n² about four times larger, so the constant factor does not change how f(n) grows with n.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/constant",
         "mathematics/term",
         "mathematics/function",
+        "mathematics/factor",
         "mathematics/result"
       ],
       "level": 9
@@ -739,11 +752,12 @@
     {
       "id": "mathematics/coefficient",
       "title": "coefficient",
-      "content": "# coefficient\r\n\r\n\r\nA [constant](mathematics/constant) that multiplies a [variable](mathematics/variable) or another factor\r\nin an [expression](mathematics/expression).\r\nIt is usually a number, and it says how many copies of what it multiplies are taken: in 3x the\r\ncoefficient is 3, and in ½y² it is ½.\r\n\r\n---\r\n\r\nIn the [expression](mathematics/expression) 4y - 7 the coefficient of y is 4. In 6.022 × 10^23 the coefficient is\r\n6.022: it is the [constant factor](mathematics/constant_factor) that multiplies the power of ten.\r\n\r\n",
+      "content": "# coefficient\r\n\r\n\r\nA [constant](mathematics/constant) that multiplies a [variable](mathematics/variable) or another\r\n[factor](mathematics/factor) in an [expression](mathematics/expression).\r\nIt is usually a number, and it says how many copies of what it multiplies are taken: in 3x the\r\ncoefficient is 3, and in ½y² it is ½.\r\n\r\n---\r\n\r\nIn the [expression](mathematics/expression) 4y - 7 the coefficient of y is 4. In 6.022 × 10^23 the coefficient is\r\n6.022: it is the [constant factor](mathematics/constant_factor) that multiplies the power of ten.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/constant",
         "mathematics/variable",
+        "mathematics/factor",
         "mathematics/expression",
         "mathematics/constant_factor"
       ],
@@ -1928,14 +1942,13 @@
     {
       "id": "mathematics/divisor",
       "title": "divisor",
-      "content": "# divisor (factor)\r\n\r\n\r\nA divisor of a non-zero [integer](mathematics/integer) n is an\r\n[integer](mathematics/integer) d such that n = d × k for some\r\n[integer](mathematics/integer) k. Equivalently, d divides n (written d | n), or n is divisible by d:\r\ndividing n by d leaves no\r\nremainder.\r\n\r\nCommon equivalent wordings: \"d is a divisor of n\", \"d divides n\", \"n is divisible by d\", and \"d is a factor of n\".\r\n\r\n---\r\n\r\nThe divisors of 12 are 1, 2, 3, 4, 6, and 12, since 12 = 1×12 = 2×6 = 3×4. Each divides 12 with no remainder.\r\nBy contrast, 5 is not a divisor of 12: 12 ÷ 5 leaves remainder 2, so 5 does not divide 12.\r\n\r\nA divisor of 7 is 1 (since 7 = 1 × 7), and 7 itself is also a divisor (since 7 = 7 × 1).\r\n\r\n",
-      "aliases": [
-        "factor"
-      ],
+      "content": "# divisor\r\n\r\n\r\nA divisor of a non-zero [integer](mathematics/integer) n is an\r\n[integer](mathematics/integer) d such that n = d × k for some\r\n[integer](mathematics/integer) k. Equivalently, d divides n (written d | n), or n is divisible by d:\r\ndividing n by d leaves no\r\nremainder.\r\n\r\nIn n = d × k, both d and k are [integer](mathematics/integer)\r\n[factors](mathematics/factor) of n.\r\n\r\n---\r\n\r\nThe divisors of 12 are 1, 2, 3, 4, 6, and 12, since 12 = 1×12 = 2×6 = 3×4. Each divides 12 with no remainder.\r\nBy contrast, 5 is not a divisor of 12: 12 ÷ 5 leaves remainder 2, so 5 does not divide 12.\r\n\r\nA divisor of 7 is 1 (since 7 = 1 × 7), and 7 itself is also a divisor (since 7 = 7 × 1).\r\n\r\n",
+      "aliases": [],
       "deps": [
-        "mathematics/integer"
+        "mathematics/integer",
+        "mathematics/factor"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/criterion",
@@ -1945,7 +1958,7 @@
       "deps": [
         "mathematics/divisor"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/complement_problem",
@@ -1972,7 +1985,7 @@
         "mathematics/criterion",
         "mathematics/problem"
       ],
-      "level": 6
+      "level": 7
     },
     {
       "id": "mathematics/problem_space",
@@ -2073,7 +2086,7 @@
         "mathematics/integer",
         "mathematics/divisor"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/composite_number",
@@ -2085,7 +2098,7 @@
         "mathematics/prime_number",
         "mathematics/divisor"
       ],
-      "level": 6
+      "level": 7
     },
     {
       "id": "mathematics/prime_factorization",
@@ -2100,7 +2113,7 @@
         "mathematics/prime_number",
         "mathematics/reordering"
       ],
-      "level": 6
+      "level": 7
     },
     {
       "id": "mathematics/factorial",
@@ -8888,6 +8901,18 @@
       "target": "mathematics/product"
     },
     {
+      "source": "mathematics/factor",
+      "target": "mathematics/expression"
+    },
+    {
+      "source": "mathematics/factor",
+      "target": "mathematics/product"
+    },
+    {
+      "source": "mathematics/exponent",
+      "target": "mathematics/factor"
+    },
+    {
       "source": "mathematics/exponent",
       "target": "mathematics/product"
     },
@@ -9097,6 +9122,10 @@
     },
     {
       "source": "mathematics/constant_factor",
+      "target": "mathematics/factor"
+    },
+    {
+      "source": "mathematics/constant_factor",
       "target": "mathematics/result"
     },
     {
@@ -9106,6 +9135,10 @@
     {
       "source": "mathematics/coefficient",
       "target": "mathematics/variable"
+    },
+    {
+      "source": "mathematics/coefficient",
+      "target": "mathematics/factor"
     },
     {
       "source": "mathematics/coefficient",
@@ -10554,6 +10587,10 @@
     {
       "source": "mathematics/divisor",
       "target": "mathematics/integer"
+    },
+    {
+      "source": "mathematics/divisor",
+      "target": "mathematics/factor"
     },
     {
       "source": "mathematics/criterion",

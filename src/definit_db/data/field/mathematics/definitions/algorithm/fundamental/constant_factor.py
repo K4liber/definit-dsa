@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
+from definit_db.data.field.mathematics.definitions.fundamental.factor import FACTOR
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
@@ -11,15 +12,13 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 class _ConstantFactor(Definition):
     forms = ("constant factors",)
 
-    plain_mentions = (
-        "Doubling",
-        "factor",
-    )
+    plain_mentions = ("Doubling",)
 
     def _get_content(self) -> str:
         return f"""
 A {CONSTANT.key.get_reference()} that multiplies another quantity, such as a {TERM.key.get_reference()} or a
-{FUNCTION.key.get_reference(phrase="function")}. Because the factor stays the same, it changes only the size of the
+{FUNCTION.key.get_reference(phrase="function")}. Because the {FACTOR.key.get_reference()} stays the same,
+it changes only the size of the
 {RESULT.key.get_reference(phrase="result")}, not how fast the {RESULT.key.get_reference(phrase="result")}
 grows when the multiplied quantity grows.
 
