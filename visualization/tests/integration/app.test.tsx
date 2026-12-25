@@ -236,6 +236,21 @@ describe('App integration scenarios', () => {
     expect(getGraphNodeButtonByTitle('temperature')).toBeTruthy();
   }, 20000);
 
+  it('celebrates the last definition of a filtered level without replaying on reload', async () => {
+    const url = '/?groups=&ref=0&defs=mathematics%2Fobject,mathematics%2Fobservable';
+    await renderApp([url]);
+    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Learned!');
+    fireEvent.click(await screen.findByRole('button', { name: /Mark .* as learned/ }));
+    const celebration = screen.getByRole('status');
+    expect(celebration).toHaveTextContent('Level 0 complete!');
+    fireEvent.animationEnd(celebration);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    cleanup();
+    await renderApp([url]);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
   it('marks a definition as learned and restores progress from localStorage', async () => {
     const { user } = await renderApp();
     const selectedBefore = getSelectedGraphNodeButton()?.textContent;

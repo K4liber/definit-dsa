@@ -1,4 +1,4 @@
-import { useRef, useCallback, useEffect } from 'react';
+import { useRef, useCallback, useEffect, useState } from 'react';
 import { useAppState } from './hooks/useAppState';
 import TopMenu from './components/TopMenu';
 import GraphCanvas, { type GraphCanvasHandle } from './components/GraphCanvas';
@@ -10,12 +10,21 @@ import ResetConfirmModal from './components/ResetConfirmModal';
 const App = () => {
   const state = useAppState();
   const graphRef = useRef<GraphCanvasHandle>(null);
+  const [celebration, setCelebration] = useState<{ id: string; level: number | null } | null>(null);
 
   const handleMarkLearned = useCallback(
     (id: string) => {
+      if (state.learned.has(id)) return;
+      const track = state.trackGraph;
+      const node = track?.nodes.find((n) => n.id === id);
+      const level = node?.level ?? 0;
+      const completesLevel = node && track?.nodes.every(
+        (n) => (n.level ?? 0) !== level || n.id === id || state.learned.has(n.id),
+      );
+      setCelebration({ id, level: completesLevel ? level : null });
       state.markLearned(id);
     },
-    [state.markLearned],
+    [state.markLearned, state.trackGraph, state.learned],
   );
 
   const handleNodeClick = useCallback(
@@ -112,6 +121,23 @@ const App = () => {
   return (
     <div id="app">
       <div className="viewport">
+        {celebration && state.learned.has(celebration.id) && (
+          <div
+            key={celebration.id}
+            className={`learnCelebration ${celebration.level === null ? 'definitionWin' : 'levelWin'}`}
+            role="status"
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget) setCelebration(null);
+            }}
+          >
+            <span className="winBadge">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10l4 4 8-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {celebration.level === null ? 'Learned!' : `Level ${celebration.level} complete!`}
+            </span>
+          </div>
+        )}
         <button
           className="infoFab"
           type="button"
