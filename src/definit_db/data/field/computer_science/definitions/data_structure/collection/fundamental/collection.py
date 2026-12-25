@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION as MATH_COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
@@ -9,26 +10,17 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 class _Collection(Definition):
     forms = ("collections",)
 
-    plain_mentions = (
-        "processed",
-        "variable",
-    )
-
     def _get_content(self) -> str:
         return f"""
-A grouping of a 
-variable number of {ITEM.key.get_reference(phrase="items")} (possibly zero)
-that belong together and need to be handled together in a controlled fashion.
+A collection, or container, represents a mathematical {MATH_COLLECTION.key.get_reference()} of
+{ITEM.key.get_reference("items")} and provides ways to work with them, such as asking how many
+it holds or whether it contains a particular {ITEM.key.get_reference()}. A collection can be empty.
 
 ---
 
-A collection of three {ITEM.key.get_reference(phrase="items")} supports adding a new
-{ITEM.key.get_reference(phrase="item")}, removing one that is no longer needed, and asking how many
-{ITEM.key.get_reference(phrase="items")} it currently holds. Different kinds of collections impose different rules -
-some keep the {ITEM.key.get_reference(phrase="items")} in the {ORDER.key.get_reference(phrase="order")} they were
-added, some prevent duplicates - but all
-of them treat the grouped {ITEM.key.get_reference(phrase="items")} as a single unit that can be processed
-together.
+Add 3, 1, and 3 to an empty collection. If it keeps the {ORDER.key.get_reference()} in which
+{ITEM.key.get_reference("items")} were added and allows duplicates, it holds 3, 1, 3.
+If it does not allow duplicates, it holds only two {ITEM.key.get_reference("items")}: 3 and 1.
 """
 
 

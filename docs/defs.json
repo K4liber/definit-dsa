@@ -3231,11 +3231,12 @@
     {
       "id": "computer_science/collection",
       "title": "collection",
-      "content": "# collection (container)\r\n\r\n\r\nA grouping of a \r\nvariable number of [items](mathematics/item) (possibly zero)\r\nthat belong together and need to be handled together in a controlled fashion.\r\n\r\n---\r\n\r\nA collection of three [items](mathematics/item) supports adding a new\r\n[item](mathematics/item), removing one that is no longer needed, and asking how many\r\n[items](mathematics/item) it currently holds. Different kinds of collections impose different rules -\r\nsome keep the [items](mathematics/item) in the [order](mathematics/order) they were\r\nadded, some prevent duplicates - but all\r\nof them treat the grouped [items](mathematics/item) as a single unit that can be processed\r\ntogether.\r\n\r\n",
+      "content": "# collection (container)\r\n\r\n\r\nA collection, or container, represents a mathematical [collection](mathematics/collection) of\r\n[items](mathematics/item) and provides ways to work with them, such as asking how many\r\nit holds or whether it contains a particular [item](mathematics/item). A collection can be empty.\r\n\r\n---\r\n\r\nAdd 3, 1, and 3 to an empty collection. If it keeps the [order](mathematics/order) in which\r\n[items](mathematics/item) were added and allows duplicates, it holds 3, 1, 3.\r\nIf it does not allow duplicates, it holds only two [items](mathematics/item): 3 and 1.\r\n\r\n",
       "aliases": [
         "container"
       ],
       "deps": [
+        "mathematics/collection",
         "mathematics/item",
         "mathematics/order"
       ],
@@ -12240,6 +12241,10 @@
     {
       "source": "computer_science/volatile",
       "target": "computer_science/data"
+    },
+    {
+      "source": "computer_science/collection",
+      "target": "mathematics/collection"
     },
     {
       "source": "computer_science/collection",
