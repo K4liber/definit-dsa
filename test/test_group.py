@@ -1,22 +1,22 @@
-from collections import Counter
-
 from definit_db.data.field.index import get_index
 from definit_db.data.group import get_groups
+from definit_db.find_missing_references import transitive_references
 
 
-def test_groups_partition_all_definitions() -> None:
-    """Every indexed definition belongs to exactly one group, and no group contains an unknown definition."""
-    all_definition_keys = set(get_index())
-    group_memberships = Counter(definition.key for group in get_groups() for definition in group.definitions)
-
-    assert set(group_memberships) == all_definition_keys
-    assert all(count == 1 for count in group_memberships.values())
+def test_groups_cover_all_definitions_with_references() -> None:
+    references = transitive_references(list(get_index().values()))
+    explicit = {definition.key.uid for group in get_groups() for definition in group.definitions}
+    assert explicit <= references.keys()
+    covered = explicit.union(*(references[uid] for uid in explicit))
+    assert covered == references.keys(), f"Unreachable definitions: {sorted(references.keys() - covered)}"
 
 
 def test_groups_content() -> None:
-    """Definitions of the "artificial_intelligence" category form the "LLM-based systems" group only."""
-    groups = {group.name: group for group in get_groups()}
+    groups = {group.name: {d.key.uid for d in group.definitions} for group in get_groups()}
 
     assert set(groups) == {"Data Structures and Algorithms", "LLM-based systems"}
-    assert len(groups["Data Structures and Algorithms"].definitions) == 407
-    assert len(groups["LLM-based systems"].definitions) == 108
+    dsa = groups["Data Structures and Algorithms"]
+    assert {"computer_science/stack", "computer_science/queue"} <= dsa
+    assert len(groups["LLM-based systems"]) == 108
+    references = transitive_references(list(get_index().values()))
+    assert len(dsa) < len(dsa.union(*(references[uid] for uid in dsa))) == 407

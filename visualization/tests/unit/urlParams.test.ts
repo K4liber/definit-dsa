@@ -32,7 +32,7 @@ describe('filtersToSearchParams', () => {
     it('encodes every non-default option', () => {
         const filters: PersistedFilters = {
             track: {
-                includeReferences: true,
+                includeReferences: false,
                 groupIds: [],
                 definitionIds: ['mathematics/fibonacci', 'computer_science/array'],
             },
@@ -45,7 +45,7 @@ describe('filtersToSearchParams', () => {
         };
 
         const params = filtersToSearchParams(filters);
-        expect(params.get(URL_KEYS.includeReferences)).toBe('1');
+        expect(params.get(URL_KEYS.includeReferences)).toBe('0');
         expect(params.get(URL_KEYS.groups)).toBe('');
         expect(params.get(URL_KEYS.definitions)).toBe('mathematics/fibonacci,computer_science/array');
         expect(params.get(URL_KEYS.showLearned)).toBe('0');

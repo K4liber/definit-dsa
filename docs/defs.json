@@ -2798,6 +2798,19 @@
       "level": 14
     },
     {
+      "id": "computer_science/dataset",
+      "title": "dataset",
+      "content": "# dataset (data set)\r\n\r\n\r\nA [set](mathematics/set) of [data](computer_science/data), \r\ntypically organized into rows and columns or grouped as examples for analysis or testing.\r\n\r\n---\r\n\r\nA group of 100 rows, each containing a student's exam scores across five subjects, is a dataset: it is a\r\n[set](mathematics/set) of [data](computer_science/data) records that can be analyzed to study\r\nstudent performance.\r\n\r\n",
+      "aliases": [
+        "data set"
+      ],
+      "deps": [
+        "mathematics/set",
+        "computer_science/data"
+      ],
+      "level": 15
+    },
+    {
       "id": "computer_science/bit",
       "title": "bit",
       "content": "# bit (binary digit)\r\n\r\n\r\nThe bit is the smallest unit of [data](computer_science/data) in computing, representing a\r\nbinary state of either 0 or 1. Bits are the fundamental building blocks of [data](computer_science/data) and\r\ncan convey basic forms of [information](mathematics/information) by representing true/false or on/off\r\nstates.\r\n\r\n---\r\n\r\nThe [sequence](mathematics/sequence) 1011 consists of four bits — 1, 0, 1, and 1 — each representing\r\na binary state that can convey\r\none basic unit of [information](mathematics/information), such as on or off.\r\n\r\n",
@@ -6315,6 +6328,24 @@
       "level": 29
     },
     {
+      "id": "computer_science/clustering",
+      "title": "clustering",
+      "content": "# clustering (cluster analysis)\r\n\r\n\r\nThe task of [partitioning](mathematics/partitioning) a [dataset](computer_science/dataset) into\r\nmultiple groups (clusters) such that [items](mathematics/item) in the same cluster are more similar to\r\neach other than to [items](mathematics/item) in other\r\nclusters.\r\n\r\nThe [resulting](mathematics/result) clusters can be assigned a [label](mathematics/label) \r\n(e.g., a cluster id) for downstream use.\r\n\r\nClustering [algorithms](mathematics/algorithm) typically learn structure from [unlabeled](mathematics/label) \r\n[data](computer_science/data).\r\n\r\n---\r\n\r\nGiven a [dataset](computer_science/dataset) of customers each described by their monthly spending, a\r\nclustering [algorithm](mathematics/algorithm) might form three groups: low spenders, medium spenders, and\r\nhigh spenders. Customers within a single group have similar spending amounts, while customers in different groups differ\r\nnoticeably. Each group can then be assigned a [label](mathematics/label) such as \"low\", \"medium\", or\r\n\"high\" for later use.\r\n\r\n",
+      "aliases": [
+        "cluster analysis"
+      ],
+      "deps": [
+        "mathematics/partitioning",
+        "computer_science/dataset",
+        "mathematics/item",
+        "mathematics/result",
+        "mathematics/label",
+        "mathematics/algorithm",
+        "computer_science/data"
+      ],
+      "level": 16
+    },
+    {
       "id": "computer_science/lopsided",
       "title": "lopsided",
       "content": "# lopsided (skewed, unbalanced)\r\n\r\n\r\nA situation where something is unbalanced or heavily skewed toward one side.\r\n\r\nIn computer science, it often refers to a [data structure](computer_science/data_structure) or workload\r\nwhose shape or [distribution](mathematics/distribution) is highly uneven.\r\n\r\n---\r\n\r\nA bookshelf with every book pushed to one end is lopsided: one side may carry a long row of\r\nbooks while the other side is nearly empty, so the\r\nshelf leans heavily toward one side\r\nrather than spreading its load evenly.\r\n\r\n",
@@ -6518,6 +6549,27 @@
       "level": 31
     },
     {
+      "id": "computer_science/mapreduce",
+      "title": "mapreduce",
+      "content": "# MapReduce (map-reduce)\r\n\r\n\r\nA [programming model](computer_science/programming_model) for processing large \r\n[datasets](computer_science/dataset) by splitting work into two phases:\r\n\r\n- [map](computer_science/map): [transform](mathematics/transformation) [input](mathematics/input_data) records into\r\nintermediate [key](computer_science/key)/value pairs (conceptually a\r\n[map](computer_science/map)).\r\n- reduce: aggregate the intermediate values for each [key](computer_science/key).\r\n\r\nMapReduce enables [parallelism](computer_science/parallelism) by [distributing](mathematics/partitioning) the [map](computer_science/map) and reduce\r\nwork across many [workers](computer_science/worker).\r\n\r\n---\r\n\r\nTo count how often each word appears in a large [dataset](computer_science/dataset) of documents,\r\neach document is assigned to a [worker](computer_science/worker). During the [map](computer_science/map) phase, each\r\n[worker](computer_science/worker) reads its documents and turns every word into a (word, 1) pair. All\r\nintermediate pairs are then grouped by word, so every pair that shares the same word lands together regardless of which\r\n[worker](computer_science/worker) produced it. During the reduce phase,\r\n[workers](computer_science/worker) are each assigned a group of words; each reduce\r\n[worker](computer_science/worker) adds the counts for its words, producing a single (word, total)\r\n[result](mathematics/result) per\r\nword. Because the [map](computer_science/map) and reduce work is spread across many\r\n[workers](computer_science/worker) at once, the counting is done in\r\n[parallel](computer_science/parallelism) and finishes much faster than reading the documents one by one.\r\n\r\n",
+      "aliases": [
+        "map-reduce"
+      ],
+      "deps": [
+        "computer_science/programming_model",
+        "computer_science/dataset",
+        "computer_science/map",
+        "mathematics/transformation",
+        "mathematics/input_data",
+        "computer_science/key",
+        "computer_science/parallelism",
+        "mathematics/partitioning",
+        "computer_science/worker",
+        "mathematics/result"
+      ],
+      "level": 32
+    },
+    {
       "id": "computer_science/artificial_intelligence",
       "title": "artificial_intelligence",
       "content": "# artificial intelligence (AI)\r\n\r\n\r\nArtificial intelligence is the ability of a [machine](computer_science/machine) to perform tasks that are typically\r\nassociated with intelligent beings, such as understanding language, recognizing images, reasoning, or making\r\ndecisions. It is also the name of the field of computer science that creates such\r\n[programs](computer_science/program). An AI system is not given an explicit rule for every possible\r\nsituation; instead, it is designed to act based on the [data](computer_science/data) it receives.\r\n\r\n---\r\n\r\nA spam filter is an example of AI: it examines each incoming email and decides whether the email is unwanted.\r\nInstead of relying only on a fixed [list](computer_science/list) of banned words written by a person, the\r\nfilter can notice patterns in\r\nthe emails that users have marked as spam, and use these patterns to judge new messages it has never seen before.\r\n\r\n",
@@ -6550,55 +6602,6 @@
       "level": 19
     },
     {
-      "id": "computer_science/training",
-      "title": "training",
-      "content": "# training (model training, machine learning training)\r\n\r\n\r\nTraining is the process of improving a\r\n[machine learning model](computer_science/machine_learning_model) by showing it many examples, so\r\nthat the [outputs](mathematics/output) of the\r\n[model](computer_science/machine_learning_model) get closer to the desired ones. The\r\n[model](computer_science/machine_learning_model) makes predictions for the examples, the error of the predictions\r\nis measured with a\r\n[function](mathematics/function) to be minimized\r\n(an [objective function](mathematics/objective_function) called a loss\r\n[function](mathematics/function)), and the\r\n[model](computer_science/machine_learning_model) is changed step by step in the direction that reduces this\r\nerror.\r\n\r\n---\r\n\r\nTraining the house price [model](computer_science/machine_learning_model) `price = a * size + b` starts with\r\narbitrary values of `a` and `b`. The [model](computer_science/machine_learning_model) predicts a price for\r\neach house in a [set](mathematics/set) of examples, the predictions are compared with the real prices,\r\nand `a` and `b` are adjusted a little to reduce the total error. After many such steps, the\r\nvalues of `a` and `b` settle on a choice that fits the examples well.\r\n\r\n",
-      "aliases": [
-        "model training",
-        "machine learning training"
-      ],
-      "deps": [
-        "computer_science/machine_learning_model",
-        "mathematics/output",
-        "mathematics/function",
-        "mathematics/objective_function",
-        "mathematics/set"
-      ],
-      "level": 20
-    },
-    {
-      "id": "computer_science/dataset",
-      "title": "dataset",
-      "content": "# dataset (data set)\r\n\r\n\r\nA [set](mathematics/set) of [data](computer_science/data), \r\ntypically organized into rows and columns, or grouped as examples, for analysis,\r\n[training](computer_science/training), or testing.\r\n\r\n---\r\n\r\nA group of 100 rows, each containing a student's exam scores across five subjects, is a dataset: it is a\r\n[set](mathematics/set) of [data](computer_science/data) records that can be analyzed to study\r\nstudent performance.\r\n\r\n",
-      "aliases": [
-        "data set"
-      ],
-      "deps": [
-        "mathematics/set",
-        "computer_science/data",
-        "computer_science/training"
-      ],
-      "level": 21
-    },
-    {
-      "id": "computer_science/clustering",
-      "title": "clustering",
-      "content": "# clustering (cluster analysis)\r\n\r\n\r\nThe task of [partitioning](mathematics/partitioning) a [dataset](computer_science/dataset) into\r\nmultiple groups (clusters) such that [items](mathematics/item) in the same cluster are more similar to\r\neach other than to [items](mathematics/item) in other\r\nclusters.\r\n\r\nThe [resulting](mathematics/result) clusters can be assigned a [label](mathematics/label) \r\n(e.g., a cluster id) for downstream use.\r\n\r\nClustering [algorithms](mathematics/algorithm) typically learn structure from [unlabeled](mathematics/label) \r\n[data](computer_science/data).\r\n\r\n---\r\n\r\nGiven a [dataset](computer_science/dataset) of customers each described by their monthly spending, a\r\nclustering [algorithm](mathematics/algorithm) might form three groups: low spenders, medium spenders, and\r\nhigh spenders. Customers within a single group have similar spending amounts, while customers in different groups differ\r\nnoticeably. Each group can then be assigned a [label](mathematics/label) such as \"low\", \"medium\", or\r\n\"high\" for later use.\r\n\r\n",
-      "aliases": [
-        "cluster analysis"
-      ],
-      "deps": [
-        "mathematics/partitioning",
-        "computer_science/dataset",
-        "mathematics/item",
-        "mathematics/result",
-        "mathematics/label",
-        "mathematics/algorithm",
-        "computer_science/data"
-      ],
-      "level": 22
-    },
-    {
       "id": "computer_science/machine_learning",
       "title": "machine_learning",
       "content": "# machine learning (ML)\r\n\r\n\r\nMachine learning is the part of [artificial intelligence](computer_science/artificial_intelligence) in\r\nwhich [computer](computer_science/computer) [programs](computer_science/program) improve at a\r\ntask by learning patterns from\r\n[data](computer_science/data), instead of following only rules that a programmer wrote for every case. A machine learning\r\n[algorithm](mathematics/algorithm) is run on a [dataset](computer_science/dataset) of examples, and it produces a\r\n[model](computer_science/machine_learning_model) that uses\r\nthe patterns found in these examples to make predictions or decisions on new, unseen\r\n[data](computer_science/data).\r\n\r\n---\r\n\r\nTo recognize spam, a machine learning [algorithm](mathematics/algorithm) is given a\r\n[dataset](computer_science/dataset) of 10,000 emails, each [labeled](mathematics/label) \"spam\"\r\nor \"not spam\". The [algorithm](mathematics/algorithm) learns which words and patterns are more common in\r\nspam emails. When a new email arrives, the [model](computer_science/machine_learning_model) uses the learned\r\npatterns to predict the\r\n[label](mathematics/label) of the email, although nobody wrote explicit rules for it.\r\n\r\n",
@@ -6616,6 +6619,23 @@
         "mathematics/label"
       ],
       "level": 29
+    },
+    {
+      "id": "computer_science/training",
+      "title": "training",
+      "content": "# training (model training, machine learning training)\r\n\r\n\r\nTraining is the process of improving a\r\n[machine learning model](computer_science/machine_learning_model) by showing it many examples, so\r\nthat the [outputs](mathematics/output) of the\r\n[model](computer_science/machine_learning_model) get closer to the desired ones. The\r\n[model](computer_science/machine_learning_model) makes predictions for the examples, the error of the predictions\r\nis measured with a\r\n[function](mathematics/function) to be minimized\r\n(an [objective function](mathematics/objective_function) called a loss\r\n[function](mathematics/function)), and the\r\n[model](computer_science/machine_learning_model) is changed step by step in the direction that reduces this\r\nerror.\r\n\r\n---\r\n\r\nTraining the house price [model](computer_science/machine_learning_model) `price = a * size + b` starts with\r\narbitrary values of `a` and `b`. The [model](computer_science/machine_learning_model) predicts a price for\r\neach house in a [set](mathematics/set) of examples, the predictions are compared with the real prices,\r\nand `a` and `b` are adjusted a little to reduce the total error. After many such steps, the\r\nvalues of `a` and `b` settle on a choice that fits the examples well.\r\n\r\n",
+      "aliases": [
+        "model training",
+        "machine learning training"
+      ],
+      "deps": [
+        "computer_science/machine_learning_model",
+        "mathematics/output",
+        "mathematics/function",
+        "mathematics/objective_function",
+        "mathematics/set"
+      ],
+      "level": 20
     },
     {
       "id": "computer_science/model_parameter",
@@ -7354,7 +7374,7 @@
         "mathematics/collection",
         "mathematics/label"
       ],
-      "level": 22
+      "level": 21
     },
     {
       "id": "computer_science/overfitting",
@@ -7368,7 +7388,7 @@
         "mathematics/result",
         "computer_science/data"
       ],
-      "level": 23
+      "level": 22
     },
     {
       "id": "computer_science/special_token",
@@ -8230,28 +8250,6 @@
         "computer_science/machine_learning_model"
       ],
       "level": 26
-    },
-    {
-      "id": "computer_science/mapreduce",
-      "title": "mapreduce",
-      "content": "# MapReduce (map-reduce)\r\n\r\n\r\nA [programming model](computer_science/programming_model) for processing large \r\n[datasets](computer_science/dataset) by splitting work into two phases:\r\n\r\n- [map](computer_science/map): [transform](mathematics/transformation) [input](mathematics/input_data) records into\r\nintermediate [key](computer_science/key)/value pairs (conceptually a\r\n[map](computer_science/map)).\r\n- reduce: aggregate the intermediate values for each [key](computer_science/key).\r\n\r\nMapReduce enables [parallelism](computer_science/parallelism) by [distributing](mathematics/partitioning) the [map](computer_science/map) and reduce\r\nwork across many [workers](computer_science/worker).\r\n\r\n---\r\n\r\nTo count how often each word appears in a large [dataset](computer_science/dataset) of documents, the\r\n[dataset](computer_science/dataset) is first split into [chunks](computer_science/chunking), and each [chunk](computer_science/chunking) is assigned to a different\r\n[worker](computer_science/worker). During the [map](computer_science/map) phase, each\r\n[worker](computer_science/worker) reads the words in its [chunk](computer_science/chunking) and turns every word into a (word, 1) pair. All\r\nintermediate pairs are then grouped by word, so every pair that shares the same word lands together regardless of which\r\n[worker](computer_science/worker) produced it. During the reduce phase,\r\n[workers](computer_science/worker) are each assigned a group of words; each reduce\r\n[worker](computer_science/worker) adds the counts for its words, producing a single (word, total)\r\n[result](mathematics/result) per\r\nword. Because the [map](computer_science/map) and reduce work is spread across many\r\n[workers](computer_science/worker) at once, the counting is done in\r\n[parallel](computer_science/parallelism) and finishes much faster than reading the documents one by one.\r\n\r\n",
-      "aliases": [
-        "map-reduce"
-      ],
-      "deps": [
-        "computer_science/programming_model",
-        "computer_science/dataset",
-        "computer_science/map",
-        "mathematics/transformation",
-        "mathematics/input_data",
-        "computer_science/key",
-        "computer_science/parallelism",
-        "mathematics/partitioning",
-        "computer_science/worker",
-        "computer_science/chunking",
-        "mathematics/result"
-      ],
-      "level": 32
     },
     {
       "id": "computer_science/knowledge_base",
@@ -11668,6 +11666,14 @@
     {
       "source": "computer_science/data",
       "target": "mathematics/symbol"
+    },
+    {
+      "source": "computer_science/dataset",
+      "target": "mathematics/set"
+    },
+    {
+      "source": "computer_science/dataset",
+      "target": "computer_science/data"
     },
     {
       "source": "computer_science/bit",
@@ -17562,6 +17568,34 @@
       "target": "computer_science/array"
     },
     {
+      "source": "computer_science/clustering",
+      "target": "mathematics/partitioning"
+    },
+    {
+      "source": "computer_science/clustering",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/clustering",
+      "target": "mathematics/item"
+    },
+    {
+      "source": "computer_science/clustering",
+      "target": "mathematics/result"
+    },
+    {
+      "source": "computer_science/clustering",
+      "target": "mathematics/label"
+    },
+    {
+      "source": "computer_science/clustering",
+      "target": "mathematics/algorithm"
+    },
+    {
+      "source": "computer_science/clustering",
+      "target": "computer_science/data"
+    },
+    {
       "source": "computer_science/lopsided",
       "target": "computer_science/data_structure"
     },
@@ -17890,6 +17924,46 @@
       "target": "computer_science/program"
     },
     {
+      "source": "computer_science/mapreduce",
+      "target": "computer_science/programming_model"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "computer_science/dataset"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "computer_science/map"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "mathematics/transformation"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "mathematics/input_data"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "computer_science/key"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "computer_science/parallelism"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "mathematics/partitioning"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "computer_science/worker"
+    },
+    {
+      "source": "computer_science/mapreduce",
+      "target": "mathematics/result"
+    },
+    {
       "source": "computer_science/artificial_intelligence",
       "target": "computer_science/machine"
     },
@@ -17926,66 +18000,6 @@
       "target": "mathematics/computation"
     },
     {
-      "source": "computer_science/training",
-      "target": "computer_science/machine_learning_model"
-    },
-    {
-      "source": "computer_science/training",
-      "target": "mathematics/output"
-    },
-    {
-      "source": "computer_science/training",
-      "target": "mathematics/function"
-    },
-    {
-      "source": "computer_science/training",
-      "target": "mathematics/objective_function"
-    },
-    {
-      "source": "computer_science/training",
-      "target": "mathematics/set"
-    },
-    {
-      "source": "computer_science/dataset",
-      "target": "mathematics/set"
-    },
-    {
-      "source": "computer_science/dataset",
-      "target": "computer_science/data"
-    },
-    {
-      "source": "computer_science/dataset",
-      "target": "computer_science/training"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "mathematics/partitioning"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "computer_science/dataset"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "mathematics/item"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "mathematics/result"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "mathematics/label"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "mathematics/algorithm"
-    },
-    {
-      "source": "computer_science/clustering",
-      "target": "computer_science/data"
-    },
-    {
       "source": "computer_science/machine_learning",
       "target": "computer_science/artificial_intelligence"
     },
@@ -18016,6 +18030,26 @@
     {
       "source": "computer_science/machine_learning",
       "target": "mathematics/label"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "mathematics/output"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "mathematics/function"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "mathematics/objective_function"
+    },
+    {
+      "source": "computer_science/training",
+      "target": "mathematics/set"
     },
     {
       "source": "computer_science/model_parameter",
@@ -20494,50 +20528,6 @@
       "target": "computer_science/machine_learning_model"
     },
     {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/programming_model"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/dataset"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/map"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "mathematics/transformation"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "mathematics/input_data"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/key"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/parallelism"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "mathematics/partitioning"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/worker"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "computer_science/chunking"
-    },
-    {
-      "source": "computer_science/mapreduce",
-      "target": "mathematics/result"
-    },
-    {
       "source": "computer_science/knowledge_base",
       "target": "mathematics/collection"
     },
@@ -21103,413 +21093,133 @@
       "id": "data_structures_and_algorithms",
       "name": "Data Structures and Algorithms",
       "definitions": [
-        "computer_science/abstract_data_type",
         "computer_science/anagram",
         "computer_science/arithmetic_right_shift",
         "computer_science/array",
-        "computer_science/ascii",
-        "computer_science/assert",
-        "computer_science/associative_array",
-        "computer_science/auxiliary_space",
         "computer_science/bag",
-        "computer_science/binary_fractions",
-        "computer_science/binary_representation",
-        "computer_science/bit",
-        "computer_science/bit_field",
-        "computer_science/bit_manipulation",
         "computer_science/bitmask",
-        "computer_science/bitwise_operation",
-        "computer_science/boolean",
         "computer_science/boyer_moore_majority_vote_algorithm",
-        "computer_science/branch",
-        "computer_science/bug",
-        "computer_science/byte",
-        "computer_science/cache",
-        "computer_science/call_stack",
-        "computer_science/character",
-        "computer_science/character_encoding",
         "computer_science/circular_linked_list",
         "computer_science/clustering",
-        "computer_science/code",
-        "computer_science/collection",
-        "computer_science/computer",
-        "computer_science/computer_memory",
         "computer_science/conceptual_test",
-        "computer_science/concurrency",
         "computer_science/core",
-        "computer_science/data",
         "computer_science/data_structure",
-        "computer_science/data_type",
-        "computer_science/dataset",
-        "computer_science/deallocation",
         "computer_science/deep_copy",
-        "computer_science/disk",
         "computer_science/division_by_zero",
         "computer_science/double",
-        "computer_science/edge_case",
         "computer_science/extended_ascii",
-        "computer_science/file_storage",
-        "computer_science/float",
-        "computer_science/floating_point_precision",
         "computer_science/floyds_tortoise_and_hare_algorithm",
-        "computer_science/graph_coloring",
-        "computer_science/graph_labeling",
         "computer_science/hamming_weight",
-        "computer_science/hardware",
-        "computer_science/hash_collision",
         "computer_science/hash_set",
         "computer_science/hash_table",
         "computer_science/head_insertion",
-        "computer_science/heap_memory",
         "computer_science/heap_overflow",
-        "computer_science/hexadecimal_code",
-        "computer_science/if_statement",
-        "computer_science/in_place_algorithm",
-        "computer_science/input_output",
-        "computer_science/integer",
         "computer_science/isomorphic_string",
         "computer_science/kadanes_algorithm",
-        "computer_science/key",
         "computer_science/levenshtein_distance",
         "computer_science/linked_list",
         "computer_science/list",
         "computer_science/logical_right_shift",
-        "computer_science/lopsided",
         "computer_science/lru_cache",
-        "computer_science/machine",
-        "computer_science/mantissa",
-        "computer_science/map",
         "computer_science/mapreduce",
-        "computer_science/memory_allocation",
         "computer_science/memory_management",
         "computer_science/null",
-        "computer_science/object",
-        "computer_science/operating_system",
-        "computer_science/operation",
         "computer_science/over_optimization",
-        "computer_science/parallelism",
-        "computer_science/pixel",
-        "computer_science/pointer",
-        "computer_science/primitive_data_type",
         "computer_science/priority_queue",
-        "computer_science/process",
-        "computer_science/processor",
-        "computer_science/program",
-        "computer_science/programming_language",
-        "computer_science/programming_model",
         "computer_science/pseudocode",
         "computer_science/queue",
         "computer_science/rabin_karp_algorithm",
         "computer_science/random_access_memory",
         "computer_science/regular_expression",
         "computer_science/reverse_engineering",
-        "computer_science/right_shift",
-        "computer_science/rolling_hash",
-        "computer_science/set",
         "computer_science/sliding_window_technique",
-        "computer_science/software_system",
-        "computer_science/special_case",
         "computer_science/stack",
-        "computer_science/stack_memory",
         "computer_science/stack_overflow",
-        "computer_science/storage",
-        "computer_science/string",
         "computer_science/string_concatenation",
-        "computer_science/subarray",
-        "computer_science/substring",
-        "computer_science/test",
-        "computer_science/test_case",
-        "computer_science/thread",
         "computer_science/trie",
-        "computer_science/two_pointers_technique",
-        "computer_science/twos_complement",
-        "computer_science/unicode",
-        "computer_science/utf",
         "computer_science/utf_8",
-        "computer_science/variable",
         "computer_science/vertex_coloring",
-        "computer_science/volatile",
-        "computer_science/worker",
         "computer_science/xor_swap_algorithm",
-        "mathematics/1d_dynamic_programming",
         "mathematics/a_star_algorithm",
         "mathematics/acyclic_graph",
         "mathematics/adjacency_list",
         "mathematics/adjacency_matrix",
-        "mathematics/adjacent",
         "mathematics/algorithm",
         "mathematics/amortized_time",
-        "mathematics/ancestor",
-        "mathematics/and",
-        "mathematics/angle",
-        "mathematics/asymptotic_behavior",
-        "mathematics/asymptotic_efficiency",
-        "mathematics/asymptotic_runtime",
         "mathematics/avl_tree",
-        "mathematics/axis",
         "mathematics/b_tree",
-        "mathematics/backtracking",
-        "mathematics/balanced_binary_tree",
-        "mathematics/base_case",
         "mathematics/bayes_theorem",
         "mathematics/bellman_ford_algorithm",
         "mathematics/best_case",
         "mathematics/best_conceivable_runtime",
         "mathematics/bidirectional_bfs",
-        "mathematics/bidirectional_search",
-        "mathematics/big_o_notation",
-        "mathematics/bijection",
         "mathematics/binary_heap",
         "mathematics/binary_search",
         "mathematics/binary_search_tree",
         "mathematics/binary_tree",
-        "mathematics/binary_tree_traversal",
         "mathematics/binomial_coefficient",
         "mathematics/bipartite_graph",
         "mathematics/bisect",
-        "mathematics/boolean_expression",
-        "mathematics/bottleneck",
-        "mathematics/bottom_up_approach",
-        "mathematics/bound",
-        "mathematics/boundary",
         "mathematics/breadth_first_search",
-        "mathematics/brute_force",
         "mathematics/bubble_sort",
         "mathematics/bucket_sort",
         "mathematics/bud",
-        "mathematics/call",
-        "mathematics/cartesian_plane",
-        "mathematics/child",
-        "mathematics/circumference",
         "mathematics/co_np_class",
-        "mathematics/coefficient",
-        "mathematics/collection",
-        "mathematics/combination",
         "mathematics/combinatorics",
         "mathematics/commutative_operation",
-        "mathematics/complement_problem",
-        "mathematics/complete_binary_tree",
-        "mathematics/complexity",
-        "mathematics/complexity_theory",
-        "mathematics/composite_number",
-        "mathematics/computation",
-        "mathematics/condition",
-        "mathematics/conditional_probability",
         "mathematics/connected_graph",
-        "mathematics/constant",
-        "mathematics/constant_factor",
-        "mathematics/constraint",
-        "mathematics/control_structure",
         "mathematics/cosine",
-        "mathematics/criterion",
-        "mathematics/cycle",
-        "mathematics/cycle_detection",
-        "mathematics/decimal_expansion",
-        "mathematics/delivery_route_problem",
         "mathematics/depth_first_search",
-        "mathematics/descendant",
-        "mathematics/determinism",
-        "mathematics/deterministic_turing_machine",
-        "mathematics/diameter",
-        "mathematics/digit",
-        "mathematics/dijkstras_algorithm",
-        "mathematics/directed_acyclic_graph",
-        "mathematics/directed_graph",
-        "mathematics/distinctness",
-        "mathematics/distribution",
-        "mathematics/divide_and_conquer",
-        "mathematics/divisor",
-        "mathematics/domain",
         "mathematics/dynamic_programming",
-        "mathematics/edge",
-        "mathematics/efficiency",
         "mathematics/expected_case",
-        "mathematics/expected_value",
-        "mathematics/exponent",
-        "mathematics/exponential",
-        "mathematics/expression",
-        "mathematics/factorial",
-        "mathematics/feasible_solution",
-        "mathematics/fibonacci",
-        "mathematics/finite_sequence",
-        "mathematics/finite_set",
-        "mathematics/first_in_first_out",
         "mathematics/floyd_warshall_algorithm",
-        "mathematics/full_binary_tree",
-        "mathematics/function",
         "mathematics/graph",
-        "mathematics/graph_distance",
-        "mathematics/greedy_algorithm",
         "mathematics/half_and_half_approach",
-        "mathematics/hash",
-        "mathematics/hash_function",
         "mathematics/heap_sort",
-        "mathematics/heap_tree",
-        "mathematics/height_balanced_binary_search_tree",
-        "mathematics/heuristic",
         "mathematics/histogram",
-        "mathematics/in_degree",
-        "mathematics/in_order_traversal",
         "mathematics/independence",
-        "mathematics/index",
-        "mathematics/infinity",
-        "mathematics/information",
-        "mathematics/input_data",
-        "mathematics/instruction",
-        "mathematics/integer",
-        "mathematics/intersection",
-        "mathematics/interval",
         "mathematics/interval_tree",
         "mathematics/irrational",
-        "mathematics/isomorphism",
-        "mathematics/item",
-        "mathematics/iteration",
         "mathematics/kahns_algorithm",
-        "mathematics/label",
-        "mathematics/last_in_first_out",
-        "mathematics/leaf",
-        "mathematics/limit",
-        "mathematics/logarithmic_complexity",
-        "mathematics/logical_operator",
-        "mathematics/lookup_table",
-        "mathematics/loop",
-        "mathematics/lower_order_term",
         "mathematics/lowest_common_ancestor",
-        "mathematics/majority_element",
         "mathematics/mathematical_constant",
         "mathematics/mathematical_induction",
         "mathematics/mathematical_programming",
-        "mathematics/matrix",
-        "mathematics/max_heap",
         "mathematics/median",
         "mathematics/memoization",
-        "mathematics/merge",
         "mathematics/merge_sort",
-        "mathematics/metric",
         "mathematics/min_heap",
         "mathematics/minimum_spanning_tree",
         "mathematics/multidimensional_dynamic_programming",
-        "mathematics/multiset",
         "mathematics/mutual_exclusivity",
-        "mathematics/n_ary_tree",
-        "mathematics/natural_number",
-        "mathematics/node",
-        "mathematics/nondeterministic_turing_machine",
         "mathematics/not",
-        "mathematics/np_class",
         "mathematics/np_complete_class",
-        "mathematics/np_hard_class",
-        "mathematics/nth_root",
-        "mathematics/numeral_system",
-        "mathematics/object",
-        "mathematics/objective_function",
-        "mathematics/observable",
         "mathematics/off_by_one",
-        "mathematics/operand",
-        "mathematics/operation",
-        "mathematics/optimal_solution",
-        "mathematics/optimal_substructure",
-        "mathematics/optimization",
-        "mathematics/or",
-        "mathematics/order",
-        "mathematics/outcome",
-        "mathematics/output",
-        "mathematics/overlapping_subproblems",
-        "mathematics/p_class",
-        "mathematics/palindrome",
-        "mathematics/parent",
-        "mathematics/partitioning",
-        "mathematics/path",
         "mathematics/patience_sorting",
         "mathematics/peak",
         "mathematics/perfect_binary_tree",
         "mathematics/perfect_square",
-        "mathematics/performance",
-        "mathematics/permutation",
-        "mathematics/perpendicular",
-        "mathematics/pi",
-        "mathematics/plane",
-        "mathematics/polynomial",
-        "mathematics/polynomial_reduction",
         "mathematics/post_order_traversal",
         "mathematics/pre_order_traversal",
         "mathematics/precomputation",
         "mathematics/prime_factorization",
-        "mathematics/prime_number",
-        "mathematics/probability",
-        "mathematics/problem",
-        "mathematics/problem_space",
-        "mathematics/product",
         "mathematics/pure_function",
-        "mathematics/quadrant",
-        "mathematics/quadtree",
         "mathematics/quick_sort",
-        "mathematics/radix",
         "mathematics/radix_sort",
-        "mathematics/randomness",
         "mathematics/real_life_efficiency",
-        "mathematics/real_number",
-        "mathematics/real_world_performance",
-        "mathematics/reciprocal",
-        "mathematics/recurrence",
         "mathematics/recursion",
         "mathematics/red_black_tree",
-        "mathematics/reduction",
-        "mathematics/reflection",
-        "mathematics/relation",
-        "mathematics/reordering",
-        "mathematics/resources",
-        "mathematics/result",
         "mathematics/reverse_polish_notation",
-        "mathematics/root",
-        "mathematics/rotation",
-        "mathematics/scale",
-        "mathematics/scientific_notation",
         "mathematics/selection_sort",
-        "mathematics/sequence",
-        "mathematics/set",
         "mathematics/sieve_of_eratosthenes",
-        "mathematics/solution",
         "mathematics/sorting",
-        "mathematics/space_complexity",
-        "mathematics/square",
-        "mathematics/square_root",
         "mathematics/subgraph",
-        "mathematics/subproblem",
-        "mathematics/subsequence",
-        "mathematics/subset",
-        "mathematics/subset_sum",
-        "mathematics/subtree",
-        "mathematics/symbol",
         "mathematics/symmetry",
-        "mathematics/table",
-        "mathematics/term",
-        "mathematics/time_complexity",
-        "mathematics/time_vs_space_trade_off",
         "mathematics/top_down_approach",
-        "mathematics/topological_sort",
-        "mathematics/trade_off",
-        "mathematics/transformation",
-        "mathematics/translation",
         "mathematics/transposing",
         "mathematics/tree",
-        "mathematics/tree_rotation",
-        "mathematics/turing_machine",
-        "mathematics/unary_operation",
         "mathematics/unbalanced_binary_tree",
-        "mathematics/uniform_distribution",
-        "mathematics/union",
-        "mathematics/uniqueness",
-        "mathematics/upper_bound",
-        "mathematics/variable",
-        "mathematics/variation",
-        "mathematics/vector",
-        "mathematics/venn_diagram",
-        "mathematics/weight",
-        "mathematics/weighted_graph",
-        "mathematics/window",
-        "mathematics/worst_case",
-        "mathematics/xor"
+        "mathematics/venn_diagram"
       ]
     },
     {

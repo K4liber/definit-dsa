@@ -20,7 +20,7 @@ export type PersistedFilters = {
 export const DEFAULT_GROUP_ID = 'data_structures_and_algorithms';
 
 export const DEFAULT_TRACK_FILTERS: TrackFilters = {
-    includeReferences: false,
+    includeReferences: true,
     groupIds: [DEFAULT_GROUP_ID],
     definitionIds: [],
 };

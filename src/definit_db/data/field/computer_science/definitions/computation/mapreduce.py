@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.chunking import CHUNKING
 from definit_db.data.field.computer_science.definitions.data_structure.fundamental.map import MAP
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.computer_science.definitions.fundamental.key import KEY
@@ -36,10 +35,9 @@ work across many {WORKER.key.get_reference(phrase="workers")}.
 
 ---
 
-To count how often each word appears in a large {DATASET.key.get_reference(phrase="dataset")} of documents, the
-{DATASET.key.get_reference(phrase="dataset")} is first split into {CHUNKING.key.get_reference(phrase="chunks")}, and each {CHUNKING.key.get_reference(phrase="chunk")} is assigned to a different
-{WORKER.key.get_reference(phrase="worker")}. During the {MAP.key.get_reference(phrase="map")} phase, each
-{WORKER.key.get_reference(phrase="worker")} reads the words in its {CHUNKING.key.get_reference(phrase="chunk")} and turns every word into a (word, 1) pair. All
+To count how often each word appears in a large {DATASET.key.get_reference(phrase="dataset")} of documents,
+each document is assigned to a {WORKER.key.get_reference()}. During the {MAP.key.get_reference()} phase, each
+{WORKER.key.get_reference()} reads its documents and turns every word into a (word, 1) pair. All
 intermediate pairs are then grouped by word, so every pair that shares the same word lands together regardless of which
 {WORKER.key.get_reference(phrase="worker")} produced it. During the reduce phase,
 {WORKER.key.get_reference(phrase="workers")} are each assigned a group of words; each reduce

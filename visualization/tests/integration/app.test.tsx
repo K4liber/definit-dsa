@@ -205,11 +205,8 @@ describe('App integration scenarios', () => {
     await renderApp();
 
     openFilters();
-    // Remove the default group so only the searched definition (plus its
-    // references) defines the track, enable references and show not-ready
-    // nodes (with nothing learned, the track is mostly not-ready).
+    // Keep only the searched definition and its prerequisites.
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
-    fireEvent.click(screen.getByLabelText('Include references'));
     fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
 
     await searchAndToggleDefinition('fibonacci', selectedId);
@@ -227,12 +224,9 @@ describe('App integration scenarios', () => {
     await renderApp();
 
     openFilters();
-    // Replace the default group with the "LLM-based systems" group, enable
-    // references and show not-ready nodes (with nothing learned, the whole
-    // track is not-ready).
+    // Replace the default group and show the full track.
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
-    fireEvent.click(screen.getByLabelText('Include references'));
     fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
 
     await waitFor(() => {
@@ -428,6 +422,30 @@ describe('App integration scenarios', () => {
     expect(within(matches).getByText('mathematics/depth_first_search')).toBeInTheDocument();
   });
 
+  it('counts prerequisites per group and counts shared definitions once in the track', async () => {
+    await renderApp();
+    openFilters();
+    const raw = buildRaw(defs);
+    const groups = defs.groups!;
+    const toggle = screen.getByLabelText('Include references');
+    expect(toggle).toBeChecked();
+    for (const group of groups) {
+      const count = referencesClosure(raw, group.definitions).size;
+      expect(screen.getByText(`${group.name} (${count})`)).toBeInTheDocument();
+    }
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    await waitFor(() => expect(progressBarTotal()).toBe(defs.nodes.length));
+    expect(screen.getByText(`Track (${defs.nodes.length} definitions selected)`)).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    for (const group of groups) {
+      expect(screen.getByText(`${group.name} (${group.definitions.length})`)).toBeInTheDocument();
+    }
+    const explicit = new Set(groups.flatMap((group) => group.definitions));
+    await waitFor(() => expect(progressBarTotal()).toBe(explicit.size));
+    expect(screen.getByText(`Track (${explicit.size} definitions selected)`)).toBeInTheDocument();
+  });
+
   it('resets filters to the default values', async () => {
     await renderApp();
 
@@ -439,7 +457,7 @@ describe('App integration scenarios', () => {
 
     const stored = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? '{}');
     expect(stored.track.groupIds).toEqual([]);
-    expect(stored.track.includeReferences).toBe(true);
+    expect(stored.track.includeReferences).toBe(false);
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
 
@@ -452,9 +470,7 @@ describe('App integration scenarios', () => {
           }) as HTMLInputElement
         ).checked,
       ).toBe(true);
-      expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(
-        false,
-      );
+      expect(screen.getByLabelText('Include references')).toBeChecked();
 
       const reset = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? 'null');
       // "Reset filters" clears the persisted filters entirely (task 9 spec).
@@ -507,9 +523,10 @@ describe('Progress bar (Progress button)', () => {
     await renderApp();
     const raw = buildRaw(defs);
     const defaultGroup = defs.groups?.find((group) => group.id === DEFAULT_GROUP_ID);
-    const total = defaultGroup!.definitions.length;
+    const defaultTrack = referencesClosure(raw, defaultGroup!.definitions);
+    const total = defaultTrack.size;
     // Nothing learned: only the definitions without dependencies are ready.
-    const readyCount = readyCountOf(defaultGroup!.definitions);
+    const readyCount = readyCountOf([...defaultTrack]);
 
     const progressButton = screen.getByRole('button', { name: 'Progress' });
     expect(progressBarCounts()).toEqual({
@@ -560,6 +577,7 @@ describe('Progress bar (Progress button)', () => {
     });
 
     // Only the "LLM-based systems" group: its ready and not-ready definitions.
+    fireEvent.click(screen.getByLabelText('Include references'));
     const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems')!;
     const llmReadyCount = readyCountOf(llmGroup.definitions);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
@@ -606,18 +624,18 @@ describe('Progress bar (Progress button)', () => {
 
 describe('URL filter sync (React Router)', () => {
   it('applies filters from URL params on load and persists them to storage', async () => {
-    const query = '?ref=1&notready=1';
+    const query = '?ref=0&notready=1';
     await renderApp([`/${query}`]);
 
     openFilters();
-    expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText('Include references')).not.toBeChecked();
     expect(
       (screen.getByLabelText('Show not-ready definitions') as HTMLInputElement).checked,
     ).toBe(true);
 
     const stored = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? 'null');
     expect(stored).not.toBeNull();
-    expect(stored.track.includeReferences).toBe(true);
+    expect(stored.track.includeReferences).toBe(false);
   });
 
   it('updates the URL when filters change', async () => {
@@ -670,7 +688,7 @@ describe('URL filter sync (React Router)', () => {
       'definit-db.ui.filters',
       JSON.stringify({
         track: {
-          includeReferences: true,
+          includeReferences: false,
           groupIds: ['data_structures_and_algorithms'],
           definitionIds: [],
         },
@@ -686,12 +704,12 @@ describe('URL filter sync (React Router)', () => {
     await renderApp();
     openFilters();
 
-    expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText('Include references')).not.toBeChecked();
     expect(
       (screen.getByLabelText('Show not-ready definitions') as HTMLInputElement).checked,
     ).toBe(true);
     // No URL params → storage wins, and the URL is synced to that view.
-    expect(currentRouterSearch).toContain('ref=1');
+    expect(currentRouterSearch).toContain('ref=0');
     expect(currentRouterSearch).toContain('notready=1');
   }, 20000);
 });

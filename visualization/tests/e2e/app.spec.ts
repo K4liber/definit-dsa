@@ -72,8 +72,7 @@ test('adds a definition to the track and expands it with its references', async 
 
   await page.getByRole('button', { name: 'Filters' }).click();
   await page.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }).uncheck();
-  // pull in the referenced (more basic) definitions the user should learn first
-  await page.getByRole('checkbox', { name: 'Include references' }).check();
+  await expect(page.getByRole('checkbox', { name: 'Include references' })).toBeChecked();
   // with nothing learned, the track is mostly not-ready, which is hidden by default
   await page.getByRole('checkbox', { name: 'Show not-ready definitions' }).check();
 
@@ -200,20 +199,20 @@ test('shares a filtered view through URL params and survives a reload', async ({
 
   // Change filters through the UI; the URL must follow.
   await page.getByRole('button', { name: 'Filters' }).click();
-  await page.getByRole('checkbox', { name: 'Include references' }).check();
+  await page.getByRole('checkbox', { name: 'Include references' }).uncheck();
   await page.getByRole('checkbox', { name: 'Show not-ready definitions' }).check();
 
-  await expect(page).toHaveURL(/ref=1/);
+  await expect(page).toHaveURL(/ref=0/);
   await expect(page).toHaveURL(/notready=1/);
 
   // The filtered view survives a reload (persisted in browser storage).
   await page.reload();
   await closeInfoModalIfVisible(page);
   await page.getByRole('button', { name: 'Filters' }).click();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include references' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Show not-ready definitions' })).toBeChecked();
 
-  // A shared link with only URL params (fresh storage) applies the same view.
+  // A shared link without ref uses the default, even after a previous opt-out.
   await page.evaluate(() => localStorage.clear());
   await page.goto('/?notready=1');
   // Wait for the app to load before the info modal can appear, then close it.
@@ -221,7 +220,7 @@ test('shares a filtered view through URL params and survives a reload', async ({
   await closeInfoModalIfVisible(page);
   await page.getByRole('button', { name: 'Filters' }).click();
   await expect(page.getByRole('checkbox', { name: 'Show not-ready definitions' })).toBeChecked();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include references' })).toBeChecked();
 
   // "Reset filters" restores defaults, cleans filter params from the URL and
   // clears storage (only the routing param of the selected definition, `sel`,

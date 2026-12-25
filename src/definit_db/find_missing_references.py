@@ -630,7 +630,7 @@ def _grouped(matches: list[_Match]) -> Iterator[list[_Match]]:
         position = last
 
 
-def _referenced(definitions: Sequence[Definition]) -> dict[str, frozenset[str]]:
+def transitive_references(definitions: Sequence[Definition]) -> dict[str, frozenset[str]]:
     """For every definition, the definitions it references, directly or through other definitions."""
     direct: dict[str, set[str]] = {definition.key.uid: set() for definition in definitions}
     for definition in definitions:
@@ -684,7 +684,7 @@ def _find(
     everyday = frozenset(everyday_words)
     order = {definition.key: index for index, definition in enumerate(definitions)}
     inventory = _invert(definitions)
-    referenced = _referenced(definitions)
+    referenced = transitive_references(definitions)
     keys = {definition.key.uid: definition.key for definition in definitions}
 
     findings: list[Finding] = []

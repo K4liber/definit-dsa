@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
-import type { Raw, DefNode, DefGroup } from '../types';
-import { nodeSearchLabel } from '../lib/graph';
+import type { Raw, DefNode } from '../types';
+import { computeTrackSet, nodeSearchLabel, referencesClosure } from '../lib/graph';
 import type { TrackFilters, VisualizationFilters } from '../lib/filters';
 
 type Props = {
@@ -42,9 +42,17 @@ const FiltersTab: React.FC<Props> = ({
   onSelectDefinition,
 }) => {
   // ── Groups ────────────────────────────────────────────────────────
-  const groups = useMemo<DefGroup[]>(
-    () => [...(raw.def.groups ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
-    [raw],
+  const groups = useMemo(
+    () => (raw.def.groups ?? [])
+      .map(({ id, name, definitions }) => ({
+        id,
+        name,
+        count: trackFilters.includeReferences
+          ? referencesClosure(raw, definitions).size
+          : definitions.length,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    [raw, trackFilters.includeReferences],
   );
 
   const selectedGroupIds = useMemo(() => new Set(trackFilters.groupIds), [trackFilters.groupIds]);
@@ -90,16 +98,7 @@ const FiltersTab: React.FC<Props> = ({
     return () => document.removeEventListener('mousedown', onDocClick);
   }, [searchOpen]);
 
-  // Number of directly selected definitions (groups + explicit ids, no references).
-  const trackSize = useMemo(() => {
-    const direct = new Set<string>();
-    const groupsById = new Map(groups.map((g) => [g.id, g] as const));
-    for (const groupId of trackFilters.groupIds) {
-      for (const id of groupsById.get(groupId)?.definitions ?? []) direct.add(id);
-    }
-    for (const id of trackFilters.definitionIds) direct.add(id);
-    return direct.size;
-  }, [groups, trackFilters.groupIds, trackFilters.definitionIds]);
+  const trackSize = useMemo(() => computeTrackSet(raw, trackFilters).size, [raw, trackFilters]);
 
   return (
     <div className="panelSection">
@@ -133,7 +132,7 @@ const FiltersTab: React.FC<Props> = ({
                 checked={selectedGroupIds.has(group.id)}
                 onChange={(e) => toggleGroup(group.id, e.target.checked)}
               />
-              {group.name} ({group.definitions.length})
+              {group.name} ({group.count})
             </label>
           ))}
 
