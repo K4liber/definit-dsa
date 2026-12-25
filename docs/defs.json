@@ -1731,6 +1731,14 @@
       "level": 0
     },
     {
+      "id": "mathematics/decimal_expansion",
+      "title": "decimal_expansion",
+      "content": "# decimal expansion\r\n\r\n\r\nA decimal expansion is a way of writing a number using 0 through 9. Each place to the right\r\nof the decimal point is worth 1/10 as much as the place before it. The places after the\r\ndecimal point can end or continue forever.\r\n\r\n---\r\n\r\nThe decimal expansion of 3/4 is 0.75: the 7 stands for 7/10 and the 5 stands for 5/100.\r\nThe decimal expansion of 1/3 is 0.333..., with the 3 repeating forever.\r\n\r\n",
+      "aliases": [],
+      "deps": [],
+      "level": 0
+    },
+    {
       "id": "mathematics/diameter",
       "title": "diameter",
       "content": "# diameter\r\n\r\n\r\nThe diameter of a circle is the distance straight across it through its center.\r\n\r\n---\r\n\r\nIf the center is 5 units from the circle, the diameter is 5 + 5 = 10 units.\r\n\r\n",
@@ -1741,13 +1749,14 @@
     {
       "id": "mathematics/pi",
       "title": "pi",
-      "content": "# pi (π)\r\n\r\n\r\nThe number π is the ratio of a circle's [circumference](mathematics/circumference) to its\r\n[diameter](mathematics/diameter). Its value is\r\napproximately 3.14159; its decimal expansion never terminates or repeats.\r\n\r\n---\r\n\r\nFor a circle with a [diameter](mathematics/diameter) of 10 units and a [circumference](mathematics/circumference)\r\nof approximately 31.4159 units, the ratio is approximately 31.4159 / 10 = 3.14159.\r\n\r\n",
+      "content": "# pi (π)\r\n\r\n\r\nThe number π is the ratio of a circle's [circumference](mathematics/circumference) to its\r\n[diameter](mathematics/diameter). Its value is\r\napproximately 3.14159; its [decimal expansion](mathematics/decimal_expansion)\r\nnever terminates and never falls into a repeating pattern.\r\n\r\n---\r\n\r\nFor a circle with a [diameter](mathematics/diameter) of 10 units and a [circumference](mathematics/circumference)\r\nof approximately 31.4159 units, the ratio is approximately 31.4159 / 10 = 3.14159.\r\n\r\n",
       "aliases": [
         "π"
       ],
       "deps": [
         "mathematics/circumference",
-        "mathematics/diameter"
+        "mathematics/diameter",
+        "mathematics/decimal_expansion"
       ],
       "level": 1
     },
@@ -2246,13 +2255,14 @@
     {
       "id": "mathematics/irrational",
       "title": "irrational",
-      "content": "# irrational (irrational number)\r\n\r\n\r\nAn [real number](mathematics/real_number) that cannot be written as a ratio of two\r\n[integers](mathematics/integer). Equivalently, it is a number\r\nwhose decimal expansion never terminates and never falls into a repeating pattern.\r\n\r\n---\r\n\r\n√2 ≈ 1.41421356... is irrational: its decimal expansion continues forever with no repeating block, and no fraction of\r\ntwo [integers](mathematics/integer) exactly equals it. By contrast, 0.5 = 1/2 and 0.333... = 1/3 are not\r\nirrational, since each can be written as a ratio of [integers](mathematics/integer).\r\nThe number [π](mathematics/pi) ≈ 3.14159... is irrational as well.\r\n\r\n",
+      "content": "# irrational (irrational number)\r\n\r\n\r\nAn [real number](mathematics/real_number) that cannot be written as a ratio of two\r\n[integers](mathematics/integer). Equivalently, it is a number\r\nwhose [decimal expansion](mathematics/decimal_expansion) never terminates\r\nand never falls into a repeating pattern.\r\n\r\n---\r\n\r\n√2 ≈ 1.41421356... is irrational: its [decimal expansion](mathematics/decimal_expansion)\r\ncontinues forever with no repeating block, and no fraction of\r\ntwo [integers](mathematics/integer) exactly equals it. By contrast, 0.5 = 1/2 and 0.333... = 1/3 are not\r\nirrational, since each can be written as a ratio of [integers](mathematics/integer).\r\nThe number [π](mathematics/pi) ≈ 3.14159... is irrational as well.\r\n\r\n",
       "aliases": [
         "irrational number"
       ],
       "deps": [
         "mathematics/real_number",
         "mathematics/integer",
+        "mathematics/decimal_expansion",
         "mathematics/pi"
       ],
       "level": 5
@@ -10372,6 +10382,10 @@
       "target": "mathematics/diameter"
     },
     {
+      "source": "mathematics/pi",
+      "target": "mathematics/decimal_expansion"
+    },
+    {
       "source": "mathematics/natural_number",
       "target": "mathematics/pi"
     },
@@ -10970,6 +10984,10 @@
     {
       "source": "mathematics/irrational",
       "target": "mathematics/integer"
+    },
+    {
+      "source": "mathematics/irrational",
+      "target": "mathematics/decimal_expansion"
     },
     {
       "source": "mathematics/irrational",
@@ -21278,6 +21296,7 @@
         "mathematics/criterion",
         "mathematics/cycle",
         "mathematics/cycle_detection",
+        "mathematics/decimal_expansion",
         "mathematics/delivery_route_problem",
         "mathematics/depth_first_search",
         "mathematics/descendant",

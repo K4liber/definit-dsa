@@ -857,7 +857,6 @@ EVERYDAY_WORDS: tuple[str, ...] = (
     "expand",
     "expanded",
     "expands",
-    "expansion",
     "expected",
     "expects",
     "expensive",

@@ -317,6 +317,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.conditional_proba
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.control_structure import CONTROL_STRUCTURE
 from definit_db.data.field.mathematics.definitions.fundamental.cosine import COSINE
+from definit_db.data.field.mathematics.definitions.fundamental.decimal_expansion import DECIMAL_EXPANSION
 from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
 from definit_db.data.field.mathematics.definitions.fundamental.diameter import DIAMETER
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
@@ -768,6 +769,7 @@ DEFINITIONS: list[Definition] = [
     PALINDROME,
     MATHEMATICAL_CONSTANT,
     CIRCUMFERENCE,
+    DECIMAL_EXPANSION,
     DIAMETER,
     PI,
     SUBSEQUENCE,

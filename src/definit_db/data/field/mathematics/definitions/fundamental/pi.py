@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.circumference import CIRCUMFERENCE
+from definit_db.data.field.mathematics.definitions.fundamental.decimal_expansion import DECIMAL_EXPANSION
 from definit_db.data.field.mathematics.definitions.fundamental.diameter import DIAMETER
 
 
@@ -11,7 +12,8 @@ class _Pi(Definition):
         return f"""
 The number π is the ratio of a circle's {CIRCUMFERENCE.key.get_reference()} to its
 {DIAMETER.key.get_reference()}. Its value is
-approximately 3.14159; its decimal expansion never terminates or repeats.
+approximately 3.14159; its {DECIMAL_EXPANSION.key.get_reference(phrase="decimal expansion")}
+never terminates and never falls into a repeating pattern.
 
 ---
 
