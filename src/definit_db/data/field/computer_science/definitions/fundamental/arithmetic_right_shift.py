@@ -8,7 +8,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.operation im
 from definit_db.data.field.computer_science.definitions.fundamental.right_shift import RIGHT_SHIFT
 from definit_db.data.field.computer_science.definitions.fundamental.twos_complement import TWOS_COMPLEMENT
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
@@ -25,7 +24,7 @@ A {BITWISE_OPERATION.key.get_reference("bitwise operation")} and a variant of
 {RIGHT_SHIFT.key.get_reference("right shift")} that preserves the sign {BIT.key.get_reference()} when shifting signed
 {INTEGER.key.get_reference("integers")}. Instead of filling the leftmost positions with zeros, it replicates the sign
 {BIT.key.get_reference(phrase="bit")}, maintaining the correct sign for negative
-{NUMBER.key.get_reference(phrase="numbers")} in
+numbers in
 {TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. This {OPERATION.key.get_reference()} effectively performs signed
 {INTEGER.key.get_reference(phrase="integer")}
 division by powers of 2.

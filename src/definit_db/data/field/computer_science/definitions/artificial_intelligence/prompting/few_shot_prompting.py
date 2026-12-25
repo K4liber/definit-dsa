@@ -17,7 +17,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     ZERO_SHOT_PROMPTING,
 )
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _FewShotPrompting(Definition):
@@ -25,7 +24,7 @@ class _FewShotPrompting(Definition):
         return f"""
 Few-shot prompting is asking a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} to perform a task by
 including in the
-{PROMPT.key.get_reference()} a small {NUMBER.key.get_reference(phrase="number")} of examples of the task, each with
+{PROMPT.key.get_reference()} a small number of examples of the task, each with
 its correct {COMPLETION.key.get_reference(phrase="completion")}. The
 examples show the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} the expected format and the way of
 reasoning, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} follows their pattern

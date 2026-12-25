@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 
 
@@ -15,7 +14,7 @@ class _Weight(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {NUMBER.key.get_reference()} assigned to an {OBJECT.key.get_reference()} to express how much it counts compared
+A number assigned to an {OBJECT.key.get_reference()} to express how much it counts compared
 with other {OBJECT.key.get_reference(phrase="objects")}: an {OBJECT.key.get_reference()} with a larger weight counts
 for more, and an {OBJECT.key.get_reference()} with weight 0 does not count at all.
 

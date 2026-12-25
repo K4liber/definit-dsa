@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
@@ -19,7 +18,7 @@ examples are {PI.key.get_reference(phrase="π")} (≈ 3.14159), e (≈ 2.71828),
 The ratio of a circle's circumference to its diameter is a mathematical constant: it equals
 {PI.key.get_reference(phrase="π")} for every circle,
 whether the circle is drawn on paper or is the size of a planet. In contrast, the {CONSTANT.key.get_reference()}
-"{NUMBER.key.get_reference(phrase="number")} of days in a week" is not a mathematical constant, because its value
+"number of days in a week" is not a mathematical constant, because its value
 comes from a convention and not from
 a mathematical definition.
 """

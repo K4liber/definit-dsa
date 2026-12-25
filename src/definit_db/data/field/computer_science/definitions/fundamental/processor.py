@@ -11,7 +11,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
@@ -35,7 +34,7 @@ tasks defined by {PROGRAM.key.get_reference("programs")}, often referred to as t
 ---
 
 When a {PROGRAM.key.get_reference(phrase="program")} instructs the processor to add two
-{NUMBER.key.get_reference(phrase="numbers")}, the processor fetches the
+numbers, the processor fetches the
 {INSTRUCTION.key.get_reference(phrase="instruction")}, reads the two {INPUT_DATA.key.get_reference(phrase="input")}
 values from {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, executes the addition, and writes the
 {RESULT.key.get_reference(phrase="result")} back —

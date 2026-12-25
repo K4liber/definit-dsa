@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
@@ -12,8 +11,8 @@ class _RealNumber(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {NUMBER.key.get_reference(phrase="number")} that can represent a
-quantity on the continuous {NUMBER.key.get_reference(phrase="number")} line.
+A number that can represent a
+quantity on the continuous number line.
 
 ---
 

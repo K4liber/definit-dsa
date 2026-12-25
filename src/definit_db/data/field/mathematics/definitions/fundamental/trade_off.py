@@ -2,14 +2,16 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.outcome import OUTCOME
 
 
 class _TradeOff(Definition):
     plain_mentions = ("reducing",)
 
     def _get_content(self) -> str:
-        return """
-A situation in which improving one desirable outcome requires accepting a worse outcome in another.
+        return f"""
+A trade-off occurs when a better {OUTCOME.key.get_reference()} in one respect requires accepting
+a worse {OUTCOME.key.get_reference()} in another.
 
 ---
 

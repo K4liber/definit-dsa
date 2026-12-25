@@ -5,7 +5,6 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -25,7 +24,7 @@ single point.
 
 ---
 
-As x approaches 0, the {FUNCTION.key.get_reference()} f(x) = (sin x) / x approaches the {NUMBER.key.get_reference()}
+As x approaches 0, the {FUNCTION.key.get_reference()} f(x) = (sin x) / x approaches the number
 1, even though f(0) itself is undefined. We write lim(x → 0) (sin x) / x = 1: 1 is the limit, the value being
 approached, regardless of whether the {FUNCTION.key.get_reference(phrase="function")} ever takes that value.
 """

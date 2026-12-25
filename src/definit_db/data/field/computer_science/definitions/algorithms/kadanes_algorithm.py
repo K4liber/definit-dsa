@@ -9,7 +9,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.optimization import OPTIMIZATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
@@ -22,7 +21,7 @@ class _KadanesAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
 Kadane's algorithm is an {ALGORITHM.key.get_reference(phrase="algorithm")} for finding a contiguous
-{SUBARRAY.key.get_reference(phrase="subarray")} with maximum sum in a {NUMBER.key.get_reference(phrase="numeric")}
+{SUBARRAY.key.get_reference(phrase="subarray")} with maximum sum in a numeric
 {SEQUENCE.key.get_reference(phrase="sequence")}. It uses a
 {DYNAMIC_PROGRAMMING.key.get_reference(phrase="dynamic programming")}
 {RECURRENCE.key.get_reference(phrase="recurrence")} that tracks the best {SUBARRAY.key.get_reference(phrase="subarray")}

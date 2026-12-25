@@ -19,7 +19,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.system_prompt import (
     SYSTEM_PROMPT,
 )
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _TokenBudget(Definition):
@@ -30,10 +29,10 @@ class _TokenBudget(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A token budget is a limit on the {NUMBER.key.get_reference(phrase="number")} of
+A token budget is a limit on the number of
 {TOKEN.key.get_reference(phrase="tokens")} that a request, a conversation, or an {AGENT.key.get_reference()} may use.
 The budget is divided between the parts of the {CONTEXT.key.get_reference()}, for example a
-{NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")} for the
+number of {TOKEN.key.get_reference(phrase="tokens")} for the
 {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}, for documents that were found for the request, for the
 {CONVERSATION_HISTORY.key.get_reference(phrase="conversation history")}, and for the {COMPLETION.key.get_reference()}. A
 token budget keeps the request inside the {CONTEXT_WINDOW.key.get_reference(phrase="context window")}, and it keeps the

@@ -6,7 +6,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.production.model_provider import (
     MODEL_PROVIDER,
 )
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _RateLimit(Definition):
@@ -20,7 +19,7 @@ class _RateLimit(Definition):
     def _get_content(self) -> str:
         return f"""
 A rate limit is a restriction on how often or how much a service may be used in a given time, for example a
-{NUMBER.key.get_reference(phrase="number")} of requests per minute or a {NUMBER.key.get_reference(phrase="number")} of
+number of requests per minute or a number of
 {TOKEN.key.get_reference(phrase="tokens")} per minute. A {MODEL_PROVIDER.key.get_reference(phrase="model provider")}
 uses rate limits to share its capacity between all of its users. An application that goes over the limit receives an
 error for the requests above the limit. It has to wait and repeat these requests later, usually after a delay that grows

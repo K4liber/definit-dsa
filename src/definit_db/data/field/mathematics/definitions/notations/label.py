@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
 
@@ -23,7 +22,7 @@ class _Label(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A label is a name, {NUMBER.key.get_reference(phrase="number")}, or {SYMBOL.key.get_reference(phrase="symbol")}
+A label is a name, number, or {SYMBOL.key.get_reference(phrase="symbol")}
 attached to an
 {OBJECT.key.get_reference(phrase="object")} to give it meaning or identify it.
 

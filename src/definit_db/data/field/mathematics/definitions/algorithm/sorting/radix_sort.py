@@ -10,7 +10,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGI
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
@@ -36,10 +35,10 @@ by processing individual {DIGIT.key.get_reference(phrase="digits")} one position
 
 Instead of comparing {ITEM.key.get_reference(phrase="elements")} directly, it {PARTITIONING.key.get_reference(phrase="distributes")} them into buckets according to
 the current {DIGIT.key.get_reference(phrase="digit")} and then collects them in
-{ORDER.key.get_reference(phrase="order")}. When k (the {NUMBER.key.get_reference(phrase="number")} of
+{ORDER.key.get_reference(phrase="order")}. When k (the number of
 {DIGIT.key.get_reference(phrase="digits")}) is treated as a {CONSTANT.key.get_reference(phrase="constant")}
 independent of
-n (the {NUMBER.key.get_reference(phrase="number")} of {ITEM.key.get_reference(phrase="elements")}), radix sort runs
+n (the number of {ITEM.key.get_reference(phrase="elements")}), radix sort runs
 in O(n·k) = {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time — otherwise O(n·k)
 is no better than comparison-based {SORTING.key.get_reference(phrase="sorts")}.
 

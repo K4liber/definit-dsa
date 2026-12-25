@@ -10,7 +10,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
@@ -25,7 +24,7 @@ class _MaxTokens(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Max tokens is a setting that limits the {NUMBER.key.get_reference(phrase="number")} of
+Max tokens is a setting that limits the number of
 {TOKEN.key.get_reference(phrase="tokens")} that a {COMPLETION.key.get_reference()} may contain. The
 {TEXT_GENERATION.key.get_reference(phrase="text generation")} stops when the limit is reached, even if the text is not
 finished. A {COMPLETION.key.get_reference(phrase="completion")} that reaches the limit is cut in the middle of a

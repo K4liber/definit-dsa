@@ -25,7 +25,6 @@ class _AssociativeArray(Definition):
     plain_mentions = (
         "based",
         "modeled",
-        "number",
     )
 
     def _get_content(self) -> str:

@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
@@ -25,7 +24,7 @@ initial state or values that the {FUNCTION.key.get_reference(phrase="function")}
 
 ---
 
-For the {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1, the {NUMBER.key.get_reference(phrase="number")} 3
+For the {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1, the number 3
 is the input data; the {FUNCTION.key.get_reference(phrase="function")} processes it to produce the
 {OUTPUT.key.get_reference(phrase="output")} 4.
 """

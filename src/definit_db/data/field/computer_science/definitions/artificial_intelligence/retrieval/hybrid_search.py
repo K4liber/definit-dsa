@@ -15,7 +15,6 @@ class _HybridSearch(Definition):
     plain_mentions = (
         "balances",
         "meaning",
-        "numbers",
         "problem",
         "problems",
         "product",

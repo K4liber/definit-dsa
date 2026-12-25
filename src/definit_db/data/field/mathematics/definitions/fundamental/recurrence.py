@@ -4,7 +4,6 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
@@ -23,9 +22,9 @@ values. It specifies a {SEQUENCE.key.get_reference()} indirectly: rather than gi
 
 The {FIBONACCI.key.get_reference(phrase="Fibonacci")} {SEQUENCE.key.get_reference(phrase="sequence")} is defined by the
 recurrence F(n) = F(n-1) + F(n-2) with starting values F(0) = 0 and F(1) = 1. Applying the rule repeatedly yields
-F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8: each {NUMBER.key.get_reference(phrase="number")} in the
+F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8: each number in the
 {SEQUENCE.key.get_reference(phrase="sequence")} is the sum of the two preceding
-{NUMBER.key.get_reference(phrase="numbers")}.
+numbers.
 """
 
 

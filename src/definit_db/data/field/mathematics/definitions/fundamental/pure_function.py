@@ -6,7 +6,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.determinism import DETERMINISM
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
@@ -24,7 +23,7 @@ depend only on their {INPUT_DATA.key.get_reference(phrase="input")} values to pr
 ---
 
 f(x) = x + 1 is a pure function: {CALL.key.get_reference(phrase="calling")} it with the
-{NUMBER.key.get_reference(phrase="number")} 3 always returns 4. A
+number 3 always returns 4. A
 {FUNCTION.key.get_reference(phrase="function")} that returns the current time is not pure, because its
 {OUTPUT.key.get_reference(phrase="output")} changes
 between {CALL.key.get_reference(phrase="calls")}.

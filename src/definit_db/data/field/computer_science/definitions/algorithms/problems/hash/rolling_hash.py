@@ -10,7 +10,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
@@ -46,7 +45,7 @@ the new {HASH.key.get_reference(phrase="hash")} reuses the old one instead of {C
   h_new = (b·(h_old − a_out·b^{{k-1}}) + a_in) mod m
 
 So each slide costs only a {CONSTANT.key.get_reference(phrase="constant")}
-{NUMBER.key.get_reference(phrase="number")} of {OPERATION.key.get_reference(phrase="operations")} (subtract,
+number of {OPERATION.key.get_reference(phrase="operations")} (subtract,
 multiply, add, mod) regardless of the
 {WINDOW.key.get_reference(phrase="window")} length k, instead of the k
 {PRODUCT.key.get_reference(phrase="multiplications")} and additions a full {COMPUTATION.key.get_reference(phrase="recompute")} would need.

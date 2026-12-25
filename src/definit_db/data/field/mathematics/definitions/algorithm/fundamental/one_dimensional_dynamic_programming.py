@@ -9,7 +9,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.fibonacci import FIBONACCI
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
@@ -31,7 +30,7 @@ positions in one {ORDER.key.get_reference(phrase="ordered")} dimension.
 
 ---
 
-{COMPUTATION.key.get_reference(phrase="Computing")} the {FIBONACCI.key.get_reference(phrase="Fibonacci")} {NUMBER.key.get_reference(phrase="number")} F(6)
+{COMPUTATION.key.get_reference(phrase="Computing")} the {FIBONACCI.key.get_reference(phrase="Fibonacci")} number F(6)
 using a 1D 
 {TABLE.key.get_reference(phrase="table")}, where each {SUBPROBLEM.key.get_reference()} state is a single 
 {INDEX.key.get_reference()} i:

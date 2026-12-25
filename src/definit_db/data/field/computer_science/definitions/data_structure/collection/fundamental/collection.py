@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
@@ -18,7 +17,7 @@ class _Collection(Definition):
     def _get_content(self) -> str:
         return f"""
 A grouping of a 
-variable {NUMBER.key.get_reference(phrase="number")} of {ITEM.key.get_reference(phrase="items")} (possibly zero)
+variable number of {ITEM.key.get_reference(phrase="items")} (possibly zero)
 that belong together and need to be handled together in a controlled fashion.
 
 ---

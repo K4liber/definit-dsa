@@ -4,7 +4,6 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
@@ -25,7 +24,7 @@ at the next depth level. The {ALGORITHM.key.get_reference(phrase="algorithm")} s
 {NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited {ADJACENT.key.get_reference(phrase="neighbors")} of those {ADJACENT.key.get_reference(phrase="neighbors")}, and so on. This
 level-by-level exploration ensures that the shortest {PATH.key.get_reference()} (in
 {TERM.key.get_reference(phrase="terms")} of
-{NUMBER.key.get_reference(phrase="number")} of
+number of
 {EDGE.key.get_reference("edges")}) is found first in non-{WEIGHTED_GRAPH.key.get_reference("weighted graphs")}.
 
 ---

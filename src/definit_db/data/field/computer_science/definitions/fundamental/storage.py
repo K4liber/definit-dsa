@@ -4,7 +4,6 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Storage(Definition):
@@ -19,7 +18,7 @@ in a medium so that it can be accessed, read back, or modified later.
 
 ---
 
-Writing the {NUMBER.key.get_reference(phrase="numbers")} 72, 85, and 90 into a document
+Writing the numbers 72, 85, and 90 into a document
 so they can be read back later is an act of storage: the values persist in the document
 until they are deliberately changed or removed.
 """

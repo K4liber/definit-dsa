@@ -8,7 +8,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.production.latency import LATENCY
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.trade_off import TRADE_OFF
 
 
@@ -17,7 +16,7 @@ class _Throughput(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Throughput is the {NUMBER.key.get_reference(phrase="number")} of units of work that a system completes in
+Throughput is the number of units of work that a system completes in
 a given time. For the {INFERENCE.key.get_reference()} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, throughput is measured in
 {TOKEN.key.get_reference(phrase="tokens")} per second, over all requests together. Throughput is raised by

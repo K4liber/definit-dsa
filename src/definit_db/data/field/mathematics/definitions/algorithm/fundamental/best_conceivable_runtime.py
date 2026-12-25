@@ -9,7 +9,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.perform
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.constraint import CONSTRAINT
@@ -34,10 +33,10 @@ achieved the best possible
 
 ---
 
-For the {PROBLEM.key.get_reference()} of finding the largest {NUMBER.key.get_reference()} in a
-{SEQUENCE.key.get_reference()} of "n" {NUMBER.key.get_reference(phrase="numbers")}, every
-{NUMBER.key.get_reference(phrase="number")} in the {INPUT_DATA.key.get_reference(phrase="input data")} must be inspected at least once,
-otherwise the unexamined {NUMBER.key.get_reference(phrase="number")} could turn out to be the largest. The BCR for this
+For the {PROBLEM.key.get_reference()} of finding the largest number in a
+{SEQUENCE.key.get_reference()} of "n" numbers, every
+number in the {INPUT_DATA.key.get_reference(phrase="input data")} must be inspected at least once,
+otherwise the unexamined number could turn out to be the largest. The BCR for this
 {PROBLEM.key.get_reference(phrase="problem")} is therefore "n" steps, and no
 {ALGORITHM.key.get_reference(phrase="algorithm")} can {SOLUTION.key.get_reference(phrase="solve")} it correctly any faster.
 """

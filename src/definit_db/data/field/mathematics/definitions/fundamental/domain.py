@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.outcome import OUTCOME
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
@@ -17,7 +18,7 @@ A domain is a {SET.key.get_reference(phrase="set")} of all values for which some
 
 ---
 
-For a six-sided die, the domain is the {SET.key.get_reference(phrase="set")} (1, 2, 3, 4, 5, 6): only those outcomes are
+For a six-sided die, the domain is the {SET.key.get_reference(phrase="set")} (1, 2, 3, 4, 5, 6): only those {OUTCOME.key.get_reference(phrase="outcomes")} are
 possible.
 """
 

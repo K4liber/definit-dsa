@@ -21,7 +21,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
@@ -37,7 +36,7 @@ Tracing is the recording of everything that happens in one request to a
 {COMPLETION.key.get_reference()}, each
 {TOOL_CALLING.key.get_reference(phrase="tool call")} with its
 {INPUT_DATA.key.get_reference(phrase="input")} and its {OUTPUT.key.get_reference(phrase="output")}, the
-{NUMBER.key.get_reference(phrase="number")}
+number
 of {TOKEN.key.get_reference(phrase="tokens")}, the {LATENCY.key.get_reference()}, and the cost. A trace
 shows the full path of a request through all of its steps and
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {CALL.key.get_reference(phrase="calls")}. With a trace,

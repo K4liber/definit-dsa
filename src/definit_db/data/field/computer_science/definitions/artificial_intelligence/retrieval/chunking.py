@@ -19,7 +19,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     TEXT_EMBEDDING,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
@@ -41,7 +40,7 @@ is needed because a {TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} 
 better than a long one, and because a text has to fit in the
 {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}. Chunks are often described by a
-{NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")}. The way a text is
+number of {TOKEN.key.get_reference(phrase="tokens")}. The way a text is
 split, by a fixed length, by paragraphs, or by meaning, has a large influence on what a search finds later.
 
 ---

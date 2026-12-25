@@ -6,7 +6,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.condition import 
 from definit_db.data.field.mathematics.definitions.fundamental.control_structure import CONTROL_STRUCTURE
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -15,7 +14,7 @@ class _Loop(Definition):
         return f"""
 A {CONTROL_STRUCTURE.key.get_reference(phrase="control structure")} that repeats a {SEQUENCE.key.get_reference()} of
 {INSTRUCTION.key.get_reference("instructions")} until a specified {CONDITION.key.get_reference()} is met or for a
-predetermined {NUMBER.key.get_reference()} of {ITERATION.key.get_reference("iterations")}.
+predetermined number of {ITERATION.key.get_reference("iterations")}.
 
 ---
 

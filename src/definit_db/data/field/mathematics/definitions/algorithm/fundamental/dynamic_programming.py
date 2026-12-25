@@ -6,7 +6,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.storage impo
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.optimal_solution import OPTIMAL_SOLUTION
@@ -34,9 +33,9 @@ redundant {COMPUTATION.key.get_reference(phrase="computations")}. Dynamic progra
 
 ---
 
-To {COMPUTATION.key.get_reference(phrase="compute")} the {NUMBER.key.get_reference(phrase="number")} at position "5" in the
+To {COMPUTATION.key.get_reference(phrase="compute")} the number at position "5" in the
 {SEQUENCE.key.get_reference(phrase="sequence")} "1", "1", "2", "3", "5" 
-where each {NUMBER.key.get_reference(phrase="number")} is the sum of the previous two, dynamic programming {STORAGE.key.get_reference(phrase="stores")} the 
+where each number is the sum of the previous two, dynamic programming {STORAGE.key.get_reference(phrase="stores")} the
 {SOLUTION.key.get_reference()} of each {SUBPROBLEM.key.get_reference()}, each earlier position, once and reuses 
 it, so position "3" is {COMPUTATION.key.get_reference(phrase="computed")} a single time instead of repeatedly.
 """

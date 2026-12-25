@@ -10,7 +10,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.problem.problem_space import PROBLEM_SPACE
 
@@ -26,7 +25,7 @@ class _LogarithmicComplexity(Definition):
     def _get_content(self) -> str:
         return f"""
 A {TIME_COMPLEXITY.key.get_reference("time complexity")} classification where an {ALGORITHM.key.get_reference()}
-performs a {NUMBER.key.get_reference(phrase="number")} of {OPERATION.key.get_reference("operations")} that grows
+performs a number of {OPERATION.key.get_reference("operations")} that grows
 logarithmically with the size of the {INPUT_DATA.key.get_reference("input")}. Expressed in
 {BIG_O_NOTATION.key.get_reference("Big O notation")} as O(log n), logarithmic complexity means that each
 {OPERATION.key.get_reference()} reduces the {PROBLEM_SPACE.key.get_reference("problem space")} by a

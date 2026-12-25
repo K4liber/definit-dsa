@@ -10,7 +10,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.one_dim
 from definit_db.data.field.mathematics.definitions.fundamental.axis import AXIS
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.matrix import MATRIX
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.table import TABLE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
@@ -32,12 +31,12 @@ multi-{AXIS.key.get_reference(phrase="axis")} structure such as a {MATRIX.key.ge
 
 ---
 
-Count the {NUMBER.key.get_reference(phrase="number")} of {PATH.key.get_reference(phrase="paths")} from (0,0) to
+Count the number of {PATH.key.get_reference(phrase="paths")} from (0,0) to
 (2,2) in a {MATRIX.key.get_reference(phrase="grid")}, moving only right or down.
 Each {SUBPROBLEM.key.get_reference()} state is identified by two {INDEX.key.get_reference(phrase="indices")} (i, j)
 and {STORAGE.key.get_reference(phrase="stored")} in a {MATRIX.key.get_reference()}:
 
-dp[i][j] = {NUMBER.key.get_reference(phrase="number")} of {PATH.key.get_reference(phrase="paths")} to reach cell
+dp[i][j] = number of {PATH.key.get_reference(phrase="paths")} to reach cell
 (i, j).
 
 {BASE_CASE.key.get_reference(phrase="Base case")} 1: dp[0][j] = 1 (only one way: go right along the top row).

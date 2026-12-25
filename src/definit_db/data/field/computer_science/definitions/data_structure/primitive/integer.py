@@ -9,7 +9,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.bit import B
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER as MATH_INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Integer(Definition):
@@ -18,7 +17,7 @@ class _Integer(Definition):
     def _get_content(self) -> str:
         return f"""
 A {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")} that represents {MATH_INTEGER.key.get_reference(phrase="whole numbers")}, i.e. {MATH_INTEGER.key.get_reference(phrase="integers")} {STORAGE.key.get_reference(phrase="stored")} using a
-fixed {NUMBER.key.get_reference(phrase="number")} of {BIT.key.get_reference(phrase="bits")}. Integers can be positive,
+fixed number of {BIT.key.get_reference(phrase="bits")}. Integers can be positive,
 negative, or zero.
 
 ---

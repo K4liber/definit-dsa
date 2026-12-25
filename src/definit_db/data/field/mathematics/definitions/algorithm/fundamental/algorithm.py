@@ -4,7 +4,6 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.finite_sequence import FINITE_SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
 
@@ -21,7 +20,7 @@ A {FINITE_SEQUENCE.key.get_reference(phrase="finite sequence")} of mathematicall
 ---
 
 To {SOLUTION.key.get_reference(phrase="solve")} the {PROBLEM.key.get_reference(phrase="problem")} of finding the larger of the two
-{NUMBER.key.get_reference(phrase="numbers")} "3" and "5", an algorithm is the
+numbers "3" and "5", an algorithm is the
 {FINITE_SEQUENCE.key.get_reference(phrase="finite sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")}:
 "compare "3" and "5"", then "return the larger value",
 which yields "5".

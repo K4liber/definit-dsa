@@ -16,7 +16,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.loop import LOOP
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
@@ -39,7 +38,7 @@ is {CALL.key.get_reference(phrase="called")} again with the longer
 {CONTEXT.key.get_reference(phrase="context")}. Each {ITERATION.key.get_reference()} of the {LOOP.key.get_reference()} is
 one step of the {AGENT.key.get_reference(phrase="agent")}. The {LOOP.key.get_reference(phrase="loop")} ends when the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gives a final answer, or when a limit, such as a maximum
-{NUMBER.key.get_reference(phrase="number")} of steps, is reached.
+number of steps, is reached.
 
 ---
 

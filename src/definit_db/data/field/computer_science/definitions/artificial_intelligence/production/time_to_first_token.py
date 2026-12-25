@@ -13,7 +13,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.production.latency import LATENCY
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _TimeToFirstToken(Definition):
@@ -31,7 +30,7 @@ Time to first token is the time that passes between sending a {PROMPT.key.get_re
 the {LATENCY.key.get_reference()} of a request. Time to first token is measured with {STREAMING.key.get_reference()},
 which delivers the {TOKEN.key.get_reference(phrase="tokens")} one by one. It depends mostly on the size of the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} and
-on the {NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")} in the
+on the number of {TOKEN.key.get_reference(phrase="tokens")} in the
 {PROMPT.key.get_reference(phrase="prompt")}, because the whole {PROMPT.key.get_reference(phrase="prompt")} has to be
 processed before the first {TOKEN.key.get_reference(phrase="token")} can be produced.
 

@@ -6,7 +6,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.binary_repre
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.computer_science.definitions.fundamental.bitwise_operation import BITWISE_OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.and_operator import AND_OPERATOR
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Bitmask(Definition):
@@ -20,7 +19,7 @@ class _Bitmask(Definition):
 A {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} pattern 
 whose {BIT.key.get_reference(phrase="bits")} are used with 
 {BITWISE_OPERATION.key.get_reference(phrase="bitwise operations")} to select, set, clear, toggle, or test corresponding 
-{BIT.key.get_reference(phrase="bits")} in another {NUMBER.key.get_reference(phrase="value")}.
+{BIT.key.get_reference(phrase="bits")} in another value.
 
 ---
 

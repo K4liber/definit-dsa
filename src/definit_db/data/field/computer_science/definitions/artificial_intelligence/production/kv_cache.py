@@ -18,7 +18,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.cache import
 from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
@@ -42,7 +41,7 @@ it produces a {COMPLETION.key.get_reference()}. For every {TOKEN.key.get_referen
 them, so that they do not have to be {COMPUTATION.key.get_reference(phrase="computed")} again for each new {TOKEN.key.get_reference(phrase="token")}. Without the
 KV cache, every new {TOKEN.key.get_reference(phrase="token")} would require processing the whole
 {CONTEXT.key.get_reference(phrase="context")} again. The {CACHE.key.get_reference(phrase="cache")} needs a lot of
-{COMPUTER_MEMORY.key.get_reference(phrase="memory")}, and it grows with the {NUMBER.key.get_reference(phrase="number")}
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")}, and it grows with the number
 of {TOKEN.key.get_reference(phrase="tokens")} in the {CONTEXT.key.get_reference(phrase="context")}.
 
 ---

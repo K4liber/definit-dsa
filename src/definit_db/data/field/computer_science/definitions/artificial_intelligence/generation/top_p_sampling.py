@@ -7,7 +7,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     TOP_K_SAMPLING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
 
@@ -24,7 +23,7 @@ Top-p sampling (also called nucleus sampling) is a {SAMPLING.key.get_reference()
 of most probable {TOKEN.key.get_reference(phrase="tokens")} whose
 {PROBABILITY.key.get_reference(phrase="probabilities")} add up to at least p can be selected. Unlike
 {TOP_K_SAMPLING.key.get_reference(phrase="top-k sampling")}, the
-{NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")} that are kept changes from
+number of {TOKEN.key.get_reference(phrase="tokens")} that are kept changes from
 step to step: when one
 {TOKEN.key.get_reference(phrase="token")} is clearly the most likely, the group is small, and when the
 {PROBABILITY.key.get_reference(phrase="probability")} is spread over many {TOKEN.key.get_reference(phrase="tokens")},

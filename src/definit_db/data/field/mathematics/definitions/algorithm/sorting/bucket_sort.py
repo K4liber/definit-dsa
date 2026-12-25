@@ -9,7 +9,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting imp
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.uniform_distribution import UNIFORM_DISTRIBUTION
@@ -21,7 +20,7 @@ class _BucketSort(Definition):
         return f"""
 BucketSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that
 {PARTITIONING.key.get_reference(phrase="distributes")} the {ITEM.key.get_reference(phrase="elements")} of a
-{SEQUENCE.key.get_reference("sequence")} into a {NUMBER.key.get_reference()} of buckets,
+{SEQUENCE.key.get_reference("sequence")} into a number of buckets,
 {SORTING.key.get_reference(phrase="sorts")} each bucket individually (often using another
 {ALGORITHM.key.get_reference()}), and then concatenates the {SORTING.key.get_reference(phrase="sorted")} buckets to
 produce the final {SORTING.key.get_reference(phrase="sorted")}

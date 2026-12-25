@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _BooleanExpression(Definition):
@@ -15,7 +14,7 @@ An {EXPRESSION.key.get_reference()} that evaluates to either true or false.
 
 ---
 
-The boolean expression 3 < 5 compares two {NUMBER.key.get_reference(phrase="numbers")} and evaluates to true.
+The boolean expression 3 < 5 compares two numbers and evaluates to true.
 """
 
 

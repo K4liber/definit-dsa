@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 
 
@@ -11,7 +10,7 @@ class _NaturalNumber(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A natural {NUMBER.key.get_reference("number")} is a {NUMBER.key.get_reference(phrase="number")} used for counting:
+A natural number is a number used for counting:
 0, 1, 2, 3, and so on.
 
 ---

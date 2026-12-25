@@ -9,7 +9,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
@@ -24,11 +23,11 @@ class _Vocabulary(Definition):
         return f"""
 A vocabulary is the fixed {SET.key.get_reference()} of all {TOKEN.key.get_reference(phrase="tokens")} that a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} can read or produce. Each
-{TOKEN.key.get_reference(phrase="token")} in the vocabulary has its own {NUMBER.key.get_reference(phrase="number")},
+{TOKEN.key.get_reference(phrase="token")} in the vocabulary has its own number,
 called
 its {TOKEN.key.get_reference(phrase="token")} id, so every text is given to the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} as a
-{SEQUENCE.key.get_reference()} of these {NUMBER.key.get_reference(phrase="numbers")}. A text can only be represented
+{SEQUENCE.key.get_reference()} of these numbers. A text can only be represented
 if all of its
 {TOKEN.key.get_reference(phrase="tokens")} are in the
 vocabulary.

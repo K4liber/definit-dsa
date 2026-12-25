@@ -17,7 +17,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
 
@@ -45,9 +44,9 @@ To evaluate summaries, a judge {MACHINE_LEARNING_MODEL.key.get_reference(phrase=
 the original document, the summary,
 and the {INSTRUCTION.key.get_reference(phrase="instruction")}
 `Rate the summary from 1 to 5 for how well it covers the main points of the
-document. Reply with the {NUMBER.key.get_reference(phrase="number")}
-only.`. The judge returns a {NUMBER.key.get_reference(phrase="number")} for each summary. The average of
-the {NUMBER.key.get_reference(phrase="numbers")} is used to compare two
+document. Reply with the number
+only.`. The judge returns a number for each summary. The average of
+the numbers is used to compare two
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}.
 """
 

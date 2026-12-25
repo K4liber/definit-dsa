@@ -2,16 +2,15 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
 
 
 class _Reciprocal(Definition):
     def _get_content(self) -> str:
         return f"""
-The reciprocal of a {NUMBER.key.get_reference()} is 1 divided by that {NUMBER.key.get_reference(phrase="number")}:
+The reciprocal of a number is 1 divided by that number:
 the reciprocal of x is 1/x. The
-{PRODUCT.key.get_reference()} of a {NUMBER.key.get_reference(phrase="number")} and its reciprocal is 1, and 0 has no
+{PRODUCT.key.get_reference()} of a number and its reciprocal is 1, and 0 has no
 reciprocal, because dividing by 0 is
 not defined.
 

@@ -5,7 +5,6 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.transformation import TRANSFORMATION
@@ -41,7 +40,7 @@ to fixed rules.
 
 ---
 
-Adding two {NUMBER.key.get_reference(phrase="numbers")} by hand is a computation: starting from the
+Adding two numbers by hand is a computation: starting from the
 {INPUT_DATA.key.get_reference("input")} 2 and 3, you follow a {SEQUENCE.key.get_reference()} of
 {INSTRUCTION.key.get_reference("instructions")} (align the {DIGIT.key.get_reference(phrase="digits")}, add them,
 carry if needed) to produce the {OUTPUT.key.get_reference()} 5.

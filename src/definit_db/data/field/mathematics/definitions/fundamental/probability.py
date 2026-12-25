@@ -4,8 +4,8 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
+from definit_db.data.field.mathematics.definitions.fundamental.outcome import OUTCOME
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
@@ -21,12 +21,12 @@ class _Probability(Definition):
         return f"""
 Probability is a {METRIC.key.get_reference(phrase="measure")} that quantifies the likelihood of
 {ITEM.key.get_reference(phrase="elements")} in a {SET.key.get_reference("set")} 
-or events, typically expressed as a {NUMBER.key.get_reference("number")} between 0 and 1. Probabilities indicate 
-how likely different {OBJECT.key.get_reference(phrase="objects")} or outcomes are to occur.
+or events, typically expressed as a number between 0 and 1. Probabilities indicate
+how likely different {OBJECT.key.get_reference(phrase="objects")} or {OUTCOME.key.get_reference(phrase="outcomes")} are to occur.
 
 ---
 
-A bag contains 3 red balls and 2 blue balls (5 total). The probability of each outcome when
+A bag contains 3 red balls and 2 blue balls (5 total). The probability of each {OUTCOME.key.get_reference()} when
 one ball is drawn:
 
 P(red)  = 3/5 = 0.6
@@ -37,7 +37,7 @@ P(green) = 0   (impossible — no green balls)
 
 P(red or blue) = 1 (certain — every ball is one of the two)
 
-All probabilities lie in [0, 1] and the probabilities of all possible outcomes sum to 1.
+All probabilities lie in [0, 1] and the probabilities of all possible {OUTCOME.key.get_reference(phrase="outcomes")} sum to 1.
 """
 
 

@@ -12,7 +12,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 
 
@@ -25,7 +24,7 @@ class _ContextWindow(Definition):
 
     def _get_content(self) -> str:
         return f"""
-The context window is the maximum {NUMBER.key.get_reference(phrase="number")} of
+The context window is the maximum number of
 {TOKEN.key.get_reference(phrase="tokens")} that fit in the {CONTEXT.key.get_reference()} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}.
 The {INPUT_DATA.key.get_reference(phrase="input")} and the generated {OUTPUT.key.get_reference(phrase="output")}

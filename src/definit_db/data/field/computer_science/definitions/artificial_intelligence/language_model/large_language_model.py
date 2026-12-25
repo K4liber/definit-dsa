@@ -21,7 +21,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.computer_science.definitions.fundamental.dataset import DATASET
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _LargeLanguageModel(Definition):
@@ -35,7 +34,7 @@ class _LargeLanguageModel(Definition):
     def _get_content(self) -> str:
         return f"""
 A large language model (LLM) is a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that has a very large
-{NUMBER.key.get_reference(phrase="number")} of {MODEL_PARAMETER.key.get_reference(phrase="parameters")} and was
+number of {MODEL_PARAMETER.key.get_reference(phrase="parameters")} and was
 {TRAINING.key.get_reference(phrase="trained")} on a massive {DATASET.key.get_reference()} of text. An LLM is usually a
 {DEEP_LEARNING.key.get_reference(phrase="deep learning")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 based on the {TRANSFORMER.key.get_reference()}

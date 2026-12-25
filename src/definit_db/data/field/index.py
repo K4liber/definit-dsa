@@ -363,7 +363,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.multiset import M
 from definit_db.data.field.mathematics.definitions.fundamental.mutual_exclusivity import MUTUAL_EXCLUSIVITY
 from definit_db.data.field.mathematics.definitions.fundamental.natural_number import NATURAL_NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.not_operator import NOT_OPERATOR
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.numeral_system import NUMERAL_SYSTEM
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT as MATHEMATICS_OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.observable import OBSERVABLE
@@ -371,6 +370,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.operand import OP
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION as MATHEMATICS_OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.or_operator import OR_OPERATOR
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.outcome import OUTCOME
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.palindrome import PALINDROME
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
@@ -503,6 +503,7 @@ DEFINITIONS: list[Definition] = [
     SYMBOL,
     MATHEMATICS_VARIABLE,
     OUTPUT,
+    OUTCOME,
     VARIATION,
     OBSERVABLE,
     ITEM,
@@ -693,7 +694,6 @@ DEFINITIONS: list[Definition] = [
     MERGE,
     MERGE_SORT,
     BUCKET_SORT,
-    NUMBER,
     INFINITY,
     SQUARE,
     SQUARE_ROOT,

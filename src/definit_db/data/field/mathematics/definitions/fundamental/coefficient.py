@@ -5,7 +5,6 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.variable import VARIABLE
 
 
@@ -18,7 +17,7 @@ class _Coefficient(Definition):
         return f"""
 A {CONSTANT.key.get_reference()} that multiplies a {VARIABLE.key.get_reference(phrase="variable")} or another factor
 in an {EXPRESSION.key.get_reference()}.
-It is usually a {NUMBER.key.get_reference()}, and it says how many copies of what it multiplies are taken: in 3x the
+It is usually a number, and it says how many copies of what it multiplies are taken: in 3x the
 coefficient is 3, and in ½y² it is ½.
 
 ---

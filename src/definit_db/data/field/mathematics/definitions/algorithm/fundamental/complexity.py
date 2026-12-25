@@ -8,7 +8,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resourc
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 from definit_db.data.field.mathematics.definitions.problem.solution import SOLUTION
@@ -31,9 +30,9 @@ Complexity quantifies how the {RESOURCES.key.get_reference(phrase="resource")} r
 
 ---
 
-An {ALGORITHM.key.get_reference()} that inspects every {NUMBER.key.get_reference(phrase="number")} in a
-{SEQUENCE.key.get_reference()} performs one step per {NUMBER.key.get_reference(phrase="number")}: "3"
-{NUMBER.key.get_reference(phrase="numbers")} require "3" steps and "6" {NUMBER.key.get_reference(phrase="numbers")}
+An {ALGORITHM.key.get_reference()} that inspects every number in a
+{SEQUENCE.key.get_reference()} performs one step per number: "3"
+numbers require "3" steps and "6" numbers
 require "6" steps, so its complexity grows in direct proportion to the {INPUT_DATA.key.get_reference(phrase="input")}
 size.
 """

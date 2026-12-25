@@ -15,8 +15,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import
 class _Key(Definition):
     forms = ("keys",)
 
-    plain_mentions = ("number",)
-
     def _get_content(self) -> str:
         return f"""
 A value used to identify, {SORTING.key.get_reference(phrase="sort")}, or look up

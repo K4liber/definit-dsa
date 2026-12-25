@@ -9,7 +9,6 @@ from definit_db.data.field.computer_science.definitions.data_structure.fundament
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.first_in_first_out import FIRST_IN_FIRST_OUT
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
@@ -31,7 +30,7 @@ If two {ITEM.key.get_reference(phrase="elements")} have the same priority, they 
 
 Suppose four tasks arrive in {ORDER.key.get_reference(phrase="order")} A (priority 1), B (priority 3), C (priority
 3), D (priority 2), where a higher 
-{NUMBER.key.get_reference(phrase="number")} means higher priority. They are served in the
+number means higher priority. They are served in the
 {ORDER.key.get_reference(phrase="order")} B, C, D, A: B and C 
 share the highest priority, so they are served in the {ORDER.key.get_reference(phrase="order")} they arrived; then
 D; finally A, the lowest priority, 

@@ -8,7 +8,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.graph.dijkstras_alg
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
@@ -69,7 +68,7 @@ Goal: find the shortest {PATH.key.get_reference("paths")} from source A to all {
 
 dist[x] means the current shortest {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from A to x.
 
-V ({NUMBER.key.get_reference(phrase="number")} of {NODE.key.get_reference(phrase="nodes")}) = 5, so the
+V (number of {NODE.key.get_reference(phrase="nodes")}) = 5, so the
 {ALGORITHM.key.get_reference(phrase="algorithm")}
 performs at most V-1 = 4 {ITERATION.key.get_reference("iterations")}.
 

@@ -9,7 +9,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _MemoryAllocation(Definition):
@@ -31,7 +30,7 @@ execution.
 
 ---
 
-For example, when a {PROGRAM.key.get_reference("program")} needs to {STORAGE.key.get_reference(phrase="store")} a {NUMBER.key.get_reference()} for later use,
+For example, when a {PROGRAM.key.get_reference("program")} needs to {STORAGE.key.get_reference(phrase="store")} a number for later use,
 a region of {COMPUTER_MEMORY.key.get_reference("memory")} is reserved, sized to hold that value, and associated with a
 {VARIABLE.key.get_reference()}. Once the {STORAGE.key.get_reference(phrase="stored")} {DATA.key.get_reference(phrase="data")} is no longer needed, the
 reserved region can be released so the {COMPUTER_MEMORY.key.get_reference(phrase="memory")} is available for later use.

@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
@@ -21,8 +20,8 @@ structure.
 
 ---
 
-The decision {PROBLEM.key.get_reference()} "Is this {NUMBER.key.get_reference("number")} even?" has the complement
-problem "Is this {NUMBER.key.get_reference(phrase="number")} odd?". For the
+The decision {PROBLEM.key.get_reference()} "Is this number even?" has the complement
+problem "Is this number odd?". For the
 {INPUT_DATA.key.get_reference(phrase="input")} "4" the original answers "yes" while the complement answers "no"; for the
 {INPUT_DATA.key.get_reference(phrase="input")} "3" the two answers are reversed.
 """

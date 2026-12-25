@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
@@ -13,7 +12,7 @@ class _FiniteSequence(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {SEQUENCE.key.get_reference(phrase="sequence")} that has a finite {NUMBER.key.get_reference(phrase="number")} of
+A {SEQUENCE.key.get_reference(phrase="sequence")} that has a finite number of
 {OBJECT.key.get_reference(phrase="objects")}. Informally, a finite sequence is a
 {SEQUENCE.key.get_reference(phrase="sequence")} which one could in
 principle count and finish counting.

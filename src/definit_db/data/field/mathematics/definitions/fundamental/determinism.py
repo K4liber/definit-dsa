@@ -5,7 +5,6 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.call import CALL
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
@@ -34,7 +33,7 @@ Determinism is the property of a {FUNCTION.key.get_reference()} or process where
 
 The {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1 has determinism: every {CALL.key.get_reference()}
 with the {INPUT_DATA.key.get_reference(phrase="input")} 3 returns 4. A {FUNCTION.key.get_reference(phrase="function")}
-g(x) that returns x plus a {RANDOMNESS.key.get_reference(phrase="random")} {NUMBER.key.get_reference()} lacks
+g(x) that returns x plus a {RANDOMNESS.key.get_reference(phrase="random")} number lacks
 determinism: {CALL.key.get_reference(phrase="calling")} g(3) might return 4 on one {CALL.key.get_reference()} and 7
 on the next, because the {OUTPUT.key.get_reference()} depends on more than just the
 {INPUT_DATA.key.get_reference(phrase="input")}.

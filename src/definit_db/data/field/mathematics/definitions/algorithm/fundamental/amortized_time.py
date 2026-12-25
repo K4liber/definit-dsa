@@ -6,7 +6,6 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
@@ -27,7 +26,7 @@ guarantees that the average cost per {OPERATION.key.get_reference(phrase="operat
 ---
 
 Over a {SEQUENCE.key.get_reference()} of "4" {OPERATION.key.get_reference("operations")} whose costs are the
-{NUMBER.key.get_reference(phrase="numbers")} "1", "1", "1", and "5", the total cost "8" averages to an amortized cost of
+numbers "1", "1", "1", and "5", the total cost "8" averages to an amortized cost of
 "2" per {OPERATION.key.get_reference(phrase="operation")}, even though one
 {OPERATION.key.get_reference(phrase="operation")} was much more expensive than the rest.
 """

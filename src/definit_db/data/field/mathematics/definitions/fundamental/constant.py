@@ -3,7 +3,6 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.variable import VARIABLE
 
 
@@ -16,14 +15,14 @@ class _Constant(Definition):
         return f"""
 A quantity that keeps the same value and does not change, in contrast to a
 {VARIABLE.key.get_reference(phrase="variable")}, which can take different
-values. A constant is often a {NUMBER.key.get_reference()}, such as 3 or -5, but it can also be a fixed quantity
+values. A constant is often a number, such as 3 or -5, but it can also be a fixed quantity
 that is referred to by a name.
 
 ---
 
 In the {EXPRESSION.key.get_reference(phrase="expression")} 3x + 5, the values 3 and 5 are constants, while x is a
 {VARIABLE.key.get_reference(phrase="variable")}: 3 and 5 keep the same value no
-matter what x is. The {NUMBER.key.get_reference()} of days in a week is also a constant: it is always 7.
+matter what x is. The number of days in a week is also a constant: it is always 7.
 """
 
 

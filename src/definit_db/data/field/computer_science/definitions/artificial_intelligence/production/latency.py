@@ -12,7 +12,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Latency(Definition):
@@ -23,9 +22,9 @@ class _Latency(Definition):
 Latency is the time that passes between a request and the response to it. For a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, latency is the time from sending the
 {PROMPT.key.get_reference()} to receiving the complete {COMPLETION.key.get_reference()}. Latency grows with the
-{NUMBER.key.get_reference(phrase="number")} of {TOKEN.key.get_reference(phrase="tokens")} in the
+number of {TOKEN.key.get_reference(phrase="tokens")} in the
 {PROMPT.key.get_reference(phrase="prompt")} and in the {COMPLETION.key.get_reference(phrase="completion")}, and with the
-{NUMBER.key.get_reference(phrase="number")} of requests that the {HARDWARE.key.get_reference()} handles at the
+number of requests that the {HARDWARE.key.get_reference()} handles at the
 same time.
 
 ---

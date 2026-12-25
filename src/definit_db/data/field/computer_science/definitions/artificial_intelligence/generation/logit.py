@@ -13,7 +13,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     VOCABULARY,
 )
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.output import OUTPUT
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
@@ -32,7 +31,7 @@ a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, there is one logi
 in the {VOCABULARY.key.get_reference()}: a higher logit means that the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} considers the
 {TOKEN.key.get_reference(phrase="token")} more likely to come next. Logits are plain
-{NUMBER.key.get_reference(phrase="numbers")}, positive or negative, and on their own they are not
+numbers, positive or negative, and on their own they are not
 {PROBABILITY.key.get_reference(phrase="probabilities")}.
 
 ---

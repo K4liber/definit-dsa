@@ -23,8 +23,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 class _Guardrails(Definition):
     forms = ("guardrail",)
 
-    plain_mentions = ("numbers",)
-
     def _get_content(self) -> str:
         return f"""
 Guardrails are the rules and checks that an application puts around a

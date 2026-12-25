@@ -4,7 +4,6 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
 
@@ -20,7 +19,7 @@ be further interpreted formally.
 
 ---
 
-The {NUMBER.key.get_reference(phrase="numbers")} (72, 85, 90) are data representing three exam scores. On their own they
+The numbers (72, 85, 90) are data representing three exam scores. On their own they
 are just values, but when interpreted as "scores out of 100", they convey
 {INFORMATION.key.get_reference(phrase="information")} about how well a group of students performed.
 """

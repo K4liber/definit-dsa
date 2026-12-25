@@ -15,7 +15,6 @@ from definit_db.data.field.computer_science.definitions.fundamental.floating_poi
 )
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _Quantization(Definition):
@@ -27,7 +26,7 @@ class _Quantization(Definition):
     def _get_content(self) -> str:
         return f"""
 Quantization is the process of reducing the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of the
-{NUMBER.key.get_reference(phrase="numbers")} in which the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of a
+numbers in which the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} are {STORAGE.key.get_reference(phrase="stored")}, for example from 16
 {BIT.key.get_reference(phrase="bits")} per value to 8 {BIT.key.get_reference(phrase="bits")} or 4
 {BIT.key.get_reference(phrase="bits")}. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} then needs less

@@ -24,7 +24,6 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 
 
 class _RetrievalAugmentedGeneration(Definition):
@@ -55,8 +54,8 @@ describes the vacation days. It builds the {PROMPT.key.get_reference(phrase="pro
 {INSTRUCTION.key.get_reference(phrase="instruction")} `Answer the question using only the text below.`, the
 paragraph of the handbook, and the question of the
 employee. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers with the
-{NUMBER.key.get_reference(phrase="number")} from the handbook, although this
-{NUMBER.key.get_reference(phrase="number")} is not in its
+number from the handbook, although this
+number is not in its
 {TRAINING_DATA.key.get_reference(phrase="training data")}.
 """
 

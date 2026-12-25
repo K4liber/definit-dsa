@@ -19,7 +19,6 @@ class _HashTable(Definition):
     forms = ("hash tables",)
 
     plain_mentions = (
-        "number",
         "passed",
     )
 

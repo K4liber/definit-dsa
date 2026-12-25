@@ -16,7 +16,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.constant import C
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
@@ -43,7 +42,7 @@ the size of the
 ---
 
 Finding the maximum {ITEM.key.get_reference("element")} in a {SEQUENCE.key.get_reference()} of n
-{NUMBER.key.get_reference(phrase="numbers")} 
+numbers
 is in P class:
 a single {ITERATION.key.get_reference(phrase="pass")} compares each {ITEM.key.get_reference("element")} once, always
 finishing in {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} 

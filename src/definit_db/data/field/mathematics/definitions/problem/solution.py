@@ -2,7 +2,6 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
-from definit_db.data.field.mathematics.definitions.fundamental.number import NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.problem.problem import PROBLEM
 
@@ -26,7 +25,7 @@ method used to arrive at it.
 
 ---
 
-The {PROBLEM.key.get_reference(phrase="problem")} "find a {NUMBER.key.get_reference(phrase="number")} that, when 
+The {PROBLEM.key.get_reference(phrase="problem")} "find a number that, when
 multiplied by itself, equals 9" has the solution "3", since "3" multiplied by "3" equals 9.
 """
 
