@@ -49,7 +49,7 @@ default".
 
 | Parameter  | Meaning                                   | Values         | Default |
 | ---------- | ----------------------------------------- | -------------- | ------- |
-| `ref`      | Include references                        | `1`/`0`        | `1`     |
+| `ref`      | Include prerequisites                     | `1`/`0`        | `1`     |
 | `groups`   | Selected group ids                        | comma-separated | default group |
 | `defs`     | Extra definition ids in the track         | comma-separated | (empty) |
 | `learned`  | Show learned definitions                  | `1`/`0`        | `1`     |
@@ -58,7 +58,7 @@ default".
 | `notready` | Show not-ready definitions                | `1`/`0`        | `0`     |
 | `sel`      | Selected (routed) definition id            | `<field>/<name>` | (auto) |
 
-Group counts show explicit course topics when **Include references** is off.
+Group counts show explicit course topics when **Include prerequisites** is off.
 By default each count also includes all direct and indirect prerequisites.
 Groups can overlap: a shared definition counts once in each group but only once in the combined track.
 Together, the expanded groups must cover every definition.

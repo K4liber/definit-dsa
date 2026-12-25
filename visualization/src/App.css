@@ -650,6 +650,34 @@ input[type="text"] {
 /*  Progress Stats                 */
 /* ============================== */
 
+.progressTabs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #384454;
+}
+
+.progressTabs button {
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #a9b4c0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.progressTabs button[aria-selected="true"] {
+  color: #e6edf3;
+  border-bottom-color: #58a6ff;
+  font-weight: 600;
+}
+
+.progressNote {
+  color: #a9b4c0;
+  font-size: 12px;
+}
+
 .dagStats {
   display: grid;
   grid-template-columns: 130px 1fr;

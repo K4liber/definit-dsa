@@ -5,6 +5,7 @@ import type { DefGraph } from '../../src/types';
 import {
   buildFieldGroups,
   buildRaw,
+  computeGroupStats,
   computeStats,
   computeStateShares,
   computeTrackSet,
@@ -349,6 +350,21 @@ describe('graph helpers', () => {
       totalLevels: 3,
       completedLevels: 1,
     });
+  });
+
+  it('requires shared and indirect prerequisites for every learned group', () => {
+    const graph = makeGraph();
+    graph.groups = [
+      { id: 'a', name: 'A', definitions: ['math/target'] },
+      { id: 'b', name: 'B', definitions: ['cs/compound'] },
+    ];
+    const raw = buildRaw(graph);
+    const learned = new Set(['math/target', 'math/mid', 'cs/compound']);
+    expect(computeGroupStats(raw, learned)).toEqual({ learnedGroups: 0, totalGroups: 2 });
+    learned.add('math/root_a');
+    expect(computeGroupStats(raw, learned).learnedGroups).toBe(1);
+    learned.add('math/root_b');
+    expect(computeGroupStats(raw, learned).learnedGroups).toBe(2);
   });
 
   it('computes the share of definitions per learning state for the progress bar', () => {

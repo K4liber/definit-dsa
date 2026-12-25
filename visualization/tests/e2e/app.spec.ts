@@ -72,7 +72,7 @@ test('adds a definition to the track and expands it with its references', async 
 
   await page.getByRole('button', { name: 'Filters' }).click();
   await page.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }).uncheck();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include prerequisites' })).toBeChecked();
   // with nothing learned, the track is mostly not-ready, which is hidden by default
   await page.getByRole('checkbox', { name: 'Show not-ready definitions' }).check();
 
@@ -199,7 +199,7 @@ test('shares a filtered view through URL params and survives a reload', async ({
 
   // Change filters through the UI; the URL must follow.
   await page.getByRole('button', { name: 'Filters' }).click();
-  await page.getByRole('checkbox', { name: 'Include references' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Include prerequisites' }).uncheck();
   await page.getByRole('checkbox', { name: 'Show not-ready definitions' }).check();
 
   await expect(page).toHaveURL(/ref=0/);
@@ -209,7 +209,7 @@ test('shares a filtered view through URL params and survives a reload', async ({
   await page.reload();
   await closeInfoModalIfVisible(page);
   await page.getByRole('button', { name: 'Filters' }).click();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include prerequisites' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Show not-ready definitions' })).toBeChecked();
 
   // A shared link without ref uses the default, even after a previous opt-out.
@@ -220,7 +220,7 @@ test('shares a filtered view through URL params and survives a reload', async ({
   await closeInfoModalIfVisible(page);
   await page.getByRole('button', { name: 'Filters' }).click();
   await expect(page.getByRole('checkbox', { name: 'Show not-ready definitions' })).toBeChecked();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include prerequisites' })).toBeChecked();
 
   // "Reset filters" restores defaults, cleans filter params from the URL and
   // clears storage (only the routing param of the selected definition, `sel`,

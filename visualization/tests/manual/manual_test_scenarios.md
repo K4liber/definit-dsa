@@ -122,6 +122,10 @@ Resize the browser window to a narrow desktop width and verify that the controls
 
 Open the app on a mobile device or emulator and verify that the interface remains usable and the graph can still be navigated.
 
+### Progress views
+
+Select a single definition with **Include prerequisites** off. Open Progress and verify that Filtered progress shows only that track. Switch to Overall progress and verify that the counts cover the entire database, including hidden definitions. A group is complete only after all its topics and their prerequisites are learned. Use the left and right arrow keys to switch views.
+
 ### #16 **Progress button shows the learning-state bar**
 
 **Importance**: High

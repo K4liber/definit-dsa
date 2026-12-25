@@ -114,13 +114,13 @@ const FiltersTab: React.FC<Props> = ({
           <label className="filterCheck">
             <input
               type="checkbox"
-              aria-label="Include references"
+              aria-label="Include prerequisites"
               checked={trackFilters.includeReferences}
               onChange={(e) =>
                 onSetTrackFilters({ ...trackFilters, includeReferences: e.target.checked })
               }
             />
-            Include references
+            Include prerequisites
           </label>
 
           <h5 style={{ margin: '8px 0 4px 0', fontSize: 11, color: '#a9b4c0' }}>Groups</h5>

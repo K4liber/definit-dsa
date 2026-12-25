@@ -427,7 +427,7 @@ describe('App integration scenarios', () => {
     openFilters();
     const raw = buildRaw(defs);
     const groups = defs.groups!;
-    const toggle = screen.getByLabelText('Include references');
+    const toggle = screen.getByLabelText('Include prerequisites');
     expect(toggle).toBeChecked();
     for (const group of groups) {
       const count = referencesClosure(raw, group.definitions).size;
@@ -446,6 +446,29 @@ describe('App integration scenarios', () => {
     expect(screen.getByText(`Track (${explicit.size} definitions selected)`)).toBeInTheDocument();
   });
 
+  it('switches between a single-definition track and all loaded progress', async () => {
+    localStorage.setItem('definit-db.learned', JSON.stringify(['mathematics/object']));
+    await renderApp(['/?groups=&ref=0&defs=mathematics%2Fobservable']);
+    fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
+    const filtered = screen.getByRole('tab', { name: 'Filtered progress' });
+    expect(filtered).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent('0 out of 1');
+
+    const overall = screen.getByRole('tab', { name: 'Overall progress' });
+    fireEvent.click(overall);
+    const panel = within(screen.getByRole('tabpanel', { name: 'Overall progress' }));
+    const unlocked = defs.edges.filter((edge) => edge.target === 'mathematics/object').length;
+    const levels = new Set(defs.nodes.map((node) => node.level)).size;
+    expect(panel.getByText('Learned definitions').nextElementSibling).toHaveTextContent(`1 out of ${defs.nodes.length}`);
+    expect(panel.getByText('Unlocked edges').nextElementSibling).toHaveTextContent(`${unlocked} out of ${defs.edges.length}`);
+    expect(panel.getByText('Learned levels').nextElementSibling).toHaveTextContent(`0 out of ${levels}`);
+    expect(panel.getByText('Learned groups').nextElementSibling).toHaveTextContent(`0 out of ${defs.groups.length}`);
+
+    fireEvent.keyDown(overall, { key: 'ArrowLeft' });
+    expect(filtered).toHaveFocus();
+    expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent('0 out of 1');
+  });
+
   it('resets filters to the default values', async () => {
     await renderApp();
 
@@ -453,7 +476,7 @@ describe('App integration scenarios', () => {
     fireEvent.click(screen.getByLabelText('Show learned definitions'));
     fireEvent.click(screen.getByLabelText('Show ready-to-learn definitions'));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
-    fireEvent.click(screen.getByLabelText('Include references'));
+    fireEvent.click(screen.getByLabelText('Include prerequisites'));
 
     const stored = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? '{}');
     expect(stored.track.groupIds).toEqual([]);
@@ -470,7 +493,7 @@ describe('App integration scenarios', () => {
           }) as HTMLInputElement
         ).checked,
       ).toBe(true);
-      expect(screen.getByLabelText('Include references')).toBeChecked();
+      expect(screen.getByLabelText('Include prerequisites')).toBeChecked();
 
       const reset = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? 'null');
       // "Reset filters" clears the persisted filters entirely (task 9 spec).
@@ -577,7 +600,7 @@ describe('Progress bar (Progress button)', () => {
     });
 
     // Only the "LLM-based systems" group: its ready and not-ready definitions.
-    fireEvent.click(screen.getByLabelText('Include references'));
+    fireEvent.click(screen.getByLabelText('Include prerequisites'));
     const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems')!;
     const llmReadyCount = readyCountOf(llmGroup.definitions);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
@@ -591,7 +614,7 @@ describe('Progress bar (Progress button)', () => {
     });
 
     // Including references adds everything the group refers to.
-    fireEvent.click(screen.getByLabelText('Include references'));
+    fireEvent.click(screen.getByLabelText('Include prerequisites'));
     await waitFor(() => {
       expect(progressBarTotal()).toBe(referencesClosure(buildRaw(defs), llmGroup.definitions).size);
     });
@@ -628,7 +651,7 @@ describe('URL filter sync (React Router)', () => {
     await renderApp([`/${query}`]);
 
     openFilters();
-    expect(screen.getByLabelText('Include references')).not.toBeChecked();
+    expect(screen.getByLabelText('Include prerequisites')).not.toBeChecked();
     expect(
       (screen.getByLabelText('Show not-ready definitions') as HTMLInputElement).checked,
     ).toBe(true);
@@ -704,7 +727,7 @@ describe('URL filter sync (React Router)', () => {
     await renderApp();
     openFilters();
 
-    expect(screen.getByLabelText('Include references')).not.toBeChecked();
+    expect(screen.getByLabelText('Include prerequisites')).not.toBeChecked();
     expect(
       (screen.getByLabelText('Show not-ready definitions') as HTMLInputElement).checked,
     ).toBe(true);
@@ -779,7 +802,7 @@ describe('Definition routing (sel param)', () => {
 
     // A lone sel param does not override persisted filters.
     openFilters();
-    expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText('Include prerequisites')).toBeChecked();
   }, 20000);
 
   it('falls back to auto-selection for an unknown sel id', async () => {

@@ -400,6 +400,15 @@ export function computeStats(
   };
 }
 
+export function computeGroupStats(raw: Raw, learned: Set<string>) {
+  const groups = raw.def.groups ?? [];
+  const learnedGroups = groups.filter(({ definitions }) => {
+    const ids = referencesClosure(raw, definitions);
+    return ids.size > 0 && [...ids].every((id) => learned.has(id));
+  }).length;
+  return { learnedGroups, totalGroups: groups.length };
+}
+
 /** Learning states in the order they fill the progress bar, from the left. */
 const PROGRESS_BAR_STATES: LearnState[] = ['learned', 'ready', 'pre-ready', 'not-ready'];
 

@@ -98,7 +98,7 @@ const BottomPanel: React.FC<Props> = ({
 
         <div className={`tabPage ${activeTab === 'progress' ? 'active' : ''}`} role="tabpanel">
           {activeTab === 'progress' && raw && rendered ? (
-            <ProgressTab trackGraph={trackGraph ?? rendered} learned={learned} />
+            <ProgressTab raw={raw} trackGraph={trackGraph ?? rendered} learned={learned} />
           ) : null}
         </div>
       </div>
