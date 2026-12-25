@@ -11,7 +11,7 @@ from definit_db.data.field.index import get_index
 
 _field_to_number_of_definitions = {
     FieldName.COMPUTER_SCIENCE: 236,
-    FieldName.MATHEMATICS: 277,
+    FieldName.MATHEMATICS: 278,
 }
 
 

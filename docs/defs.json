@@ -468,16 +468,6 @@
       "level": 4
     },
     {
-      "id": "mathematics/square_root",
-      "title": "square_root",
-      "content": "# square root (sqrt)\r\n\r\n\r\nThe square root of a non-negative number x is a non-negative\r\nnumber y such that y² = x.\r\n\r\n---\r\n\r\n√9  = 3  because 3² = 9\r\n\r\n√25 = 5  because 5² = 25\r\n\r\n√2  ≈ 1.414 because 1.414² ≈ 2\r\n\r\n\r\n",
-      "aliases": [
-        "sqrt"
-      ],
-      "deps": [],
-      "level": 0
-    },
-    {
       "id": "mathematics/product",
       "title": "product",
       "content": "# product (multiplication)\r\n\r\n\r\nThe [result](mathematics/result) of applying the multiplication\r\n[operation](mathematics/operation) to two or more numbers.\r\n\r\n---\r\n\r\n3 × 4 = 12, so 12 is the product of 3 and 4.\r\n2 × 5 × 3 = 30, so 30 is the product of 2, 5, and 3.\r\n\r\n",
@@ -1888,6 +1878,30 @@
       "level": 9
     },
     {
+      "id": "mathematics/nth_root",
+      "title": "nth_root",
+      "content": "# nth root\r\n\r\n\r\nFor a positive [integer](mathematics/integer) n, an nth root of x is a number y that gives x\r\nwhen raised to the [exponent](mathematics/exponent) n. That is, y^n = x.\r\n\r\n---\r\n\r\nFor n = 3, an nth root of 8 is 2 because 2^3 = 2 × 2 × 2 = 8.\r\n\r\n",
+      "aliases": [],
+      "deps": [
+        "mathematics/integer",
+        "mathematics/exponent"
+      ],
+      "level": 6
+    },
+    {
+      "id": "mathematics/square_root",
+      "title": "square_root",
+      "content": "# square root (sqrt)\r\n\r\n\r\nThe square root of a non-negative number x is its non-negative [nth_root](mathematics/nth_root) for n = 2.\r\nIt is the non-negative number y whose [square](mathematics/square) is x.\r\n\r\n---\r\n\r\n√9  = 3  because 3² = 9\r\n\r\n√25 = 5  because 5² = 25\r\n\r\n√2  ≈ 1.414 because 1.414² ≈ 2\r\n\r\n\r\n",
+      "aliases": [
+        "sqrt"
+      ],
+      "deps": [
+        "mathematics/nth_root",
+        "mathematics/square"
+      ],
+      "level": 7
+    },
+    {
       "id": "mathematics/perfect_square",
       "title": "perfect_square",
       "content": "# perfect square (square number)\r\n\r\n\r\nA non-negative [integer](mathematics/integer) that can be written as n² for\r\nsome [integer](mathematics/integer) n.\r\n\r\nEquivalently, x is a perfect square if the [square root](mathematics/square_root) of x is an\r\n[integer](mathematics/integer).\r\n\r\n---\r\n\r\n9 is a perfect square because 9 = 3², and the [square root](mathematics/square_root) of 9\r\nis 3 — an [integer](mathematics/integer).\r\n\r\n8 is not a perfect square because the [square root](mathematics/square_root) of 8 ≈ 2.83,\r\nwhich is not an [integer](mathematics/integer).\r\n\r\n",
@@ -1898,7 +1912,7 @@
         "mathematics/integer",
         "mathematics/square_root"
       ],
-      "level": 4
+      "level": 8
     },
     {
       "id": "mathematics/divisor",
@@ -10496,6 +10510,22 @@
     {
       "source": "mathematics/subset_sum",
       "target": "mathematics/subset"
+    },
+    {
+      "source": "mathematics/nth_root",
+      "target": "mathematics/integer"
+    },
+    {
+      "source": "mathematics/nth_root",
+      "target": "mathematics/exponent"
+    },
+    {
+      "source": "mathematics/square_root",
+      "target": "mathematics/nth_root"
+    },
+    {
+      "source": "mathematics/square_root",
+      "target": "mathematics/square"
     },
     {
       "source": "mathematics/perfect_square",
@@ -21342,6 +21372,7 @@
         "mathematics/np_class",
         "mathematics/np_complete_class",
         "mathematics/np_hard_class",
+        "mathematics/nth_root",
         "mathematics/numeral_system",
         "mathematics/object",
         "mathematics/objective_function",

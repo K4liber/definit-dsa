@@ -365,6 +365,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.multiset import M
 from definit_db.data.field.mathematics.definitions.fundamental.mutual_exclusivity import MUTUAL_EXCLUSIVITY
 from definit_db.data.field.mathematics.definitions.fundamental.natural_number import NATURAL_NUMBER
 from definit_db.data.field.mathematics.definitions.fundamental.not_operator import NOT_OPERATOR
+from definit_db.data.field.mathematics.definitions.fundamental.nth_root import NTH_ROOT
 from definit_db.data.field.mathematics.definitions.fundamental.numeral_system import NUMERAL_SYSTEM
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT as MATHEMATICS_OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.observable import OBSERVABLE
@@ -698,6 +699,7 @@ DEFINITIONS: list[Definition] = [
     BUCKET_SORT,
     INFINITY,
     SQUARE,
+    NTH_ROOT,
     SQUARE_ROOT,
     PERFECT_SQUARE,
     MATHEMATICS_INTEGER,

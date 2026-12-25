@@ -24,15 +24,15 @@ def test_generate_and_load() -> None:
 
     level_to_number_of_definitions = {level: len(definitions) for level, definitions in level_to_definitions.items()}
     expected_level_to_number_of_definitions = {
-        0: 6,
+        0: 5,
         1: 8,
         2: 8,
         3: 16,
-        4: 14,
+        4: 13,
         5: 14,
-        6: 6,
-        7: 5,
-        8: 14,
+        6: 7,
+        7: 6,
+        8: 15,
         9: 14,
         10: 17,
         11: 14,
