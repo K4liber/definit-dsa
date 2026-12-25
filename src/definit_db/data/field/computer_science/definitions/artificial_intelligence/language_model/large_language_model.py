@@ -33,7 +33,7 @@ class _LargeLanguageModel(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A large language model (LLM) is a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that has a very large
+A large language model is a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that has a very large
 number of {MODEL_PARAMETER.key.get_reference(phrase="parameters")} and was
 {TRAINING.key.get_reference(phrase="trained")} on a massive {DATASET.key.get_reference()} of text. An LLM is usually a
 {DEEP_LEARNING.key.get_reference(phrase="deep learning")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}

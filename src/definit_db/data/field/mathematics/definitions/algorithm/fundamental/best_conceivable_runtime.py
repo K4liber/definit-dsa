@@ -21,7 +21,7 @@ class _BestConceivableRuntime(Definition):
 
     def _get_content(self) -> str:
         return f"""
-best conceivable runtime (BCR) is the theoretical best {TIME_COMPLEXITY.key.get_reference("time complexity")} that any
+The best conceivable runtime is the theoretical best {TIME_COMPLEXITY.key.get_reference("time complexity")} that any
 {ALGORITHM.key.get_reference()} could possibly achieve for {SOLUTION.key.get_reference(phrase="solving")} a particular {PROBLEM.key.get_reference()}. It
 represents a lower {BOUND.key.get_reference()} on the {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} based on the fundamental
 {CONSTRAINT.key.get_reference("constraints")} of the {PROBLEM.key.get_reference(phrase="problem")}, such as the amount

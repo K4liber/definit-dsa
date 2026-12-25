@@ -2,6 +2,8 @@
 
 ## General Definition Guidelines
 
+Put alternative names and abbreviations in `aliases`. Do not repeat them in the content just to introduce another name (e.g. "also called X" or "sometimes known as Y"). Use an alias in an explanation or example when it adds meaning.
+
 Inside file `src\definit_db\data_md\index.md` all currently created definitions can be found.
 
 Inside directory `src\definit_db\data` we place all definitions in the form of python modules. Each module should be named after the definition it contains, and the definition itself should be a class with the same name as the module. Each module should contain only one definition. Each module is placed in a subdirectory named after the category of the definition. For example, if we have a definition of a "User", it should be placed in a module named `user.py` inside a subdirectory named `entities`. The class inside `user.py` should be named `User`. This structure helps to keep the definitions organized and easy to find.

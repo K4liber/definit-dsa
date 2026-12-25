@@ -21,7 +21,7 @@ class _Utf(Definition):
 
     def _get_content(self) -> str:
         return f"""
-UTF (Unicode Transformation Format) is a {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} 
+UTF is a {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")}
 standard that represents {UNICODE.key.get_reference(phrase="Unicode")} 
 {CHARACTER.key.get_reference(phrase="characters")} using variable-length 
 {SEQUENCE.key.get_reference(phrase="sequences")} of {BYTE.key.get_reference(phrase="bytes")}.

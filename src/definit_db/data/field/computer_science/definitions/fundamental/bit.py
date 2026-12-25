@@ -17,7 +17,7 @@ class _Bit(Definition):
 
     def _get_content(self) -> str:
         return f"""
-The bit (binary digit) is the smallest unit of {DATA.key.get_reference(phrase="data")} in computing, representing a
+The bit is the smallest unit of {DATA.key.get_reference(phrase="data")} in computing, representing a
 binary state of either 0 or 1. Bits are the fundamental building blocks of {DATA.key.get_reference(phrase="data")} and
 can convey basic forms of {INFORMATION.key.get_reference(phrase="information")} by representing true/false or on/off
 states.

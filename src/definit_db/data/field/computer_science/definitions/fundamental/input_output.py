@@ -16,7 +16,7 @@ class _InputOutput(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Input output (I/O) is the transfer of {DATA.key.get_reference(phrase="data")} between 
+Input output is the transfer of {DATA.key.get_reference(phrase="data")} between
 a {COMPUTER.key.get_reference()} and
 the outside world. {INPUT_DATA.key.get_reference(phrase="Input")} is {DATA.key.get_reference(phrase="data")}
 received into the 

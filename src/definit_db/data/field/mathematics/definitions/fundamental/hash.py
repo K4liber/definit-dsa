@@ -13,14 +13,11 @@ class _Hash(Definition):
         "hashed",
     )
 
-    plain_mentions = (
-        "called",
-        "code",
-    )
+    plain_mentions = ("code",)
 
     def _get_content(self) -> str:
         return f"""
-A hash (also called a 'digest') is a fixed-size value used as a compact representation of an
+A hash is a fixed-size value used as a compact representation of an
 {OBJECT.key.get_reference(phrase="object")} of arbitrary size.
 
 ---

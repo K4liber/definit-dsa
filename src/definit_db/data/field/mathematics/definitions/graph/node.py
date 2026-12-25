@@ -9,14 +9,11 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _Node(Definition):
     forms = ("nodes",)
 
-    plain_mentions = (
-        "called",
-        "context",
-    )
+    plain_mentions = ("context",)
 
     def _get_content(self) -> str:
         return f"""
-A node (also called vertex) is an abstract entity that can represent an {OBJECT.key.get_reference(phrase="object")} 
+A node is an abstract entity that can represent an {OBJECT.key.get_reference(phrase="object")}
 or position in a structure. It does not imply any connections or context on its own.
 
 ---

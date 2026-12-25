@@ -17,11 +17,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 class _Processor(Definition):
     forms = ("processors",)
 
-    plain_mentions = (
-        "cycle",
-        "processing",
-        "referred",
-    )
+    plain_mentions = ("cycle",)
 
     def _get_content(self) -> str:
         return f"""
@@ -29,7 +25,7 @@ A {HARDWARE.key.get_reference()} component of a {COMPUTER.key.get_reference()}
 that executes {INSTRUCTION.key.get_reference("instructions")} and performs {OPERATION.key.get_reference("operations")} 
 on {DATA.key.get_reference(phrase="data")}. It is the central component responsible for carrying out the 
 {COMPUTATION.key.get_reference(phrase="computational")} 
-tasks defined by {PROGRAM.key.get_reference("programs")}, often referred to as the central processing unit (CPU).
+tasks defined by {PROGRAM.key.get_reference("programs")}.
 
 ---
 
@@ -45,5 +41,5 @@ containing thousands of {INSTRUCTION.key.get_reference(phrase="instructions")}.
 
 PROCESSOR = _Processor(
     DefinitionKey(name="processor", field=FieldName.COMPUTER_SCIENCE),
-    aliases=["CPU"],
+    aliases=["CPU", "central processing unit"],
 )

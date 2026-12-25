@@ -27,7 +27,7 @@ class _Double(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Double (short for double precision) is a floating-point
+Double is a floating-point
 {DATA_TYPE.key.get_reference(phrase="data type")} used to represent an approximation of a
 {REAL_NUMBER.key.get_reference(phrase="real number")} with finite {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")}. In many systems, a double provides
 about twice the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of a {FLOAT.key.get_reference(phrase="float")} because it allocates more

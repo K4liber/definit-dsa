@@ -23,8 +23,9 @@ class _List(Definition):
 
     def _get_content(self) -> str:
         return f"""
-An {ORDER.key.get_reference(phrase="ordered")} {COLLECTION.key.get_reference(phrase="collection")}. Also known as a 
-{SEQUENCE.key.get_reference(phrase="sequence")}. One can add, remove, and pop any
+An {ORDER.key.get_reference(phrase="ordered")} {COLLECTION.key.get_reference(phrase="collection")}.
+Its {ITEM.key.get_reference(phrase="elements")} form a {SEQUENCE.key.get_reference(phrase="sequence")}.
+One can add, remove, and pop any
 {ITEM.key.get_reference(phrase="element")} from the list. A list can {STORAGE.key.get_reference(phrase="store")}
 {ITEM.key.get_reference(phrase="elements")} of different {DATA_TYPE.key.get_reference(phrase="types")}.
 

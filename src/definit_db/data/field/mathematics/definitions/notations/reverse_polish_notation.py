@@ -9,14 +9,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _ReversePolishNotation(Definition):
-    plain_mentions = (
-        "called",
-        "means",
-    )
+    plain_mentions = ("means",)
 
     def _get_content(self) -> str:
         return f"""
-Reverse Polish notation, also called postfix notation, is a way of writing a {SEQUENCE.key.get_reference()} of
+Reverse Polish notation is a way of writing a {SEQUENCE.key.get_reference()} of
 {OPERAND.key.get_reference(phrase="operands")} and {OPERATION.key.get_reference(phrase="operations")} so that each
 {OPERATION.key.get_reference(phrase="operation")} appears after the {OPERAND.key.get_reference(phrase="operands")} it
 applies to.

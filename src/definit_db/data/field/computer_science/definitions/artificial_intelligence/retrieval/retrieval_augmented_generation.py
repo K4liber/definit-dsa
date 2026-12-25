@@ -34,7 +34,7 @@ class _RetrievalAugmentedGeneration(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Retrieval-augmented generation (RAG) is a technique in which the {INFORMATION.key.get_reference()} that is relevant to a
+Retrieval-augmented generation is a technique in which the {INFORMATION.key.get_reference()} that is relevant to a
 request is first found with {CONTEXT_RETRIEVAL.key.get_reference(phrase="context retrieval")} from a
 {KNOWLEDGE_BASE.key.get_reference(phrase="knowledge base")} and then given to a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} in the {PROMPT.key.get_reference()}, together with the

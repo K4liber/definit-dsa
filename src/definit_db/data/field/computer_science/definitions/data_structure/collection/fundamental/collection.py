@@ -12,7 +12,7 @@ class _Collection(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A collection, or container, represents a mathematical {MATH_COLLECTION.key.get_reference()} of
+A collection represents a mathematical {MATH_COLLECTION.key.get_reference()} of
 {ITEM.key.get_reference("items")} and provides ways to work with them, such as asking how many
 it holds or whether it contains a particular {ITEM.key.get_reference()}. A collection can be empty.
 

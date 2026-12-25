@@ -16,7 +16,6 @@ from definit_db.data.field.mathematics.definitions.notations.scientific_notation
 class _Mantissa(Definition):
     plain_mentions = (
         "allocated",
-        "called",
         "limited",
         "scale",
         "sets",
@@ -24,7 +23,7 @@ class _Mantissa(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Mantissa (also called significand) is the part of a {FLOAT.key.get_reference(phrase="floating-point number")} that
+Mantissa is the part of a {FLOAT.key.get_reference(phrase="floating-point number")} that
 holds its significant {DIGIT.key.get_reference(phrase="digits")}, determining the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of the value. Together
 with a sign and an {EXPONENT.key.get_reference()}, the mantissa encodes the full
 number: the {EXPONENT.key.get_reference()} sets the scale (magnitude) while the

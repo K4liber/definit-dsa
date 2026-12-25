@@ -19,17 +19,15 @@ class _PolynomialReduction(Definition):
     forms = ("reduced",)
 
     plain_mentions = (
-        "called",
         "meaning",
         "means",
         "polynomially",
-        "type",
     )
 
     def _get_content(self) -> str:
         return f"""
-A polynomial reduction (also called a many-one {REDUCTION.key.get_reference(phrase="reduction")} or Karp reduction) is a
-type of {REDUCTION.key.get_reference()} used in {COMPLEXITY_THEORY.key.get_reference(phrase="complexity theory")}. {PROBLEM.key.get_reference()} A
+A polynomial reduction is a many-one {REDUCTION.key.get_reference()} used in
+{COMPLEXITY_THEORY.key.get_reference(phrase="complexity theory")}. {PROBLEM.key.get_reference()} A
 is polynomially {REDUCTION.key.get_reference(phrase="reducible")} to {PROBLEM.key.get_reference()} B if there exists a
 {POLYNOMIAL.key.get_reference("polynomial")}-{TIME_COMPLEXITY.key.get_reference("time")} {COMPUTATION.key.get_reference(phrase="computable")}
 {FUNCTION.key.get_reference()} that {TRANSFORMATION.key.get_reference(phrase="transforms")} any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an

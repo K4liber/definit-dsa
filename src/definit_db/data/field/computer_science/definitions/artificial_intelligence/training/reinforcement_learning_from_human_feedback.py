@@ -22,7 +22,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 class _ReinforcementLearningFromHumanFeedback(Definition):
     def _get_content(self) -> str:
         return f"""
-Reinforcement learning from human feedback (RLHF) is a {TRAINING.key.get_reference()} method for
+Reinforcement learning from human feedback is a {TRAINING.key.get_reference()} method for
 {LANGUAGE_MODEL.key.get_reference(phrase="language models")} that uses
 {REINFORCEMENT_LEARNING.key.get_reference(phrase="reinforcement learning")} with a reward that comes from human
 judgments. People compare pairs of {COMPLETION.key.get_reference(phrase="completions")} and say which one is better.

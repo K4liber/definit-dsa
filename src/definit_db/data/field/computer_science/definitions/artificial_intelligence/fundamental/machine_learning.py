@@ -19,7 +19,7 @@ from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 class _MachineLearning(Definition):
     def _get_content(self) -> str:
         return f"""
-Machine learning (ML) is the part of {ARTIFICIAL_INTELLIGENCE.key.get_reference(phrase="artificial intelligence")} in
+Machine learning is the part of {ARTIFICIAL_INTELLIGENCE.key.get_reference(phrase="artificial intelligence")} in
 which {COMPUTER.key.get_reference(phrase="computer")} {PROGRAM.key.get_reference(phrase="programs")} improve at a
 task by learning patterns from
 {DATA.key.get_reference()}, instead of following only rules that a programmer wrote for every case. A machine learning

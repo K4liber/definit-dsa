@@ -2,6 +2,8 @@
 
 ## General Definition Guidelines
 
+Remove phrases that only restate a definition's `aliases`, including parenthetical abbreviations. Keep meaningful uses in explanations and examples, and preserve references to distinct concepts.
+
 <data_md_file_path> = `src\definit_db\data_md`
 <index_md_file_path> = <data_md_file_path>\index.md`
 

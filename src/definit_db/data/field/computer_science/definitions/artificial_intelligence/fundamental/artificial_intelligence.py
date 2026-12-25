@@ -17,7 +17,7 @@ class _ArtificialIntelligence(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Artificial intelligence (AI) is the ability of a {MACHINE.key.get_reference()} to perform tasks that are typically
+Artificial intelligence is the ability of a {MACHINE.key.get_reference()} to perform tasks that are typically
 associated with intelligent beings, such as understanding language, recognizing images, reasoning, or making
 decisions. It is also the name of the field of computer science that creates such
 {PROGRAM.key.get_reference(phrase="programs")}. An AI system is not given an explicit rule for every possible
