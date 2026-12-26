@@ -22,7 +22,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 class _VectorDatabase(Definition):
     forms = ("vector databases",)
 
-    plain_mentions = ("meaning",)
+    plain_mentions = ("address", "meaning",)
 
     def _get_content(self) -> str:
         return f"""

@@ -5,8 +5,14 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.noise_in_data import (
+    NOISE_IN_DATA,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training_data import (
     TRAINING_DATA,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.underfitting import (
+    UNDERFITTING,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
@@ -26,11 +32,13 @@ Overfitting is the situation in which a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} fits the examples of its
 {TRAINING_DATA.key.get_reference(phrase="training data")} so closely that it also captures their
 {RANDOMNESS.key.get_reference(phrase="random")} details, which
-are called noise, instead of the general pattern. An overfit {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+are called {NOISE_IN_DATA.key.get_reference(phrase="noise")}, instead of the general pattern. An overfit
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 gives good {RESULT.key.get_reference(phrase="results")} on the
 {TRAINING_DATA.key.get_reference(phrase="training data")} and poor {RESULT.key.get_reference(phrase="results")} on new
 {DATA.key.get_reference(phrase="data")}. The
-opposite, underfitting, is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is too simple to capture
+opposite, {UNDERFITTING.key.get_reference(phrase="underfitting")}, is a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is too simple to capture
 the pattern even in the {TRAINING_DATA.key.get_reference(phrase="training data")}.
 
 ---

@@ -3,8 +3,10 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
+from definit_db.data.field.computer_science.definitions.fundamental.parsing import PARSING
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.programming_language import PROGRAMMING_LANGUAGE
+from definit_db.data.field.computer_science.definitions.fundamental.syntax import SYNTAX
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
@@ -22,8 +24,9 @@ class _Code(Definition):
 The textual form of a {PROGRAM.key.get_reference()} written in a
 {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming language")}. 
 It is a {SEQUENCE.key.get_reference("sequence")} of
-{INSTRUCTION.key.get_reference("instructions")} expressed using the syntax and vocabulary of a specific language
-so that a {COMPUTER.key.get_reference()} can parse and execute it.
+{INSTRUCTION.key.get_reference("instructions")} expressed using the {SYNTAX.key.get_reference(phrase="syntax")}
+and vocabulary of a specific language
+so that a {COMPUTER.key.get_reference()} can {PARSING.key.get_reference(phrase="parse")} and execute it.
 
 ---
 

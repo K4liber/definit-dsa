@@ -5,6 +5,9 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.np_class import NP_CLASS
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.np_hard_class import NP_HARD_CLASS
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.solution_certificate import (
+    SOLUTION_CERTIFICATE,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.computation.deterministic_turing_machine import (
@@ -44,7 +47,8 @@ The size of the {INPUT_DATA.key.get_reference(phrase="input data")} affects the
 
 {SUBSET_SUM.key.get_reference(phrase="subset sum")} is NP-Complete:
 
-1. It is in {NP_CLASS.key.get_reference("NP")}: given a certificate (a {SUBSET.key.get_reference(phrase="subset")}), a
+1. It is in {NP_CLASS.key.get_reference("NP")}: given a
+{SOLUTION_CERTIFICATE.key.get_reference(phrase="certificate")} (a {SUBSET.key.get_reference(phrase="subset")}), a
    {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")} can verify it
    sums to T in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}.
 

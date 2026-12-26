@@ -6,6 +6,9 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_n
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.np_class import NP_CLASS
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.solution_certificate import (
+    SOLUTION_CERTIFICATE,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.computation.deterministic_turing_machine import (
@@ -58,7 +61,7 @@ A "no" answer to the {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")}
 sums to 9).
 
 
-That certificate can be verified quickly by a 
+That {SOLUTION_CERTIFICATE.key.get_reference(phrase="certificate")} can be verified quickly by a
 {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")}
 in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}, 
 satisfying the Co-NP definition.

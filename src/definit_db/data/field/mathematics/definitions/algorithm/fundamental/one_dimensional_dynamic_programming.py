@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
@@ -24,7 +25,8 @@ class _OneDimensionalDynamicProgramming(Definition):
     def _get_content(self) -> str:
         return f"""
 1D Dynamic Programming is a form of {DYNAMIC_PROGRAMMING.key.get_reference(phrase="dynamic programming")} where each 
-{SUBPROBLEM.key.get_reference(phrase="subproblem")} state can be represented by a single {INDEX.key.get_reference()} 
+{SUBPROBLEM.key.get_reference(phrase="subproblem")} {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} can be
+represented by a single {INDEX.key.get_reference()}
 over a {SEQUENCE.key.get_reference()}. It is often used when the {RECURRENCE.key.get_reference()} depends on earlier 
 positions in one {ORDER.key.get_reference(phrase="ordered")} dimension.
 
@@ -32,7 +34,8 @@ positions in one {ORDER.key.get_reference(phrase="ordered")} dimension.
 
 {COMPUTATION.key.get_reference(phrase="Computing")} the {FIBONACCI.key.get_reference(phrase="Fibonacci")} number F(6)
 using a 1D 
-{TABLE.key.get_reference(phrase="table")}, where each {SUBPROBLEM.key.get_reference()} state is a single 
+{TABLE.key.get_reference(phrase="table")}, where each {SUBPROBLEM.key.get_reference()}
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")} is a single
 {INDEX.key.get_reference()} i:
 
 

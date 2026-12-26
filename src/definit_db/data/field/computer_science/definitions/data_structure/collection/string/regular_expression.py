@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.string import STRING
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.substring import SUBSTRING
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
+from definit_db.data.field.computer_science.definitions.fundamental.syntax import SYNTAX
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
@@ -19,7 +20,8 @@ class _RegularExpression(Definition):
     def _get_content(self) -> str:
         return f"""
 A {SEQUENCE.key.get_reference(phrase="sequence")} of {CHARACTER.key.get_reference(phrase="characters")} that defines a
-search pattern for {STRING.key.get_reference(phrase="strings")}. Regular expressions use special syntax — including
+search pattern for {STRING.key.get_reference(phrase="strings")}. Regular expressions use special
+{SYNTAX.key.get_reference(phrase="syntax")} — including
 literal {CHARACTER.key.get_reference(phrase="characters")}, {CHARACTER.key.get_reference(phrase="character")} classes
 ({SET.key.get_reference(phrase="sets")} like `[0-9]`), quantifiers (such as `+` or `*`), and anchors (such as `^`
 and `$`) — to specify patterns for

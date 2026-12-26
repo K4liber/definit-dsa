@@ -6,7 +6,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 
 
 class _Volatile(Definition):
-    plain_mentions = ("meaning",)
+    plain_mentions = ("power", "meaning",)
 
     def _get_content(self) -> str:
         return f"""

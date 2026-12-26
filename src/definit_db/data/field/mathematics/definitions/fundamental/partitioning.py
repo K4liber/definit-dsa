@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.collection import COLLECTION
+from definit_db.data.field.mathematics.definitions.fundamental.disjoint_sets import DISJOINT_SETS
 from definit_db.data.field.mathematics.definitions.fundamental.intersection import INTERSECTION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
@@ -25,7 +26,8 @@ class _Partitioning(Definition):
     def _get_content(self) -> str:
         return f"""
 The process of dividing a {SET.key.get_reference()} into a {COLLECTION.key.get_reference()} of
-non-empty, pairwise-disjoint {SUBSET.key.get_reference("subsets")} whose {UNION.key.get_reference()} is the original 
+non-empty, pairwise-{DISJOINT_SETS.key.get_reference(phrase="disjoint")} {SUBSET.key.get_reference("subsets")}
+whose {UNION.key.get_reference()} is the original
 {SET.key.get_reference(phrase="set")}.
 
 Equivalently, a partition is a {SET.key.get_reference(phrase="set")} of {SUBSET.key.get_reference(phrase="subsets")}

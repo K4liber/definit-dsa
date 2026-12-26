@@ -13,6 +13,7 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.leaf import LEAF
+from definit_db.data.field.mathematics.definitions.tree.node_depth import NODE_DEPTH
 from definit_db.data.field.mathematics.definitions.tree.root import ROOT
 from definit_db.data.field.mathematics.definitions.tree.subtree import SUBTREE
 from definit_db.data.field.mathematics.definitions.tree.tree import TREE
@@ -32,7 +33,7 @@ in which each
 {SUBTREE.key.get_reference(phrase="subtrees")}, so that every {KEY.key.get_reference(phrase="key")} in a given
 {SUBTREE.key.get_reference(phrase="subtree")} falls within the {INTERVAL.key.get_reference(phrase="range")} marked
 by the surrounding {KEY.key.get_reference(phrase="keys")}. All
-{LEAF.key.get_reference(phrase="leaves")} are kept at the same depth.
+{LEAF.key.get_reference(phrase="leaves")} are kept at the same {NODE_DEPTH.key.get_reference(phrase="depth")}.
 
 ---
 
@@ -45,7 +46,8 @@ two {KEY.key.get_reference(phrase="keys")} "10" and "20" and has three
 "15"), and its right
 {CHILD.key.get_reference(phrase="child")} holds {KEY.key.get_reference(phrase="keys")} greater than "20" (such as
 "25"). All three
-{CHILD.key.get_reference(phrase="child")} {LEAF.key.get_reference(phrase="leaves")} sit at the same depth.
+{CHILD.key.get_reference(phrase="child")} {LEAF.key.get_reference(phrase="leaves")} sit at the same
+{NODE_DEPTH.key.get_reference(phrase="depth")}.
 """
 
 

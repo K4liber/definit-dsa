@@ -16,6 +16,7 @@ class _Recursion(Definition):
     forms = ("recursing", "recursive", "recursively")
 
     plain_mentions = (
+        "depth",
         "evaluations",
         "function calling",
     )

@@ -6,8 +6,9 @@ from definit_db.data.field.computer_science.definitions.fundamental.bit import B
 from definit_db.data.field.computer_science.definitions.fundamental.bitwise_operation import BITWISE_OPERATION
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.computer_science.definitions.fundamental.right_shift import RIGHT_SHIFT
+from definit_db.data.field.computer_science.definitions.fundamental.signed_integer import SIGNED_INTEGER
 from definit_db.data.field.computer_science.definitions.fundamental.twos_complement import TWOS_COMPLEMENT
-from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
+from definit_db.data.field.mathematics.definitions.fundamental.exponentiation import EXPONENTIATION
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
@@ -21,13 +22,14 @@ class _ArithmeticRightShift(Definition):
     def _get_content(self) -> str:
         return f"""
 A {BITWISE_OPERATION.key.get_reference("bitwise operation")} and a variant of
-{RIGHT_SHIFT.key.get_reference("right shift")} that preserves the sign {BIT.key.get_reference()} when shifting signed
-{INTEGER.key.get_reference("integers")}. Instead of filling the leftmost positions with zeros, it replicates the sign
+{RIGHT_SHIFT.key.get_reference("right shift")} that preserves the sign {BIT.key.get_reference()} when shifting
+{SIGNED_INTEGER.key.get_reference(phrase="signed integers")}. Instead of filling the leftmost positions with
+zeros, it replicates the sign
 {BIT.key.get_reference(phrase="bit")}, maintaining the correct sign for negative
 numbers in
-{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. This {OPERATION.key.get_reference()} effectively performs signed
-{INTEGER.key.get_reference(phrase="integer")}
-division by powers of 2.
+{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. This
+{OPERATION.key.get_reference()} effectively performs {SIGNED_INTEGER.key.get_reference(phrase="signed integer")}
+division by {EXPONENTIATION.key.get_reference(phrase="powers")} of 2.
 
 ---
 

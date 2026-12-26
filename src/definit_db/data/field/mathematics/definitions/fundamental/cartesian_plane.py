@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.plane import PLAN
 
 class _CartesianPlane(Definition):
     plain_mentions = (
+        "signed",
         "called",
         "combination",
     )

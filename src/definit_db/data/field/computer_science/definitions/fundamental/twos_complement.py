@@ -5,7 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
-from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
+from definit_db.data.field.computer_science.definitions.fundamental.signed_integer import SIGNED_INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
@@ -17,13 +17,13 @@ class _TwosComplement(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {BINARY_REPRESENTATION.key.get_reference("binary representation")} method used to represent signed
-{INTEGER.key.get_reference("integers")} in computing. Positive numbers are written in
+A {BINARY_REPRESENTATION.key.get_reference("binary representation")} method used to represent
+{SIGNED_INTEGER.key.get_reference(phrase="signed integers")} in computing. Positive numbers are written in
 standard {BINARY_REPRESENTATION.key.get_reference(phrase="binary")} form, while a negative number is represented by inverting all
 {BIT.key.get_reference("bits")} of its positive counterpart and adding 1. This lets the same
 {HARDWARE.key.get_reference(phrase="hardware")} circuitry perform
-arithmetic on both positive and negative values, which is why it is the most common way to represent signed
-{INTEGER.key.get_reference(phrase="integers")}.
+arithmetic on both positive and negative values, which is why it is the most common way to represent
+{SIGNED_INTEGER.key.get_reference(phrase="signed integers")}.
 
 ---
 

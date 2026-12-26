@@ -5,10 +5,12 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.conditional_probability import CONDITIONAL_PROBABILITY
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
+from definit_db.data.field.mathematics.definitions.fundamental.probability_event import PROBABILITY_EVENT
 
 
 class _BayesTheorem(Definition):
     plain_mentions = (
+        "states",
         "P",
         "test",
     )
@@ -18,7 +20,7 @@ class _BayesTheorem(Definition):
 A rule for {COMPUTATION.key.get_reference(phrase="calculating")} 
 {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probabilities")}.
 
-For two events A and B with P(B) != 0, it states:
+For two {PROBABILITY_EVENT.key.get_reference(phrase="events")} A and B with P(B) != 0, it states:
 
 P(A | B) = P(B | A) * P(A) / P(B)
 

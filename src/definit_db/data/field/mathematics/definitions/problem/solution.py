@@ -16,6 +16,8 @@ class _Solution(Definition):
         "solvable",
     )
 
+    plain_mentions = ("states",)
+
     def _get_content(self) -> str:
         return f"""
 An answer to a {PROBLEM.key.get_reference(phrase="problem")} — a value, or a

@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.divide_and_conquer import DIVIDE_AND_CONQUER
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.partition_pivot import PARTITION_PIVOT
 from definit_db.data.field.mathematics.definitions.algorithm.sorting.sorting import SORTING
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
@@ -16,18 +17,20 @@ class _QuickSort(Definition):
         return f"""
 QuickSort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} that uses a
 {DIVIDE_AND_CONQUER.key.get_reference(phrase="divide and conquer")} approach to {SORTING.key.get_reference(phrase="sort")}
-{ITEM.key.get_reference("elements")}. It selects a 'pivot' {ITEM.key.get_reference(phrase="element")}, {PARTITIONING.key.get_reference(phrase="partitions")} the
+{ITEM.key.get_reference("elements")}. It selects a '{PARTITION_PIVOT.key.get_reference(phrase="pivot")}'
+{ITEM.key.get_reference(phrase="element")}, {PARTITIONING.key.get_reference(phrase="partitions")} the
 other {ITEM.key.get_reference(phrase="elements")} into two {SUBSEQUENCE.key.get_reference("sub-sequences")} according to
-whether they are less than or greater than the pivot, and then {RECURSION.key.get_reference("recursively")}
+whether they are less than or greater than the {PARTITION_PIVOT.key.get_reference(phrase="pivot")}, and then
+{RECURSION.key.get_reference("recursively")}
 {SORTING.key.get_reference(phrase="sorts")} the {SUBSEQUENCE.key.get_reference(phrase="sub-sequences")}.
 
 ---
 
 {SORTING.key.get_reference(phrase="Sort")} [3, 1, 4, 2] by always choosing the last
-{ITEM.key.get_reference(phrase="element")} as the pivot:
+{ITEM.key.get_reference(phrase="element")} as the {PARTITION_PIVOT.key.get_reference(phrase="pivot")}:
 
 
-[3, 1, 4, 2]  pivot = 2
+[3, 1, 4, 2]  {PARTITION_PIVOT.key.get_reference(phrase="pivot")} = 2
 
 left  (< 2): [1]
 
@@ -39,7 +42,8 @@ right (> 2): [3, 4]
 single {ITEM.key.get_reference(phrase="element")} → already {SORTING.key.get_reference(phrase="sorted")}: [1]
 
 
-{RECURSION.key.get_reference(phrase="Recursively")} {SORTING.key.get_reference(phrase="sort")} [3, 4]:  pivot = 4
+{RECURSION.key.get_reference(phrase="Recursively")} {SORTING.key.get_reference(phrase="sort")} [3, 4]:
+{PARTITION_PIVOT.key.get_reference(phrase="pivot")} = 4
 
 left  (< 4): [3]
 

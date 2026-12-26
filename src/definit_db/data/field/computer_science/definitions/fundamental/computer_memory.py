@@ -16,7 +16,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 
 
 class _ComputerMemory(Definition):
-    plain_mentions = ("processed",)
+    plain_mentions = ("power", "processed",)
 
     def _get_content(self) -> str:
         return f"""

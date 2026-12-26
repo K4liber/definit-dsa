@@ -1,0 +1,23 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+
+
+class _Reward(Definition):
+    forms = ("rewards",)
+
+    def _get_content(self) -> str:
+        return """
+A reward is a number a learning system receives as feedback after an action. It guides the system toward choices
+that give higher total rewards over time.
+
+---
+
+A game gives a reward of 1 for a win, 0 for a draw and -1 for a loss.
+"""
+
+
+REWARD = _Reward(
+    key=DefinitionKey(name="reward", field=FieldName.COMPUTER_SCIENCE),
+)

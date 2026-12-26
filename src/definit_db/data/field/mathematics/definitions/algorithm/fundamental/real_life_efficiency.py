@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.algorithms.in_place_algorithm import IN_PLACE_ALGORITHM
+from definit_db.data.field.computer_science.definitions.fundamental.memory_buffer import MEMORY_BUFFER
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
@@ -43,7 +44,7 @@ real-life {EFFICIENCY.key.get_reference("efficiency")} differs significantly:
 {ITEM.key.get_reference(phrase="element")}.
 
   {ALGORITHM.key.get_reference(phrase="Implementation")} B: same logic, but copies the entire {INPUT_DATA.key.get_reference("input")}
-into a new {INPUT_DATA.key.get_reference("buffer")} first, adding n extra
+into a new {MEMORY_BUFFER.key.get_reference(phrase="buffer")} first, adding n extra
 {OPERATION.key.get_reference("operations")} of
 {EFFICIENCY.key.get_reference("overhead")}.
 

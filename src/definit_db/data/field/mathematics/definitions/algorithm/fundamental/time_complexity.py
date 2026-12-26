@@ -13,7 +13,6 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 
 class _TimeComplexity(Definition):
-    forms = ("linear-time",)
 
     plain_mentions = ("direct",)
 

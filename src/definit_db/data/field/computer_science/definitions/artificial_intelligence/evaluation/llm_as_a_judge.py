@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.evaluation.human_evaluation import (
     HUMAN_EVALUATION,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.bias import BIAS
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
@@ -34,7 +35,8 @@ LLM-as-a-judge is a method of {EVALUATION.key.get_reference(phrase="evaluation")
 returns a score or a
 comparison, usually as a {STRUCTURED_OUTPUT.key.get_reference(phrase="structured output")}.
 LLM-as-a-judge is faster and cheaper than {HUMAN_EVALUATION.key.get_reference(phrase="human evaluation")},
-and it can run after every change. Its judgments can be biased, for example toward longer
+and it can run after every change. Its judgments can be {BIAS.key.get_reference(phrase="biased")},
+for example toward longer
 {OUTPUT.key.get_reference(phrase="outputs")} or
 toward its own style. They have to be checked against the judgments of people.
 

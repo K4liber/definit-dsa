@@ -1,0 +1,26 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.heuristic import HEURISTIC
+from definit_db.data.field.mathematics.definitions.graph.path import PATH
+
+
+class _AdmissibleHeuristic(Definition):
+    forms = ("admissible",)
+
+    def _get_content(self) -> str:
+        return f"""
+A {HEURISTIC.key.get_reference(phrase="heuristic")} that estimates the remaining cost to a goal is admissible if
+it never gives a value above the minimum possible remaining cost.
+
+---
+
+If the shortest {PATH.key.get_reference(phrase="path")} to the goal has length 8, an estimate of 6 is allowed but
+9 is not. The rule must hold at every starting point.
+"""
+
+
+ADMISSIBLE_HEURISTIC = _AdmissibleHeuristic(
+    key=DefinitionKey(name="admissible heuristic", field=FieldName.MATHEMATICS),
+)

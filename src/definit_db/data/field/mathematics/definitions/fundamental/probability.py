@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.metric import METRIC
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.outcome import OUTCOME
+from definit_db.data.field.mathematics.definitions.fundamental.probability_event import PROBABILITY_EVENT
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
@@ -21,7 +22,8 @@ class _Probability(Definition):
         return f"""
 Probability is a {METRIC.key.get_reference(phrase="measure")} that quantifies the likelihood of
 {ITEM.key.get_reference(phrase="elements")} in a {SET.key.get_reference("set")} 
-or events, typically expressed as a number between 0 and 1. Probabilities indicate
+or {PROBABILITY_EVENT.key.get_reference(phrase="events")}, typically expressed as a number between 0 and 1.
+Probabilities indicate
 how likely different {OBJECT.key.get_reference(phrase="objects")} or {OUTCOME.key.get_reference(phrase="outcomes")} are to occur.
 
 ---

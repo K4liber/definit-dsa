@@ -4,12 +4,15 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
-from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.linear_time_complexity import (
+    LINEAR_TIME_COMPLEXITY,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.logarithm import LOGARITHM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.problem.problem_space import PROBLEM_SPACE
 
@@ -27,13 +30,14 @@ class _LogarithmicComplexity(Definition):
 A {TIME_COMPLEXITY.key.get_reference("time complexity")} classification where an {ALGORITHM.key.get_reference()}
 performs a number of {OPERATION.key.get_reference("operations")} that grows
 logarithmically with the size of the {INPUT_DATA.key.get_reference("input")}. Expressed in
-{BIG_O_NOTATION.key.get_reference("Big O notation")} as O(log n), logarithmic complexity means that each
+{BIG_O_NOTATION.key.get_reference("Big O notation")} as O({LOGARITHM.key.get_reference(phrase="log")} n),
+logarithmic complexity means that each
 {OPERATION.key.get_reference()} reduces the {PROBLEM_SPACE.key.get_reference("problem space")} by a
 {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")}
 (typically by half). This is highly {EFFICIENCY.key.get_reference(phrase="efficient")} and commonly seen in
 {ALGORITHM.key.get_reference(phrase="algorithms")} that repeatedly divide the
-{PROBLEM_SPACE.key.get_reference(phrase="problem space")}. Logarithmic complexity is significantly faster than linear
-{COMPLEXITY.key.get_reference(phrase="complexity")}, especially for large
+{PROBLEM_SPACE.key.get_reference(phrase="problem space")}. Logarithmic complexity is significantly faster than
+{LINEAR_TIME_COMPLEXITY.key.get_reference(phrase="linear time complexity")}, especially for large
 {INPUT_DATA.key.get_reference(phrase="inputs")}, as doubling the
 {INPUT_DATA.key.get_reference("input")} size only adds one additional {OPERATION.key.get_reference()}.
 

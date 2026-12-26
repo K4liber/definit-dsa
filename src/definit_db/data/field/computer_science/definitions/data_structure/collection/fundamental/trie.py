@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
+from definit_db.data.field.computer_science.definitions.fundamental.string_prefix import STRING_PREFIX
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
@@ -32,10 +33,11 @@ used to {STORAGE.key.get_reference(phrase="store")} a dynamic
 {NODE.key.get_reference(phrase="node")} represents a single {CHARACTER.key.get_reference(phrase="character")} of a
 {STRING.key.get_reference(phrase="string")}. The {PATH.key.get_reference(phrase="path")} from the
 {ROOT.key.get_reference(phrase="root")} to a
-{NODE.key.get_reference(phrase="node")} represents a prefix shared by every {STRING.key.get_reference(phrase="string")}
+{NODE.key.get_reference(phrase="node")} represents a {STRING_PREFIX.key.get_reference(phrase="prefix")} shared by
+every {STRING.key.get_reference(phrase="string")}
 that passes through it. The main advantage of a trie is {EFFICIENCY.key.get_reference(phrase="efficient")}
 retrieval of
-{STRING.key.get_reference(phrase="strings")} with common prefixes.
+{STRING.key.get_reference(phrase="strings")} with common {STRING_PREFIX.key.get_reference(phrase="prefixes")}.
 
 ---
 

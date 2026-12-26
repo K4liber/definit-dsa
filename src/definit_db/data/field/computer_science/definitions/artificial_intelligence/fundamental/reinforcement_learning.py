@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.reward import REWARD
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.randomness import RANDOMNESS
 
@@ -23,15 +24,19 @@ Reinforcement learning is the part of
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}, called the
 {AGENT.key.get_reference(phrase="agent")}, learns how to act
 by trial and error. The {AGENT.key.get_reference(phrase="agent")} interacts with an environment: it
-takes an action, observes the new situation, and receives a reward. It learns to choose the actions that give
-the highest total reward over time. It is not told which action is the right one in each situation.
+takes an action, observes the new situation, and receives a {REWARD.key.get_reference(phrase="reward")}. It learns
+to choose the actions that give
+the highest total {REWARD.key.get_reference(phrase="reward")} over time. It is not told which action is the right
+one in each situation.
 
 ---
 
 A {PROGRAM.key.get_reference()} learns to play a game by playing it many times against itself. After every game it
-receives a reward: 1 for a win, -1 for a loss, and 0 for a draw. In the beginning it moves at
+receives a {REWARD.key.get_reference(phrase="reward")}: 1 for a win, -1 for a loss, and 0 for a draw. In the
+beginning it moves at
 {RANDOMNESS.key.get_reference(phrase="random")}. Over many
-games it learns to prefer the moves that lead to wins, because these moves give a higher total reward.
+games it learns to prefer the moves that lead to wins, because these moves give a higher total
+{REWARD.key.get_reference(phrase="reward")}.
 """
 
 

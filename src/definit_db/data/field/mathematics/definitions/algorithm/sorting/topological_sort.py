@@ -11,6 +11,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _TopologicalSort(Definition):
+    plain_mentions = ("linear",)
+
     def _get_content(self) -> str:
         return f"""
 Topological Sort is a {SORTING.key.get_reference()} {ALGORITHM.key.get_reference()} applied to a

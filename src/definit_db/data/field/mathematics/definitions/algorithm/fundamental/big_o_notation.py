@@ -6,6 +6,9 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.linear_time_complexity import (
+    LINEAR_TIME_COMPLEXITY,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.lower_order_term import LOWER_ORDER_TERM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
@@ -42,7 +45,8 @@ O(1) — {CONSTANT.key.get_reference(phrase="constant")}: accessing an {ITEM.key
 {INDEX.key.get_reference(phrase="index")} 
 in an {ARRAY.key.get_reference(phrase="array")}
 
-O(n) — linear: scanning every {ITEM.key.get_reference(phrase="element")} once (e.g. linear search)
+O(n) — {LINEAR_TIME_COMPLEXITY.key.get_reference(phrase="linear")}: scanning every
+{ITEM.key.get_reference(phrase="element")} once
 
 
 Big O drops {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")} and

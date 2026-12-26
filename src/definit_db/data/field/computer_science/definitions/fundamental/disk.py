@@ -11,7 +11,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.volatile imp
 
 
 class _Disk(Definition):
-    plain_mentions = ("term",)
+    plain_mentions = ("power", "term",)
 
     def _get_content(self) -> str:
         return f"""

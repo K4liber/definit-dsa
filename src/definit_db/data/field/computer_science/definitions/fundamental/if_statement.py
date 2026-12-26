@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.control_structure import CONTROL_STRUCTURE
@@ -20,7 +21,8 @@ class _IfStatement(Definition):
 A {CONTROL_STRUCTURE.key.get_reference(phrase="control structure")} that executes a block of
 {INSTRUCTION.key.get_reference("instructions")} only when a given 
 {CONDITION.key.get_reference(phrase="condition")} evaluates to true. It is the most direct way to make 
-execution depend on the {PROGRAM.key.get_reference(phrase="program")}'s state or 
+execution depend on the {PROGRAM.key.get_reference(phrase="program")}'s
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")} or
 {INPUT_DATA.key.get_reference("input")}.
 
 ---

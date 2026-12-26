@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.search_frontier import SEARCH_FRONTIER
 from definit_db.data.field.mathematics.definitions.fundamental.adjacent import ADJACENT
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
@@ -19,7 +20,8 @@ class _BidirectionalSearch(Definition):
 An {ALGORITHM.key.get_reference()} for finding a {PATH.key.get_reference()} between two
 {NODE.key.get_reference("nodes")} in a {GRAPH.key.get_reference()}. It simultaneously runs a search forward from the
 start {NODE.key.get_reference(phrase="node")} and backward from the goal {NODE.key.get_reference(phrase="node")},
-stopping when the two frontiers meet. By searching from both ends, the {ALGORITHM.key.get_reference(phrase="algorithm")}
+stopping when the two {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} meet. By searching from both ends,
+the {ALGORITHM.key.get_reference(phrase="algorithm")}
 can significantly reduce the {PROBLEM_SPACE.key.get_reference(phrase="search space")} compared to
 searching in only one direction.
 

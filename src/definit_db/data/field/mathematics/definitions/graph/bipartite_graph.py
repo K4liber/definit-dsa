@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.disjoint_sets import DISJOINT_SETS
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
@@ -9,10 +10,13 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _BipartiteGraph(Definition):
+    forms = ("bipartite",)
+
     def _get_content(self) -> str:
         return f"""
 A {GRAPH.key.get_reference(phrase="graph")} whose {NODE.key.get_reference(phrase="nodes")} can be divided into two
-disjoint {SET.key.get_reference(phrase="sets")} such that every {EDGE.key.get_reference(phrase="edge")} connects a
+{DISJOINT_SETS.key.get_reference(phrase="disjoint sets")} such that every {EDGE.key.get_reference(phrase="edge")}
+connects a
 {NODE.key.get_reference(phrase="node")} in one {SET.key.get_reference(phrase="set")} to a
 {NODE.key.get_reference(phrase="node")} in the other {SET.key.get_reference(phrase="set")}. In other words, there are no
 {EDGE.key.get_reference(phrase="edges")} connecting {NODE.key.get_reference(phrase="nodes")} within the same

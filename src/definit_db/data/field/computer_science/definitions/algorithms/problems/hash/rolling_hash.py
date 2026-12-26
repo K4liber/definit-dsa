@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.modulo_operation import MODULO_OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
@@ -33,26 +34,27 @@ incrementally, such as when a {WINDOW.key.get_reference(phrase="window")} of fix
 
 The {HASH.key.get_reference(phrase="hash")} of a {WINDOW.key.get_reference(phrase="window")} [a₀, a₁, ...,
 a_{{k-1}}] is defined as a {POLYNOMIAL.key.get_reference(phrase="polynomial")} in a
-{RADIX.key.get_reference(phrase="base")} b (mod m):
+{RADIX.key.get_reference(phrase="base")} b ({MODULO_OPERATION.key.get_reference(phrase="mod")} m):
 
-  h = (a₀·b^{{k-1}} + a₁·b^{{k-2}} + ... + a_{{k-1}}·b^0) mod m
+  h = (a₀·b^{{k-1}} + a₁·b^{{k-2}} + ... + a_{{k-1}}·b^0) {MODULO_OPERATION.key.get_reference(phrase="mod")} m
 
 When the {WINDOW.key.get_reference(phrase="window")} slides by one — the leftmost
 {ITEM.key.get_reference(phrase="element")} a_out leaves and a new {ITEM.key.get_reference(phrase="element")} a_in
 enters on the right —
 the new {HASH.key.get_reference(phrase="hash")} reuses the old one instead of {COMPUTATION.key.get_reference(phrase="recomputing")} from scratch:
 
-  h_new = (b·(h_old − a_out·b^{{k-1}}) + a_in) mod m
+  h_new = (b·(h_old − a_out·b^{{k-1}}) + a_in) {MODULO_OPERATION.key.get_reference(phrase="mod")} m
 
 So each slide costs only a {CONSTANT.key.get_reference(phrase="constant")}
 number of {OPERATION.key.get_reference(phrase="operations")} (subtract,
-multiply, add, mod) regardless of the
+multiply, add, {MODULO_OPERATION.key.get_reference(phrase="mod")}) regardless of the
 {WINDOW.key.get_reference(phrase="window")} length k, instead of the k
 {PRODUCT.key.get_reference(phrase="multiplications")} and additions a full {COMPUTATION.key.get_reference(phrase="recompute")} would need.
 
 ---
 
-{WINDOW.key.get_reference(phrase="Window")} length k = 3, {RADIX.key.get_reference(phrase="base")} b = 10, modulus
+{WINDOW.key.get_reference(phrase="Window")} length k = 3, {RADIX.key.get_reference(phrase="base")} b = 10,
+{MODULO_OPERATION.key.get_reference(phrase="modulus")}
 m = 1000, over the {SEQUENCE.key.get_reference(phrase="sequence")}
 [4, 7, 2, 9, 1]. A naive {HASH_FUNCTION.key.get_reference(phrase="hash function")} {COMPUTATION.key.get_reference(phrase="recomputes")} every
 {WINDOW.key.get_reference(phrase="window")} from
@@ -79,18 +81,18 @@ h([4, 7, 2]) = 472 (initial: 3 mults + 2 adds)
 
 slide to [7, 2, 9]: a_out = 4, a_in = 9
 
-h_new = (10·(472 − 4·100) + 9) mod 1000
+h_new = (10·(472 − 4·100) + 9) {MODULO_OPERATION.key.get_reference(phrase="mod")} 1000
 
-= (10·72 + 9) mod 1000
+= (10·72 + 9) {MODULO_OPERATION.key.get_reference(phrase="mod")} 1000
 
 = 729 (1 sub, 1 mult, 1 add)
 
 
 slide to [2, 9, 1]:  a_out = 7, a_in = 1
 
-h_new = (10·(729 − 7·100) + 1) mod 1000
+h_new = (10·(729 − 7·100) + 1) {MODULO_OPERATION.key.get_reference(phrase="mod")} 1000
 
-= (10·29 + 1) mod 1000
+= (10·29 + 1) {MODULO_OPERATION.key.get_reference(phrase="mod")} 1000
 
 = 291 (1 sub, 1 mult, 1 add)
 

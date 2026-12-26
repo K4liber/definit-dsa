@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _ChainOfThought(Definition):
+    plain_mentions = ("states",)
+
     def _get_content(self) -> str:
         return f"""
 Chain-of-thought is the text in which a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} works through a

@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.code import CODE
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.disk import DISK
@@ -32,7 +33,8 @@ process receives its own region of {COMPUTER_MEMORY.key.get_reference(phrase="me
 A {PROGRAM.key.get_reference(phrase="program")} is static {CODE.key.get_reference(phrase="code")} {STORAGE.key.get_reference(phrase="stored")} on a
 {DISK.key.get_reference(phrase="disk")}, while a process is that {PROGRAM.key.get_reference(phrase="program")} in
 motion. Running the same {PROGRAM.key.get_reference(phrase="program")} twice creates two processes, each with its own
-{COMPUTER_MEMORY.key.get_reference(phrase="memory")} and state, even though both came from the same
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")},
+even though both came from the same
 {PROGRAM.key.get_reference(phrase="program")}.
 """
 

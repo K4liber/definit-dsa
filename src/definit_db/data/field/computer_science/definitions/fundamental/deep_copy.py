@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.memory_alloc
 from definit_db.data.field.computer_science.definitions.fundamental.object import OBJECT
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.computer_science.definitions.fundamental.pointer import POINTER
+from definit_db.data.field.computer_science.definitions.fundamental.shallow_copy import SHALLOW_COPY
 
 
 class _DeepCopy(Definition):
@@ -31,7 +32,8 @@ deep copy of A produces a new
 {OBJECT.key.get_reference(phrase="object")} A' that {POINTER.key.get_reference(phrase="references")} brand-new
 copies B' and C' rather than the originals.
 Modifying a value inside B through A leaves B' untouched, because A' reaches B' through its own
-{POINTER.key.get_reference(phrase="pointers")} and shares no memory with A. A shallow copy of A, in contrast, would
+{POINTER.key.get_reference(phrase="pointers")} and shares no memory with A. A
+{SHALLOW_COPY.key.get_reference(phrase="shallow copy")} of A, in contrast, would
 reuse the same B and C, so edits made through either copy would be visible through the other.
 """
 

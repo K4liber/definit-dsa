@@ -11,15 +11,13 @@ class _InputData(Definition):
 
     plain_mentions = (
         "operates",
-        "processed",
         "processes",
     )
 
     def _get_content(self) -> str:
         return f"""
-The input data of a {FUNCTION.key.get_reference()} is what the {FUNCTION.key.get_reference(phrase="function")}
-receives to be processed. It represents the
-initial state or values that the {FUNCTION.key.get_reference(phrase="function")} operates on to produce an
+The input data of a {FUNCTION.key.get_reference(phrase="function")} consists of the values
+that the {FUNCTION.key.get_reference(phrase="function")} operates on to produce an
 {OUTPUT.key.get_reference(phrase="output")}.
 
 ---

@@ -15,6 +15,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.message import MESSAGE
 from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -25,7 +26,8 @@ class _ConversationHistory(Definition):
         return f"""
 The conversation history is the {SEQUENCE.key.get_reference()} of all {MESSAGE.key.get_reference(phrase="messages")}
 exchanged so far in a conversation with a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}. A
-{LANGUAGE_MODEL.key.get_reference(phrase="language model")} keeps no state between requests, so the
+{LANGUAGE_MODEL.key.get_reference(phrase="language model")} keeps no
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")} between requests, so the
 history has to be sent together with every new {MESSAGE.key.get_reference(phrase="message")}; it is only through the
 history that the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} knows what was said before. The history
 occupies {TOKEN.key.get_reference(phrase="tokens")} in

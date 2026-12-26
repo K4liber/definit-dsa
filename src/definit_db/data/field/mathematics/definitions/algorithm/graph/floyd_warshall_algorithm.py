@@ -9,9 +9,9 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_co
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
+from definit_db.data.field.mathematics.definitions.graph.dense_graph import DENSE_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.directed_graph import DIRECTED_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
-from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
@@ -32,7 +32,7 @@ intermediate {NODE.key.get_reference(phrase="node")} is found. It can handle neg
 {CYCLE.key.get_reference("cycles")}. The
 {ALGORITHM.key.get_reference(phrase="algorithm")} has a {TIME_COMPLEXITY.key.get_reference("time complexity")} of O(V³)
 where V is the number of {NODE.key.get_reference(phrase="nodes")}, making it
-{EFFICIENCY.key.get_reference(phrase="efficient")} for dense {GRAPH.key.get_reference(phrase="graphs")} or when
+{EFFICIENCY.key.get_reference(phrase="efficient")} for {DENSE_GRAPH.key.get_reference(phrase="dense graphs")} or when
 all-pairs shortest {PATH.key.get_reference(phrase="paths")} are needed.
 
 ---

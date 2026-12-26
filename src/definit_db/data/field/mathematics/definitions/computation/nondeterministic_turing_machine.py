@@ -3,6 +3,8 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.branch import BRANCH
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
+from definit_db.data.field.computer_science.definitions.fundamental.state_transition import STATE_TRANSITION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
@@ -28,9 +30,11 @@ class _NondeterministicTuringMachine(Definition):
     def _get_content(self) -> str:
         return f"""
 A {TURING_MACHINE.key.get_reference("Turing machine")} where each {INSTRUCTION.key.get_reference()} can have multiple
-possible next states and actions. Given the current state and the {SYMBOL.key.get_reference(phrase="symbol")} being
+possible next {COMPUTATIONAL_STATE.key.get_reference(phrase="states")} and actions. Given the current
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")} and the {SYMBOL.key.get_reference(phrase="symbol")} being
 read, the machine can "choose" among
-several possible transitions, effectively exploring multiple {COMPUTATION.key.get_reference("computational")}
+several possible {STATE_TRANSITION.key.get_reference(phrase="transitions")}, effectively exploring multiple
+{COMPUTATION.key.get_reference("computational")}
 {PATH.key.get_reference("paths")} simultaneously and accepting if any {PATH.key.get_reference(phrase="path")} leads to
 acceptance. It recognizes exactly the same languages as a {DETERMINISTIC_TURING_MACHINE.key.get_reference(phrase="deterministic Turing machine")}, but this {BRANCH.key.get_reference(phrase="branching")} can reach an accepting
 {PATH.key.get_reference(phrase="path")} in far fewer steps, which makes it a convenient model for reasoning about how
@@ -46,7 +50,8 @@ buildable device.
 ---
 
 A {TURING_MACHINE.key.get_reference("Turing machine")} that, upon reading "0", may either write "1" and move
-right or instead halt — two different transitions allowed for the same (state,
+right or instead halt — two different {STATE_TRANSITION.key.get_reference(phrase="transitions")} allowed for the
+same ({COMPUTATIONAL_STATE.key.get_reference(phrase="state")},
 {SYMBOL.key.get_reference(phrase="symbol")}) pair — is
 {DETERMINISM.key.get_reference(phrase="nondeterministic")}. Conceptually it follows both {INSTRUCTION.key.get_reference("instructions")} at once and
 accepts the {INPUT_DATA.key.get_reference(phrase="input")} if any of the explored

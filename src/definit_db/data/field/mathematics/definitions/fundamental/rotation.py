@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _Rotation(Definition):
+    plain_mentions = ("degrees",)
+
     def _get_content(self) -> str:
         return f"""
 A {TRANSFORMATION.key.get_reference(phrase="transformation")} that turns an 

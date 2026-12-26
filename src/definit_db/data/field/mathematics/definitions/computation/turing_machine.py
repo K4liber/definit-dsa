@@ -2,6 +2,8 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
+from definit_db.data.field.computer_science.definitions.fundamental.state_transition import STATE_TRANSITION
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.infinity import INFINITY
@@ -26,11 +28,14 @@ class _TuringMachine(Definition):
 A mathematical model of {COMPUTATION.key.get_reference()} that defines an
 abstract machine. It consists of an {INFINITY.key.get_reference(phrase="infinite")} tape divided into cells, a head that can read and write
 {SYMBOL.key.get_reference(phrase="symbols")} on
-the tape, a state register that {STORAGE.key.get_reference(phrase="stores")} the machine's current state, and a finite
+the tape, a {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} register that
+{STORAGE.key.get_reference(phrase="stores")} the machine's current
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")}, and a finite
 {TABLE.key.get_reference(phrase="table")} of
 {INSTRUCTION.key.get_reference("instructions")} that determines the machine's behavior. The Turing machine
-processes {INPUT_DATA.key.get_reference(phrase="input")} by following a {SEQUENCE.key.get_reference()} of state
-transitions based on the current state
+processes {INPUT_DATA.key.get_reference(phrase="input")} by following a {SEQUENCE.key.get_reference()} of
+{STATE_TRANSITION.key.get_reference(phrase="state transitions")} based on the current
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")}
 and the {SYMBOL.key.get_reference(phrase="symbol")} being read.
 
 ---

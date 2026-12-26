@@ -21,6 +21,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.result import RES
 
 class _ToolCalling(Definition):
     plain_mentions = (
+        "degrees",
         "based",
         "process",
     )

@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.coefficient import COEFFICIENT
 from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.exponent import EXPONENT
+from definit_db.data.field.mathematics.definitions.fundamental.exponentiation import EXPONENTIATION
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.product import PRODUCT
 from definit_db.data.field.mathematics.definitions.fundamental.real_number import REAL_NUMBER
@@ -17,7 +18,8 @@ class _ScientificNotation(Definition):
         return f"""
 A way of writing a {REAL_NUMBER.key.get_reference(phrase="real number")} as the
 {PRODUCT.key.get_reference(phrase="product")} of a
-{COEFFICIENT.key.get_reference()} and a power of ten: a × 10^n, where the {COEFFICIENT.key.get_reference()} a
+{COEFFICIENT.key.get_reference()} and a {EXPONENTIATION.key.get_reference(phrase="power")} of ten: a × 10^n, where
+the {COEFFICIENT.key.get_reference()} a
 satisfies 1 ≤ |a| < 10 and the {EXPONENT.key.get_reference()} n is an {INTEGER.key.get_reference(phrase="integer")}.
 The {EXPONENT.key.get_reference()} sets the magnitude of the number, while the
 {COEFFICIENT.key.get_reference()} carries its significant {DIGIT.key.get_reference(phrase="digits")}.

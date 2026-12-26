@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     CONTEXT_WINDOW,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
@@ -28,7 +29,7 @@ steps of a task and between separate tasks, so that it can use it later. The
 {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is limited, and the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} keeps no
-state between requests. Therefore, the memory is kept outside the
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")} between requests. Therefore, the memory is kept outside the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, in a file or in a database, which is
 its {STORAGE.key.get_reference()}, and the relevant parts of it are put into the {CONTEXT.key.get_reference()}
 when they are needed. Short-term memory holds the current conversation. Long-term memory holds facts and

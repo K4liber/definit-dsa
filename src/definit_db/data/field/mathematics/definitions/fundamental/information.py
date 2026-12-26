@@ -9,6 +9,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.randomness import
 
 class _Information(Definition):
     plain_mentions = (
+        "power",
         "process",
         "refers",
     )

@@ -12,6 +12,7 @@ class _Result(Definition):
     )
 
     plain_mentions = (
+        "address",
         "listed",
         "process",
     )

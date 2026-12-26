@@ -17,6 +17,7 @@ class _Hallucination(Definition):
     forms = ("hallucinations",)
 
     plain_mentions = (
+        "states",
         "based",
         "references",
     )

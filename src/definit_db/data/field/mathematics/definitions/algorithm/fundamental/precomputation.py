@@ -22,6 +22,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 class _Precomputation(Definition):
     plain_mentions = (
+        "prefix",
         "P",
         "reduce",
         "reduces",

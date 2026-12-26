@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.code import CODE
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.test import TEST
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
@@ -12,12 +13,15 @@ from definit_db.data.field.mathematics.definitions.fundamental.condition import 
 class _Assertion(Definition):
     forms = ("assertions",)
 
+    plain_mentions = ("state",)
+
     def _get_content(self) -> str:
         return f"""
 A statement in {CODE.key.get_reference()} that checks whether a 
 {CONDITION.key.get_reference(phrase="condition")} holds.
 
-Assertions are commonly used in {TEST.key.get_reference("tests")} to detect unexpected states.
+Assertions are commonly used in {TEST.key.get_reference("tests")} to detect unexpected
+{COMPUTATIONAL_STATE.key.get_reference(phrase="states")}.
 
 ---
 

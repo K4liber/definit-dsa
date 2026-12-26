@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.outcome import OUTCOME
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
+from definit_db.data.field.mathematics.definitions.fundamental.probability_event import PROBABILITY_EVENT
 
 
 class _Randomness(Definition):
@@ -18,7 +19,8 @@ class _Randomness(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Randomness is the quality of an {OUTCOME.key.get_reference()}, event, or process that cannot be predicted with certainty.
+Randomness is the quality of an {OUTCOME.key.get_reference()},
+{PROBABILITY_EVENT.key.get_reference(phrase="event")}, or process that cannot be predicted with certainty.
 In mathematics, randomness is modeled using {PROBABILITY.key.get_reference(phrase="probabilities")} and 
 {DISTRIBUTION.key.get_reference(phrase="distributions")}: individual {OUTCOME.key.get_reference(phrase="outcomes")} may be uncertain, while their
 long-run behavior can still have a precise mathematical description.

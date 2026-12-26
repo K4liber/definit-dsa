@@ -11,14 +11,17 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
 from definit_db.data.field.mathematics.definitions.graph.weighted_graph import WEIGHTED_GRAPH
 from definit_db.data.field.mathematics.definitions.notations.term import TERM
+from definit_db.data.field.mathematics.definitions.tree.node_depth import NODE_DEPTH
 
 
 class _BreadthFirstSearch(Definition):
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference()} for traversing or searching a {GRAPH.key.get_reference()} structure. It explores all
-{NODE.key.get_reference("nodes")} at the current depth level before moving to {NODE.key.get_reference(phrase="nodes")}
-at the next depth level. The {ALGORITHM.key.get_reference(phrase="algorithm")} starts at a given
+{NODE.key.get_reference("nodes")} at the current {NODE_DEPTH.key.get_reference(phrase="depth")} level before
+moving to {NODE.key.get_reference(phrase="nodes")}
+at the next {NODE_DEPTH.key.get_reference(phrase="depth")} level. The
+{ALGORITHM.key.get_reference(phrase="algorithm")} starts at a given
 {NODE.key.get_reference(phrase="node")} and systematically visits all
 {ADJACENT.key.get_reference(phrase="neighboring")}
 {NODE.key.get_reference(phrase="nodes")} first, then visits all unvisited {ADJACENT.key.get_reference(phrase="neighbors")} of those {ADJACENT.key.get_reference(phrase="neighbors")}, and so on. This

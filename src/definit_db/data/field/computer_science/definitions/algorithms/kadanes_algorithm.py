@@ -6,8 +6,10 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.linear_time_complexity import (
+    LINEAR_TIME_COMPLEXITY,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.optimization import OPTIMIZATION
-from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
@@ -26,7 +28,7 @@ Kadane's algorithm is an {ALGORITHM.key.get_reference(phrase="algorithm")} for f
 {DYNAMIC_PROGRAMMING.key.get_reference(phrase="dynamic programming")}
 {RECURRENCE.key.get_reference(phrase="recurrence")} that tracks the best {SUBARRAY.key.get_reference(phrase="subarray")}
 ending at the current position and the best {SUBARRAY.key.get_reference(phrase="subarray")} seen so far, producing an
-{OPTIMIZATION.key.get_reference(phrase="optimized")} {TIME_COMPLEXITY.key.get_reference(phrase="linear-time")}
+{OPTIMIZATION.key.get_reference(phrase="optimized")} {LINEAR_TIME_COMPLEXITY.key.get_reference(phrase="linear-time")}
 ({BIG_O_NOTATION.key.get_reference(phrase="O(n)")}) {SOLUTION.key.get_reference(phrase="solution")} to the maximum
 {SUBARRAY.key.get_reference(phrase="subarray")} {PROBLEM.key.get_reference(phrase="problem")}.
 

@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.definitions.tree.binary_tree import BINAR
 from definit_db.data.field.mathematics.definitions.tree.child import CHILD
 from definit_db.data.field.mathematics.definitions.tree.full_binary_tree import FULL_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.leaf import LEAF
+from definit_db.data.field.mathematics.definitions.tree.node_depth import NODE_DEPTH
 
 
 class _PerfectBinaryTree(Definition):
@@ -14,10 +15,11 @@ class _PerfectBinaryTree(Definition):
         return f"""
 A {BINARY_TREE.key.get_reference("binary tree")} in which every internal (non-{LEAF.key.get_reference("leaf")})
 {NODE.key.get_reference("node")} has exactly two {CHILD.key.get_reference(phrase="children")} and all
-{LEAF.key.get_reference("leaf")} {NODE.key.get_reference(phrase="nodes")} are at the same depth.
+{LEAF.key.get_reference("leaf")} {NODE.key.get_reference(phrase="nodes")} are at the same
+{NODE_DEPTH.key.get_reference(phrase="depth")}.
 
 Equivalently, a perfect binary tree is {FULL_BINARY_TREE.key.get_reference("full")} 
-and all {LEAF.key.get_reference(phrase="leaves")} are at the same depth.
+and all {LEAF.key.get_reference(phrase="leaves")} are at the same {NODE_DEPTH.key.get_reference(phrase="depth")}.
 
 ---
 
@@ -25,7 +27,7 @@ Take {NODE.key.get_reference("node")} "A" with {CHILD.key.get_reference("childre
 {CHILD.key.get_reference(phrase="children")} "D" and "E" and "C" has {CHILD.key.get_reference(phrase="children")} "F"
 and "G". Every internal {NODE.key.get_reference(phrase="node")} has exactly two
 {CHILD.key.get_reference(phrase="children")}, and the {LEAF.key.get_reference("leaves")} "D", "E", "F", "G" all sit at
-the same depth, so this {FULL_BINARY_TREE.key.get_reference("full")}
+the same {NODE_DEPTH.key.get_reference(phrase="depth")}, so this {FULL_BINARY_TREE.key.get_reference("full")}
 {BINARY_TREE.key.get_reference(phrase="binary tree")} is also perfect.
 """
 

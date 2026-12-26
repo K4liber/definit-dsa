@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.expression import
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
+from definit_db.data.field.mathematics.definitions.fundamental.sine import SINE
 from definit_db.data.field.mathematics.definitions.problem.constraint import CONSTRAINT
 
 
@@ -25,7 +26,8 @@ point for comparison.
 
 ---
 
-The {FUNCTION.key.get_reference()} f(x) = sin(x) only ever produces values between -1 and 1. The
+The {FUNCTION.key.get_reference()} f(x) = {SINE.key.get_reference(phrase="sin")}(x) only ever produces values
+between -1 and 1. The
 number 1 is a bound: no matter which {INPUT_DATA.key.get_reference(phrase="input")} is chosen,
 the
 {FUNCTION.key.get_reference(phrase="function")} never exceeds it.

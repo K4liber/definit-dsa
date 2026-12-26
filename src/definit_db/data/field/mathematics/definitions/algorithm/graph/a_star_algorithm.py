@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.admissible_heuristic import (
+    ADMISSIBLE_HEURISTIC,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.greedy_algorithm import GREEDY_ALGORITHM
@@ -36,7 +39,8 @@ prioritize more promising {PATH.key.get_reference(phrase="paths")} and find the 
 {NODE.key.get_reference(phrase="node")} (g-score) and the estimated total cost through the current
 {NODE.key.get_reference(phrase="node")} to the goal (f-score = g-score +
 {HEURISTIC.key.get_reference(phrase="heuristic")}). It requires the {HEURISTIC.key.get_reference(phrase="heuristic")} to
-be admissible (never overestimating the actual cost) to guarantee finding the
+be {ADMISSIBLE_HEURISTIC.key.get_reference(phrase="admissible")} (never overestimating the actual cost) to
+guarantee finding the
 {OPTIMAL_SOLUTION.key.get_reference("optimal")} {PATH.key.get_reference(phrase="path")}.
 
 ---

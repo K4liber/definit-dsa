@@ -5,6 +5,9 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.complexity_theory import COMPLEXITY_THEORY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.solution_certificate import (
+    SOLUTION_CERTIFICATE,
+)
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.computation.deterministic_turing_machine import (
@@ -53,7 +56,8 @@ does any {SUBSET_SUM.key.get_reference(phrase="subset sum")} to T?
 Finding a {SOLUTION.key.get_reference()} may require checking {EXPONENTIAL.key.get_reference(phrase="exponentially")} 
 many {SUBSET.key.get_reference("subsets")}.
 
-But verifying a proposed {SOLUTION.key.get_reference()} is easy — given the certificate {{4, 5}}:
+But verifying a proposed {SOLUTION.key.get_reference()} is easy — given the
+{SOLUTION_CERTIFICATE.key.get_reference(phrase="certificate")} {{4, 5}}:
 
 4 + 5 = 9, checked in {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} {TIME_COMPLEXITY.key.get_reference("time")}.
 

@@ -13,6 +13,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.program impo
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
+from definit_db.data.field.mathematics.definitions.fundamental.multiplicity import MULTIPLICITY
 from definit_db.data.field.mathematics.definitions.fundamental.multiset import MULTISET
 
 
@@ -33,7 +34,8 @@ supported.
 ---
 
 For example, a bag collecting exam scores might hold {72, 85, 72, 90}: the score 72 appears twice, and that 
-multiplicity is preserved. A {PROGRAM.key.get_reference(phrase="program")} can add more scores and walk through 
+{MULTIPLICITY.key.get_reference(phrase="multiplicity")} is preserved. A
+{PROGRAM.key.get_reference(phrase="program")} can add more scores and walk through
 every {STORAGE.key.get_reference(phrase="stored")} {ITEM.key.get_reference(phrase="item")}, but it cannot remove a specific one.
 """
 

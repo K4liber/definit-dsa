@@ -23,6 +23,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.metric import MET
 class _Grounding(Definition):
     forms = ("grounded",)
 
+    plain_mentions = ("degree",)
+
     def _get_content(self) -> str:
         return f"""
 Grounding is the degree to which a {COMPLETION.key.get_reference()} of a

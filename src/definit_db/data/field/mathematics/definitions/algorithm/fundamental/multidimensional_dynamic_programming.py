@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.dynamic_programming import DYNAMIC_PROGRAMMING
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.one_dimensional_dynamic_programming import (
@@ -24,16 +25,19 @@ class _MultidimensionalDynamicProgramming(Definition):
         return f"""
 Multidimensional Dynamic Programming is a form of 
 {DYNAMIC_PROGRAMMING.key.get_reference(phrase="dynamic programming")} where each 
-{SUBPROBLEM.key.get_reference(phrase="subproblem")} state is identified by multiple 
+{SUBPROBLEM.key.get_reference(phrase="subproblem")} {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} is
+identified by multiple
 {INDEX.key.get_reference(phrase="indices")}. Unlike 
-{ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, it {STORAGE.key.get_reference(phrase="stores")} states across a 
+{ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, it
+{STORAGE.key.get_reference(phrase="stores")} {COMPUTATIONAL_STATE.key.get_reference(phrase="states")} across a
 multi-{AXIS.key.get_reference(phrase="axis")} structure such as a {MATRIX.key.get_reference()}.
 
 ---
 
 Count the number of {PATH.key.get_reference(phrase="paths")} from (0,0) to
 (2,2) in a {MATRIX.key.get_reference(phrase="grid")}, moving only right or down.
-Each {SUBPROBLEM.key.get_reference()} state is identified by two {INDEX.key.get_reference(phrase="indices")} (i, j)
+Each {SUBPROBLEM.key.get_reference()} {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} is identified by two
+{INDEX.key.get_reference(phrase="indices")} (i, j)
 and {STORAGE.key.get_reference(phrase="stored")} in a {MATRIX.key.get_reference()}:
 
 dp[i][j] = number of {PATH.key.get_reference(phrase="paths")} to reach cell
@@ -53,7 +57,8 @@ Row 1: 1, 2, 3
 
 Row 2: 1, 3, 6
 
-There are 6 {PATH.key.get_reference(phrase="paths")} from (0,0) to (2,2). The state space is two-dimensional (row ×
+There are 6 {PATH.key.get_reference(phrase="paths")} from (0,0) to (2,2). The
+{COMPUTATIONAL_STATE.key.get_reference(phrase="state")} space is two-dimensional (row ×
 column),
 which is why a single {INDEX.key.get_reference()}, as in 
 {ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, is not sufficient.

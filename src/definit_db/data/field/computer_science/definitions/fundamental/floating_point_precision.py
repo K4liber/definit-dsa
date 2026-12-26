@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.binary_repre
 from definit_db.data.field.computer_science.definitions.fundamental.float import FLOAT
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.exponentiation import EXPONENTIATION
 from definit_db.data.field.mathematics.definitions.fundamental.real_number import REAL_NUMBER
 
 
@@ -33,7 +34,7 @@ representable approximation.
 
 Because 0.1 is {STORAGE.key.get_reference(phrase="stored")} approximately, adding it to itself three times does not produce exactly 0.3:
 0.1 + 0.1 + 0.1 = 0.30000000000000004. In contrast, values such as 0.5 and 0.25 are {STORAGE.key.get_reference(phrase="stored")} exactly, because they
-are negative powers of two (2^-1 and 2^-2).
+are negative {EXPONENTIATION.key.get_reference(phrase="powers")} of two (2^-1 and 2^-2).
 """
 
 

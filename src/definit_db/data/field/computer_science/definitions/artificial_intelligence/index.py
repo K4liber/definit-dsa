@@ -39,21 +39,35 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.artificial_intelligence import (
     ARTIFICIAL_INTELLIGENCE,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.bias import BIAS
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.deep_learning import (
     DEEP_LEARNING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.inference import INFERENCE
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.loss_function import (
+    LOSS_FUNCTION,
+)
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning import (
     MACHINE_LEARNING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
     MACHINE_LEARNING_MODEL,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.modality import MODALITY
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.model_parameter import (
     MODEL_PARAMETER,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.neural_network import (
     NEURAL_NETWORK,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.neural_network_architecture import (
+    NEURAL_NETWORK_ARCHITECTURE,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.neural_network_layer import (
+    NEURAL_NETWORK_LAYER,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.noise_in_data import (
+    NOISE_IN_DATA,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.overfitting import (
     OVERFITTING,
@@ -61,12 +75,16 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.reinforcement_learning import (
     REINFORCEMENT_LEARNING,
 )
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.reward import REWARD
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.supervised_learning import (
     SUPERVISED_LEARNING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training import TRAINING
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.training_data import (
     TRAINING_DATA,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.underfitting import (
+    UNDERFITTING,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.unsupervised_learning import (
     UNSUPERVISED_LEARNING,
@@ -263,10 +281,13 @@ artificial_intelligence_index: list[Definition] = [
     ARTIFICIAL_INTELLIGENCE,
     MACHINE_LEARNING,
     MACHINE_LEARNING_MODEL,
-    MODEL_PARAMETER,
+    LOSS_FUNCTION,
     TRAINING,
+    MODEL_PARAMETER,
     INFERENCE,
+    NEURAL_NETWORK_LAYER,
     NEURAL_NETWORK,
+    NEURAL_NETWORK_ARCHITECTURE,
     DEEP_LEARNING,
     TOKEN,
     TOKENIZATION,
@@ -304,8 +325,12 @@ artificial_intelligence_index: list[Definition] = [
     PROMPT_ENGINEERING,
     SUPERVISED_LEARNING,
     UNSUPERVISED_LEARNING,
+    REWARD,
     REINFORCEMENT_LEARNING,
+    BIAS,
     TRAINING_DATA,
+    NOISE_IN_DATA,
+    UNDERFITTING,
     OVERFITTING,
     SPECIAL_TOKEN,
     SUBWORD_TOKENIZATION,
@@ -319,6 +344,7 @@ artificial_intelligence_index: list[Definition] = [
     KNOWLEDGE_DISTILLATION,
     QUANTIZATION,
     FOUNDATION_MODEL,
+    MODALITY,
     MULTIMODAL_MODEL,
     OPEN_WEIGHT_MODEL,
     MAX_TOKENS,

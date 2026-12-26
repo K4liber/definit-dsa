@@ -2,6 +2,9 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.solution_certificate import (
+    SOLUTION_CERTIFICATE,
+)
 from definit_db.data.field.mathematics.definitions.fundamental.integer import INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.fundamental.subset import SUBSET
@@ -25,7 +28,8 @@ Check whether any {SUBSET.key.get_reference(phrase="subset")} of S sums to 9:
 
   {{3, 1, 5}} → 3 + 1 + 5 = 9  ✓
 
-Answer: yes. The {SUBSET.key.get_reference(phrase="subset")} {{3, 1, 5}} (and also {{4, 5}}) is a witness.
+Answer: yes. The {SUBSET.key.get_reference(phrase="subset")} {{3, 1, 5}} (and also {{4, 5}}) is a
+{SOLUTION_CERTIFICATE.key.get_reference(phrase="witness")}.
 
 Counter-example: S = {{2, 4, 6}},  T = 5 → no subset sums to 5, answer: no.
 """

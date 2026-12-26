@@ -16,6 +16,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.interval import I
 class _Byte(Definition):
     forms = ("bytes",)
 
+    plain_mentions = ("architectures",)
+
     def _get_content(self) -> str:
         return f"""
 A unit of digital {INFORMATION.key.get_reference(phrase="information")} consisting of eight 

@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
+from definit_db.data.field.computer_science.definitions.fundamental.whitespace import WHITESPACE
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYMBOL
@@ -22,7 +23,7 @@ class _String(Definition):
         return f"""
 A {SEQUENCE.key.get_reference(phrase="sequence")} of {CHARACTER.key.get_reference(phrase="characters")}, typically 
 used to represent text. Strings can be of variable length and can contain letters, 
-numbers, {SYMBOL.key.get_reference(phrase="symbols")}, and whitespace.
+numbers, {SYMBOL.key.get_reference(phrase="symbols")}, and {WHITESPACE.key.get_reference(phrase="whitespace")}.
 
 ---
 
