@@ -17,6 +17,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.metric import MET
 
 class _Benchmark(Definition):
     plain_mentions = (
+        "application",
         "measured",
         "measures",
         "performance",

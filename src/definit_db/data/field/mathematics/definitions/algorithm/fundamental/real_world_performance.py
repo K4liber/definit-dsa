@@ -21,6 +21,7 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 class _RealWorldPerformance(Definition):
     plain_mentions = (
+        "applications",
         "factors",
         "refers",
         "scales",

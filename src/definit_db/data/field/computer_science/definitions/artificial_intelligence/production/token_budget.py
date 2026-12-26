@@ -19,6 +19,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.system_prompt import (
     SYSTEM_PROMPT,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 
 
 class _TokenBudget(Definition):
@@ -41,7 +42,8 @@ predictable.
 
 ---
 
-An application uses a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with a
+An {APPLICATION.key.get_reference(phrase="application")} uses a
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with a
 {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of 8,000
 {TOKEN.key.get_reference(phrase="tokens")}. It sets the token budget for a request to: 500
 {TOKEN.key.get_reference(phrase="tokens")} for the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}, 2,000

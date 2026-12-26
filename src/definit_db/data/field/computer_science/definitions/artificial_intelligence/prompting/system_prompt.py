@@ -12,6 +12,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.message import MESSAGE
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.role import ROLE
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 
 
@@ -33,7 +34,7 @@ user, it stays the same while the conversation continues, and it is meant to tak
 
 ---
 
-A translation application starts every conversation with the system
+A translation {APPLICATION.key.get_reference(phrase="application")} starts every conversation with the system
 prompt `Translate every user message into German. Reply with the translation only.` The user then sends plain English
 sentences, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers each of them with its German
 translation. Without the system prompt, the same

@@ -264,7 +264,7 @@ describe('App integration scenarios', () => {
     await user.click(screen.getByRole('button', { name: 'Progress' }));
 
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
     });
 
     expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toHaveLength(1);
@@ -274,7 +274,7 @@ describe('App integration scenarios', () => {
 
     await secondRender.user.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
     });
   });
 
@@ -366,9 +366,9 @@ describe('App integration scenarios', () => {
     fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
     });
-    const statsBefore = screen.getByText(/^1 out of \d+$/).textContent;
+    const statsBefore = screen.getByText('Definitions learned').nextElementSibling?.textContent;
 
     // Hide learned definitions on the graph — stats must stay the same.
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
@@ -379,9 +379,8 @@ describe('App integration scenarios', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling?.textContent).toBe(statsBefore);
     });
-    expect(screen.getByText(/^1 out of \d+$/).textContent).toBe(statsBefore);
   }, 20000);
 
   it('lists filtering results sorted by level and selects a definition on click', async () => {

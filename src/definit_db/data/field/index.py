@@ -108,8 +108,13 @@ from definit_db.data.field.computer_science.definitions.data_structure.primitive
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.integer import (
     INTEGER as COMPUTER_SCIENCE_INTEGER,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
+from definit_db.data.field.computer_science.definitions.fundamental.application_programming_interface import (
+    APPLICATION_PROGRAMMING_INTERFACE,
+)
 from definit_db.data.field.computer_science.definitions.fundamental.arithmetic_right_shift import ARITHMETIC_RIGHT_SHIFT
 from definit_db.data.field.computer_science.definitions.fundamental.assertion import ASSERTION
+from definit_db.data.field.computer_science.definitions.fundamental.authentication import AUTHENTICATION
 from definit_db.data.field.computer_science.definitions.fundamental.auxiliary_space import AUXILIARY_SPACE
 from definit_db.data.field.computer_science.definitions.fundamental.binary_fractions import BINARY_FRACTIONS
 from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
@@ -427,6 +432,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.venn_diagram impo
 from definit_db.data.field.mathematics.definitions.fundamental.weight import WEIGHT
 from definit_db.data.field.mathematics.definitions.fundamental.window import WINDOW
 from definit_db.data.field.mathematics.definitions.fundamental.xor import XOR
+from definit_db.data.field.mathematics.definitions.graph.acyclic import ACYCLIC
 from definit_db.data.field.mathematics.definitions.graph.acyclic_graph import ACYCLIC_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.adjacency_list import ADJACENCY_LIST
 from definit_db.data.field.mathematics.definitions.graph.adjacency_matrix import ADJACENCY_MATRIX
@@ -634,6 +640,7 @@ DEFINITIONS: list[Definition] = [
     EDGE,
     ADJACENCY_LIST,
     ADJACENCY_MATRIX,
+    ACYCLIC,
     ACYCLIC_GRAPH,
     BIPARTITE_GRAPH,
     CYCLE,
@@ -797,6 +804,8 @@ DEFINITIONS: list[Definition] = [
     BITMASK,
     HAMMING_WEIGHT,
     BUG,
+    APPLICATION,
+    APPLICATION_PROGRAMMING_INTERFACE,
     ARITHMETIC_RIGHT_SHIFT,
     HARDWARE,
     COMPUTER,
@@ -833,6 +842,7 @@ DEFINITIONS: list[Definition] = [
     STACK_OVERFLOW,
     STORAGE,
     ASSERTION,
+    AUTHENTICATION,
     TEST,
     CONCEPTUAL_TEST,
     TEST_CASE,

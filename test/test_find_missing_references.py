@@ -15,6 +15,7 @@ from definit_db.find_missing_references import find_missing_references
 from definit_db.find_missing_references import forms
 from definit_db.find_missing_references import main
 from definit_db.find_missing_references import plain_mentions
+from definit_db.find_missing_references import unused_everyday_words
 
 
 def _definition(
@@ -429,6 +430,17 @@ def test_check_lets_a_reference_use_an_everyday_word_as_shorthand() -> None:
     assert _checked(definitions) == []
 
 
+def test_unused_everyday_words_require_visible_content() -> None:
+    definition = _definition(
+        name="binary_search",
+        aliases=("alternate label",),
+        declared_forms=("other form",),
+        content="Adelson-Velsky `hidden`\n\n---\n\n[time](mathematics/target)",
+    )
+    words = ("binary", "alternate", "other", "adelson", "velsky", "hidden", "time", "target")
+    assert unused_everyday_words([definition], words) == ["alternate", "binary", "hidden", "other", "target"]
+
+
 def test_everyday_words_are_the_words_no_definition_declares() -> None:
     definitions = [
         _definition(
@@ -439,20 +451,18 @@ def test_everyday_words_are_the_words_no_definition_declares() -> None:
         _definition(name="list", content="Lists keep items.", field="computer_science"),
         _definition(name="AND", content="AND is true when a and b are true.", aliases=("XOR",)),
     ]
-    # Words of the contents (inline code left out) and of the names, aliases and forms; a phrase of a
+    # Only words in the contents (inline code left out), not metadata-only words; a phrase of a
     # definition that is one word is left out, however it is capitalised ("searches", "list", "xor").
     # An acronym keeps its case: "and" stays an everyday word because the content also writes it in small
     # letters, "xor" does not.
     assert everyday_words(definitions) == (
         "and",
         "are",
-        "binary",
         "is",
         "it",
         "items",
         "keep",
         "lists",
-        "search",
         "sorted",
         "true",
         "when",

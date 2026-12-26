@@ -96,8 +96,9 @@ test('marks a definition as learned and restores progress from localStorage', as
   await markLearnedButton.click();
 
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
-  await expect(page.getByText(/Definitions learned/i)).toBeVisible();
-  await expect(page.getByText(/^1 out of \d+$/)).toBeVisible();
+  const learnedCount = page.getByText('Definitions learned', { exact: true }).locator('+ div');
+  await expect(learnedCount).toBeVisible();
+  await expect(learnedCount).toHaveText(/^1 out of \d+$/);
 
   await expect
     .poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]').length))
@@ -105,7 +106,8 @@ test('marks a definition as learned and restores progress from localStorage', as
 
   await page.reload();
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
-  await expect(page.getByText(/^1 out of \d+$/)).toBeVisible();
+  await expect(learnedCount).toBeVisible();
+  await expect(learnedCount).toHaveText(/^1 out of \d+$/);
 });
 
 type ProgressSegment = {

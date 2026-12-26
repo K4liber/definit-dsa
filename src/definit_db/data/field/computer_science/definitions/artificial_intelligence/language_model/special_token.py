@@ -24,6 +24,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 
 
 class _SpecialToken(Definition):
@@ -47,7 +48,8 @@ text. During {TRAINING.key.get_reference(phrase="training")}, the
 {TOKEN.key.get_reference(phrase="token")} is placed after every {TRAINING.key.get_reference(phrase="training")} text.
 When the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces `[END]` during
-{TEXT_GENERATION.key.get_reference(phrase="text generation")}, the application stops the
+{TEXT_GENERATION.key.get_reference(phrase="text generation")}, the
+{APPLICATION.key.get_reference(phrase="application")} stops the
 {TEXT_GENERATION.key.get_reference(phrase="generation")} and removes the {TOKEN.key.get_reference(phrase="token")} from
 the {COMPLETION.key.get_reference(phrase="completion")}. `[END]` works as a
 {STOP_SEQUENCE.key.get_reference(phrase="stop sequence")} that the

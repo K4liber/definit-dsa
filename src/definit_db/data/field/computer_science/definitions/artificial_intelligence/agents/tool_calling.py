@@ -14,6 +14,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.structured_output import (
     STRUCTURED_OUTPUT,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
@@ -45,7 +46,8 @@ anything.
 
 A user writes `What is the weather in Berlin?`. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 returns a request with the
-{TOOL.key.get_reference(phrase="tool")} name `get_weather` and the value `Berlin`. The application runs the weather
+{TOOL.key.get_reference(phrase="tool")} name `get_weather` and the value `Berlin`. The
+{APPLICATION.key.get_reference(phrase="application")} runs the weather
 service, which returns `12 degrees, rain`, and gives this {RESULT.key.get_reference(phrase="result")} back to the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} then answers `It is 12

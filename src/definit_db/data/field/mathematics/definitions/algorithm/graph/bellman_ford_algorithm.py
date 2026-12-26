@@ -23,6 +23,7 @@ from definit_db.data.field.mathematics.definitions.graph.weighted_graph import W
 
 class _BellmanFordAlgorithm(Definition):
     plain_mentions = (
+        "applications",
         "direct",
         "means",
         "process",

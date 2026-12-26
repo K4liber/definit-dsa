@@ -14,6 +14,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     SYSTEM_PROMPT,
 )
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.list import LIST
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
@@ -25,7 +26,7 @@ class _Guardrails(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Guardrails are the rules and checks that an application puts around a
+Guardrails are the rules and checks that an {APPLICATION.key.get_reference(phrase="application")} puts around a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} to keep its {INPUT_DATA.key.get_reference(phrase="input")}
 and its {OUTPUT.key.get_reference(phrase="output")} within what is allowed. The {PROGRAM.key.get_reference()} checks
 the {PROMPT.key.get_reference()} before

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.authentication import AUTHENTICATION
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
@@ -24,8 +25,9 @@ part of the overall task.
 
 ---
 
-An online store is a software system. One {PROGRAM.key.get_reference(phrase="program")} handles user authentication,
-another processes payments, and a third manages the product catalogue. Each is its own
+An online store is a software system. One {PROGRAM.key.get_reference(phrase="program")} handles user
+{AUTHENTICATION.key.get_reference(phrase="authentication")}, another processes payments,
+and a third manages the product catalogue. Each is its own
 {PROGRAM.key.get_reference(phrase="program")}, but together they form the software system
 that delivers the shopping experience.
 """

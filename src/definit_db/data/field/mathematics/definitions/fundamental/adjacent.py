@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 
 class _Adjacent(Definition):
     forms = (
+        "adjacency",
         "neighbor",
         "neighbors",
     )

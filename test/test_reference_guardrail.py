@@ -9,6 +9,12 @@ or an everyday word.
 from definit_db.data.everyday_words import EVERYDAY_WORDS
 from definit_db.find_missing_references import check
 from definit_db.find_missing_references import load_definitions
+from definit_db.find_missing_references import unused_everyday_words
+
+
+def test_everyday_words_are_used_in_content() -> None:
+    unused = unused_everyday_words(load_definitions(), EVERYDAY_WORDS)
+    assert not unused, f"Unused everyday words: {', '.join(unused)}"
 
 
 def test_every_mention_of_a_definition_is_a_reference_or_a_declared_plain_mention() -> None:

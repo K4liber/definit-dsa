@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
@@ -33,7 +34,7 @@ background processing at the same time.
 A web browser that downloads images while the user scrolls a page is not running both tasks at the exact same instant on
 a single {PROCESSOR.key.get_reference()}. Instead, the {PROCESSOR.key.get_reference(phrase="processor")} rapidly
 switches between the two {INSTRUCTION.key.get_reference(phrase="instruction")} streams, so each makes progress and the
-application stays responsive.
+{APPLICATION.key.get_reference(phrase="application")} stays responsive.
 """
 
 

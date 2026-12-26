@@ -263,8 +263,8 @@ def _written_lowercase(text: str) -> Iterator[str]:
 def everyday_words(definitions: Sequence[Definition]) -> tuple[str, ...]:
     """Every word of the definitions that is not a phrase of one, in alphabetical order.
 
-    The words are taken from the contents (references included, inline code left out) and from the
-    names, aliases and forms of the definitions. A phrase of a definition that is one word is not an
+    Only content contributes words (visible link labels included, inline code left out).
+    Names, aliases and forms only exclude words. A phrase of a definition that is one word is not an
     everyday word, whatever its case: ``XOR`` is a definition, so "xor" is no everyday word. One
     exception: the contents write ``and``, ``or`` and ``not`` as ordinary words although ``AND``,
     ``OR`` and ``NOT`` are definitions, because an acronym keeps its case. A word that the contents
@@ -278,7 +278,6 @@ def everyday_words(definitions: Sequence[Definition]) -> tuple[str, ...]:
         words.update(_words(masked))
         written.update(_written_lowercase(masked))
         for phrase in phrases(definition):
-            words.update(_words(phrase.replace("_", " ")))
             word = phrase.strip()
             if len(word) > 1 and word.isalpha():
                 spellings[word.lower()].add(word)
@@ -791,6 +790,12 @@ def find_missing_references(definitions: Sequence[Definition], context: int = _D
     return _find(definitions, context)[0]
 
 
+def unused_everyday_words(definitions: Sequence[Definition], words: Collection[str]) -> list[str]:
+    """Check the full corpus, not a subset that may legitimately use only part of the vocabulary."""
+    used = {word for definition in definitions for word in _words(_prepare(definition.content).masked)}
+    return sorted(set(words) - used)
+
+
 def _check(
     definitions: Sequence[Definition], context: int, everyday_words: Collection[str]
 ) -> tuple[list[str], Report]:
@@ -1000,6 +1005,8 @@ def main(argv: list[str] | None = None) -> int:
 
     definitions = load_definitions()
     problems, report = _check(definitions, args.context, EVERYDAY_WORDS)
+    for word in unused_everyday_words(definitions, EVERYDAY_WORDS):
+        problems.append(f"the everyday word {word!r} is unused in definition content")
     text = (
         build_list(report=report, linkable_only=args.linkable)
         if args.format == "list"

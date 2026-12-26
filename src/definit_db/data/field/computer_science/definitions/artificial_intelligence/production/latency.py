@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.completion import COMPLETION
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 
 
@@ -29,7 +30,7 @@ same time.
 
 ---
 
-An application sends a {PROMPT.key.get_reference(phrase="prompt")} to a
+An {APPLICATION.key.get_reference(phrase="application")} sends a {PROMPT.key.get_reference(phrase="prompt")} to a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}. The complete
 {COMPLETION.key.get_reference(phrase="completion")} arrives after 3 seconds, so the latency of the request is 3 seconds.
 The same request takes longer when the {PROMPT.key.get_reference(phrase="prompt")} is longer or when the

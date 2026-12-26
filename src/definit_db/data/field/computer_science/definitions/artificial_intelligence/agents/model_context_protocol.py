@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
     LANGUAGE_MODEL,
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt import PROMPT
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 
@@ -16,19 +17,24 @@ class _ModelContextProtocol(Definition):
 
     def _get_content(self) -> str:
         return f"""
-Model Context Protocol is an open standard that describes how an application connects a
+Model Context Protocol is an open standard that describes how an
+{APPLICATION.key.get_reference(phrase="application")} connects a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} to external {TOOL.key.get_reference(phrase="tools")} and
-sources of {DATA.key.get_reference()}. An application that supports MCP is the client. A service that implements MCP is
+sources of {DATA.key.get_reference()}. An {APPLICATION.key.get_reference(phrase="application")} that supports
+MCP is the client. A service that implements MCP is
 the server. It provides {TOOL.key.get_reference(phrase="tools")}, {DATA.key.get_reference(phrase="data")}, and
 {PROMPT.key.get_reference(phrase="prompts")} in a standard format. Because the format is the same for all services, a
 {PROGRAM.key.get_reference()} that provides a {TOOL.key.get_reference(phrase="tool")} has to be written only once. Every
-application that supports the standard can use it.
+{APPLICATION.key.get_reference(phrase="application")} that supports the standard can use it.
 
 ---
 
-A company writes an MCP server for its internal calendar. From then on, every application that supports
-MCP can use the calendar: a coding assistant in an editor as well as a chat application. The company does
-not have to adapt the calendar to each application, because the calendar is described once, in the format
+A company writes an MCP server for its internal calendar. From then on, every
+{APPLICATION.key.get_reference(phrase="application")} that supports
+MCP can use the calendar: a coding assistant in an editor as well as a chat
+{APPLICATION.key.get_reference(phrase="application")}. The company does
+not have to adapt the calendar to each {APPLICATION.key.get_reference(phrase="application")}, because the
+calendar is described once, in the format
 of the protocol.
 """
 

@@ -24,6 +24,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.system_prompt import (
     SYSTEM_PROMPT,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
@@ -53,7 +54,8 @@ and nothing more.
 
 ---
 
-A support application that answers questions about a product puts into each request: the
+A support {APPLICATION.key.get_reference(phrase="application")} that answers questions about a product puts into
+each request: the
 {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")} with the rules of the assistant, the last few
 {MESSAGE.key.get_reference(phrase="messages")} of the
 conversation, and the three help articles that are most relevant to the question. Older

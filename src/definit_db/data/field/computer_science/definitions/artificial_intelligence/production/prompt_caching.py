@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.system_prompt import (
     SYSTEM_PROMPT,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.cache import CACHE
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
@@ -30,7 +31,7 @@ less for the {TOKEN.key.get_reference(phrase="tokens")} that are found in the {C
 
 ---
 
-An application sends 1,000 requests per hour. All of them start with the same
+An {APPLICATION.key.get_reference(phrase="application")} sends 1,000 requests per hour. All of them start with the same
 {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")} of 2,000 {TOKEN.key.get_reference(phrase="tokens")}, and they
 end with a different user question. With prompt caching, the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}
 is processed once, and the {RESULT.key.get_reference(phrase="result")} is reused for the next requests. Each request

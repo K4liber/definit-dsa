@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.context_window import (
     CONTEXT_WINDOW,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
@@ -37,10 +38,12 @@ earlier experiences that may be useful again.
 
 A user tells a personal assistant {AGENT.key.get_reference(phrase="agent")} `I am vegetarian`. The
 {AGENT.key.get_reference(phrase="agent")} {STORAGE.key.get_reference(phrase="stores")} this fact in its long-term memory. A week later, the user
-asks `Suggest a restaurant`. The application puts the {STORAGE.key.get_reference(phrase="stored")} fact into the {CONTEXT.key.get_reference(phrase="context")}
+asks `Suggest a restaurant`. The {APPLICATION.key.get_reference(phrase="application")} puts the
+{STORAGE.key.get_reference(phrase="stored")} fact into the {CONTEXT.key.get_reference(phrase="context")}
 before the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers, so the
 {AGENT.key.get_reference(phrase="agent")} suggests only vegetarian restaurants. The
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself does not remember anything. The application does.
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself does not remember anything. The
+{APPLICATION.key.get_reference(phrase="application")} does.
 """
 
 

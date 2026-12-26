@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.retrieval.text_embedding import (
     TEXT_EMBEDDING,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
@@ -38,10 +39,12 @@ them, such as a date or a category, before the search. Vector databases are used
 
 ---
 
-An application {STORAGE.key.get_reference(phrase="stores")} 2 million help articles. For each article, it {COMPUTATION.key.get_reference(phrase="computes")} the
+An {APPLICATION.key.get_reference(phrase="application")} {STORAGE.key.get_reference(phrase="stores")} 2 million
+help articles. For each article, it {COMPUTATION.key.get_reference(phrase="computes")} the
 {TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} and {STORAGE.key.get_reference(phrase="stores")} the
 {EMBEDDING.key.get_reference(phrase="embedding")} together with the title and the
-address of the article in a vector database. When a user asks a question, the application sends the
+address of the article in a vector database. When a user asks a question, the
+{APPLICATION.key.get_reference(phrase="application")} sends the
 {EMBEDDING.key.get_reference(phrase="embedding")} of the
 question to the database and gets back the 5 most similar articles in a few milliseconds.
 """

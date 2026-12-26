@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.prompt_engineering import (
     PROMPT_ENGINEERING,
 )
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.computer_science.definitions.fundamental.variable import VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
@@ -26,7 +27,7 @@ use the same {PROMPT_ENGINEERING.key.get_reference(phrase="prompt design")} for 
 ---
 
 The template `Classify this review as positive or negative: {{review}}` contains the placeholder `{{review}}`. For a new
-review, the application replaces the placeholder with the text of the
+review, the {APPLICATION.key.get_reference(phrase="application")} replaces the placeholder with the text of the
 review: `Classify this review as positive or negative: The battery lasts forever.` The
 {INSTRUCTION.key.get_reference(phrase="instruction")} is the same for every review; only the inserted text changes.
 """

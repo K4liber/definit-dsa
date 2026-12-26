@@ -14,6 +14,7 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 )
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
 from definit_db.data.field.computer_science.definitions.artificial_intelligence.prompting.message import MESSAGE
+from definit_db.data.field.computer_science.definitions.fundamental.application import APPLICATION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
@@ -35,7 +36,8 @@ the {CONTEXT.key.get_reference()}, so a long conversation eventually no longer f
 
 A user asks `Who wrote Hamlet?` and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers
 `William Shakespeare`. When the user then
-asks `When was he born?`, the application sends the two earlier {MESSAGE.key.get_reference(phrase="messages")} together
+asks `When was he born?`, the {APPLICATION.key.get_reference(phrase="application")} sends the two earlier
+{MESSAGE.key.get_reference(phrase="messages")} together
 with the new question. From the history, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} knows that
 `he` refers to William Shakespeare, and it
 answers `In 1564`. If only the last question were sent, the
