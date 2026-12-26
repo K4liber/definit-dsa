@@ -42,21 +42,21 @@ const ProgressTab: React.FC<Props> = ({ raw, trackGraph, learned }) => {
       </div>
       <div role="tabpanel" id="progress-panel" aria-labelledby={`progress-${scope}`} tabIndex={0}>
         <div className="dagStats">
-          <div>{overall ? 'Learned definitions' : 'Definitions learned'}</div>
+          <div>Definitions learned</div>
           <div>{stats.learnedDefs} out of {stats.totalDefs}</div>
-          <div>{overall ? 'Unlocked edges' : 'Edges unlocked'}</div>
+          <div>Edges unlocked</div>
           <div>{stats.unlockedEdges} out of {stats.totalEdges}</div>
-          <div>{overall ? 'Learned levels' : 'Levels completed'}</div>
+          <div>Levels completed</div>
           <div>{stats.completedLevels} out of {stats.totalLevels}</div>
           {groups && (
             <>
-              <div>Learned groups</div>
+              <div>Groups completed</div>
               <div>{groups.learnedGroups} out of {groups.totalGroups}</div>
             </>
           )}
         </div>
         {overall && (
-          <p className="progressNote">A group is learned when all its definitions and prerequisites are learned.</p>
+          <p className="progressNote">A group is complete when all its definitions and prerequisites are learned.</p>
         )}
       </div>
     </div>

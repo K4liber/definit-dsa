@@ -473,10 +473,10 @@ describe('App integration scenarios', () => {
     const panel = within(screen.getByRole('tabpanel', { name: 'Overall progress' }));
     const unlocked = defs.edges.filter((edge) => edge.target === 'mathematics/object').length;
     const levels = new Set(defs.nodes.map((node) => node.level)).size;
-    expect(panel.getByText('Learned definitions').nextElementSibling).toHaveTextContent(`1 out of ${defs.nodes.length}`);
-    expect(panel.getByText('Unlocked edges').nextElementSibling).toHaveTextContent(`${unlocked} out of ${defs.edges.length}`);
-    expect(panel.getByText('Learned levels').nextElementSibling).toHaveTextContent(`0 out of ${levels}`);
-    expect(panel.getByText('Learned groups').nextElementSibling).toHaveTextContent(`0 out of ${defs.groups.length}`);
+    expect(panel.getByText('Definitions learned').nextElementSibling).toHaveTextContent(`1 out of ${defs.nodes.length}`);
+    expect(panel.getByText('Edges unlocked').nextElementSibling).toHaveTextContent(`${unlocked} out of ${defs.edges.length}`);
+    expect(panel.getByText('Levels completed').nextElementSibling).toHaveTextContent(`0 out of ${levels}`);
+    expect(panel.getByText('Groups completed').nextElementSibling).toHaveTextContent(`0 out of ${defs.groups.length}`);
 
     fireEvent.keyDown(overall, { key: 'ArrowLeft' });
     expect(filtered).toHaveFocus();
