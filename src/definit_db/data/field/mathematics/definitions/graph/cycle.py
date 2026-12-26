@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 
 
 class _Cycle(Definition):
+    forms = ("cycles",)
+
     def _get_content(self) -> str:
         return f"""
 A cycle in a {GRAPH.key.get_reference(phrase="graph")} is a non-empty {PATH.key.get_reference(phrase="path")} 

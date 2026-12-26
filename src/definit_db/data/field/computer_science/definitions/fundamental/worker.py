@@ -12,6 +12,13 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 
 
 class _Worker(Definition):
+    forms = ("workers",)
+
+    plain_mentions = (
+        "distributed",
+        "process",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A {PROCESS.key.get_reference(phrase="process")}, 

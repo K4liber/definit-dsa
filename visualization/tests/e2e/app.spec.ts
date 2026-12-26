@@ -72,8 +72,7 @@ test('adds a definition to the track and expands it with its references', async 
 
   await page.getByRole('button', { name: 'Filters' }).click();
   await page.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }).uncheck();
-  // pull in the referenced (more basic) definitions the user should learn first
-  await page.getByRole('checkbox', { name: 'Include references' }).check();
+  await expect(page.getByRole('checkbox', { name: 'Include prerequisites' })).toBeChecked();
   // with nothing learned, the track is mostly not-ready, which is hidden by default
   await page.getByRole('checkbox', { name: 'Show not-ready definitions' }).check();
 
@@ -97,8 +96,9 @@ test('marks a definition as learned and restores progress from localStorage', as
   await markLearnedButton.click();
 
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
-  await expect(page.getByText(/Definitions learned/i)).toBeVisible();
-  await expect(page.getByText(/^1 out of \d+$/)).toBeVisible();
+  const learnedCount = page.getByText('Definitions learned', { exact: true }).locator('+ div');
+  await expect(learnedCount).toBeVisible();
+  await expect(learnedCount).toHaveText(/^1 out of \d+$/);
 
   await expect
     .poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]').length))
@@ -106,7 +106,91 @@ test('marks a definition as learned and restores progress from localStorage', as
 
   await page.reload();
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
-  await expect(page.getByText(/^1 out of \d+$/)).toBeVisible();
+  await expect(learnedCount).toBeVisible();
+  await expect(learnedCount).toHaveText(/^1 out of \d+$/);
+});
+
+type ProgressSegment = {
+  state: string;
+  /** Number of definitions in this state (inline `flex-grow`). */
+  count: number;
+  /** Rendered width as a share of the whole bar. */
+  widthShare: number;
+  x: number;
+  color: string;
+};
+
+async function readProgressBar(page: Page): Promise<{ segments: ProgressSegment[]; labelIsOnTop: boolean }> {
+  return page.evaluate(() => {
+    const button = Array.from(document.querySelectorAll<HTMLButtonElement>('.bottomMenu button')).find(
+      (b) => b.textContent?.trim() === 'Progress',
+    );
+    const bar = button?.querySelector<HTMLElement>('.progressBar');
+    const label = button?.querySelector<HTMLElement>('.tabBtnLabel');
+    if (!bar || !label) throw new Error('Progress bar not found');
+
+    const barWidth = bar.getBoundingClientRect().width;
+    const labelRect = label.getBoundingClientRect();
+    const labelCenter = document.elementFromPoint(
+      labelRect.x + labelRect.width / 2,
+      labelRect.y + labelRect.height / 2,
+    );
+
+    return {
+      labelIsOnTop: label === labelCenter,
+      segments: Array.from(bar.children).map((segment) => {
+        const el = segment as HTMLElement;
+        const rect = el.getBoundingClientRect();
+        return {
+          state: el.classList[1],
+          count: Number(el.style.flexGrow),
+          widthShare: rect.width / barWidth,
+          x: rect.x,
+          color: getComputedStyle(el).backgroundColor,
+        };
+      }),
+    };
+  });
+}
+
+test('renders a progress bar on the "Progress" button', async ({ page }) => {
+  await gotoApp(page);
+  await page.evaluate(() => localStorage.clear()); // initial clear
+  await closeInfoModalIfVisible(page);
+
+  const expectBar = async () => {
+    const { segments, labelIsOnTop } = await readProgressBar(page);
+    const total = segments.reduce((acc, segment) => acc + segment.count, 0);
+    const xs = segments.map((segment) => segment.x);
+
+    // Learned on the left, then ready-to-learn, pre-ready and not-ready, each
+    // in a dark variant of the color of its nodes on the graph.
+    expect(segments.map((segment) => segment.state)).toEqual(['learned', 'ready', 'pre-ready', 'not-ready']);
+    expect(xs).toEqual([...xs].sort((a, b) => a - b));
+    expect(segments.map((segment) => segment.color)).toEqual([
+      'rgb(22, 101, 52)',
+      'rgb(122, 92, 2)',
+      'rgb(51, 65, 85)',
+      'rgb(0, 0, 0)',
+    ]);
+
+    // Every segment is as wide as its share of the definitions, and the
+    // label is painted on top of the bar.
+    for (const segment of segments) {
+      expect(segment.widthShare).toBeCloseTo(total ? segment.count / total : 0, 3);
+    }
+    expect(labelIsOnTop).toBe(true);
+  };
+
+  // Nothing learned: only ready and not-ready definitions.
+  await expectBar();
+
+  // Marking a definition as learned moves it to the learned segment.
+  await page.getByRole('button', { name: /Mark .* as learned/ }).click();
+  await expect
+    .poll(async () => (await readProgressBar(page)).segments[0].count)
+    .toBe(1);
+  await expectBar();
 });
 
 test('shares a filtered view through URL params and survives a reload', async ({ page }) => {
@@ -117,20 +201,20 @@ test('shares a filtered view through URL params and survives a reload', async ({
 
   // Change filters through the UI; the URL must follow.
   await page.getByRole('button', { name: 'Filters' }).click();
-  await page.getByRole('checkbox', { name: 'Include references' }).check();
+  await page.getByRole('checkbox', { name: 'Include prerequisites' }).uncheck();
   await page.getByRole('checkbox', { name: 'Show not-ready definitions' }).check();
 
-  await expect(page).toHaveURL(/ref=1/);
+  await expect(page).toHaveURL(/ref=0/);
   await expect(page).toHaveURL(/notready=1/);
 
   // The filtered view survives a reload (persisted in browser storage).
   await page.reload();
   await closeInfoModalIfVisible(page);
   await page.getByRole('button', { name: 'Filters' }).click();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include prerequisites' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Show not-ready definitions' })).toBeChecked();
 
-  // A shared link with only URL params (fresh storage) applies the same view.
+  // A shared link without ref uses the default, even after a previous opt-out.
   await page.evaluate(() => localStorage.clear());
   await page.goto('/?notready=1');
   // Wait for the app to load before the info modal can appear, then close it.
@@ -138,7 +222,7 @@ test('shares a filtered view through URL params and survives a reload', async ({
   await closeInfoModalIfVisible(page);
   await page.getByRole('button', { name: 'Filters' }).click();
   await expect(page.getByRole('checkbox', { name: 'Show not-ready definitions' })).toBeChecked();
-  await expect(page.getByRole('checkbox', { name: 'Include references' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Include prerequisites' })).toBeChecked();
 
   // "Reset filters" restores defaults, cleans filter params from the URL and
   // clears storage (only the routing param of the selected definition, `sel`,
@@ -171,9 +255,9 @@ test('routes to a definition and goes back to the previous one', async ({ page }
 
   // Clicking a second node pushes another history entry.
   await page.waitForTimeout(1000); // camera refocus after selection
-  await nodeCircle(page, 'trade_off').click();
-  await expect(page).toHaveURL(/sel=mathematics%2Ftrade_off/);
-  await expect(page.getByRole('heading', { level: 3, name: 'trade_off' })).toBeVisible();
+  await nodeCircle(page, 'mathematics/problem').click();
+  await expect(page).toHaveURL(/sel=mathematics%2Fproblem/);
+  await expect(page.getByRole('heading', { level: 3, name: 'problem' })).toBeVisible();
 
   // Browser back returns to the previously viewed definition.
   await page.goBack();
@@ -182,8 +266,8 @@ test('routes to a definition and goes back to the previous one', async ({ page }
 
   // Browser forward returns to the next definition again.
   await page.goForward();
-  await expect(page).toHaveURL(/sel=mathematics%2Ftrade_off/);
-  await expect(page.getByRole('heading', { level: 3, name: 'trade_off' })).toBeVisible();
+  await expect(page).toHaveURL(/sel=mathematics%2Fproblem/);
+  await expect(page.getByRole('heading', { level: 3, name: 'problem' })).toBeVisible();
 });
 
 test('opens a shared definition link directly', async ({ page }) => {

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
@@ -12,21 +13,24 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _HeapTree(Definition):
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
-A type of {TREE.key.get_reference(phrase="tree")} data structure 
-that satisfies the heap property: the value of 
-each {NODE.key.get_reference(phrase="node")} is greater than or equal to (or less than or equal to) the values of 
-its {CHILD.key.get_reference(phrase="children")}. This property allows for {EFFICIENCY.key.get_reference(phrase="efficient")} retrieval of the minimum 
-(or maximum) {ITEM.key.get_reference(phrase="element")} in the tree.
+A type of {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")} that
+satisfies the heap property: the value of each
+{NODE.key.get_reference(phrase="node")} is greater than or equal to (or less than or equal to) the values of its
+{CHILD.key.get_reference(phrase="children")}. This property allows for
+{EFFICIENCY.key.get_reference(phrase="efficient")} retrieval of the minimum (or maximum)
+{ITEM.key.get_reference(phrase="element")} in the {TREE.key.get_reference(phrase="tree")}.
 
 ---
 
-Arrange {NODE.key.get_reference(phrase="nodes")} in a {TREE.key.get_reference(phrase="tree")} so the 
-{ROOT.key.get_reference(phrase="root")} holds 
-"9" with children "5" and "4", and "5" has a child "2". Every {PARENT.key.get_reference(phrase="parent")}'s value is greater than or equal to its 
-children's ("9" ≥ "5" and "4"; "5" ≥ "2"), so the heap property holds and the maximum 
-{ITEM.key.get_reference(phrase="element")} "9" sits at the 
+Arrange {NODE.key.get_reference(phrase="nodes")} in a {TREE.key.get_reference(phrase="tree")} so the
+{ROOT.key.get_reference(phrase="root")} holds "9" with {CHILD.key.get_reference(phrase="children")} "5" and "4", and "5"
+has a {CHILD.key.get_reference(phrase="child")} "2". Every {PARENT.key.get_reference(phrase="parent")}'s value is
+greater than or equal to its {CHILD.key.get_reference(phrase="children")}'s ("9" ≥ "5" and "4"; "5" ≥ "2"), so the heap
+property holds and the maximum {ITEM.key.get_reference(phrase="element")} "9" sits at the
 {ROOT.key.get_reference(phrase="root")}, ready to be read in a single step.
 """
 

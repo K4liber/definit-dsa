@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.data_structure.collection.list.linked_list import LINKED_LIST
 from definit_db.data.field.computer_science.definitions.fundamental.cache import CACHE
 from definit_db.data.field.computer_science.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 
 
 class _LruCache(Definition):
@@ -17,13 +18,16 @@ An LRU cache is a {CACHE.key.get_reference(phrase="cache")} that keeps recently 
 least recently used entry when it needs space for a new one. A common implementation combines a 
 {HASH_TABLE.key.get_reference(phrase="hash table")} for fast lookup with a 
 {LINKED_LIST.key.get_reference(phrase="linked list")} that records entries from most recently used to least 
-recently used. Read and write {OPERATION.key.get_reference(phrase="operations")} update that recency order.
+recently used. Read and write {OPERATION.key.get_reference(phrase="operations")} update that recency
+{ORDER.key.get_reference(phrase="order")}.
 
 ---
 
-For example, an LRU cache with capacity 3 receives the accesses A, B, C, A, D in that order. After A, B, C the cache 
-holds {{A, B, C}} with C most recent. Accessing A again moves it to most recent, giving {{B, C, A}}. Adding D now needs 
-space, so the least recently used entry B is evicted and the cache becomes {{C, A, D}}.
+For example, an LRU cache with capacity 3 receives the accesses A, B, C, A, D in that
+{ORDER.key.get_reference(phrase="order")}. After A, B, C the
+{CACHE.key.get_reference(phrase="cache")} holds {{A, B, C}} with C most recent. Accessing A again moves it to most
+recent, giving {{B, C, A}}. Adding D now needs space, so the least recently used entry B is evicted and the
+{CACHE.key.get_reference(phrase="cache")} becomes {{C, A, D}}.
 """
 
 

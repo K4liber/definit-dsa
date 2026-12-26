@@ -1,0 +1,44 @@
+from definit.definition.definition import Definition
+from definit.definition.definition_key import DefinitionKey
+
+from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.fundamental.machine_learning_model import (
+    MACHINE_LEARNING_MODEL,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.token import TOKEN
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.tokenization import (
+    TOKENIZATION,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.tokenizer import (
+    TOKENIZER,
+)
+from definit_db.data.field.computer_science.definitions.artificial_intelligence.language_model.vocabulary import (
+    VOCABULARY,
+)
+
+
+class _SubwordTokenization(Definition):
+    def _get_content(self) -> str:
+        return f"""
+Subword tokenization is a {TOKENIZATION.key.get_reference()} that splits words into pieces that are smaller than
+words. Frequent words stay whole, and rare words are split into frequent parts. With this method, a
+{VOCABULARY.key.get_reference()} of a fixed size covers every text, also words that were never seen before. The
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can recognize related words such as `play`, `player`, and
+`playing` through the parts that they share.
+
+---
+
+With subword tokenization, the frequent word `playing` stays one {TOKEN.key.get_reference()}, while the rare
+word `unplayable` is split into `un`, `play`, and `able`. All three parts are frequent and already in the
+{VOCABULARY.key.get_reference(phrase="vocabulary")}, so the word can be {TOKENIZER.key.get_reference(phrase="tokenized")} although the
+{TOKENIZER.key.get_reference()} has never seen it.
+"""
+
+
+SUBWORD_TOKENIZATION = _SubwordTokenization(
+    key=DefinitionKey(
+        name="subword tokenization",
+        field=FieldName.COMPUTER_SCIENCE,
+    ),
+    aliases=("subword tokenisation", "subword splitting"),
+)

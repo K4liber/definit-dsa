@@ -7,29 +7,36 @@ from definit_db.data.field.computer_science.definitions.fundamental.dataset impo
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.partitioning import PARTITIONING
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _Clustering(Definition):
+    forms = (
+        "cluster",
+        "clusters",
+    )
+
     def _get_content(self) -> str:
         return f"""
-The task of {PARTITIONING.key.get_reference(phrase="partitioning")} a 
-{DATASET.key.get_reference(phrase="dataset")} into multiple groups (clusters) such that 
-{ITEM.key.get_reference(phrase="items")} in the same cluster are more similar to each other than to items in other 
+The task of {PARTITIONING.key.get_reference(phrase="partitioning")} a {DATASET.key.get_reference(phrase="dataset")} into
+multiple groups (clusters) such that {ITEM.key.get_reference(phrase="items")} in the same cluster are more similar to
+each other than to {ITEM.key.get_reference(phrase="items")} in other
 clusters.
 
-The resulting clusters can be assigned a {LABEL.key.get_reference(phrase="label")} 
+The {RESULT.key.get_reference(phrase="resulting")} clusters can be assigned a {LABEL.key.get_reference(phrase="label")} 
 (e.g., a cluster id) for downstream use.
 
-Clustering {ALGORITHM.key.get_reference(phrase="algorithms")} typically learn structure from unlabeled 
+Clustering {ALGORITHM.key.get_reference(phrase="algorithms")} typically learn structure from {LABEL.key.get_reference(phrase="unlabeled")} 
 {DATA.key.get_reference(phrase="data")}.
 
 ---
 
 Given a {DATASET.key.get_reference(phrase="dataset")} of customers each described by their monthly spending, a
-clustering algorithm might form three groups: low spenders, medium spenders, and high spenders. Customers within a
-single group have similar spending amounts, while customers in different groups differ noticeably. Each group can
-then be assigned a {LABEL.key.get_reference(phrase="label")} such as "low", "medium", or "high" for later use.
+clustering {ALGORITHM.key.get_reference(phrase="algorithm")} might form three groups: low spenders, medium spenders, and
+high spenders. Customers within a single group have similar spending amounts, while customers in different groups differ
+noticeably. Each group can then be assigned a {LABEL.key.get_reference(phrase="label")} such as "low", "medium", or
+"high" for later use.
 """
 
 

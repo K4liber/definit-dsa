@@ -9,6 +9,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 
 
 class _Function(Definition):
+    forms = ("functions",)
+
+    plain_mentions = ("maps",)
+
     def _get_content(self) -> str:
         return f"""
 A function is a kind of {RELATION.key.get_reference(phrase="relation")} from a

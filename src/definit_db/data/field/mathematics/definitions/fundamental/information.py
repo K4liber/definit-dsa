@@ -8,6 +8,11 @@ from definit_db.data.field.mathematics.definitions.fundamental.randomness import
 
 
 class _Information(Definition):
+    plain_mentions = (
+        "process",
+        "refers",
+    )
+
     def _get_content(self) -> str:
         return f"""
 An abstract concept that refers to something which has the power to inform. Any natural process that is not completely 

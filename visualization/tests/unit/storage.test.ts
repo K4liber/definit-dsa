@@ -62,7 +62,7 @@ describe('storage helpers', () => {
 
     expect(loadFiltersFromStorage(KNOWN_GROUPS, KNOWN_NODES)).toEqual({
       track: {
-        includeReferences: false,
+        includeReferences: true,
         groupIds: ['extra_group'],
         definitionIds: ['computer_science/array'],
       },

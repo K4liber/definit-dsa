@@ -7,16 +7,23 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 
 
 class _Transformation(Definition):
+    forms = (
+        "transformations",
+        "transforms",
+        "transforming",
+        "transformed",
+    )
+
     def _get_content(self) -> str:
         return f"""
 An {OPERATION.key.get_reference(phrase="operation")} applied to an 
 {OBJECT.key.get_reference(phrase="object")} that changes its position, orientation, size, or shape, producing 
-a new configuration of the same object.
+a new configuration of the same {OBJECT.key.get_reference(phrase="object")}.
 
 ---
 
 Applying a transformation to the point (2, 3) can move it to the point (7, 3): the point's position changes, 
-but it is still a point — the same object in a new configuration.
+but it is still a point — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
 """
 
 

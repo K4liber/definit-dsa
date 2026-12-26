@@ -121,3 +121,19 @@ Resize the browser window to a narrow desktop width and verify that the controls
 **Manual test scenario**
 
 Open the app on a mobile device or emulator and verify that the interface remains usable and the graph can still be navigated.
+
+### Learning celebrations
+
+Select only `object` and `observable` with prerequisites off. Mark one as learned and check that the green checkmark and a green outline around the definition panel fade together without delaying the next definition. The graph and menus should not glow. Mark the other and check for a longer gold Level 0 celebration around the app instead. Reloading or changing filters must not replay it. With reduced motion enabled, only the badge should fade in and out.
+
+### Progress views
+
+Select a single definition with **Include prerequisites** off. Open Progress and verify that Filtered progress shows only that track. Switch to Overall progress and verify that the counts cover the entire database, including hidden definitions. A group is complete only after all its topics and their prerequisites are learned. Use the left and right arrow keys to switch views.
+
+### #16 **Progress button shows the learning-state bar**
+
+**Importance**: High
+
+**Manual test scenario**
+
+Hover over the "Progress" button and verify that the bar consists of up to four segments — dark green (learned) on the left, then dark yellow (ready to learn), dark grey (pre-ready) and black (not ready) — whose widths match the percentages in the tooltip. Mark a definition as learned and change the track filters, and verify that the segments are resized accordingly. Verify that the "Progress" label stays readable on top of every segment, also on hover and when the tab is active.

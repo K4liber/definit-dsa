@@ -5,25 +5,34 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.string import STRING
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.substring import SUBSTRING
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
+from definit_db.data.field.mathematics.definitions.fundamental.digit import DIGIT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.fundamental.set import SET
 from definit_db.data.field.mathematics.definitions.notations.label import LABEL
 
 
 class _RegularExpression(Definition):
+    forms = ("regular expressions",)
+
+    plain_mentions = ("reference",)
+
     def _get_content(self) -> str:
         return f"""
-A {SEQUENCE.key.get_reference(phrase="sequence")} of 
-{CHARACTER.key.get_reference(phrase="characters")} that defines a search pattern for 
-{STRING.key.get_reference(phrase="strings")}. Regular expressions use special syntax — including literal characters, 
-character classes (sets like `[0-9]`), quantifiers (such as `+` or `*`), and anchors (such as `^` and `$`) — 
-to specify patterns for matching, searching, and manipulating text. 
-Groups and {LABEL.key.get_reference(phrase="labels")} can capture and reference parts of the matched text.
+A {SEQUENCE.key.get_reference(phrase="sequence")} of {CHARACTER.key.get_reference(phrase="characters")} that defines a
+search pattern for {STRING.key.get_reference(phrase="strings")}. Regular expressions use special syntax — including
+literal {CHARACTER.key.get_reference(phrase="characters")}, {CHARACTER.key.get_reference(phrase="character")} classes
+({SET.key.get_reference(phrase="sets")} like `[0-9]`), quantifiers (such as `+` or `*`), and anchors (such as `^`
+and `$`) — to specify patterns for
+matching, searching, and manipulating text. Groups and {LABEL.key.get_reference(phrase="labels")} can capture and
+reference parts of the matched text.
 
 ---
 
-The pattern `[0-9]+` matches one or more digits, so it finds {SUBSTRING.key.get_reference(phrase="substrings")} such 
-as `42` or `7` inside a longer string. The pattern `^[a-z]+$` matches only strings that consist entirely of lowercase 
-letters from start to end, such as `hello` but not `Hello123`.
+The pattern `[0-9]+` matches one or more {DIGIT.key.get_reference(phrase="digits")}, so it finds
+{SUBSTRING.key.get_reference(phrase="substrings")} such
+as `42` or `7` inside a longer {STRING.key.get_reference(phrase="string")}. The pattern `^[a-z]+$` matches only
+{STRING.key.get_reference(phrase="strings")} that consist entirely of lowercase letters from start to end, such
+as `hello` but not `Hello123`.
 """
 
 

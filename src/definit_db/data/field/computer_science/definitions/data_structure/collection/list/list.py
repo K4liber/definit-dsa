@@ -6,23 +6,37 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
     COLLECTION,
 )
 from definit_db.data.field.computer_science.definitions.fundamental.data_type import DATA_TYPE
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 
 
 class _List(Definition):
+    forms = (
+        "lists",
+        "sequences",
+        "listed",
+    )
+
+    plain_mentions = ("leaves",)
+
     def _get_content(self) -> str:
         return f"""
-An ordered {COLLECTION.key.get_reference(phrase="collection")}. Also known as a 
-{SEQUENCE.key.get_reference(phrase="sequence")}. One can add, remove, and pop any
-{ITEM.key.get_reference(phrase="element")} from the list. A list can store
+An {ORDER.key.get_reference(phrase="ordered")} {COLLECTION.key.get_reference(phrase="collection")}.
+Its {ITEM.key.get_reference(phrase="elements")} form a {SEQUENCE.key.get_reference(phrase="sequence")}.
+One can add, remove, and pop any
+{ITEM.key.get_reference(phrase="element")} from the list. A list can {STORAGE.key.get_reference(phrase="store")}
 {ITEM.key.get_reference(phrase="elements")} of different {DATA_TYPE.key.get_reference(phrase="types")}.
 
 ---
 
-For example, a list holding the exam scores [72, 85, 90] keeps them in that exact order. Adding 91 to the end 
-produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last element returns 91 and leaves 
-[72, 90]. Because order matters, [72, 85, 90] is a different list from [90, 85, 72].
+For example, a list holding the exam scores [72, 85, 90] keeps them in that exact
+{ORDER.key.get_reference(phrase="order")}. Adding 91 to the end
+produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last
+{ITEM.key.get_reference(phrase="element")} returns 91 and leaves [72, 90]. Because
+{ORDER.key.get_reference(phrase="order")} matters, [72, 85, 90] is a
+different list from [90, 85, 72].
 """
 
 

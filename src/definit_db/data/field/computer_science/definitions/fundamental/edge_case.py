@@ -6,27 +6,33 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.computer_science.definitions.fundamental.test_case import TEST_CASE
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
-from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
+from definit_db.data.field.mathematics.definitions.fundamental.boundary import BOUNDARY
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import UNIQUENESS
-from definit_db.data.field.mathematics.definitions.problem.criterion import CRITERION
 
 
 class _EdgeCase(Definition):
+    forms = ("edge cases",)
+
     def _get_content(self) -> str:
         return f"""
 A {TEST_CASE.key.get_reference("test case")} designed to cover unusual or
-{BOUND.key.get_reference("boundary")} {CRITERION.key.get_reference("conditions")} where a 
+{BOUNDARY.key.get_reference(phrase="boundary")} {CONDITION.key.get_reference(phrase="conditions")} where a 
 {SOFTWARE_SYSTEM.key.get_reference("system")}, {ALGORITHM.key.get_reference("algorithm")}, or 
 {FUNCTION.key.get_reference("function")} may behave differently.
 
 ---
 
-For a function that finds the smallest {ITEM.key.get_reference()} in a {LIST.key.get_reference()}, the edge cases 
-include the empty list (no {ITEM.key.get_reference()} to choose), a single-element list (only one candidate), and a 
-list where every {ITEM.key.get_reference()} is equal (no {UNIQUENESS.key.get_reference(phrase="unique")} smallest). 
-Each sits at a boundary the function must handle without crashing or returning a wrong result.
+For a {FUNCTION.key.get_reference(phrase="function")} that finds the smallest {ITEM.key.get_reference()} in a
+{LIST.key.get_reference()}, the edge cases include the empty {LIST.key.get_reference(phrase="list")} (no
+{ITEM.key.get_reference()} to choose), a single-{ITEM.key.get_reference(phrase="element")}
+{LIST.key.get_reference(phrase="list")} (only one candidate), and a {LIST.key.get_reference(phrase="list")} where every
+{ITEM.key.get_reference()} is equal (no {UNIQUENESS.key.get_reference(phrase="unique")} smallest). Each sits at a
+{BOUNDARY.key.get_reference(phrase="boundary")} the {FUNCTION.key.get_reference(phrase="function")} must handle without
+crashing or returning a wrong {RESULT.key.get_reference(phrase="result")}.
 """
 
 

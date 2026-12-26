@@ -3,15 +3,20 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.boolean_expression import BOOLEAN_EXPRESSION
+from definit_db.data.field.mathematics.definitions.fundamental.expression import EXPRESSION
+from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.logical_operator import LOGICAL_OPERATOR
 from definit_db.data.field.mathematics.definitions.fundamental.unary_operation import UNARY_OPERATION
 
 
 class _NotOperator(Definition):
+    forms = ("negations",)
+
     def _get_content(self) -> str:
         return f"""
 A {UNARY_OPERATION.key.get_reference(phrase="unary operation")} and
-{LOGICAL_OPERATOR.key.get_reference(phrase="logical operator")} that inverts the truth value of its input.
+{LOGICAL_OPERATOR.key.get_reference(phrase="logical operator")} that inverts the truth value of its
+{INPUT_DATA.key.get_reference(phrase="input")}.
 
 For a {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} A:
 - NOT A is true when A is false.
@@ -21,7 +26,7 @@ For a {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} A:
 
 Given the {BOOLEAN_EXPRESSION.key.get_reference("boolean expression")} "it is raining" (true), 
 NOT inverts it as "NOT it is raining", which evaluates to false since the original 
-expression was true.
+{EXPRESSION.key.get_reference(phrase="expression")} was true.
 """
 
 

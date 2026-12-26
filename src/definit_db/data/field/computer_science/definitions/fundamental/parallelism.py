@@ -12,22 +12,30 @@ from definit_db.data.field.mathematics.definitions.fundamental.quadrant import Q
 
 
 class _Parallelism(Definition):
+    forms = ("parallel",)
+
+    plain_mentions = (
+        "processing",
+        "stream",
+    )
+
     def _get_content(self) -> str:
         return f"""
-A form of {CONCURRENCY.key.get_reference()} where multiple 
-{OPERATION.key.get_reference("operations")} or tasks are executed simultaneously at the exact same time, typically by 
-utilizing multiple {PROCESSOR.key.get_reference("processors")} or processing units. Unlike 
-{CONCURRENCY.key.get_reference()}, which is about managing multiple tasks that may overlap in time, 
-parallelism specifically requires the physical simultaneous execution of tasks. This approach enables 
-{PROGRAM.key.get_reference("programs")} to achieve significant {PERFORMANCE.key.get_reference(phrase="performance")} improvements by dividing work across 
+A form of {CONCURRENCY.key.get_reference()} where multiple {OPERATION.key.get_reference("operations")} or tasks are
+executed simultaneously at the exact same time, typically by utilizing multiple
+{PROCESSOR.key.get_reference("processors")} or processing units. Unlike {CONCURRENCY.key.get_reference()}, which is
+about managing multiple tasks that may overlap in time, parallelism specifically requires the physical simultaneous
+execution of tasks. This approach enables {PROGRAM.key.get_reference("programs")} to achieve significant
+{PERFORMANCE.key.get_reference(phrase="performance")} improvements by dividing work across
 multiple processing units.
 
 ---
 
-Rendering a 4K video frame can be split into four {QUADRANT.key.get_reference(phrase="quadrants")}, each assigned to a 
-separate processor that applies the same stream of {INSTRUCTION.key.get_reference("instructions")} to its quadrant at 
-the exact same instant. All four finish together, so the frame renders roughly four times faster than on a single 
-processor — true parallel execution, not just overlapping progress.
+Rendering a 4K video frame can be split into four {QUADRANT.key.get_reference(phrase="quadrants")}, each assigned to a
+separate {PROCESSOR.key.get_reference(phrase="processor")} that applies the same stream of
+{INSTRUCTION.key.get_reference("instructions")} to its {QUADRANT.key.get_reference(phrase="quadrant")} at the exact same
+instant. All four finish together, so the frame renders roughly four times faster than on a single
+{PROCESSOR.key.get_reference(phrase="processor")} — true parallel execution, not just overlapping progress.
 """
 
 

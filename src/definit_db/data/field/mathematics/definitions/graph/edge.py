@@ -7,10 +7,17 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _Edge(Definition):
+    forms = (
+        "directed edge",
+        "edges",
+        "links",
+        "linked",
+    )
+
     def _get_content(self) -> str:
         return f"""
-An edge is a directed or undirected connection between two {NODE.key.get_reference(phrase="nodes")}. 
-It defines a {RELATION.key.get_reference(phrase="relationship")} or link between them.
+An edge is a connection between two {NODE.key.get_reference(phrase="nodes")} that may have a direction.
+It defines a {RELATION.key.get_reference(phrase="relationship")} between them.
 
 ---
 

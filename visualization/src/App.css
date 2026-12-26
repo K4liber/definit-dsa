@@ -40,6 +40,103 @@ body {
   position: relative;
 }
 
+.learnCelebration {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 14px;
+  color: #79efb5;
+  animation: winFade 700ms ease-out both;
+}
+
+.winBadge {
+  position: absolute;
+  bottom: 74px;
+  left: min(160px, 52%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  background: #0c2726;
+  box-shadow: 0 0 16px #42df952e;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: winPop 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewport:has(> .definitionWin) .bottomPanel:has(.viewer)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px #79efb5ad, inset 0 0 24px #42df952e;
+    animation: winFade 700ms ease-out both;
+  }
+}
+
+.levelWin {
+  color: #ffdb80;
+  box-shadow: inset 0 0 0 2px #ffd36bab, inset 0 0 38px #ffc65838;
+  animation-duration: 1400ms;
+}
+
+.levelWin .winBadge {
+  top: 16%;
+  bottom: auto;
+  left: 50%;
+  translate: -50% 0;
+  padding: 9px 16px;
+  background: #302615;
+  box-shadow: 0 0 24px #ffca4840;
+  font-size: 15px;
+}
+
+.levelWin .winBadge::before,
+.levelWin .winBadge::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  box-shadow: -9px -14px #79efb5, 5px 18px #fff4cb, 14px -24px #ffdb80;
+  animation: winSparks 850ms ease-out both;
+}
+
+.levelWin .winBadge::after {
+  left: auto;
+  right: -14px;
+  rotate: 180deg;
+}
+
+@keyframes winFade {
+  0%, 100% { opacity: 0; }
+  12%, 65% { opacity: 1; }
+}
+
+@keyframes winPop {
+  0% { transform: translateY(8px) scale(.8); }
+  55% { transform: translateY(-2px) scale(1.06); }
+  100% { transform: none; }
+}
+
+@keyframes winSparks {
+  from { transform: translateX(8px) scale(.5); }
+  to { transform: translateX(-28px) scale(1.3) rotate(35deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winBadge { animation: none; }
+  .levelWin { box-shadow: none; }
+  .levelWin .winBadge::before,
+  .levelWin .winBadge::after { content: none; }
+}
+
 /* ============================== */
 /*  Top Menu                       */
 /* ============================== */
@@ -445,6 +542,37 @@ input[type="text"] {
   border-color: #35518f;
 }
 
+/* ============================== */
+/*  Progress bar (Progress button) */
+/* ============================== */
+
+/* The bar is the button background; the label is painted on top of it. */
+.tabBtnProgress {
+  position: relative;
+  overflow: hidden;
+}
+
+.tabBtnProgress:hover .progressBar,
+.tabBtnProgress.active .progressBar {
+  filter: brightness(1.35);
+}
+
+.progressBar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* Each segment grows with its definition count (inline flex-grow). */
+.progressSegment {
+  flex: 0 1 0;
+  min-width: 0;
+}
+
+.tabBtnLabel {
+  position: relative;
+}
+
 .tabPage {
   display: none;
   min-height: 0;
@@ -618,6 +746,34 @@ input[type="text"] {
 /* ============================== */
 /*  Progress Stats                 */
 /* ============================== */
+
+.progressTabs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #384454;
+}
+
+.progressTabs button {
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #a9b4c0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.progressTabs button[aria-selected="true"] {
+  color: #e6edf3;
+  border-bottom-color: #58a6ff;
+  font-weight: 600;
+}
+
+.progressNote {
+  color: #a9b4c0;
+  font-size: 12px;
+}
 
 .dagStats {
   display: grid;

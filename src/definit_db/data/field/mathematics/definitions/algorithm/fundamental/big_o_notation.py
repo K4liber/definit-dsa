@@ -2,26 +2,33 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.definitions.data_structure.collection.list.array import ARRAY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.lower_order_term import LOWER_ORDER_TERM
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.worst_case import WORST_CASE
 from definit_db.data.field.mathematics.definitions.analysis.asymptotic_behavior import ASYMPTOTIC_BEHAVIOR
 from definit_db.data.field.mathematics.definitions.analysis.upper_bound import UPPER_BOUND
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _BigONotation(Definition):
+    forms = ("O(1)", "O(n log n)", "O(n)", "O(n/2)", "O(n^2)", "O(n^k)")
+
     def _get_content(self) -> str:
         return f"""
-A mathematical notation used to describe the {ASYMPTOTIC_BEHAVIOR.key.get_reference()} of a 
-{FUNCTION.key.get_reference()}, particularly the {UPPER_BOUND.key.get_reference()} of 
-{TIME_COMPLEXITY.key.get_reference()} or {SPACE_COMPLEXITY.key.get_reference()} as the 
+A mathematical notation used to describe the {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of a 
+{FUNCTION.key.get_reference()}, particularly the {UPPER_BOUND.key.get_reference(phrase="upper bound")} of 
+{TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} or {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} as the 
 {INPUT_DATA.key.get_reference(phrase="input")} size grows. Big O notation characterizes the 
 {WORST_CASE.key.get_reference(phrase="worst-case")} growth rate, allowing comparison of 
 {ALGORITHM.key.get_reference(phrase="algorithm")} {EFFICIENCY.key.get_reference()} independent of 
@@ -31,21 +38,24 @@ implementation details.
 
 Example Big O classes:
 
-O(1) — constant: accessing an {ITEM.key.get_reference(phrase="element")} by {INDEX.key.get_reference(phrase="index")} 
-in an array
+O(1) — {CONSTANT.key.get_reference(phrase="constant")}: accessing an {ITEM.key.get_reference(phrase="element")} by
+{INDEX.key.get_reference(phrase="index")} 
+in an {ARRAY.key.get_reference(phrase="array")}
 
-O(n) — linear: scanning every element once (e.g. linear search)
+O(n) — linear: scanning every {ITEM.key.get_reference(phrase="element")} once (e.g. linear search)
 
 
-Big O drops constant factors and lower-order terms. An algorithm that performs 3n + 7 
-{OPERATION.key.get_reference(phrase="operations")} is O(n), not O(3n + 7), because for large n the 
-leading term dominates:
+Big O drops {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")} and
+{LOWER_ORDER_TERM.key.get_reference(phrase="lower-order terms")}. An
+{ALGORITHM.key.get_reference(phrase="algorithm")} that
+performs 3n + 7 {OPERATION.key.get_reference(phrase="operations")} is O(n), not O(3n + 7), because for large n the
+leading {TERM.key.get_reference(phrase="term")} dominates:
 
 
 n = 1 000 000:  3n + 7 = 3 000 007  ≈  3n
 
 
-The notation captures growth rate, not exact operation count.
+The notation captures growth rate, not exact {OPERATION.key.get_reference(phrase="operation")} count.
 """
 
 

@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorit
 from definit_db.data.field.mathematics.definitions.algorithm.searching.depth_first_search import DEPTH_FIRST_SEARCH
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.directed_graph import DIRECTED_GRAPH
+from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
 from definit_db.data.field.mathematics.definitions.graph.graph import GRAPH
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.graph.path import PATH
@@ -14,22 +15,25 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 class _CycleDetection(Definition):
     def _get_content(self) -> str:
         return f"""
-An {ALGORITHM.key.get_reference()} for determining whether a 
-{GRAPH.key.get_reference()} contains a {CYCLE.key.get_reference()}. The algorithm typically uses 
-{DEPTH_FIRST_SEARCH.key.get_reference("depth-first search")} to traverse the graph while tracking 
-visited {NODE.key.get_reference("nodes")} and the current {PATH.key.get_reference()}. If a node is encountered 
-that is already in the current path, a cycle has been detected. Different approaches are used for 
-{DIRECTED_GRAPH.key.get_reference("directed")} versus undirected graphs.
+An {ALGORITHM.key.get_reference()} for determining whether a {GRAPH.key.get_reference()} contains a
+{CYCLE.key.get_reference()}. The {ALGORITHM.key.get_reference(phrase="algorithm")} typically uses
+{DEPTH_FIRST_SEARCH.key.get_reference("depth-first search")} to traverse the {GRAPH.key.get_reference(phrase="graph")}
+while tracking visited {NODE.key.get_reference("nodes")} and the current {PATH.key.get_reference()}. If a
+{NODE.key.get_reference(phrase="node")} is encountered that is already in the current
+{PATH.key.get_reference(phrase="path")}, a {CYCLE.key.get_reference(phrase="cycle")} has been detected. Different
+approaches are used for {DIRECTED_GRAPH.key.get_reference("directed")} versus {DIRECTED_GRAPH.key.get_reference(phrase="undirected")}
+{GRAPH.key.get_reference(phrase="graphs")}.
 
 ---
 
-{DIRECTED_GRAPH.key.get_reference("Directed graph")} edges: A→B, B→C, C→A
+{DIRECTED_GRAPH.key.get_reference("Directed graph")} {EDGE.key.get_reference(phrase="edges")}: A→B, B→C, C→A
 
   {DEPTH_FIRST_SEARCH.key.get_reference("DFS")} from A: visit A → visit B → visit C
   → C points back to A, which is already in the current {PATH.key.get_reference()} 
   → {CYCLE.key.get_reference()} detected ✓
 
-Removing edge C→A (edges: A→B, B→C): DFS completes without revisiting any {NODE.key.get_reference("node")} 
+Removing {EDGE.key.get_reference(phrase="edge")} C→A ({EDGE.key.get_reference(phrase="edges")}: A→B, B→C):
+{DEPTH_FIRST_SEARCH.key.get_reference(phrase="DFS")} completes without revisiting any {NODE.key.get_reference("node")} 
   → no {CYCLE.key.get_reference()} ✓
 """
 

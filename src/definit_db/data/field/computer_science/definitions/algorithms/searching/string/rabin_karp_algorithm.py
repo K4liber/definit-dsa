@@ -8,28 +8,36 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 from definit_db.data.field.computer_science.definitions.data_structure.collection.string.substring import SUBSTRING
 from definit_db.data.field.computer_science.definitions.data_structure.primitive.character import CHARACTER
 from definit_db.data.field.mathematics.definitions.algorithm.fundamental.algorithm import ALGORITHM
-from definit_db.data.field.mathematics.definitions.fundamental.hash_function import HASH_FUNCTION
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
+from definit_db.data.field.mathematics.definitions.fundamental.hash import HASH
 from definit_db.data.field.mathematics.definitions.fundamental.window import WINDOW
 
 
 class _RabinKarpAlgorithm(Definition):
     def _get_content(self) -> str:
         return f"""
-A {STRING.key.get_reference(phrase="string")} searching {ALGORITHM.key.get_reference(phrase="algorithm")} that uses a 
-{ROLLING_HASH.key.get_reference(phrase="rolling hash")} to find a pattern in a 
-{STRING.key.get_reference(phrase="string")}. It computes the {HASH_FUNCTION.key.get_reference(phrase="hash")} of the 
-pattern and the hash of each {SUBSTRING.key.get_reference(phrase="substring")} of the text of the same length as the 
-pattern, and compares them to find matches. Because two different substrings may share the same hash, the algorithm 
-checks the {CHARACTER.key.get_reference(phrase="characters")} directly whenever a hash match occurs to confirm a real 
-match and avoid false positives from {HASH_COLLISION.key.get_reference(phrase="hash collisions")}.
+A {STRING.key.get_reference(phrase="string")} searching {ALGORITHM.key.get_reference(phrase="algorithm")} that uses a
+{ROLLING_HASH.key.get_reference(phrase="rolling hash")} to find a pattern in a
+{STRING.key.get_reference(phrase="string")}. It {COMPUTATION.key.get_reference(phrase="computes")} the {HASH.key.get_reference(phrase="hash")} of the
+pattern and the {HASH.key.get_reference(phrase="hash")} of each
+{SUBSTRING.key.get_reference(phrase="substring")} of the text of the same length as the pattern, and compares them to
+find matches. Because two different {SUBSTRING.key.get_reference(phrase="substrings")} may share the same
+{HASH.key.get_reference(phrase="hash")}, the {ALGORITHM.key.get_reference(phrase="algorithm")} checks the
+{CHARACTER.key.get_reference(phrase="characters")} directly whenever a {HASH.key.get_reference(phrase="hash")}
+match occurs to confirm a real match and avoid false positives from
+{HASH_COLLISION.key.get_reference(phrase="hash collisions")}.
 
 ---
 
-To search for the pattern `abc` in the text `zabcab`, the algorithm hashes `abc`, then hashes each length-3 
-{SUBSTRING.key.get_reference(phrase="substring")} of the text (`zab`, `abc`, `bca`, `cab`) using a 
-{ROLLING_HASH.key.get_reference(phrase="rolling hash")} so that each new 
-{WINDOW.key.get_reference(phrase="window")}'s hash is computed from the previous 
-one. Only when a window's hash equals the pattern's hash does the algorithm compare the characters to confirm the 
+To search for the pattern `abc` in the text `zabcab`, the {ALGORITHM.key.get_reference(phrase="algorithm")}
+{HASH.key.get_reference(phrase="hashes")} `abc`, then {HASH.key.get_reference(phrase="hashes")} each length-3
+{SUBSTRING.key.get_reference(phrase="substring")} of the text
+(`zab`, `abc`, `bca`, `cab`) using a {ROLLING_HASH.key.get_reference(phrase="rolling hash")} so that each new
+{WINDOW.key.get_reference(phrase="window")}'s {HASH.key.get_reference(phrase="hash")} is {COMPUTATION.key.get_reference(phrase="computed")} from the
+previous one. Only when a {WINDOW.key.get_reference(phrase="window")}'s {HASH.key.get_reference(phrase="hash")}
+equals the pattern's {HASH.key.get_reference(phrase="hash")} does the
+{ALGORITHM.key.get_reference(phrase="algorithm")} compare the {CHARACTER.key.get_reference(phrase="characters")} to
+confirm the
 match.
 """
 

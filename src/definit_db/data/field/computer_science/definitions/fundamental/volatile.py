@@ -6,14 +6,16 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 
 
 class _Volatile(Definition):
+    plain_mentions = ("meaning",)
+
     def _get_content(self) -> str:
         return f"""
 A property of {DATA.key.get_reference()} meaning its contents are not retained when power is removed.
 
 ---
 
-Unsaved changes in a document editor are volatile: if the machine loses power before you save,
-the edits disappear. Once saved, the data persists.
+Unsaved changes in a document editor are volatile: if the power is cut before you save,
+the edits disappear. Once saved, the {DATA.key.get_reference(phrase="data")} persists.
 """
 
 

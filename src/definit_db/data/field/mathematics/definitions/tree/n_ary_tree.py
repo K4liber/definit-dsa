@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.tree.tree import TREE
 
 
 class _NAryTree(Definition):
+    plain_mentions = ("limit",)
+
     def _get_content(self) -> str:
         return f"""
 A {TREE.key.get_reference("tree")} in which each 
@@ -15,9 +17,10 @@ A {TREE.key.get_reference("tree")} in which each
 
 ---
 
-Fix n = 3 and build a {TREE.key.get_reference("tree")} where no {NODE.key.get_reference("node")} 
-may have more than three children: "A" has children "B", "C", "D", and "B" has a single child "E". 
-Every node stays within the limit of three children, so this is an n-ary tree with n = 3.
+Fix n = 3 and build a {TREE.key.get_reference("tree")} where no {NODE.key.get_reference("node")} may have more than
+three {CHILD.key.get_reference(phrase="children")}: "A" has {CHILD.key.get_reference(phrase="children")} "B", "C", "D",
+and "B" has a single {CHILD.key.get_reference(phrase="child")} "E". Every {NODE.key.get_reference(phrase="node")} stays
+within the limit of three {CHILD.key.get_reference(phrase="children")}, so this is an n-ary tree with n = 3.
 """
 
 

@@ -14,17 +14,11 @@ test instead.
 import pytest
 from definit.definition.definition import Definition
 
-from definit_db.data.field import FieldName
 from definit_db.data.field.index import get_index
-
-_FIELDS = [FieldName.MATHEMATICS, FieldName.COMPUTER_SCIENCE]
 
 
 def _all_definitions() -> list[Definition]:
-    definitions: list[Definition] = []
-    for field in _FIELDS:
-        definitions.extend(get_index(field).values())
-    return definitions
+    return list(get_index().values())
 
 
 @pytest.mark.parametrize(

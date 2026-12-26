@@ -2,9 +2,14 @@
 root_package = definit_db
 
 [importlinter:contract:1]
-name=AcyclicDependencies
-type=acyclic_siblings
-ancestors = 
-    definit_db
-# depth = 3 -> only check if fields do not depend on each other
-depth = 3  
+# The index imports every definition module, and a definition imports the modules of the definitions it
+# references, of any field. A definition (or a field package) that imported the index would load every
+# definition while one of them is still being loaded, which is a circular import.
+name=DefinitionsDoNotImportTheIndex
+type=forbidden
+source_modules =
+    definit_db.data.field.mathematics
+    definit_db.data.field.computer_science
+forbidden_modules =
+    definit_db.data.field.index
+    definit_db.data.group

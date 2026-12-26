@@ -3,13 +3,16 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 
 
 class _Pixel(Definition):
+    forms = ("pixels",)
+
     def _get_content(self) -> str:
         return f"""
-The smallest addressable unit in a digital image, typically storing
+The smallest addressable unit in a digital image, typically {STORAGE.key.get_reference(phrase="storing")}
 {DATA.key.get_reference()} such as color and intensity values.
 
 ---

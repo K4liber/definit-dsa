@@ -5,7 +5,6 @@ from definit.db.md import DatabaseMd
 from definit.definition.definition import Definition
 
 from definit_db.data.field import FieldName
-from definit_db.serialize import _FIELDS  # type: ignore
 from definit_db.serialize import serialize
 from definit_db.serialize import verify_definitions_package
 
@@ -25,41 +24,47 @@ def test_generate_and_load() -> None:
 
     level_to_number_of_definitions = {level: len(definitions) for level, definitions in level_to_definitions.items()}
     expected_level_to_number_of_definitions = {
-        0: 3,
+        0: 7,
         1: 8,
-        2: 18,
-        3: 15,
-        4: 19,
-        5: 14,
-        6: 19,
-        7: 21,
-        8: 12,
-        9: 6,
-        10: 5,
-        11: 14,
-        12: 19,
-        13: 29,
-        14: 14,
-        15: 21,
-        16: 29,
-        17: 16,
-        18: 7,
-        19: 17,
-        20: 8,
-        21: 3,
-        22: 2,
-        23: 7,
-        24: 7,
-        25: 10,
-        26: 13,
-        27: 12,
-        28: 9,
-        29: 3,
+        2: 8,
+        3: 16,
+        4: 13,
+        5: 13,
+        6: 6,
+        7: 9,
+        8: 15,
+        9: 13,
+        10: 18,
+        11: 12,
+        12: 13,
+        13: 9,
+        14: 8,
+        15: 9,
+        16: 21,
+        17: 17,
+        18: 15,
+        19: 21,
+        20: 23,
+        21: 20,
+        22: 21,
+        23: 19,
+        24: 20,
+        25: 17,
+        26: 19,
+        27: 29,
+        28: 24,
+        29: 26,
+        30: 14,
+        31: 12,
+        32: 6,
+        33: 8,
+        34: 6,
+        35: 5,
     }
     assert level_to_number_of_definitions == expected_level_to_number_of_definitions
 
 
-@pytest.mark.parametrize("field", _FIELDS)
+@pytest.mark.parametrize("field", list(FieldName))
 def test_verify_definitions_package(repo_root_dir: Path, field: FieldName) -> None:
     # Given
     definitions_path = repo_root_dir / "src" / "definit_db" / "data" / "field" / field / "definitions"

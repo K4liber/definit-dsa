@@ -2,21 +2,27 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.computation.computation import COMPUTATION
 from definit_db.data.field.mathematics.definitions.fundamental.conditional_probability import CONDITIONAL_PROBABILITY
 from definit_db.data.field.mathematics.definitions.fundamental.probability import PROBABILITY
 
 
 class _BayesTheorem(Definition):
+    plain_mentions = (
+        "P",
+        "test",
+    )
+
     def _get_content(self) -> str:
         return f"""
-A rule for calculating 
+A rule for {COMPUTATION.key.get_reference(phrase="calculating")} 
 {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probabilities")}.
 
 For two events A and B with P(B) != 0, it states:
 
 P(A | B) = P(B | A) * P(A) / P(B)
 
-This lets P(A | B) be computed from the reverse
+This lets P(A | B) be {COMPUTATION.key.get_reference(phrase="computed")} from the reverse
 {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probability")} P(B | A), together with the
 individual {PROBABILITY.key.get_reference(phrase="probabilities")} of A and B.
 

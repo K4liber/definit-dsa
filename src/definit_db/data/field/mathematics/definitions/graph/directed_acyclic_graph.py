@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.graph.acyclic import ACYCLIC
 from definit_db.data.field.mathematics.definitions.graph.cycle import CYCLE
 from definit_db.data.field.mathematics.definitions.graph.directed_graph import DIRECTED_GRAPH
 from definit_db.data.field.mathematics.definitions.graph.edge import EDGE
@@ -9,10 +10,12 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _DirectedAcyclicGraph(Definition):
+    plain_mentions = ("mean",)
+
     def _get_content(self) -> str:
         return f"""
-A directed acyclic graph is a {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} with no 
-{CYCLE.key.get_reference(phrase="cycles")}.
+A {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} is {ACYCLIC.key.get_reference(phrase="acyclic")}
+if it contains no {CYCLE.key.get_reference(phrase="cycles")} when following the arrows.
 
 ---
 

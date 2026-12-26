@@ -4,7 +4,15 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import defs from '../../../docs/defs.json';
 import App from '../../src/App';
-import { buildRaw, prerequisiteClosure } from '../../src/lib/graph';
+import {
+  buildRaw,
+  computeStateShares,
+  computeTrackSet,
+  prerequisiteClosure,
+  referencesClosure,
+  renderGraph,
+} from '../../src/lib/graph';
+import { DEFAULT_GROUP_ID, DEFAULT_TRACK_FILTERS } from '../../src/lib/filters';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/components/GraphCanvas', () => {
@@ -142,6 +150,28 @@ function getGraphNodeButtonByTitle(title: string): HTMLButtonElement | null {
   );
 }
 
+/** Definition count backing each segment of the progress bar, keyed by learning state. */
+function progressBarCounts(): Record<string, number> {
+  const bar = screen.getByRole('button', { name: 'Progress' }).querySelector('.progressBar');
+  if (!bar) throw new Error('Progress bar not found');
+  return Object.fromEntries(
+    Array.from(bar.children).map((segment) => [
+      segment.classList[1],
+      Number((segment as HTMLElement).style.flexGrow),
+    ]),
+  );
+}
+
+function progressBarTotal(): number {
+  return Object.values(progressBarCounts()).reduce((acc, count) => acc + count, 0);
+}
+
+/** Definitions of `definitionIds` that are ready when nothing is learned (no dependencies). */
+function readyCountOf(definitionIds: string[]): number {
+  const raw = buildRaw(defs);
+  return definitionIds.filter((id) => (raw.byId.get(id)?.deps ?? []).length === 0).length;
+}
+
 describe('App integration scenarios', () => {
   it('shows the main layout and auto-selects an initial ready definition', async () => {
     await renderApp();
@@ -175,11 +205,8 @@ describe('App integration scenarios', () => {
     await renderApp();
 
     openFilters();
-    // Remove the default group so only the searched definition (plus its
-    // references) defines the track, enable references and show not-ready
-    // nodes (with nothing learned, the track is mostly not-ready).
+    // Keep only the searched definition and its prerequisites.
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
-    fireEvent.click(screen.getByLabelText('Include references'));
     fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
 
     await searchAndToggleDefinition('fibonacci', selectedId);
@@ -188,6 +215,41 @@ describe('App integration scenarios', () => {
       expect(graphCount()).toBe(expectedCount);
     });
   }, 20000);
+
+  it('adds the "LLM-based systems" group to the track with its references', async () => {
+    const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems');
+    expect(llmGroup?.definitions.length).toBeGreaterThan(0);
+    // Every definition of the group plus all of its references.
+    const expectedCount = referencesClosure(buildRaw(defs), llmGroup!.definitions).size;
+    await renderApp();
+
+    openFilters();
+    // Replace the default group and show the full track.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
+
+    await waitFor(() => {
+      expect(graphCount()).toBe(expectedCount);
+    });
+
+    expect(getGraphNodeButtonByTitle('temperature')).toBeTruthy();
+  }, 20000);
+
+  it('celebrates the last definition of a filtered level without replaying on reload', async () => {
+    const url = '/?groups=&ref=0&defs=mathematics%2Fobject,mathematics%2Fobservable';
+    await renderApp([url]);
+    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Learned!');
+    fireEvent.click(await screen.findByRole('button', { name: /Mark .* as learned/ }));
+    const celebration = screen.getByRole('status');
+    expect(celebration).toHaveTextContent('Level 0 complete!');
+    fireEvent.animationEnd(celebration);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    cleanup();
+    await renderApp([url]);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
 
   it('marks a definition as learned and restores progress from localStorage', async () => {
     const { user } = await renderApp();
@@ -202,7 +264,7 @@ describe('App integration scenarios', () => {
     await user.click(screen.getByRole('button', { name: 'Progress' }));
 
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
     });
 
     expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toHaveLength(1);
@@ -212,7 +274,7 @@ describe('App integration scenarios', () => {
 
     await secondRender.user.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
     });
   });
 
@@ -304,9 +366,9 @@ describe('App integration scenarios', () => {
     fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
     });
-    const statsBefore = screen.getByText(/^1 out of \d+$/).textContent;
+    const statsBefore = screen.getByText('Definitions learned').nextElementSibling?.textContent;
 
     // Hide learned definitions on the graph — stats must stay the same.
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
@@ -317,9 +379,8 @@ describe('App integration scenarios', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
-      expect(screen.getByText(/^1 out of \d+$/)).toBeInTheDocument();
+      expect(screen.getByText('Definitions learned').nextElementSibling?.textContent).toBe(statsBefore);
     });
-    expect(screen.getByText(/^1 out of \d+$/).textContent).toBe(statsBefore);
   }, 20000);
 
   it('lists filtering results sorted by level and selects a definition on click', async () => {
@@ -375,6 +436,53 @@ describe('App integration scenarios', () => {
     expect(within(matches).getByText('mathematics/depth_first_search')).toBeInTheDocument();
   });
 
+  it('counts prerequisites per group and counts shared definitions once in the track', async () => {
+    await renderApp();
+    openFilters();
+    const raw = buildRaw(defs);
+    const groups = defs.groups!;
+    const toggle = screen.getByLabelText('Include prerequisites');
+    expect(toggle).toBeChecked();
+    for (const group of groups) {
+      const count = referencesClosure(raw, group.definitions).size;
+      expect(screen.getByText(`${group.name} (${count})`)).toBeInTheDocument();
+    }
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    await waitFor(() => expect(progressBarTotal()).toBe(defs.nodes.length));
+    expect(screen.getByText(`Track (${defs.nodes.length} definitions selected)`)).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    for (const group of groups) {
+      expect(screen.getByText(`${group.name} (${group.definitions.length})`)).toBeInTheDocument();
+    }
+    const explicit = new Set(groups.flatMap((group) => group.definitions));
+    await waitFor(() => expect(progressBarTotal()).toBe(explicit.size));
+    expect(screen.getByText(`Track (${explicit.size} definitions selected)`)).toBeInTheDocument();
+  });
+
+  it('switches between a single-definition track and all loaded progress', async () => {
+    localStorage.setItem('definit-db.learned', JSON.stringify(['mathematics/object']));
+    await renderApp(['/?groups=&ref=0&defs=mathematics%2Fobservable']);
+    fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
+    const filtered = screen.getByRole('tab', { name: 'Filtered progress' });
+    expect(filtered).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent('0 out of 1');
+
+    const overall = screen.getByRole('tab', { name: 'Overall progress' });
+    fireEvent.click(overall);
+    const panel = within(screen.getByRole('tabpanel', { name: 'Overall progress' }));
+    const unlocked = defs.edges.filter((edge) => edge.target === 'mathematics/object').length;
+    const levels = new Set(defs.nodes.map((node) => node.level)).size;
+    expect(panel.getByText('Learned definitions').nextElementSibling).toHaveTextContent(`1 out of ${defs.nodes.length}`);
+    expect(panel.getByText('Unlocked edges').nextElementSibling).toHaveTextContent(`${unlocked} out of ${defs.edges.length}`);
+    expect(panel.getByText('Learned levels').nextElementSibling).toHaveTextContent(`0 out of ${levels}`);
+    expect(panel.getByText('Learned groups').nextElementSibling).toHaveTextContent(`0 out of ${defs.groups.length}`);
+
+    fireEvent.keyDown(overall, { key: 'ArrowLeft' });
+    expect(filtered).toHaveFocus();
+    expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent('0 out of 1');
+  });
+
   it('resets filters to the default values', async () => {
     await renderApp();
 
@@ -382,11 +490,11 @@ describe('App integration scenarios', () => {
     fireEvent.click(screen.getByLabelText('Show learned definitions'));
     fireEvent.click(screen.getByLabelText('Show ready-to-learn definitions'));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
-    fireEvent.click(screen.getByLabelText('Include references'));
+    fireEvent.click(screen.getByLabelText('Include prerequisites'));
 
     const stored = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? '{}');
     expect(stored.track.groupIds).toEqual([]);
-    expect(stored.track.includeReferences).toBe(true);
+    expect(stored.track.includeReferences).toBe(false);
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
 
@@ -399,9 +507,7 @@ describe('App integration scenarios', () => {
           }) as HTMLInputElement
         ).checked,
       ).toBe(true);
-      expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(
-        false,
-      );
+      expect(screen.getByLabelText('Include prerequisites')).toBeChecked();
 
       const reset = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? 'null');
       // "Reset filters" clears the persisted filters entirely (task 9 spec).
@@ -449,20 +555,124 @@ describe('App integration scenarios', () => {
   });
 });
 
+describe('Progress bar (Progress button)', () => {
+  it('shows the share of definitions per learning state and updates when one is learned', async () => {
+    await renderApp();
+    const raw = buildRaw(defs);
+    const defaultGroup = defs.groups?.find((group) => group.id === DEFAULT_GROUP_ID);
+    const defaultTrack = referencesClosure(raw, defaultGroup!.definitions);
+    const total = defaultTrack.size;
+    // Nothing learned: only the definitions without dependencies are ready.
+    const readyCount = readyCountOf([...defaultTrack]);
+
+    const progressButton = screen.getByRole('button', { name: 'Progress' });
+    expect(progressBarCounts()).toEqual({
+      learned: 0,
+      ready: readyCount,
+      'pre-ready': 0,
+      'not-ready': total - readyCount,
+    });
+    // The tooltip lists the count and the share of every state.
+    expect(progressButton).toHaveAttribute(
+      'title',
+      expect.stringMatching(
+        new RegExp(`^Learned 0 \\(0\\.0%\\) · Ready to learn ${readyCount} \\(\\d+\\.\\d%\\) · Pre-ready 0 `),
+      ),
+    );
+
+    // Marking the selected definition as learned moves it to the learned segment.
+    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await waitFor(() => {
+      expect(progressBarCounts().learned).toBe(1);
+    });
+    expect(progressButton).toHaveAttribute(
+      'title',
+      expect.stringMatching(/^Learned 1 \(0\.\d%\) · Ready to learn /),
+    );
+
+    // The rest of the track follows: the bar is the state breakdown of the track.
+    const learned = new Set<string>(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]'));
+    const track = renderGraph(raw, computeTrackSet(raw, DEFAULT_TRACK_FILTERS));
+    const expected = Object.fromEntries(
+      computeStateShares(track, learned).map((share) => [share.state, share.count]),
+    );
+    expect(progressBarCounts()).toEqual(expected);
+  });
+
+  it('updates when the track filters change', async () => {
+    await renderApp();
+    openFilters();
+
+    // An empty track leaves nothing to show.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group Data Structures and Algorithms' }));
+    await waitFor(() => {
+      expect(progressBarTotal()).toBe(0);
+      expect(screen.getByRole('button', { name: 'Progress' })).toHaveAttribute(
+        'title',
+        'No definitions in the track',
+      );
+    });
+
+    // Only the "LLM-based systems" group: its ready and not-ready definitions.
+    fireEvent.click(screen.getByLabelText('Include prerequisites'));
+    const llmGroup = defs.groups?.find((group) => group.id === 'llm_based_systems')!;
+    const llmReadyCount = readyCountOf(llmGroup.definitions);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Group LLM-based systems' }));
+    await waitFor(() => {
+      expect(progressBarCounts()).toEqual({
+        learned: 0,
+        ready: llmReadyCount,
+        'pre-ready': 0,
+        'not-ready': llmGroup.definitions.length - llmReadyCount,
+      });
+    });
+
+    // Including references adds everything the group refers to.
+    fireEvent.click(screen.getByLabelText('Include prerequisites'));
+    await waitFor(() => {
+      expect(progressBarTotal()).toBe(referencesClosure(buildRaw(defs), llmGroup.definitions).size);
+    });
+  }, 20000);
+
+  it('is unaffected by visualization filters', async () => {
+    await renderApp();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await waitFor(() => {
+      expect(progressBarCounts().learned).toBe(1);
+    });
+    const [learnedId] = JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]');
+    const before = progressBarCounts();
+    const graphBefore = graphCount();
+
+    // Hiding learned definitions and showing not-ready ones changes the graph...
+    openFilters();
+    fireEvent.click(screen.getByLabelText('Show learned definitions'));
+    fireEvent.click(screen.getByLabelText('Show not-ready definitions'));
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: `Select ${learnedId} on the graph` })).toBeNull();
+    });
+    expect(graphCount()).not.toBe(graphBefore);
+
+    // ...but not the bar: it reflects the learning track, like the Progress tab.
+    expect(progressBarCounts()).toEqual(before);
+  }, 20000);
+});
+
 describe('URL filter sync (React Router)', () => {
   it('applies filters from URL params on load and persists them to storage', async () => {
-    const query = '?ref=1&notready=1';
+    const query = '?ref=0&notready=1';
     await renderApp([`/${query}`]);
 
     openFilters();
-    expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText('Include prerequisites')).not.toBeChecked();
     expect(
       (screen.getByLabelText('Show not-ready definitions') as HTMLInputElement).checked,
     ).toBe(true);
 
     const stored = JSON.parse(localStorage.getItem('definit-db.ui.filters') ?? 'null');
     expect(stored).not.toBeNull();
-    expect(stored.track.includeReferences).toBe(true);
+    expect(stored.track.includeReferences).toBe(false);
   });
 
   it('updates the URL when filters change', async () => {
@@ -515,7 +725,7 @@ describe('URL filter sync (React Router)', () => {
       'definit-db.ui.filters',
       JSON.stringify({
         track: {
-          includeReferences: true,
+          includeReferences: false,
           groupIds: ['data_structures_and_algorithms'],
           definitionIds: [],
         },
@@ -531,12 +741,12 @@ describe('URL filter sync (React Router)', () => {
     await renderApp();
     openFilters();
 
-    expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText('Include prerequisites')).not.toBeChecked();
     expect(
       (screen.getByLabelText('Show not-ready definitions') as HTMLInputElement).checked,
     ).toBe(true);
     // No URL params → storage wins, and the URL is synced to that view.
-    expect(currentRouterSearch).toContain('ref=1');
+    expect(currentRouterSearch).toContain('ref=0');
     expect(currentRouterSearch).toContain('notready=1');
   }, 20000);
 });
@@ -606,7 +816,7 @@ describe('Definition routing (sel param)', () => {
 
     // A lone sel param does not override persisted filters.
     openFilters();
-    expect((screen.getByLabelText('Include references') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText('Include prerequisites')).toBeChecked();
   }, 20000);
 
   it('falls back to auto-selection for an unknown sel id', async () => {
@@ -661,7 +871,7 @@ describe('Definition routing (sel param)', () => {
   }, 20000);
 
   it('does not create a history entry when re-selecting the same definition', async () => {
-    await renderApp();
+    await renderApp(['/?sel=mathematics/object']);
 
     fireEvent.click(getGraphNodeButtonByTitle('observable')!);
     await waitFor(() => {
@@ -670,7 +880,7 @@ describe('Definition routing (sel param)', () => {
     // Second click on the same node: no additional history entry.
     fireEvent.click(getGraphNodeButtonByTitle('observable')!);
 
-    // Going back once must land on the initial entry (auto-selected object),
+    // Going back once must land on the initial entry (object),
     // not on a duplicate observable entry.
     routerNavigate!(-1);
     await waitFor(

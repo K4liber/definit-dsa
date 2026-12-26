@@ -5,7 +5,9 @@ import type { DefGraph } from '../../src/types';
 import {
   buildFieldGroups,
   buildRaw,
+  computeGroupStats,
   computeStats,
+  computeStateShares,
   computeTrackSet,
   computeVisibleSet,
   effectiveState,
@@ -348,6 +350,53 @@ describe('graph helpers', () => {
       totalLevels: 3,
       completedLevels: 1,
     });
+  });
+
+  it('requires shared and indirect prerequisites for every learned group', () => {
+    const graph = makeGraph();
+    graph.groups = [
+      { id: 'a', name: 'A', definitions: ['math/target'] },
+      { id: 'b', name: 'B', definitions: ['cs/compound'] },
+    ];
+    const raw = buildRaw(graph);
+    const learned = new Set(['math/target', 'math/mid', 'cs/compound']);
+    expect(computeGroupStats(raw, learned)).toEqual({ learnedGroups: 0, totalGroups: 2 });
+    learned.add('math/root_a');
+    expect(computeGroupStats(raw, learned).learnedGroups).toBe(1);
+    learned.add('math/root_b');
+    expect(computeGroupStats(raw, learned).learnedGroups).toBe(2);
+  });
+
+  it('computes the share of definitions per learning state for the progress bar', () => {
+    const raw = buildRaw(makeTreeGraph());
+    const rendered = renderGraph(raw, null);
+
+    // Nothing learned: only the definitions without dependencies are ready.
+    expect(computeStateShares(rendered, new Set())).toEqual([
+      { state: 'learned', count: 0, fraction: 0 },
+      { state: 'ready', count: 5, fraction: 5 / 9 },
+      { state: 'pre-ready', count: 0, fraction: 0 },
+      { state: 'not-ready', count: 4, fraction: 4 / 9 },
+    ]);
+
+    // With root_a learned, analysis_preready has one of its two prerequisites
+    // learned: it is pre-ready, like the node color on the graph.
+    expect(computeStateShares(rendered, new Set(['math/root_a']))).toEqual([
+      { state: 'learned', count: 1, fraction: 1 / 9 },
+      { state: 'ready', count: 6, fraction: 6 / 9 },
+      { state: 'pre-ready', count: 1, fraction: 1 / 9 },
+      { state: 'not-ready', count: 1, fraction: 1 / 9 },
+    ]);
+
+    // No graph yet (data not loaded) or an empty track: nothing to show.
+    const empty = [
+      { state: 'learned', count: 0, fraction: 0 },
+      { state: 'ready', count: 0, fraction: 0 },
+      { state: 'pre-ready', count: 0, fraction: 0 },
+      { state: 'not-ready', count: 0, fraction: 0 },
+    ];
+    expect(computeStateShares(null, new Set())).toEqual(empty);
+    expect(computeStateShares({ nodes: [], edges: [] }, new Set())).toEqual(empty);
   });
 
   it('renders dependency links as clickable spans in definition HTML', () => {
