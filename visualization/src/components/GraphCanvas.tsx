@@ -2,6 +2,7 @@ import { useEffect, useRef, useCallback, useImperativeHandle, forwardRef } from 
 import * as d3 from 'd3';
 import type { DefGraph, DefNode, LearnState } from '../types';
 import {
+  NODE_LABEL_OFFSET,
   radialLayout,
   learnStateForNode,
   colorForLearnState,
@@ -90,8 +91,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         const pad = 60;
         const width = W();
         const height = H();
-        const diameter = 2 * r + pad;
-        const scale = Math.max(0.12, Math.min(6, Math.min(width / diameter, height / diameter)));
+        const ringWidth = 2 * (layout.halfWidths[level] ?? r) + pad;
+        const scale = Math.max(0.12, Math.min(6, width / ringWidth, height / (2 * r + pad)));
         const tx = width / 2 - layout.cx * scale;
         const ty = height / 2 - layout.cy * scale;
 
@@ -257,7 +258,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
           const g = enter.append('g').attr('class', 'node');
           g.append('circle').attr('class', 'node-circle').attr('r', 8);
           g.append('circle').attr('class', 'leaf-underline').attr('r', 15);
-          g.append('text').attr('dx', 12).attr('dy', 5);
+          g.append('text').attr('dy', 5);
           g.append('title');
           return g;
         });
@@ -314,7 +315,9 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         .attr('opacity', 0.9);
 
       nodeSel
-        .select('text')
+        .select<SVGTextElement>('text')
+        .attr('text-anchor', (d) => layout.pos.get(d.id)!.x < layout.cx ? 'end' : 'start')
+        .attr('dx', (d) => layout.pos.get(d.id)!.x < layout.cx ? -NODE_LABEL_OFFSET : NODE_LABEL_OFFSET)
         .text((d: DefNode) => d.title)
         .attr('fill', '#e6edf3')
         .attr('opacity', (d: DefNode) => (stateFor(d) === 'not-ready' ? 0.22 : 1));

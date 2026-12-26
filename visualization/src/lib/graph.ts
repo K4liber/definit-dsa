@@ -271,8 +271,13 @@ export type RadialLayout = {
   ringGap: number;
   base: number;
   maxLevel: number;
+  halfWidths: number[];
   pos: Map<string, Pos>;
 };
+
+export const NODE_LABEL_OFFSET = 20;
+// Leave room for two 32-unit outlines, including their strokes, plus a small gap.
+const MIN_NODE_SPACING = 72;
 
 export function radialLayout(graph: DefGraph, width: number, height: number): RadialLayout {
   const cx = width / 2;
@@ -280,72 +285,40 @@ export function radialLayout(graph: DefGraph, width: number, height: number): Ra
   const maxLevel = Math.max(0, ...graph.nodes.map((n) => n.level ?? 0));
   const maxLabel = Math.max(6, ...graph.nodes.map((n) => n.title?.length ?? 0));
   const ringGap = Math.max(54, Math.min(120, 30 + maxLabel * 2.4));
-  const base = 56;
-
   const byLevel = d3.group(graph.nodes, (n: DefNode) => n.level ?? 0);
   const placed = new Map<string, Pos>();
+  const halfWidths: number[] = [];
+  let base = 56;
+
+  // Adjacent centers on a regular n-gon are 2r sin(pi/n) apart.
+  for (const [level, nodes] of byLevel) {
+    if (nodes.length < 2) continue;
+    const minRadius = MIN_NODE_SPACING / (2 * Math.sin(Math.PI / nodes.length));
+    base = Math.max(base, minRadius - level * ringGap);
+  }
 
   const levelOffset = (level: number) =>
     (hash01(String(level)) * 0.9 + level * 0.37) % (Math.PI * 2);
 
-  const relaxAngles = (nodes: DefNode[], r: number, baseAngles: number[]) => {
-    if (nodes.length <= 1) return baseAngles;
-    const angles = baseAngles.slice();
-    const widths = nodes.map((n) => textWidthPx(n.title));
-    const need = widths.map((w) => (w + 18) / Math.max(1, r));
-
-    for (let it = 0; it < 22; it++) {
-      const idx = d3.range(nodes.length).sort((a, b) => angles[a] - angles[b]);
-      for (let j = 0; j < idx.length; j++) {
-        const a = idx[j];
-        const b = idx[(j + 1) % idx.length];
-        let da = angles[b] - angles[a];
-        if (da < 0) da += Math.PI * 2;
-        const minSep = (need[a] + need[b]) / 2;
-        if (da < minSep) {
-          const push = (minSep - da) / 2;
-          angles[a] -= push;
-          angles[b] += push;
-        }
-      }
-    }
-
-    for (let i = 0; i < angles.length; i++) {
-      angles[i] = ((angles[i] % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    }
-    return angles;
-  };
-
   for (let level = 0; level <= maxLevel; level++) {
-    const nodes = ((byLevel.get(level) ?? []) as DefNode[])
-      .slice()
-      .sort((a, b) => a.id.localeCompare(b.id));
+    const nodes = (byLevel.get(level) ?? []).sort((a, b) => a.id.localeCompare(b.id));
     const count = nodes.length;
     if (!count) continue;
 
     const r = base + level * ringGap;
-    const baseOff = levelOffset(level);
-
-    let baseAngles: number[];
-    if (count === 2) {
-      baseAngles = [baseOff + Math.PI / 4, baseOff + Math.PI + Math.PI / 4];
-    } else if (count === 3) {
-      baseAngles = [0, 1, 2].map((i) => baseOff + (i / 3) * Math.PI * 2 + Math.PI / 6);
-    } else {
-      baseAngles = nodes.map((_n, i) => baseOff + (i / count) * Math.PI * 2);
-    }
-
-    const angles = relaxAngles(nodes, r, baseAngles);
+    const step = (2 * Math.PI) / count;
+    const offset = level === 0 ? -Math.PI / 2 + (count % 2 === 0 ? step / 2 : 0) : levelOffset(level);
+    halfWidths[level] = r;
 
     for (let i = 0; i < count; i++) {
-      placed.set(nodes[i].id, {
-        x: cx + r * Math.cos(angles[i]),
-        y: cy + r * Math.sin(angles[i]),
-      });
+      const angle = offset + i * step;
+      const dx = r * Math.cos(angle);
+      placed.set(nodes[i].id, { x: cx + dx, y: cy + r * Math.sin(angle) });
+      halfWidths[level] = Math.max(halfWidths[level], Math.abs(dx) + NODE_LABEL_OFFSET + textWidthPx(nodes[i].title));
     }
   }
 
-  return { cx, cy, ringGap, base, maxLevel, pos: placed };
+  return { cx, cy, ringGap, base, maxLevel, halfWidths, pos: placed };
 }
 
 /* ------------------------------------------------------------------ */

@@ -39,6 +39,8 @@ Inspect several known prerequisite relationships in the graph and verify that ea
 **Manual test scenario**
 
 Verify that nodes are visually arranged into concentric rings and that each ring corresponds to a graph level in the SVG canvas.
+Check level 0 with both courses enabled and then with only DSA enabled. The circles should not touch,
+the spacing should be uniform all the way around the ring, and labels should extend away from the center.
 
 ### #6 **Learned nodes change to the learned color**
 

@@ -16,6 +16,7 @@ import {
   nodeMatchesQuery,
   normalizeId,
   prerequisiteClosure,
+  radialLayout,
   referencesClosure,
   renderMdToHtml,
   renderGraph,
@@ -139,6 +140,27 @@ function makeTreeGraph(): DefGraph {
     ],
   };
 }
+
+describe('radial layout', () => {
+  it.each([[0, 9], [0, 10], [1, 32]])('spaces level %i evenly around the full ring with %i nodes', (level, count) => {
+    const nodes = Array.from({ length: count }, (_, i) => ({
+      id: `node-${i}`, level, title: i % 2 ? 'a' : 'computational_state', deps: [], content: '',
+    }));
+    const layout = radialLayout({ nodes, edges: [] }, 800, 600);
+    const points = [...layout.pos.values()];
+    const angle = ({ x, y }: typeof points[number]) => Math.atan2(y - layout.cy, x - layout.cx);
+    points.sort((a, b) => angle(a) - angle(b));
+
+    expect(points).toHaveLength(count);
+    points.forEach((p, i) => {
+      const next = points[(i + 1) % count];
+      const gap = angle(next) - angle(p) + (i === count - 1 ? 2 * Math.PI : 0);
+      expect(gap).toBeCloseTo(2 * Math.PI / count, 10);
+      expect(Math.hypot(next.x - p.x, next.y - p.y)).toBeGreaterThan(32);
+      expect(Math.hypot(p.x - layout.cx, p.y - layout.cy)).toBeCloseTo(layout.base + level * layout.ringGap);
+    });
+  });
+});
 
 describe('graph helpers', () => {
   it('normalizes ids for search and matching', () => {
