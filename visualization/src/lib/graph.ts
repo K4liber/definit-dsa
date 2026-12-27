@@ -162,6 +162,44 @@ export function renderGraph(raw: Raw, includedIds: Set<string> | null): DefGraph
   return { nodes, edges };
 }
 
+// Only the drawing is grouped. Focus, progress and prerequisites use the original graph.
+export const GROUPED_LEVELS_ID = 'grouped-levels';
+
+export function groupEarlierLevels(
+  graph: DefGraph,
+  track: DefGraph,
+  focusLevel: number | undefined,
+  recentLevels: number,
+  learned: Set<string>,
+) {
+  // Hidden, unlearned definitions still prevent their track level from being complete.
+  const incomplete = new Set(track.nodes.filter((n) => !learned.has(n.id)).map((n) => n.level ?? 0));
+  const current = focusLevel ?? Math.max(0, ...track.nodes.map((n) => n.level ?? 0));
+  const cutoff = recentLevels === 0 ? Infinity : current - recentLevels + 1;
+  const grouped = new Set<string>();
+  const levels = new Set<number>();
+  for (const n of graph.nodes) {
+    const level = n.level ?? 0;
+    if (level < cutoff && !incomplete.has(level)) {
+      grouped.add(n.id);
+      levels.add(level);
+    }
+  }
+  const nodes = graph.nodes.filter((n) => !grouped.has(n.id));
+  const firstLevel = grouped.size && nodes.length ? Math.min(...nodes.map((n) => n.level ?? 0)) : 0;
+  const edges: Array<{ source: string; target: string; active: boolean }> = [];
+  const seen = new Set<string>();
+  for (const edge of graph.edges) {
+    const source = grouped.has(edge.source) ? GROUPED_LEVELS_ID : edge.source;
+    const target = grouped.has(edge.target) ? GROUPED_LEVELS_ID : edge.target;
+    const key = `${source}->${target}`;
+    if (source === target || seen.has(key)) continue;
+    seen.add(key);
+    edges.push({ source, target, active: learned.has(edge.target) });
+  }
+  return { nodes, edges, groupedCount: grouped.size, levels, firstLevel };
+}
+
 /* ------------------------------------------------------------------ */
 /*  Recompute included set from ready nodes                           */
 /* ------------------------------------------------------------------ */
@@ -266,6 +304,7 @@ export function buildFieldGroups(
 /* ------------------------------------------------------------------ */
 
 export type RadialLayout = {
+  firstLevel: number;
   cx: number;
   cy: number;
   ringGap: number;
@@ -279,7 +318,7 @@ export const NODE_LABEL_OFFSET = 20;
 // Leave room for two 32-unit outlines, including their strokes, plus a small gap.
 const MIN_NODE_SPACING = 72;
 
-export function radialLayout(graph: DefGraph, width: number, height: number): RadialLayout {
+export function radialLayout(graph: DefGraph, width: number, height: number, firstLevel = 0): RadialLayout {
   const cx = width / 2;
   const cy = height / 2;
   const maxLevel = Math.max(0, ...graph.nodes.map((n) => n.level ?? 0));
@@ -288,24 +327,24 @@ export function radialLayout(graph: DefGraph, width: number, height: number): Ra
   const byLevel = d3.group(graph.nodes, (n: DefNode) => n.level ?? 0);
   const placed = new Map<string, Pos>();
   const halfWidths: number[] = [];
-  let base = 56;
+  let base = firstLevel > 0 ? 84 : 56;
 
   // Adjacent centers on a regular n-gon are 2r sin(pi/n) apart.
   for (const [level, nodes] of byLevel) {
     if (nodes.length < 2) continue;
     const minRadius = MIN_NODE_SPACING / (2 * Math.sin(Math.PI / nodes.length));
-    base = Math.max(base, minRadius - level * ringGap);
+    base = Math.max(base, minRadius - (level - firstLevel) * ringGap);
   }
 
   const levelOffset = (level: number) =>
     (hash01(String(level)) * 0.9 + level * 0.37) % (Math.PI * 2);
 
-  for (let level = 0; level <= maxLevel; level++) {
+  for (let level = firstLevel; level <= maxLevel; level++) {
     const nodes = (byLevel.get(level) ?? []).sort((a, b) => a.id.localeCompare(b.id));
     const count = nodes.length;
     if (!count) continue;
 
-    const r = base + level * ringGap;
+    const r = base + (level - firstLevel) * ringGap;
     const step = (2 * Math.PI) / count;
     const offset = level === 0 ? -Math.PI / 2 + (count % 2 === 0 ? step / 2 : 0) : levelOffset(level);
     halfWidths[level] = r;
@@ -318,7 +357,7 @@ export function radialLayout(graph: DefGraph, width: number, height: number): Ra
     }
   }
 
-  return { cx, cy, ringGap, base, maxLevel, halfWidths, pos: placed };
+  return { cx, cy, ringGap, base, firstLevel, maxLevel, halfWidths, pos: placed };
 }
 
 /* ------------------------------------------------------------------ */

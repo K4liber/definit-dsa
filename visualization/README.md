@@ -52,11 +52,21 @@ default".
 | `ref`      | Include prerequisites                     | `1`/`0`        | `1`     |
 | `groups`   | Selected group ids                        | comma-separated | default group |
 | `defs`     | Extra definition ids in the track         | comma-separated | (empty) |
+| `levels`   | Recent levels to keep, including Focus    | integer >= 0   | `3`     |
 | `learned`  | Show learned definitions                  | `1`/`0`        | `1`     |
 | `ready`    | Show ready-to-learn definitions           | `1`/`0`        | `1`     |
 | `preready` | Show pre-ready definitions                | `1`/`0`        | `0`     |
 | `notready` | Show not-ready definitions                | `1`/`0`        | `0`     |
 | `sel`      | Selected (routed) definition id            | `<field>/<name>` | (auto) |
+
+**Filters → Visualization → Recent levels to keep** counts back from the next
+ready definition selected by **Focus**, not the definition you are viewing.
+At level 10, `levels=3` keeps levels 8–10 separate and groups completed levels
+0–7 into a green circle. Its number counts the learned definitions in those
+levels. Hover to see how many levels they represent. Clear the field or enter
+`0` to group all completed levels. A level is complete only when every
+definition in that level of the track is learned, even if some are hidden.
+Grouping does not change progress, prerequisites or the list of filtering results.
 
 Group counts show explicit course topics when **Include prerequisites** is off.
 By default each count also includes all direct and indirect prerequisites.

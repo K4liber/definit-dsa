@@ -2,8 +2,9 @@ import type { TrackFilters } from './graph';
 
 export type { TrackFilters };
 
-/** Visualization filters: which learning states stay visible in the graph. */
+/** Visualization filters affect the graph, not the learning track. */
 export type VisualizationFilters = {
+    recentLevels: number;
     showLearned: boolean;
     showReady: boolean;
     showPreReady: boolean;
@@ -26,6 +27,7 @@ export const DEFAULT_TRACK_FILTERS: TrackFilters = {
 };
 
 export const DEFAULT_VISUALIZATION_FILTERS: VisualizationFilters = {
+    recentLevels: 3,
     showLearned: true,
     showReady: true,
     showPreReady: false,
@@ -62,7 +64,10 @@ export function filtersEquals(a: PersistedFilters, b: PersistedFilters): boolean
     return trackEquals(a.track, b.track) && JSON.stringify(a.visualization) === JSON.stringify(b.visualization);
 }
 
-/** `id -> label` map for known groups plus nodes. */
+export function isLevelCount(value: unknown): value is number {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
 export function sanitizePersistedFilters(
     persisted: unknown,
     knownGroupIds: Set<string>,
@@ -100,6 +105,7 @@ export function sanitizePersistedFilters(
     }
 
     const v = p.visualization ?? {};
+    if (isLevelCount(v.recentLevels)) out.visualization.recentLevels = v.recentLevels;
     if (typeof v.showLearned === 'boolean') out.visualization.showLearned = v.showLearned;
     if (typeof v.showReady === 'boolean') out.visualization.showReady = v.showReady;
     if (typeof v.showPreReady === 'boolean') out.visualization.showPreReady = v.showPreReady;

@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildRaw, prerequisiteClosure } from '../../src/lib/graph';
+import { buildRaw, computeTrackSet, prerequisiteClosure } from '../../src/lib/graph';
+import { DEFAULT_TRACK_FILTERS } from '../../src/lib/filters';
+import { COLOR_LEARNED } from '../../src/lib/constants';
 import type { DefGraph } from '../../src/types';
 
 const defsPath = fileURLToPath(new URL('../../../docs/defs.json', import.meta.url));
@@ -31,6 +33,42 @@ async function closeInfoModalIfVisible(page: Page): Promise<void> {
     await dialog.waitFor({ state: 'hidden', timeout: 5000 }).catch(() => undefined);
   }
 }
+
+test('recent levels follow Focus and group only completed levels', async ({ page }) => {
+  test.setTimeout(120_000);
+  const raw = buildRaw(defs);
+  const track = computeTrackSet(raw, DEFAULT_TRACK_FILTERS);
+  const countBelow = (level: number) =>
+    raw.def.nodes.filter((n) => track.has(n.id) && (n.level ?? 0) < level).length;
+  await gotoApp(page);
+  await closeInfoModalIfVisible(page);
+  const mark = page.getByRole('button', { name: /Mark .* as learned/ });
+  // Complete levels 0–9, then leave level 10 partially learned.
+  for (let i = 0; i <= countBelow(10); i++) await mark.click();
+  const summary = page.locator('g.groupedLevels');
+  await expect(page.getByRole('button', { name: /^Level 10:/ })).toBeVisible();
+  await expect(summary.locator('circle')).toHaveAttribute('fill', COLOR_LEARNED);
+  await expect(summary.locator('text')).toHaveText(String(countBelow(8)));
+  await expect(page.locator('circle.ring')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  const input = page.getByRole('spinbutton', { name: 'Recent levels to keep' });
+  await input.fill('5');
+  await expect(summary.locator('text')).toHaveText(String(countBelow(6)));
+  await expect(page.locator('circle.ring')).toHaveCount(5);
+  await input.clear();
+  await expect(summary.locator('text')).toHaveText(String(countBelow(10)));
+  await expect(page.locator('circle.ring')).toHaveCount(1);
+  await expect(page.locator('g.node title')).toHaveCount(countBelow(11) - countBelow(10));
+  await expect(page).toHaveURL(/[?&]levels=0/);
+  await input.fill('0');
+  await expect(summary.locator('text')).toHaveText(String(countBelow(10)));
+  await page.getByRole('checkbox', { name: 'Show learned definitions' }).uncheck();
+  await expect(summary).toHaveCount(0);
+  await page.getByRole('button', { name: 'Reset filters' }).click();
+  await expect(input).toHaveValue('3');
+  await expect(summary.locator('text')).toHaveText(String(countBelow(8)));
+  await expect(page.getByRole('button', { name: /^Level 10:/ })).toBeVisible();
+});
 
 test('shows the main layout and auto-selects an initial ready definition', async ({ page }) => {
   await gotoApp(page);

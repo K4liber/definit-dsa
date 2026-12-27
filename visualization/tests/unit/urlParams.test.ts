@@ -37,6 +37,7 @@ describe('filtersToSearchParams', () => {
                 definitionIds: ['mathematics/fibonacci', 'computer_science/array'],
             },
             visualization: {
+                recentLevels: 5,
                 showLearned: false,
                 showReady: false,
                 showPreReady: true,
@@ -52,10 +53,19 @@ describe('filtersToSearchParams', () => {
         expect(params.get(URL_KEYS.showReady)).toBe('0');
         expect(params.get(URL_KEYS.showPreReady)).toBe('1');
         expect(params.get(URL_KEYS.showNotReady)).toBe('1');
+        expect(params.get(URL_KEYS.recentLevels)).toBe('5');
+        expect(filtersFromSearchParams(params).filters).toEqual(filters);
     });
 });
 
 describe('filtersFromSearchParams', () => {
+    it.each([['', 0], ['0', 0], ['-1', 3], ['1.5', 3], ['abc', 3]] as const)(
+        'handles levels=%s', (value, expected) => {
+            const { filters } = filtersFromSearchParams(new URLSearchParams({ levels: value }));
+            expect(filters.visualization.recentLevels).toBe(expected);
+        },
+    );
+
     it('returns defaults and present=false for an empty query', () => {
         const { filters, present } = filtersFromSearchParams(new URLSearchParams());
         expect(present).toBe(false);

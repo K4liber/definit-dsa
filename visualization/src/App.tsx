@@ -175,6 +175,9 @@ const App = () => {
           <GraphCanvas
             ref={graphRef}
             graph={state.rendered}
+            track={state.trackGraph}
+            focusLevel={level}
+            recentLevels={state.filters.visualization.recentLevels}
             learned={state.learned}
             selectedNodeId={state.selectedLeafId}
             onNodeClick={handleNodeClick}

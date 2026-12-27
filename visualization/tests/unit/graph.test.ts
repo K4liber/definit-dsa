@@ -11,6 +11,8 @@ import {
   computeTrackSet,
   computeVisibleSet,
   effectiveState,
+  groupEarlierLevels,
+  GROUPED_LEVELS_ID,
   isDefaultTrackFilters,
   learnStateForNode,
   nodeMatchesQuery,
@@ -22,6 +24,31 @@ import {
   renderGraph,
   selectNextReady,
 } from '../../src/lib/graph';
+
+describe('groupEarlierLevels', () => {
+  it('groups earlier prerequisites once per dependent without changing readiness', () => {
+    const raw = buildRaw(makeGraph());
+    const learned = new Set(['math/root_a', 'math/root_b']);
+    const view = groupEarlierLevels(raw.def, raw.def, 1, 1, learned);
+    expect(view.groupedCount).toBe(2);
+    expect(view.edges.filter((e) => e.source === 'cs/compound')).toEqual([
+      { source: 'cs/compound', target: GROUPED_LEVELS_ID, active: true },
+    ]);
+    expect(view.edges).toContainEqual({ source: 'math/target', target: 'math/mid', active: false });
+    expect(selectNextReady(raw, raw.def, learned)).toBe('cs/compound');
+    expect(groupEarlierLevels(raw.def, raw.def, undefined, 5, learned).nodes).toEqual(raw.def.nodes);
+  });
+
+  it('never groups a partially learned level even when its unlearned nodes are hidden', () => {
+    const raw = buildRaw(makeGraph());
+    const learned = new Set(['math/root_a', 'math/root_b', 'math/mid']);
+    const graph = renderGraph(raw, learned);
+    const view = groupEarlierLevels(graph, raw.def, 2, 0, learned);
+    expect(view.groupedCount).toBe(2);
+    expect(view.nodes.map((n) => n.id)).toEqual(['math/mid']);
+    expect(view.edges).toEqual([{ source: 'math/mid', target: GROUPED_LEVELS_ID, active: true }]);
+  });
+});
 
 function makeGraph(): DefGraph {
   return {

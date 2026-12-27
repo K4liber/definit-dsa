@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import type { Raw, DefNode } from '../types';
 import { computeTrackSet, nodeSearchLabel, referencesClosure } from '../lib/graph';
-import type { TrackFilters, VisualizationFilters } from '../lib/filters';
+import { isLevelCount, type TrackFilters, type VisualizationFilters } from '../lib/filters';
 
 type Props = {
   // Track filtering
@@ -85,6 +85,7 @@ const FiltersTab: React.FC<Props> = ({
 
   // ── Search dropdown (search by id, title and aliases) ─────────────
   const [searchOpen, setSearchOpen] = useState(false);
+  const [levelsCleared, setLevelsCleared] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -203,10 +204,30 @@ const FiltersTab: React.FC<Props> = ({
         <section aria-label="Visualization filtering">
           <h4 style={{ margin: '0 0 6px 0', fontSize: 12, color: '#a9b4c0' }}>Visualization</h4>
 
-          <p className="filterNote">
-            These checkboxes only reduce the number of definitions shown on the visualization, so you can
-            focus on the most relevant definitions at the moment. They do not affect your
-            progress statistics or the learning track.
+          <p className="filterNote">These settings only change the graph, not your track or progress.</p>
+
+          <label className="filterCheck">
+            Recent levels to keep
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              aria-describedby="recentLevelsHint"
+              value={levelsCleared && visualizationFilters.recentLevels === 0 ? '' : visualizationFilters.recentLevels}
+              onChange={(e) => {
+                const { value, validity } = e.currentTarget;
+                const recentLevels = Number(value);
+                if (!validity.valid || !isLevelCount(recentLevels)) return;
+                setLevelsCleared(value === '');
+                onSetVisualizationFilters({ ...visualizationFilters, recentLevels });
+              }}
+            />
+          </label>
+          <p className="filterNote" id="recentLevelsHint">
+            Count back from the Focus level, including it. The green center shows how many
+            definitions are grouped from earlier, completed levels. Enter 0 or clear the
+            field to group all completed levels.
           </p>
 
           <label className="filterCheck">
