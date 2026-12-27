@@ -26,6 +26,6 @@ export const INFO_TEXT =
   'Welcome to DefinIT learning platform!\n\n' +
   'The platform helps you to learn or review key definitions related to computer science and mathematics. ' +
   'Definitions are organized topologically to create a smooth and logical learning experience.\n\n' +
-  'For now, we share with you two courses: "Data Structures and Algorithms" and "LLM-based systems". ' +
-  'The first one is a great starting point if you are preparing for coding interviews. \n\n' +
+  'Preparing for coding interviews? Start with "Data Structures and Algorithms".\n\n' +
+  'Curious about the AI tools becoming part of everyday life? "LLM-based systems" introduces the concepts behind the large language models that power them.\n\n' +
   'Give it a try, take it easy, and have fun! Feedback is always appreciated. Feel free to contact me at janbielecki94@gmail.com.';

@@ -52,7 +52,7 @@ test('persists bottom panel collapse state across reloads', async ({ page }) => 
   // we need to have at least one definition learned to not automatically collapse the panel
   await page.getByRole('button', { name: /Mark .* as learned/ }).click();
   // now we can hide the bottom panel by reselecting the open tab
-  await page.getByRole('button', { name: 'Definition' }).click();
+  await page.getByRole('button', { name: 'Definition', exact: true }).click();
   await expect(page.locator('.bottomPanel[aria-label="Bottom panel"]')).toBeHidden();
   // and reload the page
   await page.reload();
