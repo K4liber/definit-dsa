@@ -137,7 +137,7 @@ Open the app on a mobile device or emulator and verify that the interface remain
 
 ### Learning celebrations
 
-Select only `object` and `observable` with prerequisites off. Mark one as learned and check that the green checkmark and a green outline around the definition panel fade together without delaying the next definition. The graph and menus should not glow. Mark the other and check for a longer gold Level 0 celebration around the app instead. Reloading or changing filters must not replay it. With reduced motion enabled, only the badge should fade in and out.
+Select only `object` and `observable` with prerequisites off. Mark one as learned and check that the green checkmark and a green outline around the definition panel fade together without delaying the next definition. The graph and menus should not glow. Mark the other and check for a longer green Level 0 celebration around the app instead, in the green of a finished definition (yellow is the color of ready to learn). Reloading or changing filters must not replay it. With reduced motion enabled, only the badge should fade in and out.
 
 ### Progress views
 

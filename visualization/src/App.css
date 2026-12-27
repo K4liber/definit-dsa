@@ -79,9 +79,10 @@ body {
   }
 }
 
+/* A finished level glows in the green of a finished definition, only longer
+   and around the whole app. Yellow is the color of ready to learn. */
 .levelWin {
-  color: #ffdb80;
-  box-shadow: inset 0 0 0 2px #ffd36bab, inset 0 0 38px #ffc65838;
+  box-shadow: inset 0 0 0 2px #79efb5ad, inset 0 0 38px #42df9538;
   animation-duration: 1400ms;
 }
 
@@ -91,8 +92,7 @@ body {
   left: 50%;
   translate: -50% 0;
   padding: 9px 16px;
-  background: #302615;
-  box-shadow: 0 0 24px #ffca4840;
+  box-shadow: 0 0 24px #42df9540;
   font-size: 15px;
 }
 
@@ -104,7 +104,7 @@ body {
   width: 5px;
   height: 5px;
   background: currentColor;
-  box-shadow: -9px -14px #79efb5, 5px 18px #fff4cb, 14px -24px #ffdb80;
+  box-shadow: -9px -14px #42df95, 5px 18px #d9ffe9, 14px -24px #79efb5;
   animation: winSparks 850ms ease-out both;
 }
 
@@ -250,6 +250,9 @@ svg {
   display: flex;
 }
 
+/* Middle section of the card, between the canvas and the bottom menu: square
+   corners, so that its side borders continue theirs. Only the top and bottom
+   menus are rounded. */
 .bottomPanelContent {
   padding: 10px 12px;
   display: flex;
@@ -261,7 +264,6 @@ svg {
   background: rgba(11, 15, 25, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(31, 42, 68, 0.9);
-  border-radius: 14px;
   box-sizing: border-box;
   min-height: 0;
   height: 100%;
