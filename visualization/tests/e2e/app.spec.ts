@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildRaw, computeTrackSet, prerequisiteClosure } from '../../src/lib/graph';
 import { DEFAULT_TRACK_FILTERS } from '../../src/lib/filters';
-import { COLOR_LEARNED } from '../../src/lib/constants';
+import { COLOR_LEARNED, COLOR_READY } from '../../src/lib/constants';
 import type { DefGraph } from '../../src/types';
 
 const defsPath = fileURLToPath(new URL('../../../docs/defs.json', import.meta.url));
@@ -46,7 +46,15 @@ test('recent levels follow Focus and group only completed levels', async ({ page
   // Complete levels 0–9, then leave level 10 partially learned.
   for (let i = 0; i <= countBelow(10); i++) await mark.click();
   const summary = page.locator('g.groupedLevels');
-  await expect(page.getByRole('button', { name: /^Level 10:/ })).toBeVisible();
+  // The ring of level 10 is the progress ring: one arc pair per definition,
+  // green for the learned one and yellow for the ready ones.
+  const progressRing = page.locator('circle.ring.progress');
+  const segments = page.locator('path.ringSegment');
+  const level10 = countBelow(11) - countBelow(10);
+  await expect(progressRing).toHaveCount(1);
+  await expect(segments).toHaveCount(level10);
+  await expect(segments.and(page.locator(`[stroke="${COLOR_LEARNED}"]`))).toHaveCount(1);
+  await expect(segments.and(page.locator(`[stroke="${COLOR_READY}"]`))).toHaveCount(level10 - 1);
   await expect(summary.locator('circle')).toHaveAttribute('fill', COLOR_LEARNED);
   await expect(summary.locator('text')).toHaveText(String(countBelow(8)));
   await expect(page.locator('circle.ring')).toHaveCount(3);
@@ -67,7 +75,7 @@ test('recent levels follow Focus and group only completed levels', async ({ page
   await page.getByRole('button', { name: 'Reset filters' }).click();
   await expect(input).toHaveValue('3');
   await expect(summary.locator('text')).toHaveText(String(countBelow(8)));
-  await expect(page.getByRole('button', { name: /^Level 10:/ })).toBeVisible();
+  await expect(progressRing).toHaveCount(1);
 });
 
 test('shows the main layout and auto-selects an initial ready definition', async ({ page }) => {

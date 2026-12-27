@@ -1,8 +1,9 @@
-import { useRef, useCallback, useEffect, useState } from 'react';
+import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppState } from './hooks/useAppState';
+import { levelProgress } from './lib/graph';
 import TopMenu from './components/TopMenu';
 import GraphCanvas, { type GraphCanvasHandle } from './components/GraphCanvas';
-import LevelProgress from './components/LevelProgress';
+import RemainingDefinitions from './components/RemainingDefinitions';
 import BottomPanel from './components/BottomPanel';
 import BottomMenu from './components/BottomMenu';
 import InfoModal from './components/InfoModal';
@@ -12,9 +13,17 @@ const App = () => {
   const state = useAppState();
   const graphRef = useRef<GraphCanvasHandle>(null);
   const [showRemaining, setShowRemaining] = useState(false);
+  // The level of the next ready definition (Focus); its ring is the progress ring.
   const level = state.nextReadyId ? state.raw?.byId.get(state.nextReadyId)?.level : undefined;
-  const remainingOpen = showRemaining && level !== undefined;
+  const { trackGraph, learned } = state;
+  const focusProgress = useMemo(
+    () => (level === undefined || !trackGraph ? null : levelProgress(trackGraph, level, learned)),
+    [trackGraph, level, learned],
+  );
+  const remainingOpen = showRemaining && focusProgress !== null;
   const [celebration, setCelebration] = useState<{ id: string; level: number | null } | null>(null);
+
+  const toggleRemaining = useCallback(() => setShowRemaining((open) => !open), []);
 
   const handleMarkLearned = useCallback(
     (id: string) => {
@@ -181,16 +190,13 @@ const App = () => {
             learned={state.learned}
             selectedNodeId={state.selectedLeafId}
             onNodeClick={handleNodeClick}
+            onProgressRingClick={toggleRemaining}
           />
 
-          {level !== undefined && state.trackGraph && (
-            <LevelProgress
-              level={level}
-              trackGraph={state.trackGraph}
-              learned={state.learned}
+          {remainingOpen && focusProgress && (
+            <RemainingDefinitions
+              remaining={focusProgress.remaining}
               selectedId={state.selectedLeafId}
-              expanded={remainingOpen}
-              onToggle={() => setShowRemaining(!remainingOpen)}
               onSelect={handleNodeClick}
             />
           )}

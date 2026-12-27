@@ -361,6 +361,93 @@ export function radialLayout(graph: DefGraph, width: number, height: number, fir
 }
 
 /* ------------------------------------------------------------------ */
+/*  Progress ring                                                      */
+/* ------------------------------------------------------------------ */
+
+export type LevelProgress = {
+  /** Learned definitions of the level, hidden ones included. */
+  count: number;
+  /** Learned plus ready definitions; blocked ones are left out. */
+  total: number;
+  /** The ready definitions of the level, by id. */
+  remaining: DefNode[];
+};
+
+/**
+ * Progress of one track level. Excluded prerequisites can leave other
+ * definitions of the level blocked, so only ready ones are left to learn.
+ */
+export function levelProgress(track: DefGraph, level: number, learned: Set<string>): LevelProgress {
+  const nodes = track.nodes.filter((node) => node.level === level);
+  const count = nodes.filter((node) => learned.has(node.id)).length;
+  const remaining = nodes
+    .filter((node) => learnStateForNode(node, learned) === 'ready')
+    .sort((a, b) => a.id.localeCompare(b.id));
+  return { count, total: count + remaining.length, remaining };
+}
+
+/** Length of ring kept clear on each side of a node: its outline plus a gap. */
+export const RING_SEGMENT_GAP = 19;
+
+export type RingSegment = {
+  id: string;
+  /** Two arcs of the ring, to the left and to the right of the node. */
+  d: string;
+};
+
+const TAU = Math.PI * 2;
+
+/** Arc of radius `r` from angle `from` over `sweep` radians, in pieces of at most a half circle. */
+function arcPath(center: Pos, r: number, from: number, sweep: number): string {
+  const pieces = Math.max(1, Math.ceil(sweep / Math.PI - 1e-9));
+  const step = sweep / pieces;
+  const point = (angle: number) =>
+    `${(center.x + r * Math.cos(angle)).toFixed(2)},${(center.y + r * Math.sin(angle)).toFixed(2)}`;
+  const radius = +r.toFixed(2);
+  let d = `M${point(from)}`;
+  for (let i = 1; i <= pieces; i++) d += `A${radius},${radius} 0 0 1 ${point(from + step * i)}`;
+  return d;
+}
+
+/**
+ * The ring of `nodes` as a progress ring: every node colors the ring from
+ * halfway to its previous neighbour to halfway to its next one (in angular
+ * order around `center`), with a clear stretch of `gap` on each side of the
+ * node itself. Together the segments cover the whole ring.
+ */
+export function ringSegments(
+  nodes: DefNode[],
+  pos: Map<string, Pos>,
+  center: Pos,
+  r: number,
+  gap = RING_SEGMENT_GAP,
+): RingSegment[] {
+  const placed = nodes
+    .map((node) => {
+      const p = pos.get(node.id);
+      return p ? { node, angle: Math.atan2(p.y - center.y, p.x - center.x) } : null;
+    })
+    .filter((placed): placed is { node: DefNode; angle: number } => placed !== null)
+    .sort((a, b) => a.angle - b.angle);
+  const count = placed.length;
+  if (!count) return [];
+
+  // Angular distance from a node to its next neighbour; a lone node owns the whole ring.
+  const distance = (from: number, to: number) => (to - from + TAU) % TAU || TAU;
+
+  return placed.map(({ node, angle }, i) => {
+    const before = distance(placed[(i - 1 + count) % count].angle, angle) / 2;
+    const after = distance(angle, placed[(i + 1) % count].angle) / 2;
+    // Never more than the arc it bounds, so that each side keeps some length.
+    const clear = Math.min(gap / r, before / 2, after / 2);
+    return {
+      id: node.id,
+      d: `${arcPath(center, r, angle - before, before - clear)} ${arcPath(center, r, angle + clear, after - clear)}`,
+    };
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /*  Progress stats computation                                         */
 /* ------------------------------------------------------------------ */
 

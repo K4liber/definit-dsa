@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import defs from '../../../docs/defs.json';
-import type { DefGraph } from '../../src/types';
+import type { DefGraph, DefNode, Pos } from '../../src/types';
 import {
   buildFieldGroups,
   buildRaw,
@@ -15,6 +15,7 @@ import {
   GROUPED_LEVELS_ID,
   isDefaultTrackFilters,
   learnStateForNode,
+  levelProgress,
   nodeMatchesQuery,
   normalizeId,
   prerequisiteClosure,
@@ -22,6 +23,8 @@ import {
   referencesClosure,
   renderMdToHtml,
   renderGraph,
+  ringSegments,
+  RING_SEGMENT_GAP,
   selectNextReady,
 } from '../../src/lib/graph';
 
@@ -186,6 +189,82 @@ describe('radial layout', () => {
       expect(Math.hypot(next.x - p.x, next.y - p.y)).toBeGreaterThan(32);
       expect(Math.hypot(p.x - layout.cx, p.y - layout.cy)).toBeCloseTo(layout.base + level * layout.ringGap);
     });
+  });
+});
+
+describe('progress ring', () => {
+  const angleOf = (p: Pos, center: Pos) => Math.atan2(p.y - center.y, p.x - center.x);
+
+  /** Angles are compared around the circle: atan2 reports 3π/2 as -π/2. */
+  const expectAngle = (actual: number, expected: number) =>
+    expect(Math.atan2(Math.sin(actual - expected), Math.cos(actual - expected))).toBeCloseTo(0, 3);
+
+  /** Start and end point of every arc of a segment, in drawing order. */
+  const arcsOf = (d: string): Array<[Pos, Pos]> => {
+    // `M x,y A r,r 0 0 1 x,y M x,y A …`: each arc starts with a move and ends after the sweep flag.
+    const points = d.match(/(?:M| 1 )(-?\d+\.?\d*),(-?\d+\.?\d*)/g)!.map((point) => {
+      const [x, y] = point.replace(/^(M| 1 )/, '').split(',').map(Number);
+      return { x, y } as Pos;
+    });
+    return points.reduce<Array<[Pos, Pos]>>((arcs, _, i) => (i % 2 ? arcs : [...arcs, [points[i], points[i + 1]]]), []);
+  };
+
+  /** `count` definitions alone on the level 0 ring. */
+  const ringOf = (count: number) => {
+    const nodes: DefNode[] = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, title: 'a', deps: [], content: '' }));
+    const layout = radialLayout({ nodes, edges: [] }, 800, 600);
+    return { nodes, layout, center: { x: layout.cx, y: layout.cy } as Pos, r: layout.base };
+  };
+
+  it.each([1, 2, 3, 12])('gives each of %i nodes the ring from halfway to its neighbours', (count) => {
+    const { nodes, layout, center, r } = ringOf(count);
+    // Half the way to the neighbour: the whole ring for a lone node.
+    const half = count === 1 ? Math.PI : Math.PI / count;
+    const segments = ringSegments(nodes, layout.pos, center, r);
+    expect(segments.map((segment) => segment.id).sort()).toEqual(nodes.map((node) => node.id).sort());
+
+    for (const { id, d } of segments) {
+      const node = angleOf(layout.pos.get(id)!, center);
+      // An arc on each side of the node.
+      const arcs = arcsOf(d);
+      expect(arcs).toHaveLength(2);
+      const [left, right] = arcs;
+      expectAngle(angleOf(left[0], center), node - half);
+      expectAngle(angleOf(right[1], center), node + half);
+      // The node itself keeps a clear stretch of ring for its outline.
+      const clear = Math.min(RING_SEGMENT_GAP / r, half / 2);
+      expectAngle(angleOf(left[1], center), node - clear);
+      expectAngle(angleOf(right[0], center), node + clear);
+    }
+  });
+
+  it('skips nodes without a position and returns nothing for an empty ring', () => {
+    const { nodes, layout, center, r } = ringOf(3);
+    const withHidden = [...nodes, { id: 'hidden', title: 'hidden', deps: [], content: '' }];
+    expect(ringSegments(withHidden, layout.pos, center, r).map((segment) => segment.id).sort()).toEqual(['n0', 'n1', 'n2']);
+    expect(ringSegments([], layout.pos, center, r)).toEqual([]);
+  });
+
+  it('counts the learned and ready definitions of a track level', () => {
+    const raw = buildRaw(makeTreeGraph());
+    const learned = new Set(['math/root_a']);
+
+    // Level 1: nothing learned, two ready, and one blocked by the unlearned root_b.
+    expect(levelProgress(raw.def, 1, learned)).toEqual({
+      count: 0,
+      total: 2,
+      remaining: [raw.byId.get('cs/algo'), raw.byId.get('math/mid')],
+    });
+    // Level 0: root_a learned, the other four ready and listed by id.
+    const level0 = levelProgress(raw.def, 0, learned);
+    expect(level0.count).toBe(1);
+    expect(level0.total).toBe(5);
+    expect(level0.remaining.map((n) => n.id)).toEqual([
+      'math/analysis_learned',
+      'math/analysis_ready_a',
+      'math/analysis_ready_z',
+      'math/root_b',
+    ]);
   });
 });
 

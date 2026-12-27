@@ -9,7 +9,10 @@ import {
   learnStateForNode,
   colorForLearnState,
   computeVisibleSet,
+  levelProgress,
+  ringSegments,
   type RadialLayout,
+  type RingSegment,
 } from '../lib/graph';
 
 export type GraphCanvasHandle = {
@@ -26,10 +29,12 @@ type Props = {
   learned: Set<string>;
   selectedNodeId: string | null;
   onNodeClick: (id: string) => void;
+  /** The ring of the Focus level was clicked. */
+  onProgressRingClick: () => void;
 };
 
 const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
-  ({ graph, track, focusLevel, recentLevels, learned, selectedNodeId, onNodeClick }, ref) => {
+  ({ graph, track, focusLevel, recentLevels, learned, selectedNodeId, onNodeClick, onProgressRingClick }, ref) => {
     const svgRef = useRef<SVGSVGElement>(null);
     const gRootRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
     const gRingsRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
@@ -175,6 +180,17 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
 
       const visibleNodeIds = computeVisibleSet(graph, learned);
 
+      const fillFor = (d: DefNode) => {
+        const base = learnStateForNode(d, learned);
+        const s: LearnState = base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
+        return colorForLearnState(s);
+      };
+
+      const stateFor = (d: DefNode): LearnState => {
+        const base = learnStateForNode(d, learned);
+        return base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
+      };
+
       // Rings
       const ringData = d3.range(layout.firstLevel, view.nodes.length ? layout.maxLevel + 1 : 0)
         .filter((level) => !view.levels.has(level))
@@ -189,9 +205,50 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         .join((enter) => enter.append('circle').attr('class', 'ring'))
         .attr('cx', layout.cx)
         .attr('cy', layout.cy)
-        .attr('r', (d) => d.r);
+        .attr('r', (d) => d.r)
+        .classed('progress', (d) => d.level === focusLevel);
 
       applyRingHighlight();
+
+      // Progress ring: the ring of the Focus level, colored by its definitions
+      // in place of a separate progress bar.
+      const focusNodes = focusLevel === undefined ? [] : view.nodes.filter((n) => n.level === focusLevel);
+      const focusRingData = ringData.find((d) => d.level === focusLevel);
+      const segments = focusRingData
+        ? ringSegments(focusNodes, layout.pos, { x: layout.cx, y: layout.cy }, focusRingData.r)
+        : [];
+      const colorOf = new Map(focusNodes.map((n) => [n.id, fillFor(n)] as const));
+      const progress = focusLevel === undefined ? null : levelProgress(track, focusLevel, learned);
+
+      gRings
+        .selectAll<SVGPathElement, RingSegment>('path.ringSegment')
+        .data(segments, (d) => d.id)
+        .join((enter) => {
+          const path = enter.append('path').attr('class', 'ringSegment');
+          path.append('title');
+          return path;
+        })
+        .attr('d', (d) => d.d)
+        .attr('stroke', (d) => colorOf.get(d.id) ?? null)
+        .on('mouseenter', () => {
+          hoveredLevelRef.current = focusLevel ?? null;
+          applyRingHighlight();
+        })
+        .on('mouseleave', () => {
+          hoveredLevelRef.current = null;
+          applyRingHighlight();
+        })
+        .on('click', (event: MouseEvent) => {
+          event.preventDefault();
+          event.stopPropagation();
+          onProgressRingClick();
+        })
+        .select('title')
+        .text(
+          progress
+            ? `Level ${focusLevel}: ${progress.count} of ${progress.total} learned.\nClick to see the remaining definitions`
+            : '',
+        );
 
       // Edges
       type Edge = typeof view.edges[number];
@@ -245,17 +302,6 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
       center.select('title').text(summary);
 
       // Nodes
-      const fillFor = (d: DefNode) => {
-        const base = learnStateForNode(d, learned);
-        const s: LearnState = base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
-        return colorForLearnState(s);
-      };
-
-      const stateFor = (d: DefNode): LearnState => {
-        const base = learnStateForNode(d, learned);
-        return base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
-      };
-
       const nodeSel = gNodes
         .selectAll<SVGGElement, DefNode>('g.node')
         .data(view.nodes, (d) => d.id)
@@ -326,7 +372,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         .text((d: DefNode) => d.title)
         .attr('fill', '#e6edf3')
         .attr('opacity', (d: DefNode) => (stateFor(d) === 'not-ready' ? 0.22 : 1));
-    }, [graph, track, focusLevel, recentLevels, learned, selectedNodeId, onNodeClick, W, H, applyRingHighlight, focusRing]);
+    }, [graph, track, focusLevel, recentLevels, learned, selectedNodeId, onNodeClick, onProgressRingClick, W, H, applyRingHighlight, focusRing]);
 
     return (
       <div className="canvasArea">

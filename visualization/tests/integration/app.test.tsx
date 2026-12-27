@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import defs from '../../../docs/defs.json';
 import App from '../../src/App';
+import type { DefNode } from '../../src/types';
 import {
   buildRaw,
   computeStateShares,
@@ -15,12 +16,18 @@ import {
 import { DEFAULT_GROUP_ID, DEFAULT_TRACK_FILTERS } from '../../src/lib/filters';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../src/components/GraphCanvas', () => {
+vi.mock('../../src/components/GraphCanvas', async () => {
+  // The mock needs the same level progress as the ring it stands in for.
+  const { levelProgress } = await import('../../src/lib/graph');
   const MockGraphCanvas = forwardRef(function MockGraphCanvas(
     props: {
       graph: { nodes: Array<{ id: string; title: string }>; edges: Array<unknown> } | null;
+      track: { nodes: DefNode[] } | null;
+      focusLevel: number | undefined;
+      learned: Set<string>;
       selectedNodeId: string | null;
       onNodeClick: (id: string) => void;
+      onProgressRingClick: () => void;
     },
     ref,
   ) {
@@ -30,22 +37,39 @@ vi.mock('../../src/components/GraphCanvas', () => {
       focusHighestActiveRing: () => undefined,
     }));
 
+    // The ring of the Focus level, which stands in for the progress ring.
+    const progress =
+      props.focusLevel === undefined || !props.track
+        ? null
+        : levelProgress(props.track, props.focusLevel, props.learned);
+
     return (
-      <div
-        role="img"
-        aria-label="Definitions graph"
-      >
-        {props.graph?.nodes.map((node) => (
+      <>
+        <div
+          role="img"
+          aria-label="Definitions graph"
+        >
+          {props.graph?.nodes.map((node) => (
+            <button
+              key={node.id}
+              type="button"
+              aria-pressed={props.selectedNodeId === node.id}
+              onClick={() => props.onNodeClick(node.id)}
+            >
+              {node.title}
+            </button>
+          ))}
+        </div>
+        {progress && (
           <button
-            key={node.id}
             type="button"
-            aria-pressed={props.selectedNodeId === node.id}
-            onClick={() => props.onNodeClick(node.id)}
+            aria-label={`Level ${props.focusLevel}: ${progress.count} of ${progress.total} learned. Remaining definitions`}
+            onClick={props.onProgressRingClick}
           >
-            {node.title}
+            {progress.count}/{progress.total}
           </button>
-        ))}
-      </div>
+        )}
+      </>
     );
   });
 
@@ -172,22 +196,28 @@ function readyCountOf(definitionIds: string[]): number {
   return definitionIds.filter((id) => (raw.byId.get(id)?.deps ?? []).length === 0).length;
 }
 
+/** The ring of the Focus level: the graph's progress ring (a button in the canvas mock). */
+function getProgressRing(): HTMLElement {
+  return screen.getByRole('button', { name: /^Level \d+: \d+ of \d+ learned\. Remaining definitions$/ });
+}
+
 describe('App integration scenarios', () => {
   it('tracks the Focus level rather than the selected ring and advances after learning', async () => {
     const { user } = await renderApp(['/?groups=&defs=mathematics/result,mathematics/problem&learned=0']);
-    const bar = screen.getByRole('button', { name: /Level 0: 0 of 2 learned/ });
+    const ring = getProgressRing();
+    expect(ring).toHaveAccessibleName(/Level 0: 0 of 2 learned/);
     await user.click(screen.getByRole('button', { name: 'Mark object as learned' }));
-    expect(bar).toHaveTextContent('1/2');
+    expect(ring).toHaveTextContent('1/2');
     expect(getGraphNodeButtonByTitle('object')).toBeNull();
 
     await user.click(getGraphNodeButtonByTitle('result')!);
-    expect(bar).toHaveAccessibleName(/Level 0: 1 of 2 learned/);
+    expect(ring).toHaveAccessibleName(/Level 0: 1 of 2 learned/);
     await user.click(screen.getByRole('button', { name: 'Focus' }));
     expect(getSelectedGraphNodeButton()).toHaveTextContent('problem');
     await user.click(screen.getByRole('button', { name: 'Mark problem as learned' }));
-    expect(bar).toHaveAccessibleName(/Level 1: 0 of 1 learned/);
+    expect(ring).toHaveAccessibleName(/Level 1: 0 of 1 learned/);
     await user.click(screen.getByRole('button', { name: 'Mark result as learned' }));
-    expect(bar).not.toBeInTheDocument();
+    expect(ring).not.toBeInTheDocument();
   });
 
   it('lists only ready definitions on the Focus level and routes a selection from the collapsed panel', async () => {
@@ -195,18 +225,19 @@ describe('App integration scenarios', () => {
     const { user } = await renderApp([
       '/?groups=&ref=0&defs=mathematics/result,mathematics/order,mathematics/symbol,computer_science/state_transition',
     ]);
-    const bar = screen.getByRole('button', { name: /Level 1: 1 of 3 learned/ });
+    const ring = getProgressRing();
+    expect(ring).toHaveAccessibleName(/Level 1: 1 of 3 learned/);
     await user.click(screen.getByRole('button', { name: 'Definition' }));
-    await user.click(bar);
-    expect(bar).toHaveAttribute('aria-expanded', 'true');
+    await user.click(ring);
     const list = screen.getByRole('region', { name: 'Remaining definitions' });
     expect(within(list).getAllByRole('button')).toHaveLength(2);
     expect(within(list).getByRole('button', { name: /result/ })).toHaveAttribute('aria-current', 'true');
-    await user.click(bar);
+    await user.click(ring);
+    expect(screen.queryByRole('region', { name: 'Remaining definitions' })).toBeNull();
     expect(getBottomPanel()).toHaveAttribute('aria-hidden', 'true');
-    await user.click(bar);
+    await user.click(ring);
     await user.click(within(screen.getByRole('region', { name: 'Remaining definitions' })).getByRole('button', { name: 'symbol' }));
-    expect(bar).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('region', { name: 'Remaining definitions' })).toBeNull();
     expect(within(getBottomPanel()).getByRole('heading', { name: 'symbol' })).toBeVisible();
     expect(new URLSearchParams(currentRouterSearch).get('sel')).toBe('mathematics/symbol');
   });

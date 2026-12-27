@@ -90,14 +90,16 @@ Move the pointer from one node to another and verify that the ring highlight fol
 
 Reload the app with default state and verify that the initial viewport visually focuses the next ready-to-learn node or its ring.
 
-#### Current level progress
+#### Progress ring
 
-On a phone, check that the level, green/yellow bar and learned fraction fit on one line below the graph.
-The level matches **Focus**, even while browsing another ring. The fraction counts learned and ready
-definitions from that track level, including hidden learned nodes but excluding blocked nodes.
-Tap the row to see the remaining ready definitions. Tap again to restore the previous panel, or
-select an item to open its definition. Finish the level and verify that the bar follows the next
-ready definition, or disappears if Focus has no target.
+The ring of the level that **Focus** targets is the progress bar of that level: every definition colors the ring from halfway to its left
+neighbour to halfway to its right one, in the color of the node, with a clear stretch around the node itself. As you learn, the ring
+turns green. The ring follows **Focus**, even while browsing another ring, and only the definitions shown on it get an arc: hidden ones
+leave none, blocked ones are grey. Finish the level and check that the next ready definition's ring takes over, or that no ring is
+colored when Focus has no target. Hover the ring to read the level and the learned fraction, which counts learned and ready
+definitions from that track level, including hidden learned nodes but excluding blocked nodes. Click the ring to see the remaining
+ready definitions. Click again to restore the previous panel, or select an item to open its definition. No separate level bar is shown
+below the graph.
 
 ### #12 **Edges style based on prerequisite status**
 
