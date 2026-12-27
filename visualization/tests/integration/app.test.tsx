@@ -173,6 +173,44 @@ function readyCountOf(definitionIds: string[]): number {
 }
 
 describe('App integration scenarios', () => {
+  it('tracks the Focus level rather than the selected ring and advances after learning', async () => {
+    const { user } = await renderApp(['/?groups=&defs=mathematics/result,mathematics/problem&learned=0']);
+    const bar = screen.getByRole('button', { name: /Level 0: 0 of 2 learned/ });
+    await user.click(screen.getByRole('button', { name: 'Mark object as learned' }));
+    expect(bar).toHaveTextContent('1/2');
+    expect(getGraphNodeButtonByTitle('object')).toBeNull();
+
+    await user.click(getGraphNodeButtonByTitle('result')!);
+    expect(bar).toHaveAccessibleName(/Level 0: 1 of 2 learned/);
+    await user.click(screen.getByRole('button', { name: 'Focus' }));
+    expect(getSelectedGraphNodeButton()).toHaveTextContent('problem');
+    await user.click(screen.getByRole('button', { name: 'Mark problem as learned' }));
+    expect(bar).toHaveAccessibleName(/Level 1: 0 of 1 learned/);
+    await user.click(screen.getByRole('button', { name: 'Mark result as learned' }));
+    expect(bar).not.toBeInTheDocument();
+  });
+
+  it('lists only ready definitions on the Focus level and routes a selection from the collapsed panel', async () => {
+    localStorage.setItem('definit-db.learned', JSON.stringify(['mathematics/object', 'mathematics/order']));
+    const { user } = await renderApp([
+      '/?groups=&ref=0&defs=mathematics/result,mathematics/order,mathematics/symbol,computer_science/state_transition',
+    ]);
+    const bar = screen.getByRole('button', { name: /Level 1: 1 of 3 learned/ });
+    await user.click(screen.getByRole('button', { name: 'Definition' }));
+    await user.click(bar);
+    expect(bar).toHaveAttribute('aria-expanded', 'true');
+    const list = screen.getByRole('region', { name: 'Remaining definitions' });
+    expect(within(list).getAllByRole('button')).toHaveLength(2);
+    expect(within(list).getByRole('button', { name: /result/ })).toHaveAttribute('aria-current', 'true');
+    await user.click(bar);
+    expect(getBottomPanel()).toHaveAttribute('aria-hidden', 'true');
+    await user.click(bar);
+    await user.click(within(screen.getByRole('region', { name: 'Remaining definitions' })).getByRole('button', { name: 'symbol' }));
+    expect(bar).toHaveAttribute('aria-expanded', 'false');
+    expect(within(getBottomPanel()).getByRole('heading', { name: 'symbol' })).toBeVisible();
+    expect(new URLSearchParams(currentRouterSearch).get('sel')).toBe('mathematics/symbol');
+  });
+
   it('shows the main layout and auto-selects an initial ready definition', async () => {
     await renderApp();
 

@@ -166,11 +166,11 @@ body {
 .mainPanel {
   min-height: 0;
   display: grid;
-  grid-template-rows: 1fr;
+  grid-template-rows: 1fr auto;
 }
 
 .mainPanel.expanded {
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 1fr auto 1fr;
 }
 
 /* ============================== */
@@ -212,10 +212,79 @@ svg {
 }
 
 /* ============================== */
+/*  Current learning level         */
+/* ============================== */
+
+.levelProgress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-inline: 1px solid #1f2a44;
+  background: #0b0f19;
+  color: inherit;
+  font: 13px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.levelProgress:hover,
+.levelProgress:focus-visible {
+  background: #121a2f;
+}
+
+.levelProgress::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid #a9b4c0;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.levelProgress[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.levelBar {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.levelBar > span {
+  display: block;
+  height: 100%;
+}
+
+#remaining-definitions .filterResultItem {
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.levelDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+#remaining-definitions small {
+  margin-left: auto;
+  color: #a9b4c0;
+  white-space: nowrap;
+}
+
+/* ============================== */
 /*  Bottom Panel                   */
 /* ============================== */
 
 .bottomPanel {
+  grid-row: 3;
   position: relative;
   display: none;
   flex-direction: column;

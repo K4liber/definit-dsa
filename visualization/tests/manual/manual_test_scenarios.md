@@ -90,6 +90,15 @@ Move the pointer from one node to another and verify that the ring highlight fol
 
 Reload the app with default state and verify that the initial viewport visually focuses the next ready-to-learn node or its ring.
 
+#### Current level progress
+
+On a phone, check that the level, green/yellow bar and learned fraction fit on one line below the graph.
+The level matches **Focus**, even while browsing another ring. The fraction counts learned and ready
+definitions from that track level, including hidden learned nodes but excluding blocked nodes.
+Tap the row to see the remaining ready definitions. Tap again to restore the previous panel, or
+select an item to open its definition. Finish the level and verify that the bar follows the next
+ready definition, or disappears if Focus has no target.
+
 ### #12 **Edges style based on prerequisite status**
 
 **Importance**: Medium

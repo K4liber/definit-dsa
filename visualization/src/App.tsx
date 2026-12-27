@@ -2,6 +2,7 @@ import { useRef, useCallback, useEffect, useState } from 'react';
 import { useAppState } from './hooks/useAppState';
 import TopMenu from './components/TopMenu';
 import GraphCanvas, { type GraphCanvasHandle } from './components/GraphCanvas';
+import LevelProgress from './components/LevelProgress';
 import BottomPanel from './components/BottomPanel';
 import BottomMenu from './components/BottomMenu';
 import InfoModal from './components/InfoModal';
@@ -10,6 +11,9 @@ import ResetConfirmModal from './components/ResetConfirmModal';
 const App = () => {
   const state = useAppState();
   const graphRef = useRef<GraphCanvasHandle>(null);
+  const [showRemaining, setShowRemaining] = useState(false);
+  const level = state.nextReadyId ? state.raw?.byId.get(state.nextReadyId)?.level : undefined;
+  const remainingOpen = showRemaining && level !== undefined;
   const [celebration, setCelebration] = useState<{ id: string; level: number | null } | null>(null);
 
   const handleMarkLearned = useCallback(
@@ -29,6 +33,7 @@ const App = () => {
 
   const handleNodeClick = useCallback(
     (id: string) => {
+      setShowRemaining(false);
       state.selectLeaf(id);
       requestAnimationFrame(() => {
         graphRef.current?.focusRingOfNode(id);
@@ -48,11 +53,12 @@ const App = () => {
   );
 
   const handleFocus = useCallback(() => {
+    setShowRemaining(false);
     state.focusMode();
 
     requestAnimationFrame(() => {
       setTimeout(() => {
-        const nextId = state.selectedLeafId;
+        const nextId = state.nextReadyId;
         if (nextId) {
           graphRef.current?.focusRingOfNode(nextId);
         } else {
@@ -60,7 +66,7 @@ const App = () => {
         }
       }, 50);
     });
-  }, [state.focusMode, state.selectedLeafId]);
+  }, [state.focusMode, state.nextReadyId]);
 
   const handleOverview = useCallback(() => {
     if (!state.rendered) return;
@@ -74,6 +80,7 @@ const App = () => {
   }, [state.learned.size, state.setResetConfirmOpen]);
 
   useEffect(() => {
+    setShowRemaining(false);
     if (state.selectedLeafId) {
       requestAnimationFrame(() => {
         graphRef.current?.focusRingOfNode(state.selectedLeafId!);
@@ -100,7 +107,8 @@ const App = () => {
     (tab: import('./types').BottomTab) => {
       const isSameTab = state.activeTab === tab;
 
-      if (state.panelCollapsed) {
+      if (remainingOpen || state.panelCollapsed) {
+        setShowRemaining(false);
         state.setPanelCollapsed(false);
         state.setActiveTab(tab);
         return;
@@ -115,7 +123,7 @@ const App = () => {
         state.setActiveTab(tab);
       }
     },
-    [state.activeTab, state.panelCollapsed, state.setActiveTab, state.setPanelCollapsed],
+    [remainingOpen, state.activeTab, state.panelCollapsed, state.setActiveTab, state.setPanelCollapsed],
   );
 
   return (
@@ -163,7 +171,7 @@ const App = () => {
           onResetProgress={handleResetProgress}
         />
 
-        <div className={`mainPanel ${!state.panelCollapsed ? 'expanded' : ''}`}>
+        <div className={`mainPanel ${remainingOpen || !state.panelCollapsed ? 'expanded' : ''}`}>
           <GraphCanvas
             ref={graphRef}
             graph={state.rendered}
@@ -172,8 +180,20 @@ const App = () => {
             onNodeClick={handleNodeClick}
           />
 
+          {level !== undefined && state.trackGraph && (
+            <LevelProgress
+              level={level}
+              trackGraph={state.trackGraph}
+              learned={state.learned}
+              selectedId={state.selectedLeafId}
+              expanded={remainingOpen}
+              onToggle={() => setShowRemaining(!remainingOpen)}
+              onSelect={handleNodeClick}
+            />
+          )}
+
           <BottomPanel
-            expanded={!state.panelCollapsed}
+            expanded={!remainingOpen && !state.panelCollapsed}
             activeTab={state.activeTab ?? 'definition'}
             selectedNode={state.selectedNode}
             renderedNodes={state.rendered?.nodes ?? []}
@@ -197,7 +217,7 @@ const App = () => {
 
         <BottomMenu
           panelCollapsed={state.panelCollapsed}
-          activeTab={state.activeTab}
+          activeTab={remainingOpen ? null : state.activeTab}
           trackGraph={state.trackGraph}
           learned={state.learned}
           onTabClick={handleBottomMenuTabClick}
