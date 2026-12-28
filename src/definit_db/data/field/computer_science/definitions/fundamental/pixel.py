@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.information impor
 class _Pixel(Definition):
     forms = ("pixels",)
 
+    plain_mentions = ("unit",)
+
     def _get_content(self) -> str:
         return f"""
 The smallest addressable unit in a digital image, typically {STORAGE.key.get_reference(phrase="storing")}

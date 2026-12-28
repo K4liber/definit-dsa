@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.computationa
 from definit_db.data.field.computer_science.definitions.fundamental.data import DATA
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
+from definit_db.data.field.mathematics.definitions.fundamental.unit import UNIT
 
 
 class _Bit(Definition):
@@ -18,7 +19,7 @@ class _Bit(Definition):
 
     def _get_content(self) -> str:
         return f"""
-The bit is the smallest unit of {DATA.key.get_reference(phrase="data")} in computing, representing a
+The bit is the smallest {UNIT.key.get_reference(phrase="unit")} of {DATA.key.get_reference(phrase="data")} in computing, representing a
 binary {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} of either 0 or 1. Bits are the fundamental building
 blocks of {DATA.key.get_reference(phrase="data")} and
 can convey basic forms of {INFORMATION.key.get_reference(phrase="information")} by representing true/false or on/off
@@ -28,7 +29,7 @@ can convey basic forms of {INFORMATION.key.get_reference(phrase="information")} 
 
 The {SEQUENCE.key.get_reference(phrase="sequence")} 1011 consists of four bits — 1, 0, 1, and 1 — each representing
 a binary {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} that can convey
-one basic unit of {INFORMATION.key.get_reference(phrase="information")}, such as on or off.
+one basic {UNIT.key.get_reference(phrase="unit")} of {INFORMATION.key.get_reference(phrase="information")}, such as on or off.
 """
 
 

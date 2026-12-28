@@ -15,6 +15,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.input_data import
 class _Thread(Definition):
     forms = ("threads",)
 
+    plain_mentions = ("unit",)
+
     def _get_content(self) -> str:
         return f"""
 A unit of execution within a {PROCESS.key.get_reference(phrase="process")}.

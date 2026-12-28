@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 class _AdmissibleHeuristic(Definition):
     forms = ("admissible",)
 
+    plain_mentions = ("point",)
+
     def _get_content(self) -> str:
         return f"""
 A {HEURISTIC.key.get_reference(phrase="heuristic")} that estimates the remaining cost to a goal is admissible if

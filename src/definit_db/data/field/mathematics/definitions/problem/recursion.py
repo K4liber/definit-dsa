@@ -19,6 +19,7 @@ class _Recursion(Definition):
         "depth",
         "evaluations",
         "function calling",
+        "point",
     )
 
     def _get_content(self) -> str:

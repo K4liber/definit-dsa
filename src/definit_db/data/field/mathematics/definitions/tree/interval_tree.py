@@ -8,6 +8,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.efficie
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
+from definit_db.data.field.mathematics.definitions.fundamental.point import POINT
 from definit_db.data.field.mathematics.definitions.graph.node import NODE
 from definit_db.data.field.mathematics.definitions.tree.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.definitions.tree.binary_search_tree import BINARY_SEARCH_TREE
@@ -24,8 +25,8 @@ class _IntervalTree(Definition):
         return f"""
 A type of {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} that {STORAGE.key.get_reference(phrase="stores")}
 {INTERVAL.key.get_reference(phrase="intervals")} as its {KEY.key.get_reference(phrase="keys")}, {ORDER.key.get_reference(phrase="ordered")} by each
-{INTERVAL.key.get_reference(phrase="interval")}'s start point. Each {NODE.key.get_reference(phrase="node")} is
-additionally annotated with the largest end point found anywhere in its
+{INTERVAL.key.get_reference(phrase="interval")}'s start {POINT.key.get_reference(phrase="point")}. Each {NODE.key.get_reference(phrase="node")} is
+additionally annotated with the largest end {POINT.key.get_reference(phrase="point")} found anywhere in its
 {SUBTREE.key.get_reference(phrase="subtree")}, which lets a search skip over
 {SUBTREE.key.get_reference(phrase="subtrees")}
 that cannot possibly contain an overlap. The {TREE.key.get_reference(phrase="tree")} is kept
@@ -36,7 +37,7 @@ guarantee {EFFICIENCY.key.get_reference(phrase="efficient")} search
 ---
 
 {STORAGE.key.get_reference(phrase="Storing")} the {INTERVAL.key.get_reference(phrase="intervals")} [1, 5], [3, 8], [10, 15], and [20, 25] in an interval tree,
-{ORDER.key.get_reference(phrase="ordered")} by start point, could produce a {TREE.key.get_reference(phrase="tree")} whose
+{ORDER.key.get_reference(phrase="ordered")} by start {POINT.key.get_reference(phrase="point")}, could produce a {TREE.key.get_reference(phrase="tree")} whose
 {ROOT.key.get_reference(phrase="root")} is [10, 15] ({SUBTREE.key.get_reference(phrase="subtree")}
 annotation 25), with [3, 8] ({SUBTREE.key.get_reference(phrase="subtree")} annotation 8) as its left
 {CHILD.key.get_reference(phrase="child")} and [20, 25]
@@ -45,7 +46,7 @@ annotation 25), with [3, 8] ({SUBTREE.key.get_reference(phrase="subtree")} annot
 turn
 the left {CHILD.key.get_reference(phrase="child")} of [3, 8].
 
-A search for an {INTERVAL.key.get_reference(phrase="interval")} overlapping the point 9 starts at the
+A search for an {INTERVAL.key.get_reference(phrase="interval")} overlapping the {POINT.key.get_reference(phrase="point")} 9 starts at the
 {ROOT.key.get_reference(phrase="root")} [10, 15]: 9
 does not fall inside [10, 15], so the search must pick a {CHILD.key.get_reference(phrase="child")} to continue into.
 Since the left {CHILD.key.get_reference(phrase="child")}'s annotation (8) is less than 9, no

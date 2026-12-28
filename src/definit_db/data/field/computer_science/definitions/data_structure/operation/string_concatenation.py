@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.operation import 
 
 
 class _StringConcatenation(Definition):
+    plain_mentions = ("space",)
+
     def _get_content(self) -> str:
         return f"""
 The {OPERATION.key.get_reference(phrase="operation")} of joining two or more

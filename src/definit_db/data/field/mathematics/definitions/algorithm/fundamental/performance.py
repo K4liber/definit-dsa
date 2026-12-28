@@ -14,6 +14,8 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _Performance(Definition):
+    plain_mentions = ("space",)
+
     def _get_content(self) -> str:
         return f"""
 How well an {ALGORITHM.key.get_reference()} uses {RESOURCES.key.get_reference(phrase="resources")} (such as time and

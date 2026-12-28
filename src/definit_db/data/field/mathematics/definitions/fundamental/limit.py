@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.function import FUNCTION
 from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.point import POINT
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.sine import SINE
 
@@ -19,9 +20,9 @@ class _Limit(Definition):
     def _get_content(self) -> str:
         return f"""
 The value that a {FUNCTION.key.get_reference()} or {SEQUENCE.key.get_reference()} approaches as the 
-{INPUT_DATA.key.get_reference(phrase="input")} or {INDEX.key.get_reference()} gets arbitrarily close to some point 
+{INPUT_DATA.key.get_reference(phrase="input")} or {INDEX.key.get_reference()} gets arbitrarily close to some {POINT.key.get_reference(phrase="point")}
 (or grows without end). The limit need not be reached — what matters is the trend of approach, not the value at any 
-single point.
+single {POINT.key.get_reference(phrase="point")}.
 
 ---
 

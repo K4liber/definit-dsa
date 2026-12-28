@@ -18,7 +18,7 @@ from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _AbstractDataType(Definition):
-    plain_mentions = ("model",)
+    plain_mentions = ("model", "point")
 
     def _get_content(self) -> str:
         return f"""

@@ -11,7 +11,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.output import OUT
 
 
 class _AuxiliarySpace(Definition):
-    plain_mentions = ("processes",)
+    plain_mentions = ("processes", "space")
 
     def _get_content(self) -> str:
         return f"""

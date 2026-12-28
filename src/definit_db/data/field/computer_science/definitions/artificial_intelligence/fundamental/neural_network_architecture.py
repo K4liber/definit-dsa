@@ -16,6 +16,8 @@ from definit_db.data.field.computer_science.definitions.artificial_intelligence.
 class _NeuralNetworkArchitecture(Definition):
     forms = ("architecture", "architectures")
 
+    plain_mentions = ("units",)
+
     def _get_content(self) -> str:
         return f"""
 The architecture of a {NEURAL_NETWORK.key.get_reference(phrase="neural network")} describes how its

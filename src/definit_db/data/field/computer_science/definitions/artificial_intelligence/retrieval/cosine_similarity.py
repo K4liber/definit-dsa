@@ -12,6 +12,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 class _CosineSimilarity(Definition):
     plain_mentions = (
         "based",
+        "point",
         "ranges",
     )
 

@@ -42,7 +42,7 @@ when the content means the concept (`[unsorted](mathematics/sorting)`), and it i
 declared in `plain_mentions` when the word means something else there
 (`plain_mentions = ("scaling",)` in `exponential`, where "growth or scaling" is not
 the measurement `scale`). A word that is only derived from the word of a definition
-and is another word (`perform` for `performance`, `point` for `pointer`) is an
+and is another word (`perform` for `performance`) is an
 everyday word; it is declared as a form when it names the concept somewhere
 (`[isomorphic](mathematics/isomorphism)`, `[divisible](mathematics/divisor)`).
 Nothing is searched for

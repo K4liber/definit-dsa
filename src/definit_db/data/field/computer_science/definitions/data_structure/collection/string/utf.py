@@ -16,6 +16,8 @@ class _Utf(Definition):
 
     plain_mentions = (
         "code",
+        "point",
+        "points",
         "variable",
     )
 

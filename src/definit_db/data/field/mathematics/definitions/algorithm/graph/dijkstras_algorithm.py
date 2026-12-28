@@ -15,7 +15,7 @@ from definit_db.data.field.mathematics.definitions.graph.weighted_graph import W
 
 
 class _DijkstrasAlgorithm(Definition):
-    plain_mentions = ("processed",)
+    plain_mentions = ("point", "processed")
 
     def _get_content(self) -> str:
         return f"""

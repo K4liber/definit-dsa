@@ -8,6 +8,8 @@ from definit_db.data.field.mathematics.definitions.computation.computation impor
 class _NeuralNetworkLayer(Definition):
     forms = ("layer", "layers", "neural network layers")
 
+    plain_mentions = ("units",)
+
     def _get_content(self) -> str:
         return f"""
 A layer is a group of units at the same stage of a {COMPUTATION.key.get_reference(phrase="computation")}.

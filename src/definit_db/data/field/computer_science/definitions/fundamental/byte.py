@@ -11,16 +11,17 @@ from definit_db.data.field.computer_science.definitions.fundamental.storage impo
 from definit_db.data.field.mathematics.definitions.fundamental.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.definitions.fundamental.information import INFORMATION
 from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
+from definit_db.data.field.mathematics.definitions.fundamental.unit import UNIT
 
 
 class _Byte(Definition):
     forms = ("bytes",)
 
-    plain_mentions = ("architectures",)
+    plain_mentions = ("architectures", "unit")
 
     def _get_content(self) -> str:
         return f"""
-A unit of digital {INFORMATION.key.get_reference(phrase="information")} consisting of eight 
+A {UNIT.key.get_reference(phrase="unit")} of digital {INFORMATION.key.get_reference(phrase="information")} consisting of eight
 {BIT.key.get_reference(phrase="bits")}. A byte is the smallest addressable unit of 
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} in most {COMPUTER.key.get_reference(phrase="computer")} 
 architectures and is commonly used to represent a single {CHARACTER.key.get_reference(phrase="character")} of text.

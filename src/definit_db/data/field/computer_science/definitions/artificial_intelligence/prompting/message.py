@@ -16,7 +16,7 @@ from definit_db.data.field.computer_science.definitions.data_structure.collectio
 class _Message(Definition):
     forms = ("messages",)
 
-    plain_mentions = ("states",)
+    plain_mentions = ("states", "unit")
 
     def _get_content(self) -> str:
         return f"""

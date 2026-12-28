@@ -17,6 +17,7 @@ class _Worker(Definition):
     plain_mentions = (
         "distributed",
         "process",
+        "unit",
     )
 
     def _get_content(self) -> str:

@@ -17,6 +17,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 class _LinkedList(Definition):
     forms = ("linked lists",)
 
+    plain_mentions = ("pointing",)
+
     def _get_content(self) -> str:
         return f"""
 A {LIST.key.get_reference(phrase="list")} implemented as an {ORDER.key.get_reference(phrase="ordered")} {COLLECTION.key.get_reference(phrase="collection")}

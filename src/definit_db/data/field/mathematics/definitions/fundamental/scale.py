@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.order import ORDER
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
+from definit_db.data.field.mathematics.definitions.fundamental.unit import UNIT
 
 
 class _Scale(Definition):
@@ -16,6 +17,7 @@ class _Scale(Definition):
     plain_mentions = (
         "measure",
         "measured",
+        "point",
         "reference",
         "Temperature",
     )
@@ -24,7 +26,7 @@ class _Scale(Definition):
         return f"""
 An {ORDER.key.get_reference(phrase="ordered")} {SET.key.get_reference(phrase="set")} of reference values that is used to measure and compare quantities.
 A scale fixes the zero point and
-the unit, so that each measured quantity gets a number on the scale, and two quantities can be
+the {UNIT.key.get_reference(phrase="unit")}, so that each measured quantity gets a number on the scale, and two quantities can be
 compared directly only when they are expressed on the same scale.
 
 ---

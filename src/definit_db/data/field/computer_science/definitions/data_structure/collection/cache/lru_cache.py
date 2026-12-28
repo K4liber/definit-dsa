@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 
 
 class _LruCache(Definition):
+    plain_mentions = ("space",)
+
     def _get_content(self) -> str:
         return f"""
 An LRU cache is a {CACHE.key.get_reference(phrase="cache")} that keeps recently used entries and removes the 

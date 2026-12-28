@@ -5,6 +5,8 @@ from definit_db.data.field import FieldName
 
 
 class _DecimalExpansion(Definition):
+    plain_mentions = ("point",)
+
     def _get_content(self) -> str:
         return """
 A decimal expansion is a way of writing a number using 0 through 9. Each place to the right

@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.order import ORDE
 class _Invariant(Definition):
     forms = ("invariants",)
 
+    plain_mentions = ("points",)
+
     def _get_content(self) -> str:
         return f"""
 An invariant is a {CONDITION.key.get_reference(phrase="condition")} that must hold at specified points, such as

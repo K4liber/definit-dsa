@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _FloydsTortoiseAndHareAlgorithm(Definition):
+    plain_mentions = ("points",)
+
     def _get_content(self) -> str:
         return f"""
 Floyd's Tortoise and Hare algorithm is a {CYCLE_DETECTION.key.get_reference(phrase="cycle detection")}

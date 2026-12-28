@@ -17,7 +17,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.transformation im
 
 
 class _InPlaceAlgorithm(Definition):
-    plain_mentions = ("meaning",)
+    plain_mentions = ("meaning", "space")
 
     def _get_content(self) -> str:
         return f"""

@@ -12,6 +12,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.radix import RADI
 class _BinaryFractions(Definition):
     forms = ("binary fraction",)
 
+    plain_mentions = ("point",)
+
     def _get_content(self) -> str:
         return f"""
 A way to represent fractional numbers

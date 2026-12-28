@@ -17,6 +17,9 @@ class _Utf8(Definition):
     plain_mentions = (
         "code",
         "meaning",
+        "point",
+        "unit",
+        "units",
     )
 
     def _get_content(self) -> str:

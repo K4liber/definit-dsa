@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
 from definit_db.data.field.mathematics.definitions.fundamental.operation import OPERATION
+from definit_db.data.field.mathematics.definitions.fundamental.point import POINT
 
 
 class _Transformation(Definition):
@@ -22,8 +23,8 @@ a new configuration of the same {OBJECT.key.get_reference(phrase="object")}.
 
 ---
 
-Applying a transformation to the point (2, 3) can move it to the point (7, 3): the point's position changes, 
-but it is still a point — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
+Applying a transformation to the {POINT.key.get_reference(phrase="point")} (2, 3) can move it to the {POINT.key.get_reference(phrase="point")} (7, 3): the {POINT.key.get_reference(phrase="point")}'s position changes,
+but it is still a {POINT.key.get_reference(phrase="point")} — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
 """
 
 

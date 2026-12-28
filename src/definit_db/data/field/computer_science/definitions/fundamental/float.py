@@ -16,6 +16,8 @@ class _Float(Definition):
         "floating",
     )
 
+    plain_mentions = ("point",)
+
     def _get_content(self) -> str:
         return f"""
 A floating-point {DATA_TYPE.key.get_reference(phrase="data type")} used

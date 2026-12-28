@@ -23,6 +23,8 @@ from definit_db.data.field.mathematics.definitions.problem.criterion import CRIT
 
 
 class _LlmAsAJudge(Definition):
+    plain_mentions = ("points",)
+
     def _get_content(self) -> str:
         return f"""
 LLM-as-a-judge is a method of {EVALUATION.key.get_reference(phrase="evaluation")} in which a

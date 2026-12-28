@@ -17,6 +17,7 @@ class _Core(Definition):
         "decoding",
         "processing",
         "stream",
+        "unit",
     )
 
     def _get_content(self) -> str:

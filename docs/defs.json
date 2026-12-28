@@ -103,6 +103,22 @@
       "level": 0
     },
     {
+      "id": "mathematics/point",
+      "title": "point",
+      "content": "# point\r\n\r\n\r\nA point is an exact position. It has no size or shape.\r\n\r\n---\r\n\r\nThe position where two sides of a sheet of paper meet at a corner is a point.\r\n\r\n",
+      "aliases": [],
+      "deps": [],
+      "level": 0
+    },
+    {
+      "id": "mathematics/unit",
+      "title": "unit",
+      "content": "# unit\r\n\r\n\r\nA unit is a fixed quantity used as a standard for measuring other quantities of the same kind.\r\n\r\n---\r\n\r\nThe second is a unit of time. A wait of 5 seconds is five times as long as a wait of one second.\r\n\r\n",
+      "aliases": [],
+      "deps": [],
+      "level": 0
+    },
+    {
       "id": "mathematics/weight",
       "title": "weight",
       "content": "# weight\r\n\r\n\r\nA number assigned to an [object](mathematics/object) to express how much it counts compared\r\nwith other [objects](mathematics/object): an [object](mathematics/object) with a larger weight counts\r\nfor more, and an [object](mathematics/object) with weight 0 does not count at all.\r\n\r\n---\r\n\r\nIn a student's final grade, the exam counts with weight 3 and the homework with weight 1, so the exam counts three\r\ntimes as much as the homework. When three judges score a gymnast, their scores can be given weights 2, 1, and 1, so\r\nthat the first judge counts twice as much as each of the others.\r\n\r\n",
@@ -684,12 +700,13 @@
     {
       "id": "mathematics/plane",
       "title": "plane",
-      "content": "# plane (flat surface)\r\n\r\n\r\nA plane is a flat, two-dimensional surface that extends indefinitely. It is the geometric [object](mathematics/object) \r\non which points, lines, and figures are studied: any two [distinct](mathematics/distinctness) points\r\nin a plane determine a straight line \r\nthat lies entirely within it.\r\n\r\n---\r\n\r\nA sheet of paper is a finite region of a plane; idealized, the plane extends without end in every direction. \r\nA straight line drawn between any two points on the sheet stays on the same flat surface, illustrating that the \r\nline lies within the plane.\r\n\r\n",
+      "content": "# plane (flat surface)\r\n\r\n\r\nA plane is a flat, two-dimensional surface that extends indefinitely. It is the geometric [object](mathematics/object) \r\non which [points](mathematics/point), lines, and figures are studied: any two [distinct](mathematics/distinctness) [points](mathematics/point)\r\nin a plane determine a straight line \r\nthat lies entirely within it.\r\n\r\n---\r\n\r\nA sheet of paper is a finite region of a plane; idealized, the plane extends without end in every direction. \r\nA straight line drawn between any two [points](mathematics/point) on the sheet stays on the same flat surface, illustrating that the\r\nline lies within the plane.\r\n\r\n",
       "aliases": [
         "flat surface"
       ],
       "deps": [
         "mathematics/object",
+        "mathematics/point",
         "mathematics/distinctness"
       ],
       "level": 7
@@ -697,10 +714,11 @@
     {
       "id": "mathematics/angle",
       "title": "angle",
-      "content": "# angle\r\n\r\n\r\nThe amount of turn between two lines in a [plane](mathematics/plane) that meet at a common point, called the\r\nvertex. An angle is the opening between the two lines, and it does not depend on how long the lines are. Angles\r\nare measured in degrees (°), where a full turn is 360° and a quarter turn is 90°.\r\n\r\n---\r\n\r\nAt 3 o'clock, the hands of a clock form an angle of 90°: the minute hand has turned a quarter of a full turn away\r\nfrom the hour hand. At 6 o'clock they form an angle of 180°, half a turn.\r\n\r\n",
+      "content": "# angle\r\n\r\n\r\nThe amount of turn between two lines in a [plane](mathematics/plane) that meet at a common [point](mathematics/point), called the\r\nvertex. An angle is the opening between the two lines, and it does not depend on how long the lines are. Angles\r\nare measured in degrees (°), where a full turn is 360° and a quarter turn is 90°.\r\n\r\n---\r\n\r\nAt 3 o'clock, the hands of a clock form an angle of 90°: the minute hand has turned a quarter of a full turn away\r\nfrom the hour hand. At 6 o'clock they form an angle of 180°, half a turn.\r\n\r\n",
       "aliases": [],
       "deps": [
-        "mathematics/plane"
+        "mathematics/plane",
+        "mathematics/point"
       ],
       "level": 8
     },
@@ -755,13 +773,25 @@
       "level": 8
     },
     {
+      "id": "mathematics/space",
+      "title": "space",
+      "content": "# space\r\n\r\n\r\nA space is a [set](mathematics/set) of [points](mathematics/point)\r\nwith rules that describe how those [points](mathematics/point) relate to one another.\r\n\r\n---\r\n\r\nA space can have just one [point](mathematics/point), with a rule that the distance\r\nfrom that [point](mathematics/point) to itself is zero.\r\n\r\n",
+      "aliases": [],
+      "deps": [
+        "mathematics/set",
+        "mathematics/point"
+      ],
+      "level": 8
+    },
+    {
       "id": "mathematics/scale",
       "title": "scale",
-      "content": "# scale\r\n\r\n\r\nAn [ordered](mathematics/order) [set](mathematics/set) of reference values that is used to measure and compare quantities.\r\nA scale fixes the zero point and\r\nthe unit, so that each measured quantity gets a number on the scale, and two quantities can be\r\ncompared directly only when they are expressed on the same scale.\r\n\r\n---\r\n\r\nTemperature is measured on the Celsius scale, where 0 is the freezing point of water and 100 is its boiling point.\r\nBecause 20 °C and 30 °C are numbers on the same scale, they can be compared\r\ndirectly: 30 is warmer.\r\n\r\n",
+      "content": "# scale\r\n\r\n\r\nAn [ordered](mathematics/order) [set](mathematics/set) of reference values that is used to measure and compare quantities.\r\nA scale fixes the zero point and\r\nthe [unit](mathematics/unit), so that each measured quantity gets a number on the scale, and two quantities can be\r\ncompared directly only when they are expressed on the same scale.\r\n\r\n---\r\n\r\nTemperature is measured on the Celsius scale, where 0 is the freezing point of water and 100 is its boiling point.\r\nBecause 20 °C and 30 °C are numbers on the same scale, they can be compared\r\ndirectly: 30 is warmer.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/order",
-        "mathematics/set"
+        "mathematics/set",
+        "mathematics/unit"
       ],
       "level": 8
     },
@@ -1958,10 +1988,12 @@
     {
       "id": "mathematics/circumference",
       "title": "circumference",
-      "content": "# circumference\r\n\r\n\r\nThe circumference of a circle is the distance once around it.\r\n\r\n---\r\n\r\nIf you walk half the way around a circle and cover 10 units, the circumference is 20 units.\r\n\r\n",
+      "content": "# circumference\r\n\r\n\r\nThe circumference of a circle is the distance once around it.\r\n\r\n---\r\n\r\nIf you walk half the way around a circle and cover 10 [units](mathematics/unit), the circumference is 20 [units](mathematics/unit).\r\n\r\n",
       "aliases": [],
-      "deps": [],
-      "level": 0
+      "deps": [
+        "mathematics/unit"
+      ],
+      "level": 1
     },
     {
       "id": "mathematics/decimal_expansion",
@@ -1974,20 +2006,23 @@
     {
       "id": "mathematics/diameter",
       "title": "diameter",
-      "content": "# diameter\r\n\r\n\r\nThe diameter of a circle is the distance straight across it through its center.\r\n\r\n---\r\n\r\nIf the center is 5 units from the circle, the diameter is 5 + 5 = 10 units.\r\n\r\n",
+      "content": "# diameter\r\n\r\n\r\nThe diameter of a circle is the distance straight across it through its center.\r\n\r\n---\r\n\r\nIf the center is 5 [units](mathematics/unit) from the circle, the diameter is 5 + 5 = 10 [units](mathematics/unit).\r\n\r\n",
       "aliases": [],
-      "deps": [],
-      "level": 0
+      "deps": [
+        "mathematics/unit"
+      ],
+      "level": 1
     },
     {
       "id": "mathematics/sine",
       "title": "sine",
-      "content": "# sine (sin)\r\n\r\n\r\nThe sine of an [angle](mathematics/angle) is the vertical coordinate of the point reached by\r\nturning through that [angle](mathematics/angle) on a circle with center at the origin and [diameter](mathematics/diameter) 2,\r\nstarting at `(1, 0)` and turning counterclockwise for positive [angles](mathematics/angle).\r\n\r\n---\r\n\r\nA quarter turn takes `(1, 0)` to `(0, 1)`, so `sin(90°) = 1`. A half turn takes it to `(-1, 0)`, so\r\n`sin(180°) = 0`.\r\n\r\n",
+      "content": "# sine (sin)\r\n\r\n\r\nThe sine of an [angle](mathematics/angle) is the vertical coordinate of the [point](mathematics/point) reached by\r\nturning through that [angle](mathematics/angle) on a circle with center at the origin and [diameter](mathematics/diameter) 2,\r\nstarting at `(1, 0)` and turning counterclockwise for positive [angles](mathematics/angle).\r\n\r\n---\r\n\r\nA quarter turn takes `(1, 0)` to `(0, 1)`, so `sin(90°) = 1`. A half turn takes it to `(-1, 0)`, so\r\n`sin(180°) = 0`.\r\n\r\n",
       "aliases": [
         "sin"
       ],
       "deps": [
         "mathematics/angle",
+        "mathematics/point",
         "mathematics/diameter"
       ],
       "level": 9
@@ -1995,16 +2030,17 @@
     {
       "id": "mathematics/pi",
       "title": "pi",
-      "content": "# pi (π)\r\n\r\n\r\nThe number π is the ratio of a circle's [circumference](mathematics/circumference) to its\r\n[diameter](mathematics/diameter). Its value is\r\napproximately 3.14159; its [decimal expansion](mathematics/decimal_expansion)\r\nnever terminates and never falls into a repeating pattern.\r\n\r\n---\r\n\r\nFor a circle with a [diameter](mathematics/diameter) of 10 units and a [circumference](mathematics/circumference)\r\nof approximately 31.4159 units, the ratio is approximately 31.4159 / 10 = 3.14159.\r\n\r\n",
+      "content": "# pi (π)\r\n\r\n\r\nThe number π is the ratio of a circle's [circumference](mathematics/circumference) to its\r\n[diameter](mathematics/diameter). Its value is\r\napproximately 3.14159; its [decimal expansion](mathematics/decimal_expansion)\r\nnever terminates and never falls into a repeating pattern.\r\n\r\n---\r\n\r\nFor a circle with a [diameter](mathematics/diameter) of 10 [units](mathematics/unit) and a [circumference](mathematics/circumference)\r\nof approximately 31.4159 [units](mathematics/unit), the ratio is approximately 31.4159 / 10 = 3.14159.\r\n\r\n",
       "aliases": [
         "π"
       ],
       "deps": [
         "mathematics/circumference",
         "mathematics/diameter",
-        "mathematics/decimal_expansion"
+        "mathematics/decimal_expansion",
+        "mathematics/unit"
       ],
-      "level": 1
+      "level": 2
     },
     {
       "id": "mathematics/natural_number",
@@ -2016,7 +2052,7 @@
       "deps": [
         "mathematics/pi"
       ],
-      "level": 2
+      "level": 3
     },
     {
       "id": "mathematics/integer",
@@ -2030,7 +2066,7 @@
         "mathematics/additive_inverse",
         "mathematics/pi"
       ],
-      "level": 3
+      "level": 4
     },
     {
       "id": "mathematics/exponentiation",
@@ -2055,7 +2091,7 @@
       "deps": [
         "mathematics/integer"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/coefficient",
@@ -2109,18 +2145,19 @@
         "mathematics/item",
         "mathematics/sequence"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/limit",
       "title": "limit",
-      "content": "# limit\r\n\r\n\r\nThe value that a [function](mathematics/function) or [sequence](mathematics/sequence) approaches as the \r\n[input](mathematics/input_data) or [index](mathematics/index) gets arbitrarily close to some point \r\n(or grows without end). The limit need not be reached — what matters is the trend of approach, not the value at any \r\nsingle point.\r\n\r\n---\r\n\r\nAs x approaches 0, the [function](mathematics/function) f(x) = ([sin](mathematics/sine) x) / x\r\napproaches the number\r\n1, even though f(0) itself is undefined. We write lim(x → 0) ([sin](mathematics/sine) x) / x = 1: 1\r\nis the limit, the value being\r\napproached, regardless of whether the [function](mathematics/function) ever takes that value.\r\n\r\n",
+      "content": "# limit\r\n\r\n\r\nThe value that a [function](mathematics/function) or [sequence](mathematics/sequence) approaches as the \r\n[input](mathematics/input_data) or [index](mathematics/index) gets arbitrarily close to some [point](mathematics/point)\r\n(or grows without end). The limit need not be reached — what matters is the trend of approach, not the value at any \r\nsingle [point](mathematics/point).\r\n\r\n---\r\n\r\nAs x approaches 0, the [function](mathematics/function) f(x) = ([sin](mathematics/sine) x) / x\r\napproaches the number\r\n1, even though f(0) itself is undefined. We write lim(x → 0) ([sin](mathematics/sine) x) / x = 1: 1\r\nis the limit, the value being\r\napproached, regardless of whether the [function](mathematics/function) ever takes that value.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/function",
         "mathematics/sequence",
         "mathematics/input_data",
         "mathematics/index",
+        "mathematics/point",
         "mathematics/sine"
       ],
       "level": 10
@@ -2415,7 +2452,7 @@
         "mathematics/integer",
         "mathematics/product"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/combinatorics",
@@ -2570,7 +2607,7 @@
         "mathematics/integer",
         "mathematics/pi"
       ],
-      "level": 4
+      "level": 5
     },
     {
       "id": "mathematics/irrational",
@@ -2585,7 +2622,7 @@
         "mathematics/decimal_expansion",
         "mathematics/pi"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/interval",
@@ -2765,7 +2802,7 @@
         "mathematics/adjacent",
         "mathematics/index"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/histogram",
@@ -2789,7 +2826,7 @@
         "mathematics/index",
         "mathematics/item"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/mathematical_constant",
@@ -2817,18 +2854,19 @@
         "mathematics/order",
         "mathematics/index"
       ],
-      "level": 5
+      "level": 6
     },
     {
       "id": "mathematics/transformation",
       "title": "transformation",
-      "content": "# transformation (transform)\r\n\r\n\r\nAn [operation](mathematics/operation) applied to an \r\n[object](mathematics/object) that changes its position, orientation, size, or shape, producing \r\na new configuration of the same [object](mathematics/object).\r\n\r\n---\r\n\r\nApplying a transformation to the point (2, 3) can move it to the point (7, 3): the point's position changes, \r\nbut it is still a point — the same [object](mathematics/object) in a new configuration.\r\n\r\n",
+      "content": "# transformation (transform)\r\n\r\n\r\nAn [operation](mathematics/operation) applied to an \r\n[object](mathematics/object) that changes its position, orientation, size, or shape, producing \r\na new configuration of the same [object](mathematics/object).\r\n\r\n---\r\n\r\nApplying a transformation to the [point](mathematics/point) (2, 3) can move it to the [point](mathematics/point) (7, 3): the [point](mathematics/point)'s position changes,\r\nbut it is still a [point](mathematics/point) — the same [object](mathematics/object) in a new configuration.\r\n\r\n",
       "aliases": [
         "transform"
       ],
       "deps": [
         "mathematics/operation",
-        "mathematics/object"
+        "mathematics/object",
+        "mathematics/point"
       ],
       "level": 3
     },
@@ -2880,13 +2918,14 @@
     {
       "id": "mathematics/reflection",
       "title": "reflection",
-      "content": "# reflection (mirroring)\r\n\r\n\r\nA [transformation](mathematics/transformation) that produces a\r\nmirror image of an [object](mathematics/object) across a line, point, or\r\n[plane](mathematics/plane) (the line, point, or [plane](mathematics/plane) of\r\nreflection), so that each point and its image\r\nare the same distance from the line, point, or [plane](mathematics/plane) but on opposite sides.\r\n\r\n---\r\n\r\nReflecting the point (2, 3) across the vertical line x = 0 produces the point (-2, 3): the\r\nx-coordinate is negated while the y-coordinate stays the same, placing the image the same distance from the\r\nline but on the opposite side.\r\n\r\n",
+      "content": "# reflection (mirroring)\r\n\r\n\r\nA [transformation](mathematics/transformation) that produces a\r\nmirror image of an [object](mathematics/object) across a line, [point](mathematics/point), or\r\n[plane](mathematics/plane) (the line, [point](mathematics/point), or [plane](mathematics/plane) of\r\nreflection), so that each [point](mathematics/point) and its image\r\nare the same distance from the line, [point](mathematics/point), or [plane](mathematics/plane) but on opposite sides.\r\n\r\n---\r\n\r\nReflecting the [point](mathematics/point) (2, 3) across the vertical line x = 0 produces the [point](mathematics/point) (-2, 3): the\r\nx-coordinate is negated while the y-coordinate stays the same, placing the image the same distance from the\r\nline but on the opposite side.\r\n\r\n",
       "aliases": [
         "mirroring"
       ],
       "deps": [
         "mathematics/transformation",
         "mathematics/object",
+        "mathematics/point",
         "mathematics/plane"
       ],
       "level": 8
@@ -2894,27 +2933,33 @@
     {
       "id": "mathematics/axis",
       "title": "axis",
-      "content": "# axis\r\n\r\n\r\nAn axis is a reference line about which a geometric or coordinate space is organized. Positions may be measured\r\nalong an axis (as coordinates are along the x-axis and y-axis of a [plane](mathematics/plane)), and\r\n[transformations](mathematics/transformation) may be defined with respect to an axis (as a\r\n[reflection](mathematics/reflection) [mirrors](mathematics/reflection) points across it). An axis is itself an\r\n[object](mathematics/object) of the space.\r\n\r\n---\r\n\r\nIn the two-dimensional [plane](mathematics/plane), the x-axis and y-axis are two\r\n[perpendicular](mathematics/perpendicular) reference\r\nlines. The point (3, 5) is located three units along the x-axis and five units along the y-axis. Reflecting that point\r\nacross the x-axis gives (3, -5): the axis serves both as a basis for measuring position and as the line of\r\n[reflection](mathematics/reflection).\r\n\r\n",
+      "content": "# axis\r\n\r\n\r\nAn axis is a reference line about which a geometric or coordinate [space](mathematics/space)\r\nis organized. Positions may be measured\r\nalong an axis (as coordinates are along the x-axis and y-axis of a [plane](mathematics/plane)), and\r\n[transformations](mathematics/transformation) may be defined with respect to an axis (as a\r\n[reflection](mathematics/reflection) [mirrors](mathematics/reflection) [points](mathematics/point) across it). An axis is itself an\r\n[object](mathematics/object) of the [space](mathematics/space).\r\n\r\n---\r\n\r\nIn the two-dimensional [plane](mathematics/plane), the x-axis and y-axis are two\r\n[perpendicular](mathematics/perpendicular) reference\r\nlines. The [point](mathematics/point) (3, 5) is located three [units](mathematics/unit) along the x-axis and five [units](mathematics/unit) along the y-axis. Reflecting that [point](mathematics/point)\r\nacross the x-axis gives (3, -5): the axis serves both as a basis for measuring position and as the line of\r\n[reflection](mathematics/reflection).\r\n\r\n",
       "aliases": [],
       "deps": [
+        "mathematics/space",
         "mathematics/plane",
         "mathematics/transformation",
         "mathematics/reflection",
+        "mathematics/point",
         "mathematics/object",
-        "mathematics/perpendicular"
+        "mathematics/perpendicular",
+        "mathematics/unit"
       ],
       "level": 10
     },
     {
       "id": "mathematics/vector",
       "title": "vector",
-      "content": "# vector (Euclidean vector)\r\n\r\n\r\nAn [ordered](mathematics/order) [sequence](mathematics/sequence) of\r\nnumbers, often used to represent a point or a direction in space.\r\n\r\n---\r\n\r\nThe [sequence](mathematics/sequence) (\"2\", \"3\") is a vector of two numbers:\r\nit can represent the point two units along one [axis](mathematics/axis) and three units along\r\nanother, or the direction pointing that way from the origin. \r\nway from the origin.\r\n\r\n",
+      "content": "# vector (Euclidean vector)\r\n\r\n\r\nAn [ordered](mathematics/order) [sequence](mathematics/sequence) of\r\nnumbers, often used to represent a [point](mathematics/point) or a direction in\r\n[space](mathematics/space).\r\n\r\n---\r\n\r\nThe [sequence](mathematics/sequence) (\"2\", \"3\") is a vector of two numbers:\r\nit can represent the [point](mathematics/point) two [units](mathematics/unit) along one [axis](mathematics/axis) and three [units](mathematics/unit) along\r\nanother, or the direction [pointing](mathematics/point) that way from the origin.\r\nway from the origin.\r\n\r\n",
       "aliases": [
         "Euclidean vector"
       ],
       "deps": [
         "mathematics/order",
         "mathematics/sequence",
+        "mathematics/point",
+        "mathematics/space",
+        "mathematics/unit",
         "mathematics/axis"
       ],
       "level": 11
@@ -2978,7 +3023,7 @@
     {
       "id": "mathematics/cartesian_plane",
       "title": "cartesian_plane",
-      "content": "# Cartesian plane (xy-plane, coordinate plane)\r\n\r\n\r\nA [plane](mathematics/plane) organized by two [perpendicular](mathematics/perpendicular)\r\n[axes](mathematics/axis) — conventionally a\r\nhorizontal x-[axis](mathematics/axis) and a vertical y-[axis](mathematics/axis)\r\nintersecting at a common origin. Each point in the [plane](mathematics/plane) is identified by an [ordered](mathematics/order)\r\npair of numbers called coordinates, which give its signed distance from each\r\n[axis](mathematics/axis).\r\n\r\n---\r\n\r\nIn the Cartesian plane, the point (3, 5) is located three units along the x-[axis](mathematics/axis) and\r\nfive units along the y-[axis](mathematics/axis). The point (-2, 4) is two units to the left of the\r\ny-[axis](mathematics/axis) and four units above the x-[axis](mathematics/axis). The two\r\n[axes](mathematics/axis) [partition](mathematics/partitioning) the [plane](mathematics/plane) into four regions, one\r\nin each combination of positive/negative x and y.\r\n\r\n",
+      "content": "# Cartesian plane (xy-plane, coordinate plane)\r\n\r\n\r\nA [plane](mathematics/plane) organized by two [perpendicular](mathematics/perpendicular)\r\n[axes](mathematics/axis) — conventionally a\r\nhorizontal x-[axis](mathematics/axis) and a vertical y-[axis](mathematics/axis)\r\nintersecting at a common origin. Each [point](mathematics/point) in the [plane](mathematics/plane) is identified by an [ordered](mathematics/order)\r\npair of numbers called coordinates, which give its signed distance from each\r\n[axis](mathematics/axis).\r\n\r\n---\r\n\r\nIn the Cartesian plane, the [point](mathematics/point) (3, 5) is located three [units](mathematics/unit) along the x-[axis](mathematics/axis) and\r\nfive [units](mathematics/unit) along the y-[axis](mathematics/axis). The [point](mathematics/point) (-2, 4) is two [units](mathematics/unit) to the left of the\r\ny-[axis](mathematics/axis) and four [units](mathematics/unit) above the x-[axis](mathematics/axis). The two\r\n[axes](mathematics/axis) [partition](mathematics/partitioning) the [plane](mathematics/plane) into four regions, one\r\nin each combination of positive/negative x and y.\r\n\r\n",
       "aliases": [
         "xy-plane",
         "coordinate plane"
@@ -2987,7 +3032,9 @@
         "mathematics/plane",
         "mathematics/perpendicular",
         "mathematics/axis",
+        "mathematics/point",
         "mathematics/order",
+        "mathematics/unit",
         "mathematics/partitioning"
       ],
       "level": 11
@@ -2995,13 +3042,14 @@
     {
       "id": "mathematics/rotation",
       "title": "rotation",
-      "content": "# rotation (circular shift)\r\n\r\n\r\nA [transformation](mathematics/transformation) that turns an \r\n[object](mathematics/object) around a fixed point (the center of rotation) by a given\r\n[angle](mathematics/angle), \r\nkeeping the distance from each point to the center unchanged.\r\n\r\n---\r\n\r\nRotating the point (1, 0) by 90 degrees counterclockwise around the origin produces the point (0, 1): the \r\npoint's distance from the origin (1) stays the same, but its position turns around the center by the given \r\n[angle](mathematics/angle).\r\n\r\n",
+      "content": "# rotation (circular shift)\r\n\r\n\r\nA [transformation](mathematics/transformation) that turns an \r\n[object](mathematics/object) around a fixed [point](mathematics/point) (the center of rotation) by a given\r\n[angle](mathematics/angle), \r\nkeeping the distance from each [point](mathematics/point) to the center unchanged.\r\n\r\n---\r\n\r\nRotating the [point](mathematics/point) (1, 0) by 90 degrees counterclockwise around the origin produces the [point](mathematics/point) (0, 1): the\r\n[point](mathematics/point)'s distance from the origin (1) stays the same, but its position turns around the center by the given\r\n[angle](mathematics/angle).\r\n\r\n",
       "aliases": [
         "circular shift"
       ],
       "deps": [
         "mathematics/transformation",
         "mathematics/object",
+        "mathematics/point",
         "mathematics/angle"
       ],
       "level": 9
@@ -3009,12 +3057,13 @@
     {
       "id": "mathematics/translation",
       "title": "translation",
-      "content": "# translation (shift)\r\n\r\n\r\nA [transformation](mathematics/transformation) that moves every \r\npoint of an [object](mathematics/object) by the same [vector](mathematics/vector), \r\nwithout changing its orientation, size, or shape.\r\n\r\n---\r\n\r\nTranslating the point (2, 3) by the [vector](mathematics/vector) (5, 0) produces the point (7, 3): every\r\npoint shifts the same amount in the same direction, so the [object](mathematics/object) keeps its shape\r\nand orientation.\r\n\r\n",
+      "content": "# translation (shift)\r\n\r\n\r\nA [transformation](mathematics/transformation) that moves every \r\n[point](mathematics/point) of an [object](mathematics/object) by the same [vector](mathematics/vector),\r\nwithout changing its orientation, size, or shape.\r\n\r\n---\r\n\r\nTranslating the [point](mathematics/point) (2, 3) by the [vector](mathematics/vector) (5, 0) produces the [point](mathematics/point) (7, 3): every\r\n[point](mathematics/point) shifts the same amount in the same direction, so the [object](mathematics/object) keeps its shape\r\nand orientation.\r\n\r\n",
       "aliases": [
         "shift"
       ],
       "deps": [
         "mathematics/transformation",
+        "mathematics/point",
         "mathematics/object",
         "mathematics/vector"
       ],
@@ -3145,11 +3194,12 @@
     {
       "id": "computer_science/bit",
       "title": "bit",
-      "content": "# bit (binary digit)\r\n\r\n\r\nThe bit is the smallest unit of [data](computer_science/data) in computing, representing a\r\nbinary [state](computer_science/computational_state) of either 0 or 1. Bits are the fundamental building\r\nblocks of [data](computer_science/data) and\r\ncan convey basic forms of [information](mathematics/information) by representing true/false or on/off\r\n[states](computer_science/computational_state).\r\n\r\n---\r\n\r\nThe [sequence](mathematics/sequence) 1011 consists of four bits — 1, 0, 1, and 1 — each representing\r\na binary [state](computer_science/computational_state) that can convey\r\none basic unit of [information](mathematics/information), such as on or off.\r\n\r\n",
+      "content": "# bit (binary digit)\r\n\r\n\r\nThe bit is the smallest [unit](mathematics/unit) of [data](computer_science/data) in computing, representing a\r\nbinary [state](computer_science/computational_state) of either 0 or 1. Bits are the fundamental building\r\nblocks of [data](computer_science/data) and\r\ncan convey basic forms of [information](mathematics/information) by representing true/false or on/off\r\n[states](computer_science/computational_state).\r\n\r\n---\r\n\r\nThe [sequence](mathematics/sequence) 1011 consists of four bits — 1, 0, 1, and 1 — each representing\r\na binary [state](computer_science/computational_state) that can convey\r\none basic [unit](mathematics/unit) of [information](mathematics/information), such as on or off.\r\n\r\n",
       "aliases": [
         "binary digit"
       ],
       "deps": [
+        "mathematics/unit",
         "computer_science/data",
         "computer_science/computational_state",
         "mathematics/information",
@@ -3806,7 +3856,7 @@
     {
       "id": "mathematics/quadtree",
       "title": "quadtree",
-      "content": "# quadtree (quad-tree, Q-tree)\r\n\r\n\r\nA quadtree is a [tree](mathematics/tree) [data structure](computer_science/data_structure)\r\nused for\r\n[recursive](mathematics/recursion) [partitioning](mathematics/partitioning) of a\r\ntwo-dimensional [space](mathematics/problem_space). Each internal [node](mathematics/node)\r\nrepresents a region and has four [children](mathematics/child) corresponding to four subregions.\r\n\r\n---\r\n\r\nA 2D area containing several points can be organized into a quadtree: the [root](mathematics/root)\r\n[node](mathematics/node)\r\nrepresents the whole area. Whenever a region holds more points than a chosen limit, it is split into four equal\r\nparts — northwest, northeast, southwest, and southeast — each becoming a\r\n[child node](mathematics/child), and the split repeats within any\r\n[child](mathematics/child) that still holds too many points. A search for points near a given location\r\ncan then skip entire regions that do not overlap the search area, instead of\r\nchecking every point individually.\r\n\r\n",
+      "content": "# quadtree (quad-tree, Q-tree)\r\n\r\n\r\nA quadtree is a [tree](mathematics/tree) [data structure](computer_science/data_structure)\r\nused for\r\n[recursive](mathematics/recursion) [partitioning](mathematics/partitioning) of a\r\ntwo-dimensional [space](mathematics/space). Each internal [node](mathematics/node)\r\nrepresents a region and has four [children](mathematics/child) corresponding to four subregions.\r\n\r\n---\r\n\r\nA 2D area containing several [points](mathematics/point) can be organized into a quadtree: the [root](mathematics/root)\r\n[node](mathematics/node)\r\nrepresents the whole area. Whenever a region holds more [points](mathematics/point) than a chosen limit, it is split into four equal\r\nparts — northwest, northeast, southwest, and southeast — each becoming a\r\n[child node](mathematics/child), and the split repeats within any\r\n[child](mathematics/child) that still holds too many [points](mathematics/point). A search for [points](mathematics/point) near a given location\r\ncan then skip entire regions that do not overlap the search area, instead of\r\nchecking every [point](mathematics/point) individually.\r\n\r\n",
       "aliases": [
         "quad-tree",
         "Q-tree"
@@ -3816,9 +3866,10 @@
         "computer_science/data_structure",
         "mathematics/recursion",
         "mathematics/partitioning",
-        "mathematics/problem_space",
+        "mathematics/space",
         "mathematics/node",
         "mathematics/child",
+        "mathematics/point",
         "mathematics/root"
       ],
       "level": 20
@@ -3826,7 +3877,7 @@
     {
       "id": "mathematics/quadrant",
       "title": "quadrant",
-      "content": "# quadrant\r\n\r\n\r\nA quadrant is one of the four regions produced by dividing a two-dimensional [plane](mathematics/plane) with two\r\n[perpendicular](mathematics/perpendicular) lines (typically the horizontal and vertical\r\n[axes](mathematics/axis) through a\r\ncommon center). The four [resulting](mathematics/result)\r\nregions together form a [partition](mathematics/partitioning) of the original\r\n[plane](mathematics/plane): they are non-overlapping and cover it completely.\r\n\r\n---\r\n\r\nIn the [Cartesian plane](mathematics/cartesian_plane), the x-[axis](mathematics/axis) and\r\ny-[axis](mathematics/axis) divide the [plane](mathematics/plane) into four quadrants\r\n[labeled](mathematics/label) I, II, III, and IV. Point (3, 4) lies in quadrant I (positive x, positive y), while point (-3, 4) lies in\r\nquadrant II (negative x, positive y). A [square](mathematics/square) image can also be split into four\r\nequal quadrants — northwest, northeast,\r\nsouthwest, and southeast — which is the spatial layout a [quadtree](mathematics/quadtree) uses for its\r\n[child](mathematics/child) regions.\r\n\r\n",
+      "content": "# quadrant\r\n\r\n\r\nA quadrant is one of the four regions produced by dividing a two-dimensional [plane](mathematics/plane) with two\r\n[perpendicular](mathematics/perpendicular) lines (typically the horizontal and vertical\r\n[axes](mathematics/axis) through a\r\ncommon center). The four [resulting](mathematics/result)\r\nregions together form a [partition](mathematics/partitioning) of the original\r\n[plane](mathematics/plane): they are non-overlapping and cover it completely.\r\n\r\n---\r\n\r\nIn the [Cartesian plane](mathematics/cartesian_plane), the x-[axis](mathematics/axis) and\r\ny-[axis](mathematics/axis) divide the [plane](mathematics/plane) into four quadrants\r\n[labeled](mathematics/label) I, II, III, and IV. [Point](mathematics/point) (3, 4) lies in quadrant I (positive x, positive y), while [point](mathematics/point) (-3, 4) lies in\r\nquadrant II (negative x, positive y). A [square](mathematics/square) image can also be split into four\r\nequal quadrants — northwest, northeast,\r\nsouthwest, and southeast — which is the spatial layout a [quadtree](mathematics/quadtree) uses for its\r\n[child](mathematics/child) regions.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/plane",
@@ -3836,6 +3887,7 @@
         "mathematics/partitioning",
         "mathematics/cartesian_plane",
         "mathematics/label",
+        "mathematics/point",
         "mathematics/square",
         "mathematics/quadtree",
         "mathematics/child"
@@ -4560,7 +4612,7 @@
     {
       "id": "mathematics/interval_tree",
       "title": "interval_tree",
-      "content": "# interval_tree\r\n\r\n\r\nA type of [binary search tree](mathematics/binary_search_tree) that [stores](computer_science/storage)\r\n[intervals](mathematics/interval) as its [keys](computer_science/key), [ordered](mathematics/order) by each\r\n[interval](mathematics/interval)'s start point. Each [node](mathematics/node) is\r\nadditionally annotated with the largest end point found anywhere in its\r\n[subtree](mathematics/subtree), which lets a search skip over\r\n[subtrees](mathematics/subtree)\r\nthat cannot possibly contain an overlap. The [tree](mathematics/tree) is kept\r\n[balanced](mathematics/balanced_binary_tree) to\r\nguarantee [efficient](mathematics/efficiency) search\r\n[operations](mathematics/operation).\r\n\r\n---\r\n\r\n[Storing](computer_science/storage) the [intervals](mathematics/interval) [1, 5], [3, 8], [10, 15], and [20, 25] in an interval tree,\r\n[ordered](mathematics/order) by start point, could produce a [tree](mathematics/tree) whose\r\n[root](mathematics/root) is [10, 15] ([subtree](mathematics/subtree)\r\nannotation 25), with [3, 8] ([subtree](mathematics/subtree) annotation 8) as its left\r\n[child](mathematics/child) and [20, 25]\r\n([subtree](mathematics/subtree) annotation 25) as its right\r\n[child](mathematics/child); [1, 5] ([subtree](mathematics/subtree) annotation 5) is in\r\nturn\r\nthe left [child](mathematics/child) of [3, 8].\r\n\r\nA search for an [interval](mathematics/interval) overlapping the point 9 starts at the\r\n[root](mathematics/root) [10, 15]: 9\r\ndoes not fall inside [10, 15], so the search must pick a [child](mathematics/child) to continue into.\r\nSince the left [child](mathematics/child)'s annotation (8) is less than 9, no\r\n[interval](mathematics/interval) anywhere in the left [subtree](mathematics/subtree) —\r\n[3, 8] or [1, 5] — can possibly reach as\r\nfar as 9, so that whole [subtree](mathematics/subtree) is skipped without being visited. The search\r\ncontinues into the right\r\n[child](mathematics/child) [20, 25], which also does not contain 9 and has no\r\n[children](mathematics/child) left to check, so it correctly concludes that no [stored](computer_science/storage)\r\n[interval](mathematics/interval) overlaps 9.\r\n\r\n",
+      "content": "# interval_tree\r\n\r\n\r\nA type of [binary search tree](mathematics/binary_search_tree) that [stores](computer_science/storage)\r\n[intervals](mathematics/interval) as its [keys](computer_science/key), [ordered](mathematics/order) by each\r\n[interval](mathematics/interval)'s start [point](mathematics/point). Each [node](mathematics/node) is\r\nadditionally annotated with the largest end [point](mathematics/point) found anywhere in its\r\n[subtree](mathematics/subtree), which lets a search skip over\r\n[subtrees](mathematics/subtree)\r\nthat cannot possibly contain an overlap. The [tree](mathematics/tree) is kept\r\n[balanced](mathematics/balanced_binary_tree) to\r\nguarantee [efficient](mathematics/efficiency) search\r\n[operations](mathematics/operation).\r\n\r\n---\r\n\r\n[Storing](computer_science/storage) the [intervals](mathematics/interval) [1, 5], [3, 8], [10, 15], and [20, 25] in an interval tree,\r\n[ordered](mathematics/order) by start [point](mathematics/point), could produce a [tree](mathematics/tree) whose\r\n[root](mathematics/root) is [10, 15] ([subtree](mathematics/subtree)\r\nannotation 25), with [3, 8] ([subtree](mathematics/subtree) annotation 8) as its left\r\n[child](mathematics/child) and [20, 25]\r\n([subtree](mathematics/subtree) annotation 25) as its right\r\n[child](mathematics/child); [1, 5] ([subtree](mathematics/subtree) annotation 5) is in\r\nturn\r\nthe left [child](mathematics/child) of [3, 8].\r\n\r\nA search for an [interval](mathematics/interval) overlapping the [point](mathematics/point) 9 starts at the\r\n[root](mathematics/root) [10, 15]: 9\r\ndoes not fall inside [10, 15], so the search must pick a [child](mathematics/child) to continue into.\r\nSince the left [child](mathematics/child)'s annotation (8) is less than 9, no\r\n[interval](mathematics/interval) anywhere in the left [subtree](mathematics/subtree) —\r\n[3, 8] or [1, 5] — can possibly reach as\r\nfar as 9, so that whole [subtree](mathematics/subtree) is skipped without being visited. The search\r\ncontinues into the right\r\n[child](mathematics/child) [20, 25], which also does not contain 9 and has no\r\n[children](mathematics/child) left to check, so it correctly concludes that no [stored](computer_science/storage)\r\n[interval](mathematics/interval) overlaps 9.\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/binary_search_tree",
@@ -4568,6 +4620,7 @@
         "mathematics/interval",
         "computer_science/key",
         "mathematics/order",
+        "mathematics/point",
         "mathematics/node",
         "mathematics/subtree",
         "mathematics/tree",
@@ -4882,7 +4935,7 @@
     {
       "id": "mathematics/asymptotic_efficiency",
       "title": "asymptotic_efficiency",
-      "content": "# asymptotic efficiency\r\n\r\n\r\nA notion of [efficiency](mathematics/efficiency) that focuses on the \r\n[asymptotic behavior](mathematics/asymptotic_behavior) of [resource](mathematics/resources)\r\nusage as \r\n[input](mathematics/input_data) size grows.\r\n\r\nIt is commonly expressed using [Big O notation](mathematics/big_o_notation).\r\n\r\n---\r\n\r\nCompare two [algorithms](mathematics/algorithm): one with [O(n)](mathematics/big_o_notation)\r\n[resource](mathematics/resources) usage and one with\r\n[O(log n)](mathematics/logarithmic_complexity):\r\n\r\nWhen n = 10: [O(n)](mathematics/big_o_notation) is about 10 units, while [O(log n)](mathematics/logarithmic_complexity) is about 4\r\nunits.\r\n\r\nWhen n = 1 000: [O(n)](mathematics/big_o_notation) is about 1 000 units, while [O(log n)](mathematics/logarithmic_complexity) is\r\nabout 10 units.\r\n\r\nWhen n = 1 000 000: [O(n)](mathematics/big_o_notation) is about 1 000 000 units, while\r\n[O(log n)](mathematics/logarithmic_complexity) is about 20 units.\r\n\r\nFor small n the difference is negligible. As n grows, it becomes decisive — the\r\n[O(log n)](mathematics/logarithmic_complexity)\r\n[algorithm](mathematics/algorithm) uses a tiny fraction of the\r\n[resources](mathematics/resources) of the [O(n)](mathematics/big_o_notation) one. Asymptotic\r\nefficiency captures exactly this: how [resource](mathematics/resources) usage scales as n grows without\r\n[bound](mathematics/bound).\r\n\r\n",
+      "content": "# asymptotic efficiency\r\n\r\n\r\nA notion of [efficiency](mathematics/efficiency) that focuses on the \r\n[asymptotic behavior](mathematics/asymptotic_behavior) of [resource](mathematics/resources)\r\nusage as \r\n[input](mathematics/input_data) size grows.\r\n\r\nIt is commonly expressed using [Big O notation](mathematics/big_o_notation).\r\n\r\n---\r\n\r\nCompare two [algorithms](mathematics/algorithm): one with [O(n)](mathematics/big_o_notation)\r\n[resource](mathematics/resources) usage and one with\r\n[O(log n)](mathematics/logarithmic_complexity):\r\n\r\nWhen n = 10: [O(n)](mathematics/big_o_notation) is about 10 [units](mathematics/unit), while [O(log n)](mathematics/logarithmic_complexity) is about 4\r\n[units](mathematics/unit).\r\n\r\nWhen n = 1 000: [O(n)](mathematics/big_o_notation) is about 1 000 [units](mathematics/unit), while [O(log n)](mathematics/logarithmic_complexity) is\r\nabout 10 [units](mathematics/unit).\r\n\r\nWhen n = 1 000 000: [O(n)](mathematics/big_o_notation) is about 1 000 000 [units](mathematics/unit), while\r\n[O(log n)](mathematics/logarithmic_complexity) is about 20 [units](mathematics/unit).\r\n\r\nFor small n the difference is negligible. As n grows, it becomes decisive — the\r\n[O(log n)](mathematics/logarithmic_complexity)\r\n[algorithm](mathematics/algorithm) uses a tiny fraction of the\r\n[resources](mathematics/resources) of the [O(n)](mathematics/big_o_notation) one. Asymptotic\r\nefficiency captures exactly this: how [resource](mathematics/resources) usage scales as n grows without\r\n[bound](mathematics/bound).\r\n\r\n",
       "aliases": [],
       "deps": [
         "mathematics/efficiency",
@@ -4892,6 +4945,7 @@
         "mathematics/big_o_notation",
         "mathematics/algorithm",
         "mathematics/logarithmic_complexity",
+        "mathematics/unit",
         "mathematics/bound"
       ],
       "level": 23
@@ -5580,11 +5634,12 @@
     {
       "id": "computer_science/byte",
       "title": "byte",
-      "content": "# byte (octet)\r\n\r\n\r\nA unit of digital [information](mathematics/information) consisting of eight \r\n[bits](computer_science/bit). A byte is the smallest addressable unit of \r\n[memory](computer_science/computer_memory) in most [computer](computer_science/computer) \r\narchitectures and is commonly used to represent a single [character](computer_science/character) of text.\r\n\r\n---\r\n\r\nA single byte can [store](computer_science/storage) 256 [distinct](mathematics/distinctness) values (2^8), [ranging](mathematics/interval) from 00000000\r\nto 11111111 in \r\n[binary](computer_science/binary_representation). For example, the byte 01000001 represents the decimal \r\nvalue 65.\r\n\r\n",
+      "content": "# byte (octet)\r\n\r\n\r\nA [unit](mathematics/unit) of digital [information](mathematics/information) consisting of eight\r\n[bits](computer_science/bit). A byte is the smallest addressable unit of \r\n[memory](computer_science/computer_memory) in most [computer](computer_science/computer) \r\narchitectures and is commonly used to represent a single [character](computer_science/character) of text.\r\n\r\n---\r\n\r\nA single byte can [store](computer_science/storage) 256 [distinct](mathematics/distinctness) values (2^8), [ranging](mathematics/interval) from 00000000\r\nto 11111111 in \r\n[binary](computer_science/binary_representation). For example, the byte 01000001 represents the decimal \r\nvalue 65.\r\n\r\n",
       "aliases": [
         "octet"
       ],
       "deps": [
+        "mathematics/unit",
         "mathematics/information",
         "computer_science/bit",
         "computer_science/computer_memory",
@@ -6660,7 +6715,7 @@
     {
       "id": "mathematics/time_vs_space_trade_off",
       "title": "time_vs_space_trade_off",
-      "content": "# time vs space trade-off (space-time trade-off)\r\n\r\n\r\nA common design [trade-off](mathematics/trade_off) where improving\r\n[time complexity](mathematics/time_complexity) usually requires using more \r\n[space complexity](mathematics/space_complexity), and reducing\r\n[memory usage](mathematics/space_complexity) may increase\r\n[runtime](mathematics/asymptotic_runtime).\r\n\r\n---\r\n\r\nSuppose we need to answer many queries of the form \"is value x in this fixed [collection](mathematics/collection)?\"\r\n\r\nOption A — [recompute](mathematics/computation) on every query (time-heavy):\r\n\r\n[Extra space](computer_science/auxiliary_space): [O(1)](mathematics/big_o_notation)\r\n\r\nTime per query: [O(n)](mathematics/big_o_notation) — scan all n values each time\r\n\r\nOption B — [precompute](mathematics/computation) a [lookup table](mathematics/lookup_table) \r\n([space](mathematics/space_complexity)-heavy):\r\n\r\n[Extra space](computer_science/auxiliary_space): [O(n)](mathematics/big_o_notation) — [store](computer_science/storage) every value up front\r\n\r\nTime per query: [O(1)](mathematics/big_o_notation) — direct lookup\r\n\r\nSpending [O(n)](mathematics/big_o_notation) extra [memory](mathematics/space_complexity) \r\n(option B) reduces each query from [O(n)](mathematics/big_o_notation) to [O(1)](mathematics/big_o_notation). \r\nWhich option is better depends on whether [memory](mathematics/space_complexity) \r\nor speed is the [bottleneck](mathematics/bottleneck) for the given [problem](mathematics/problem).\r\n\r\n",
+      "content": "# time vs space trade-off (space-time trade-off)\r\n\r\n\r\nA common design [trade-off](mathematics/trade_off) where improving\r\n[time complexity](mathematics/time_complexity) usually requires using more \r\n[space complexity](mathematics/space_complexity), and reducing\r\n[memory usage](mathematics/space_complexity) may increase\r\n[runtime](mathematics/asymptotic_runtime).\r\n\r\n---\r\n\r\nSuppose we need to answer many queries of the form \"is value x in this fixed [collection](mathematics/collection)?\"\r\n\r\nOption A — [recompute](mathematics/computation) on every query (time-heavy):\r\n\r\n[Extra space](computer_science/auxiliary_space): [O(1)](mathematics/big_o_notation)\r\n\r\nTime per query: [O(n)](mathematics/big_o_notation) — scan all n values each time\r\n\r\nOption B — [precompute](mathematics/computation) a [lookup table](mathematics/lookup_table) \r\n(high [space complexity](mathematics/space_complexity)):\r\n\r\n[Extra space](computer_science/auxiliary_space): [O(n)](mathematics/big_o_notation) — [store](computer_science/storage) every value up front\r\n\r\nTime per query: [O(1)](mathematics/big_o_notation) — direct lookup\r\n\r\nSpending [O(n)](mathematics/big_o_notation) extra [memory](mathematics/space_complexity) \r\n(option B) reduces each query from [O(n)](mathematics/big_o_notation) to [O(1)](mathematics/big_o_notation). \r\nWhich option is better depends on whether [memory](mathematics/space_complexity) \r\nor speed is the [bottleneck](mathematics/bottleneck) for the given [problem](mathematics/problem).\r\n\r\n",
       "aliases": [
         "space-time trade-off"
       ],
@@ -8705,9 +8760,10 @@
     {
       "id": "computer_science/throughput",
       "title": "throughput",
-      "content": "# throughput\r\n\r\n\r\nThroughput is the number of units of work that a system completes in\r\na given time. For the [inference](computer_science/inference) of a\r\n[language model](computer_science/language_model), throughput is measured in\r\n[tokens](computer_science/token) per second, over all requests together. Throughput is raised by\r\nserving many requests at once. This is a [trade-off](mathematics/trade_off) with\r\n[latency](computer_science/latency): the more requests are served at once, the slower each single request is.\r\n\r\n---\r\n\r\nA server that handles one request at a time produces 500 [tokens](computer_science/token) per second. When it\r\nhandles 20 requests at once, it produces 2,000 [tokens](computer_science/token) per second in total, so its\r\nthroughput is four times higher. Each single request then receives about 100 [tokens](computer_science/token)\r\nper second, so the [latency](computer_science/latency) of each request is higher than\r\nbefore.\r\n\r\n",
+      "content": "# throughput\r\n\r\n\r\nThroughput is the number of [units](mathematics/unit) of work that a system completes in\r\na given time. For the [inference](computer_science/inference) of a\r\n[language model](computer_science/language_model), throughput is measured in\r\n[tokens](computer_science/token) per second, over all requests together. Throughput is raised by\r\nserving many requests at once. This is a [trade-off](mathematics/trade_off) with\r\n[latency](computer_science/latency): the more requests are served at once, the slower each single request is.\r\n\r\n---\r\n\r\nA server that handles one request at a time produces 500 [tokens](computer_science/token) per second. When it\r\nhandles 20 requests at once, it produces 2,000 [tokens](computer_science/token) per second in total, so its\r\nthroughput is four times higher. Each single request then receives about 100 [tokens](computer_science/token)\r\nper second, so the [latency](computer_science/latency) of each request is higher than\r\nbefore.\r\n\r\n",
       "aliases": [],
       "deps": [
+        "mathematics/unit",
         "computer_science/inference",
         "computer_science/language_model",
         "computer_science/token",
@@ -9701,11 +9757,19 @@
     },
     {
       "source": "mathematics/plane",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/plane",
       "target": "mathematics/distinctness"
     },
     {
       "source": "mathematics/angle",
       "target": "mathematics/plane"
+    },
+    {
+      "source": "mathematics/angle",
+      "target": "mathematics/point"
     },
     {
       "source": "mathematics/perpendicular",
@@ -9756,12 +9820,24 @@
       "target": "mathematics/adjacent"
     },
     {
+      "source": "mathematics/space",
+      "target": "mathematics/set"
+    },
+    {
+      "source": "mathematics/space",
+      "target": "mathematics/point"
+    },
+    {
       "source": "mathematics/scale",
       "target": "mathematics/order"
     },
     {
       "source": "mathematics/scale",
       "target": "mathematics/set"
+    },
+    {
+      "source": "mathematics/scale",
+      "target": "mathematics/unit"
     },
     {
       "source": "mathematics/metric",
@@ -11264,8 +11340,20 @@
       "target": "mathematics/sequence"
     },
     {
+      "source": "mathematics/circumference",
+      "target": "mathematics/unit"
+    },
+    {
+      "source": "mathematics/diameter",
+      "target": "mathematics/unit"
+    },
+    {
       "source": "mathematics/sine",
       "target": "mathematics/angle"
+    },
+    {
+      "source": "mathematics/sine",
+      "target": "mathematics/point"
     },
     {
       "source": "mathematics/sine",
@@ -11282,6 +11370,10 @@
     {
       "source": "mathematics/pi",
       "target": "mathematics/decimal_expansion"
+    },
+    {
+      "source": "mathematics/pi",
+      "target": "mathematics/unit"
     },
     {
       "source": "mathematics/natural_number",
@@ -11394,6 +11486,10 @@
     {
       "source": "mathematics/limit",
       "target": "mathematics/index"
+    },
+    {
+      "source": "mathematics/limit",
+      "target": "mathematics/point"
     },
     {
       "source": "mathematics/limit",
@@ -12344,6 +12440,10 @@
       "target": "mathematics/object"
     },
     {
+      "source": "mathematics/transformation",
+      "target": "mathematics/point"
+    },
+    {
       "source": "mathematics/reduction",
       "target": "mathematics/transformation"
     },
@@ -12393,7 +12493,15 @@
     },
     {
       "source": "mathematics/reflection",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/reflection",
       "target": "mathematics/plane"
+    },
+    {
+      "source": "mathematics/axis",
+      "target": "mathematics/space"
     },
     {
       "source": "mathematics/axis",
@@ -12409,11 +12517,19 @@
     },
     {
       "source": "mathematics/axis",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/axis",
       "target": "mathematics/object"
     },
     {
       "source": "mathematics/axis",
       "target": "mathematics/perpendicular"
+    },
+    {
+      "source": "mathematics/axis",
+      "target": "mathematics/unit"
     },
     {
       "source": "mathematics/vector",
@@ -12422,6 +12538,18 @@
     {
       "source": "mathematics/vector",
       "target": "mathematics/sequence"
+    },
+    {
+      "source": "mathematics/vector",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/vector",
+      "target": "mathematics/space"
+    },
+    {
+      "source": "mathematics/vector",
+      "target": "mathematics/unit"
     },
     {
       "source": "mathematics/vector",
@@ -12501,7 +12629,15 @@
     },
     {
       "source": "mathematics/cartesian_plane",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/cartesian_plane",
       "target": "mathematics/order"
+    },
+    {
+      "source": "mathematics/cartesian_plane",
+      "target": "mathematics/unit"
     },
     {
       "source": "mathematics/cartesian_plane",
@@ -12517,11 +12653,19 @@
     },
     {
       "source": "mathematics/rotation",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/rotation",
       "target": "mathematics/angle"
     },
     {
       "source": "mathematics/translation",
       "target": "mathematics/transformation"
+    },
+    {
+      "source": "mathematics/translation",
+      "target": "mathematics/point"
     },
     {
       "source": "mathematics/translation",
@@ -12694,6 +12838,10 @@
     {
       "source": "computer_science/dataset",
       "target": "computer_science/data"
+    },
+    {
+      "source": "computer_science/bit",
+      "target": "mathematics/unit"
     },
     {
       "source": "computer_science/bit",
@@ -13681,7 +13829,7 @@
     },
     {
       "source": "mathematics/quadtree",
-      "target": "mathematics/problem_space"
+      "target": "mathematics/space"
     },
     {
       "source": "mathematics/quadtree",
@@ -13690,6 +13838,10 @@
     {
       "source": "mathematics/quadtree",
       "target": "mathematics/child"
+    },
+    {
+      "source": "mathematics/quadtree",
+      "target": "mathematics/point"
     },
     {
       "source": "mathematics/quadtree",
@@ -13722,6 +13874,10 @@
     {
       "source": "mathematics/quadrant",
       "target": "mathematics/label"
+    },
+    {
+      "source": "mathematics/quadrant",
+      "target": "mathematics/point"
     },
     {
       "source": "mathematics/quadrant",
@@ -14925,6 +15081,10 @@
     },
     {
       "source": "mathematics/interval_tree",
+      "target": "mathematics/point"
+    },
+    {
+      "source": "mathematics/interval_tree",
       "target": "mathematics/node"
     },
     {
@@ -15510,6 +15670,10 @@
     {
       "source": "mathematics/asymptotic_efficiency",
       "target": "mathematics/logarithmic_complexity"
+    },
+    {
+      "source": "mathematics/asymptotic_efficiency",
+      "target": "mathematics/unit"
     },
     {
       "source": "mathematics/asymptotic_efficiency",
@@ -16742,6 +16906,10 @@
     {
       "source": "computer_science/whitespace",
       "target": "computer_science/character"
+    },
+    {
+      "source": "computer_science/byte",
+      "target": "mathematics/unit"
     },
     {
       "source": "computer_science/byte",
@@ -21770,6 +21938,10 @@
     {
       "source": "computer_science/time_to_first_token",
       "target": "computer_science/machine_learning_model"
+    },
+    {
+      "source": "computer_science/throughput",
+      "target": "mathematics/unit"
     },
     {
       "source": "computer_science/throughput",

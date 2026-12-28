@@ -27,6 +27,8 @@ class _NeuralNetwork(Definition):
         "passes",
         "passing",
         "scales",
+        "unit",
+        "units",
     )
 
     def _get_content(self) -> str:

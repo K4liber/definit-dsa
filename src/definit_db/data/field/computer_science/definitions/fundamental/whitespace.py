@@ -6,6 +6,8 @@ from definit_db.data.field.computer_science.definitions.data_structure.primitive
 
 
 class _Whitespace(Definition):
+    plain_mentions = ("space",)
+
     def _get_content(self) -> str:
         return f"""
 Whitespace consists of {CHARACTER.key.get_reference(phrase="characters")} that separate text or change its layout

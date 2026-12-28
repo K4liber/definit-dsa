@@ -13,7 +13,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.translation impor
 class _Window(Definition):
     forms = ("windows",)
 
-    plain_mentions = ("right shifts",)
+    plain_mentions = ("right shifts", "unit")
 
     def _get_content(self) -> str:
         return f"""

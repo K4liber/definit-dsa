@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.plane import PLANE
+from definit_db.data.field.mathematics.definitions.fundamental.point import POINT
 
 
 class _Angle(Definition):
@@ -17,7 +18,7 @@ class _Angle(Definition):
 
     def _get_content(self) -> str:
         return f"""
-The amount of turn between two lines in a {PLANE.key.get_reference()} that meet at a common point, called the
+The amount of turn between two lines in a {PLANE.key.get_reference()} that meet at a common {POINT.key.get_reference(phrase="point")}, called the
 vertex. An angle is the opening between the two lines, and it does not depend on how long the lines are. Angles
 are measured in degrees (°), where a full turn is 360° and a quarter turn is 90°.
 

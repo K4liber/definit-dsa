@@ -15,6 +15,7 @@ class _Bound(Definition):
 
     plain_mentions = (
         "limit",
+        "point",
         "reference",
     )
 

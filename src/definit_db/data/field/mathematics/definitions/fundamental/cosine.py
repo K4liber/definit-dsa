@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.vector import VEC
 
 
 class _Cosine(Definition):
+    plain_mentions = ("point",)
+
     def _get_content(self) -> str:
         return f"""
 Cosine is a {FUNCTION.key.get_reference()} that assigns to each {ANGLE.key.get_reference()} a

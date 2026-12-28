@@ -17,6 +17,7 @@ class _Parallelism(Definition):
     plain_mentions = (
         "processing",
         "stream",
+        "units",
     )
 
     def _get_content(self) -> str:

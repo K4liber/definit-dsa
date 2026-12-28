@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _CircularLinkedList(Definition):
+    plain_mentions = ("points",)
+
     def _get_content(self) -> str:
         return f"""
 A {LINKED_LIST.key.get_reference("linked list")} in which the last 

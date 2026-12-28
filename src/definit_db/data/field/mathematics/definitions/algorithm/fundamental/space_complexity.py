@@ -16,7 +16,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _SpaceComplexity(Definition):
     forms = ("memory usage",)
 
-    plain_mentions = ("direct",)
+    plain_mentions = ("direct", "space")
 
     def _get_content(self) -> str:
         return f"""

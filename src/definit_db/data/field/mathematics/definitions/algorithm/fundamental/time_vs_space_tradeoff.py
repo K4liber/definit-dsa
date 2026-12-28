@@ -42,7 +42,7 @@ Option A — {COMPUTATION.key.get_reference("recompute")} on every query (time-h
 Time per query: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} — scan all n values each time
 
 Option B — {COMPUTATION.key.get_reference("precompute")} a {LOOKUP_TABLE.key.get_reference(phrase="lookup table")} 
-({SPACE_COMPLEXITY.key.get_reference(phrase="space")}-heavy):
+(high {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")}):
 
 {AUXILIARY_SPACE.key.get_reference(phrase="Extra space")}: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} — {STORAGE.key.get_reference(phrase="store")} every value up front
 

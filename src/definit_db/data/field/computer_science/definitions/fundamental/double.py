@@ -23,6 +23,7 @@ class _Double(Definition):
         "allocates",
         "finite",
         "floating",
+        "point",
     )
 
     def _get_content(self) -> str:

@@ -20,6 +20,7 @@ class _StopSequence(Definition):
 
     plain_mentions = (
         "list",
+        "point",
         "Setting",
     )
 

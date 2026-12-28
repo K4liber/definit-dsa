@@ -12,6 +12,7 @@ from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resourc
 from definit_db.data.field.mathematics.definitions.analysis.asymptotic_behavior import ASYMPTOTIC_BEHAVIOR
 from definit_db.data.field.mathematics.definitions.fundamental.bound import BOUND
 from definit_db.data.field.mathematics.definitions.fundamental.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.definitions.fundamental.unit import UNIT
 
 
 class _AsymptoticEfficiency(Definition):
@@ -32,14 +33,14 @@ Compare two {ALGORITHM.key.get_reference("algorithms")}: one with {BIG_O_NOTATIO
 {RESOURCES.key.get_reference(phrase="resource")} usage and one with
 {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")}:
 
-When n = 10: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 10 units, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is about 4
-units.
+When n = 10: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 10 {UNIT.key.get_reference(phrase="units")}, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is about 4
+{UNIT.key.get_reference(phrase="units")}.
 
-When n = 1 000: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 1 000 units, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is
-about 10 units.
+When n = 1 000: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 1 000 {UNIT.key.get_reference(phrase="units")}, while {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is
+about 10 {UNIT.key.get_reference(phrase="units")}.
 
-When n = 1 000 000: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 1 000 000 units, while
-{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is about 20 units.
+When n = 1 000 000: {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} is about 1 000 000 {UNIT.key.get_reference(phrase="units")}, while
+{LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")} is about 20 {UNIT.key.get_reference(phrase="units")}.
 
 For small n the difference is negligible. As n grows, it becomes decisive — the
 {LOGARITHMIC_COMPLEXITY.key.get_reference(phrase="O(log n)")}

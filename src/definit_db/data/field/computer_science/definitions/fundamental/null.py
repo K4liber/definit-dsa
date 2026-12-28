@@ -12,7 +12,7 @@ from definit_db.data.field.mathematics.definitions.graph.node import NODE
 
 
 class _Null(Definition):
-    plain_mentions = ("set",)
+    plain_mentions = ("points", "set")
 
     def _get_content(self) -> str:
         return f"""

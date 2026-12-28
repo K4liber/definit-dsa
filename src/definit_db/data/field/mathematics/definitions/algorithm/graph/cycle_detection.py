@@ -13,6 +13,8 @@ from definit_db.data.field.mathematics.definitions.graph.path import PATH
 
 
 class _CycleDetection(Definition):
+    plain_mentions = ("points",)
+
     def _get_content(self) -> str:
         return f"""
 An {ALGORITHM.key.get_reference()} for determining whether a {GRAPH.key.get_reference()} contains a

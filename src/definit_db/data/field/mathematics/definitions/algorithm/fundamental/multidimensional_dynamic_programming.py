@@ -19,7 +19,7 @@ from definit_db.data.field.mathematics.definitions.problem.subproblem import SUB
 
 
 class _MultidimensionalDynamicProgramming(Definition):
-    plain_mentions = ("dp",)
+    plain_mentions = ("dp", "space")
 
     def _get_content(self) -> str:
         return f"""

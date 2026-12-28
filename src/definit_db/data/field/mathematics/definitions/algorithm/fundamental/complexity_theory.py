@@ -14,7 +14,7 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 class _ComplexityTheory(Definition):
     forms = ("complexity classes",)
 
-    plain_mentions = ("branch",)
+    plain_mentions = ("branch", "space")
 
     def _get_content(self) -> str:
         return f"""

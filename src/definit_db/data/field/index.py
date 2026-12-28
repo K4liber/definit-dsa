@@ -425,6 +425,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.permutation impor
 from definit_db.data.field.mathematics.definitions.fundamental.perpendicular import PERPENDICULAR
 from definit_db.data.field.mathematics.definitions.fundamental.pi import PI
 from definit_db.data.field.mathematics.definitions.fundamental.plane import PLANE
+from definit_db.data.field.mathematics.definitions.fundamental.point import POINT
 from definit_db.data.field.mathematics.definitions.fundamental.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.definitions.fundamental.prime_factorization import PRIME_FACTORIZATION
 from definit_db.data.field.mathematics.definitions.fundamental.prime_number import PRIME_NUMBER
@@ -447,6 +448,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.scale import SCAL
 from definit_db.data.field.mathematics.definitions.fundamental.sequence import SEQUENCE
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET as MATHEMATICS_SET
 from definit_db.data.field.mathematics.definitions.fundamental.sine import SINE
+from definit_db.data.field.mathematics.definitions.fundamental.space import SPACE
 from definit_db.data.field.mathematics.definitions.fundamental.square import SQUARE
 from definit_db.data.field.mathematics.definitions.fundamental.square_root import SQUARE_ROOT
 from definit_db.data.field.mathematics.definitions.fundamental.subsequence import SUBSEQUENCE
@@ -462,6 +464,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.unary_operation i
 from definit_db.data.field.mathematics.definitions.fundamental.uniform_distribution import UNIFORM_DISTRIBUTION
 from definit_db.data.field.mathematics.definitions.fundamental.union import UNION
 from definit_db.data.field.mathematics.definitions.fundamental.uniqueness import UNIQUENESS
+from definit_db.data.field.mathematics.definitions.fundamental.unit import UNIT
 from definit_db.data.field.mathematics.definitions.fundamental.variable import VARIABLE as MATHEMATICS_VARIABLE
 from definit_db.data.field.mathematics.definitions.fundamental.variation import VARIATION
 from definit_db.data.field.mathematics.definitions.fundamental.vector import VECTOR
@@ -607,7 +610,10 @@ DEFINITIONS: list[Definition] = [
     FIRST_IN_FIRST_OUT,
     ANGLE,
     PERPENDICULAR,
+    POINT,
+    SPACE,
     PLANE,
+    UNIT,
     AXIS,
     VECTOR,
     MATRIX,

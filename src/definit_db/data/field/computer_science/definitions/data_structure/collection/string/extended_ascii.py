@@ -12,7 +12,7 @@ from definit_db.data.field.mathematics.definitions.fundamental.symbol import SYM
 
 
 class _ExtendedAscii(Definition):
-    plain_mentions = ("code",)
+    plain_mentions = ("code", "points")
 
     def _get_content(self) -> str:
         return f"""
