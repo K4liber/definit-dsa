@@ -24,7 +24,6 @@ numbers, often used to represent a {POINT.key.get_reference(phrase="point")} or 
 The {SEQUENCE.key.get_reference("sequence")} ("2", "3") is a vector of two numbers:
 it can represent the {POINT.key.get_reference(phrase="point")} two {UNIT.key.get_reference(phrase="units")} along one {AXIS.key.get_reference(phrase="axis")} and three {UNIT.key.get_reference(phrase="units")} along
 another, or the direction {POINT.key.get_reference(phrase="pointing")} that way from the origin.
-way from the origin.
 """
 
 
