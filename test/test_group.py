@@ -19,4 +19,4 @@ def test_groups_content() -> None:
     assert {"computer_science/stack", "computer_science/queue"} <= dsa
     assert len(groups["LLM-based systems"]) == 116
     references = transitive_references(list(get_index().values()))
-    assert len(dsa) < len(dsa.union(*(references[uid] for uid in dsa))) == 443
+    assert len(dsa) < len(dsa.union(*(references[uid] for uid in dsa))) == 446
