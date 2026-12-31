@@ -73,8 +73,16 @@ def test_generate_and_load() -> None:
 @pytest.mark.parametrize("field", list(FieldName))
 def test_verify_definitions_package(repo_root_dir: Path, field: FieldName) -> None:
     # Given
-    definitions_path = repo_root_dir / "src" / "definit_db" / "data" / "field" / field / "definitions"
+    definitions_path = repo_root_dir / "src" / "definit_db" / "data" / "field" / field
     # When
     verify_definitions_package(definitions_path=definitions_path)
     # Then
     assert True
+
+
+def test_verify_definitions_package_rejects_subdirectories(tmp_path: Path) -> None:
+    (tmp_path / "__init__.py").touch()
+    (tmp_path / "nested").mkdir()
+
+    with pytest.raises(ValueError, match="Unexpected subdirectory"):
+        verify_definitions_package(definitions_path=tmp_path)

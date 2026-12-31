@@ -1,9 +1,7 @@
 from definit.definition.definition_group import DefinitionGroup
 
 from definit_db.data.field import index
-from definit_db.data.field.computer_science.definitions.artificial_intelligence.index import (
-    artificial_intelligence_index,
-)
+from definit_db.data.field.computer_science.index import artificial_intelligence_index
 
 LLM_BASED_SYSTEMS = DefinitionGroup(
     name="LLM-based systems",
