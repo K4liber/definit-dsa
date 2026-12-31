@@ -10,14 +10,6 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## IN PROGRESS
 
-### 20. [CONTENT] Create a "LLM-based systems" definition group
-
-- [x] Create a "LLM-based systems" definition group
-- [x] Create a list of definitions that are related to LLM-based systems
-- [x] Start creating definitions for the "LLM-based systems" group
-
-The list of definitions is tracked in `llm_based_systems_index.md` (108 of 108 created). The definitions live in the `artificial_intelligence` category of the `computer_science` field (`src/definit_db/data/field/computer_science/definitions/artificial_intelligence/`), and the category `index.py` is the content of the group (`src/definit_db/data/group.py`).
-
 ## BACKLOG
 
 ### 8. [FEATURE] Create a json serializer compatible with the definit-visualization package
@@ -38,6 +30,16 @@ We could go for 200 most low-level (according to topological sorting) definition
 ### 7. [FEATURE] Asking question instead of "Mark as learned"
 
 ## DONE
+
+### 20. [CONTENT] Create a "LLM-based systems" definition group
+
+- [x] Create a "LLM-based systems" definition group
+- [x] Create a list of definitions that are related to LLM-based systems
+- [x] Start creating definitions for the "LLM-based systems" group
+
+The list of definitions is tracked in `llm_based_systems_index.md` (108 of 108 created). The definitions live in the `artificial_intelligence` category of the `computer_science` field (`src/definit_db/data/field/computer_science/definitions/artificial_intelligence/`), and the category `index.py` is the content of the group (`src/definit_db/data/group.py`).
+
+- [x] Glance review of the definitions
 
 ### 23. [FEATURE] Create script for automated finding of missing references
 
