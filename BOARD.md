@@ -10,6 +10,16 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## IN PROGRESS
 
+### 24. [FEATURE] Flatten definition module directories
+
+Move every definition module directly into its field package, for example `src/definit_db/data/field/mathematics/avl_tree.py`. Remove the `definitions/` directory and all category/group subdirectories without changing definition IDs, content, references, groups, or serialized output.
+
+- [x] Move all definition modules directly into `field/mathematics/` and `field/computer_science/`.
+- [x] Remove nested packages and empty obsolete modules, keeping the AI group ordering in `field/computer_science/index.py`.
+- [x] Update imports, indexes, tests, and contributor documentation.
+- [x] Add a structure regression test and verify definition/group equivalence, tests, Ruff, and import contracts.
+- [ ] Review and merge the flattening PR.
+
 ## BACKLOG
 
 ### 8. [FEATURE] Create a json serializer compatible with the definit-visualization package

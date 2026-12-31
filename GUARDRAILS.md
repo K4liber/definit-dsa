@@ -15,6 +15,10 @@ those three concepts. Rewrite C using simpler concepts, or extract a shared
 prerequisite that both A and C can use. Do not hide a dependency by dropping
 the link or declaring a plain mention.
 
+Definition modules live directly in `src/definit_db/data/field/<field>/`, for
+example `src/definit_db/data/field/mathematics/avl_tree.py`. Do not add
+`definitions/`, category, or group subdirectories.
+
 Import each referenced definition from its own module, even across fields.
 Never import the [central index](src/definit_db/data/field/index.py) from a
 definition. Remove unused imports: they can create a Python import cycle even
@@ -64,7 +68,7 @@ alone do not count. Neither do link destinations or backtick-delimited inline co
 For example, `postfix notation` remains an alias even if `postfix` never occurs in prose.
 
 The everyday-word scan counts alphabetic tokens of at least two letters, lowercased.
-Hyphens split words. `Adelson-Velsky` in the [AVL tree explanation](src/definit_db/data/field/mathematics/definitions/tree/avl_tree.py)
+Hyphens split words. `Adelson-Velsky` in the [AVL tree explanation](src/definit_db/data/field/mathematics/avl_tree.py)
 therefore contributes `adelson` and `velsky`. Proper names have no separate category.
 Numbers, single letters, punctuation, mixed alphanumeric tokens and identifiers
 containing underscores do not need everyday entries. Phrase matching is separate:
