@@ -39,6 +39,8 @@ Inspect several known prerequisite relationships in the graph and verify that ea
 **Manual test scenario**
 
 Verify that nodes are visually arranged into concentric rings and that each ring corresponds to a graph level in the SVG canvas.
+Check level 0 with both courses enabled and then with only DSA enabled. The circles should not touch,
+the spacing should be uniform all the way around the ring, and labels should extend away from the center.
 
 ### #6 **Learned nodes change to the learned color**
 
@@ -88,6 +90,17 @@ Move the pointer from one node to another and verify that the ring highlight fol
 
 Reload the app with default state and verify that the initial viewport visually focuses the next ready-to-learn node or its ring.
 
+#### Progress ring
+
+The ring of the level that **Focus** targets is the progress bar of that level: every definition colors the ring from halfway to its left
+neighbour to halfway to its right one, in the color of the node, with a clear stretch around the node itself. As you learn, the ring
+turns green. The ring follows **Focus**, even while browsing another ring, and only the definitions shown on it get an arc: hidden ones
+leave none, blocked ones are grey. Finish the level and check that the next ready definition's ring takes over, or that no ring is
+colored when Focus has no target. Hover the ring to read the level and the learned fraction, which counts learned and ready
+definitions from that track level, including hidden learned nodes but excluding blocked nodes. Click the ring to see the remaining
+ready definitions. Click again to restore the previous panel, or select an item to open its definition. No separate level bar is shown
+below the graph.
+
 ### #12 **Edges style based on prerequisite status**
 
 **Importance**: Medium
@@ -121,3 +134,19 @@ Resize the browser window to a narrow desktop width and verify that the controls
 **Manual test scenario**
 
 Open the app on a mobile device or emulator and verify that the interface remains usable and the graph can still be navigated.
+
+### Learning celebrations
+
+Select only `object` and `observable` with prerequisites off. Mark one as learned and check that the green checkmark and a green outline around the definition panel fade together without delaying the next definition. The graph and menus should not glow. Mark the other and check for a longer green Level 0 celebration around the app instead, in the green of a finished definition (yellow is the color of ready to learn). Reloading or changing filters must not replay it. With reduced motion enabled, only the badge should fade in and out.
+
+### Progress views
+
+Select a single definition with **Include prerequisites** off. Open Progress and verify that Filtered progress shows only that track. Switch to Overall progress and verify that the counts cover the entire database, including hidden definitions. A group is complete only after all its topics and their prerequisites are learned. Use the left and right arrow keys to switch views.
+
+### #16 **Progress button shows the learning-state bar**
+
+**Importance**: High
+
+**Manual test scenario**
+
+Hover over the "Progress" button and verify that the bar consists of up to four segments — dark green (learned) on the left, then dark yellow (ready to learn), dark grey (pre-ready) and black (not ready) — whose widths match the percentages in the tooltip. Mark a definition as learned and change the track filters, and verify that the segments are resized accordingly. Verify that the "Progress" label stays readable on top of every segment, also on hover and when the tab is active.

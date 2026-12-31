@@ -32,11 +32,12 @@ describe('filtersToSearchParams', () => {
     it('encodes every non-default option', () => {
         const filters: PersistedFilters = {
             track: {
-                includeReferences: true,
+                includeReferences: false,
                 groupIds: [],
                 definitionIds: ['mathematics/fibonacci', 'computer_science/array'],
             },
             visualization: {
+                recentLevels: 5,
                 showLearned: false,
                 showReady: false,
                 showPreReady: true,
@@ -45,17 +46,26 @@ describe('filtersToSearchParams', () => {
         };
 
         const params = filtersToSearchParams(filters);
-        expect(params.get(URL_KEYS.includeReferences)).toBe('1');
+        expect(params.get(URL_KEYS.includeReferences)).toBe('0');
         expect(params.get(URL_KEYS.groups)).toBe('');
         expect(params.get(URL_KEYS.definitions)).toBe('mathematics/fibonacci,computer_science/array');
         expect(params.get(URL_KEYS.showLearned)).toBe('0');
         expect(params.get(URL_KEYS.showReady)).toBe('0');
         expect(params.get(URL_KEYS.showPreReady)).toBe('1');
         expect(params.get(URL_KEYS.showNotReady)).toBe('1');
+        expect(params.get(URL_KEYS.recentLevels)).toBe('5');
+        expect(filtersFromSearchParams(params).filters).toEqual(filters);
     });
 });
 
 describe('filtersFromSearchParams', () => {
+    it.each([['', 0], ['0', 0], ['-1', 3], ['1.5', 3], ['abc', 3]] as const)(
+        'handles levels=%s', (value, expected) => {
+            const { filters } = filtersFromSearchParams(new URLSearchParams({ levels: value }));
+            expect(filters.visualization.recentLevels).toBe(expected);
+        },
+    );
+
     it('returns defaults and present=false for an empty query', () => {
         const { filters, present } = filtersFromSearchParams(new URLSearchParams());
         expect(present).toBe(false);

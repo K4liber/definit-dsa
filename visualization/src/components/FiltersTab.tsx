@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
-import type { Raw, DefNode, DefGroup } from '../types';
-import { nodeSearchLabel } from '../lib/graph';
-import type { TrackFilters, VisualizationFilters } from '../lib/filters';
+import type { Raw, DefNode } from '../types';
+import { computeTrackSet, nodeSearchLabel, referencesClosure } from '../lib/graph';
+import { isLevelCount, type TrackFilters, type VisualizationFilters } from '../lib/filters';
 
 type Props = {
   // Track filtering
@@ -42,9 +42,17 @@ const FiltersTab: React.FC<Props> = ({
   onSelectDefinition,
 }) => {
   // ── Groups ────────────────────────────────────────────────────────
-  const groups = useMemo<DefGroup[]>(
-    () => [...(raw.def.groups ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
-    [raw],
+  const groups = useMemo(
+    () => (raw.def.groups ?? [])
+      .map(({ id, name, definitions }) => ({
+        id,
+        name,
+        count: trackFilters.includeReferences
+          ? referencesClosure(raw, definitions).size
+          : definitions.length,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    [raw, trackFilters.includeReferences],
   );
 
   const selectedGroupIds = useMemo(() => new Set(trackFilters.groupIds), [trackFilters.groupIds]);
@@ -77,6 +85,7 @@ const FiltersTab: React.FC<Props> = ({
 
   // ── Search dropdown (search by id, title and aliases) ─────────────
   const [searchOpen, setSearchOpen] = useState(false);
+  const [levelsCleared, setLevelsCleared] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -90,16 +99,7 @@ const FiltersTab: React.FC<Props> = ({
     return () => document.removeEventListener('mousedown', onDocClick);
   }, [searchOpen]);
 
-  // Number of directly selected definitions (groups + explicit ids, no references).
-  const trackSize = useMemo(() => {
-    const direct = new Set<string>();
-    const groupsById = new Map(groups.map((g) => [g.id, g] as const));
-    for (const groupId of trackFilters.groupIds) {
-      for (const id of groupsById.get(groupId)?.definitions ?? []) direct.add(id);
-    }
-    for (const id of trackFilters.definitionIds) direct.add(id);
-    return direct.size;
-  }, [groups, trackFilters.groupIds, trackFilters.definitionIds]);
+  const trackSize = useMemo(() => computeTrackSet(raw, trackFilters).size, [raw, trackFilters]);
 
   return (
     <div className="panelSection">
@@ -115,13 +115,13 @@ const FiltersTab: React.FC<Props> = ({
           <label className="filterCheck">
             <input
               type="checkbox"
-              aria-label="Include references"
+              aria-label="Include prerequisites"
               checked={trackFilters.includeReferences}
               onChange={(e) =>
                 onSetTrackFilters({ ...trackFilters, includeReferences: e.target.checked })
               }
             />
-            Include references
+            Include prerequisites
           </label>
 
           <h5 style={{ margin: '8px 0 4px 0', fontSize: 11, color: '#a9b4c0' }}>Groups</h5>
@@ -133,7 +133,7 @@ const FiltersTab: React.FC<Props> = ({
                 checked={selectedGroupIds.has(group.id)}
                 onChange={(e) => toggleGroup(group.id, e.target.checked)}
               />
-              {group.name} ({group.definitions.length})
+              {group.name} ({group.count})
             </label>
           ))}
 
@@ -204,10 +204,30 @@ const FiltersTab: React.FC<Props> = ({
         <section aria-label="Visualization filtering">
           <h4 style={{ margin: '0 0 6px 0', fontSize: 12, color: '#a9b4c0' }}>Visualization</h4>
 
-          <p className="filterNote">
-            These checkboxes only reduce the number of definitions shown on the visualization, so you can
-            focus on the most relevant definitions at the moment. They do not affect your
-            progress statistics or the learning track.
+          <p className="filterNote">These settings only change the graph, not your track or progress.</p>
+
+          <label className="filterCheck">
+            Recent levels to keep
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              aria-describedby="recentLevelsHint"
+              value={levelsCleared && visualizationFilters.recentLevels === 0 ? '' : visualizationFilters.recentLevels}
+              onChange={(e) => {
+                const { value, validity } = e.currentTarget;
+                const recentLevels = Number(value);
+                if (!validity.valid || !isLevelCount(recentLevels)) return;
+                setLevelsCleared(value === '');
+                onSetVisualizationFilters({ ...visualizationFilters, recentLevels });
+              }}
+            />
+          </label>
+          <p className="filterNote" id="recentLevelsHint">
+            Count back from the Focus level, including it. The green center shows how many
+            definitions are grouped from earlier, completed levels. Enter 0 or clear the
+            field to group all completed levels.
           </p>
 
           <label className="filterCheck">

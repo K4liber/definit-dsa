@@ -10,6 +10,14 @@ from definit_db.data.field.mathematics.definitions.problem.solution import SOLUT
 
 
 class _GreedyAlgorithm(Definition):
+    forms = ("greedy algorithms",)
+
+    plain_mentions = (
+        "map",
+        "plan",
+        "type",
+    )
+
     def _get_content(self) -> str:
         return f"""
 A type of {ALGORITHM.key.get_reference()} that builds up a {SOLUTION.key.get_reference()} piece by piece, always 
@@ -19,11 +27,12 @@ approaches.
 
 ---
 
-The goal is to travel to North. You have a compass, so you know the direction to North, but you don't know 
-if there are any obstacles in the way. The greedy algorithm could be to always take a step in the known direction 
-of North. If you encounter an obstacle, you would need to go around it by taking a direction that is closest to 
-the North direction. It could not be an optimal solution since having a map at the start you could find a shorter
-{PATH.key.get_reference()} with a more {EFFICIENCY.key.get_reference(phrase="efficient")} plan of how to omit obstacles.
+The goal is to travel to North. You have a compass, so you know the direction to North, but you don't know if there are
+any obstacles in the way. The greedy algorithm could be to always take a step in the known direction of North. If you
+encounter an obstacle, you would need to go around it by taking a direction that is closest to the North direction. It
+could not be an {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")} since having a map at the start you
+could find a shorter {PATH.key.get_reference()} with a more {EFFICIENCY.key.get_reference(phrase="efficient")} plan of
+how to omit obstacles.
 
 """
 

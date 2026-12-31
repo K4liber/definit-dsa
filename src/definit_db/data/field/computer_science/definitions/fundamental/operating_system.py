@@ -8,26 +8,32 @@ from definit_db.data.field.computer_science.definitions.fundamental.disk import 
 from definit_db.data.field.computer_science.definitions.fundamental.file_storage import FILE_STORAGE
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.computer_science.definitions.fundamental.input_output import INPUT_OUTPUT
+from definit_db.data.field.computer_science.definitions.fundamental.memory_allocation import MEMORY_ALLOCATION
+from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
 from definit_db.data.field.computer_science.definitions.fundamental.software_system import SOFTWARE_SYSTEM
+from definit_db.data.field.mathematics.definitions.algorithm.fundamental.resources import RESOURCES
 
 
 class _OperatingSystem(Definition):
     def _get_content(self) -> str:
         return f"""
-An operating {SOFTWARE_SYSTEM.key.get_reference(phrase="system")} that manages a 
-{COMPUTER.key.get_reference(phrase="computer")}'s
-{HARDWARE.key.get_reference(phrase="hardware")} and {PROGRAM.key.get_reference(phrase="software")} resources. It
-allocates {COMPUTER_MEMORY.key.get_reference(phrase="memory")} to running programs, schedules their use of the
-hardware, and provides services they rely on, such as {FILE_STORAGE.key.get_reference(phrase="file storage")}
-and {INPUT_OUTPUT.key.get_reference(phrase="input/output")}.
+An operating {SOFTWARE_SYSTEM.key.get_reference(phrase="system")} that manages a
+{COMPUTER.key.get_reference(phrase="computer")}'s {HARDWARE.key.get_reference(phrase="hardware")} and
+{PROGRAM.key.get_reference(phrase="software")} {RESOURCES.key.get_reference(phrase="resources")}. It {MEMORY_ALLOCATION.key.get_reference(phrase="allocates")}
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} to running {PROGRAM.key.get_reference(phrase="programs")},
+schedules their use of the {HARDWARE.key.get_reference(phrase="hardware")}, and provides services they rely on, such as
+{FILE_STORAGE.key.get_reference(phrase="file storage")} and {INPUT_OUTPUT.key.get_reference(phrase="input/output")}.
 
 ---
 
-When several programs run at once on a laptop, the operating system decides which one may use the processor next,
-how much memory each receives, and how they take turns reading from the {DISK.key.get_reference(phrase="disk")}. 
-A program never touches the hardware directly; instead it asks the operating system, which mediates access so the 
-programs do not interfere with each other.
+When several {PROGRAM.key.get_reference(phrase="programs")} run at once on a laptop, the operating system decides which
+one may use the {PROCESSOR.key.get_reference(phrase="processor")} next, how much
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} each receives, and how
+they take turns reading from the {DISK.key.get_reference(phrase="disk")}. A
+{PROGRAM.key.get_reference(phrase="program")} never touches the {HARDWARE.key.get_reference(phrase="hardware")}
+directly; instead it asks the operating system, which mediates access so the
+{PROGRAM.key.get_reference(phrase="programs")} do not interfere with each other.
 """
 
 

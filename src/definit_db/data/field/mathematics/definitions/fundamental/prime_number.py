@@ -7,6 +7,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.integer import IN
 
 
 class _PrimeNumber(Definition):
+    forms = ("prime numbers", "primes")
+
     def _get_content(self) -> str:
         return f"""
 A positive {INTEGER.key.get_reference("integer")} greater than 1 that has
@@ -14,10 +16,10 @@ exactly two positive {DIVISOR.key.get_reference(phrase="divisors")}: 1 and itsel
 
 ---
 
-2, 3, 5, 7, and 11 are prime numbers — each is only divisible by 1 and itself.
+2, 3, 5, 7, and 11 are prime numbers — each is only {DIVISOR.key.get_reference(phrase="divisible")} by 1 and itself.
 
-4 is not a prime number because it has three divisors: 1, 2, and 4.
-1 is not a prime number because it has only one divisor, not two.
+4 is not a prime number because it has three {DIVISOR.key.get_reference(phrase="divisors")}: 1, 2, and 4.
+1 is not a prime number because it has only one {DIVISOR.key.get_reference(phrase="divisor")}, not two.
 """
 
 

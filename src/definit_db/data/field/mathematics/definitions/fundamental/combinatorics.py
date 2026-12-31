@@ -10,6 +10,8 @@ from definit_db.data.field.mathematics.definitions.problem.problem import PROBLE
 
 
 class _Combinatorics(Definition):
+    plain_mentions = ("branch",)
+
     def _get_content(self) -> str:
         return f"""
 A branch of mathematics concerned with counting, arranging, and selecting

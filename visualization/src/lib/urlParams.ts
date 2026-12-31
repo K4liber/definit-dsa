@@ -1,6 +1,7 @@
 import {
     DEFAULT_FILTERS,
     cloneFilters,
+    isLevelCount,
     type PersistedFilters,
 } from './filters';
 
@@ -21,6 +22,7 @@ export const URL_KEYS = {
     includeReferences: 'ref',
     groups: 'groups',
     definitions: 'defs',
+    recentLevels: 'levels',
     showLearned: 'learned',
     showReady: 'ready',
     showPreReady: 'preready',
@@ -54,6 +56,9 @@ export function filtersToSearchParams(filters: PersistedFilters): URLSearchParam
         params.set(URL_KEYS.definitions, filters.track.definitionIds.join(','));
     }
 
+    if (filters.visualization.recentLevels !== defaults.visualization.recentLevels) {
+        params.set(URL_KEYS.recentLevels, String(filters.visualization.recentLevels));
+    }
     if (filters.visualization.showLearned !== defaults.visualization.showLearned) {
         params.set(URL_KEYS.showLearned, encodeBool(filters.visualization.showLearned));
     }
@@ -89,6 +94,11 @@ export function filtersFromSearchParams(params: URLSearchParams): {
 
     const definitionIds = decodeIds(params.get(URL_KEYS.definitions));
     if (definitionIds !== undefined) out.track.definitionIds = definitionIds;
+
+    const levels = params.get(URL_KEYS.recentLevels);
+    if (levels !== null && /^\d*$/.test(levels) && isLevelCount(Number(levels))) {
+        out.visualization.recentLevels = Number(levels);
+    }
 
     const showLearned = decodeBool(params.get(URL_KEYS.showLearned));
     if (showLearned !== undefined) out.visualization.showLearned = showLearned;

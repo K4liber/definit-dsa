@@ -282,7 +282,7 @@ export type AppActions = {
   setResetConfirmOpen: (open: boolean) => void;
   focusMode: () => void;
   overviewMode: () => void;
-  getNextReadyId: () => string | null;
+  nextReadyId: string | null;
 };
 
 /* ------------------------------------------------------------------ */
@@ -388,6 +388,11 @@ export function useAppState(): AppState & AppActions {
     return renderGraph(state.raw, new Set(keep.map((n) => n.id)));
   }, [trackGraph, state.learned, state.filters.visualization, state.raw]);
 
+  const nextReadyId = useMemo(
+    () => state.raw && rendered ? selectNextReady(state.raw, rendered, state.learned) : null,
+    [state.raw, rendered, state.learned],
+  );
+
   // ── Derive selected node ─────────────────────────────────────────
   const selectedNode = useMemo<DefNode | null>(() => {
     if (!state.selectedLeafId || !state.raw) return null;
@@ -407,7 +412,7 @@ export function useAppState(): AppState & AppActions {
     const deepLinkId =
       urlSelectedId && state.raw.byId.has(urlSelectedId) ? urlSelectedId : null;
 
-    const nextId = deepLinkId ?? selectNextReady(state.raw, rendered, state.learned);
+    const nextId = deepLinkId ?? nextReadyId;
 
     dispatch({
       type: A.INIT_COMPLETE,
@@ -458,17 +463,16 @@ export function useAppState(): AppState & AppActions {
     pendingMarkId.current = null;
 
     // Select next ready within the CURRENTLY FILTERED graph
-    const nextId = selectNextReady(state.raw, rendered, state.learned);
-    dispatch({ type: A.AUTO_SELECT_NEXT, selectedLeafId: nextId });
+    dispatch({ type: A.AUTO_SELECT_NEXT, selectedLeafId: nextReadyId });
     // App-driven jump (not a user navigation): keep the URL in sync without
     // adding a history entry. Params are rebuilt from reducer state to avoid
     // stale snapshots (see the init effect above).
     setSearchParams(
-      withSelectedDefinition(filtersToSearchParams(state.filters), nextId),
+      withSelectedDefinition(filtersToSearchParams(state.filters), nextReadyId),
       { replace: true },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.raw, rendered, state.learned]);
+  }, [state.raw, rendered, state.learned, nextReadyId]);
 
   // ── Filters are at their default values? ─────────────────────────
   const filtersAreDefault = useMemo(
@@ -584,27 +588,18 @@ export function useAppState(): AppState & AppActions {
   }, []);
 
   const focusMode = useCallback(() => {
-    if (!state.raw || !rendered) return;
-
-    // Jump to next ready-to-learn node within the CURRENTLY FILTERED graph
-    const nextId = selectNextReady(state.raw, rendered, state.learned);
-    if (!nextId) return;
-    dispatch({ type: A.FOCUS_MODE, selectedLeafId: nextId });
+    if (!nextReadyId) return;
+    dispatch({ type: A.FOCUS_MODE, selectedLeafId: nextReadyId });
     // App-driven jump (not a user navigation): replace, no history entry.
     setSearchParams(
-      withSelectedDefinition(filtersToSearchParams(state.filters), nextId),
+      withSelectedDefinition(filtersToSearchParams(state.filters), nextReadyId),
       { replace: true },
     );
-  }, [state.raw, rendered, state.learned, state.filters, setSearchParams]);
+  }, [nextReadyId, state.filters, setSearchParams]);
 
   const overviewMode = useCallback(() => {
     // GraphCanvas handles zoom; no state change needed
   }, []);
-
-  const getNextReadyId = useCallback((): string | null => {
-    if (!state.raw || !rendered) return null;
-    return selectNextReady(state.raw, rendered, state.learned);
-  }, [state.raw, rendered, state.learned]);
 
   return {
     raw: state.raw,
@@ -635,6 +630,6 @@ export function useAppState(): AppState & AppActions {
     setResetConfirmOpen,
     focusMode,
     overviewMode,
-    getNextReadyId,
+    nextReadyId,
   };
 }

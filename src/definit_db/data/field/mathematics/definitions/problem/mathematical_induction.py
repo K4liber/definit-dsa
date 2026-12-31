@@ -24,7 +24,7 @@ Proving that 1 + 2 + ... + n = n(n+1)/2 for all {NATURAL_NUMBER.key.get_referenc
 Inductive step: assume the formula holds for some n = k, i.e. 1 + 2 + ... + k = k(k+1)/2.
 Then 1 + 2 + ... + k + (k+1) = k(k+1)/2 + (k+1) = (k+1)(k+2)/2. ✓
 
-Since both steps hold, the formula is true for all natural numbers.
+Since both steps hold, the formula is true for all {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")}.
 """
 
 

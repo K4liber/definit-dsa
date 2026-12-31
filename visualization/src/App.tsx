@@ -1,7 +1,9 @@
-import { useRef, useCallback, useEffect } from 'react';
+import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppState } from './hooks/useAppState';
+import { levelProgress } from './lib/graph';
 import TopMenu from './components/TopMenu';
 import GraphCanvas, { type GraphCanvasHandle } from './components/GraphCanvas';
+import RemainingDefinitions from './components/RemainingDefinitions';
 import BottomPanel from './components/BottomPanel';
 import BottomMenu from './components/BottomMenu';
 import InfoModal from './components/InfoModal';
@@ -10,16 +12,37 @@ import ResetConfirmModal from './components/ResetConfirmModal';
 const App = () => {
   const state = useAppState();
   const graphRef = useRef<GraphCanvasHandle>(null);
+  const [showRemaining, setShowRemaining] = useState(false);
+  // The level of the next ready definition (Focus); its ring is the progress ring.
+  const level = state.nextReadyId ? state.raw?.byId.get(state.nextReadyId)?.level : undefined;
+  const { trackGraph, learned } = state;
+  const focusProgress = useMemo(
+    () => (level === undefined || !trackGraph ? null : levelProgress(trackGraph, level, learned)),
+    [trackGraph, level, learned],
+  );
+  const remainingOpen = showRemaining && focusProgress !== null;
+  const [celebration, setCelebration] = useState<{ id: string; level: number | null } | null>(null);
+
+  const toggleRemaining = useCallback(() => setShowRemaining((open) => !open), []);
 
   const handleMarkLearned = useCallback(
     (id: string) => {
+      if (state.learned.has(id)) return;
+      const track = state.trackGraph;
+      const node = track?.nodes.find((n) => n.id === id);
+      const level = node?.level ?? 0;
+      const completesLevel = node && track?.nodes.every(
+        (n) => (n.level ?? 0) !== level || n.id === id || state.learned.has(n.id),
+      );
+      setCelebration({ id, level: completesLevel ? level : null });
       state.markLearned(id);
     },
-    [state.markLearned],
+    [state.markLearned, state.trackGraph, state.learned],
   );
 
   const handleNodeClick = useCallback(
     (id: string) => {
+      setShowRemaining(false);
       state.selectLeaf(id);
       requestAnimationFrame(() => {
         graphRef.current?.focusRingOfNode(id);
@@ -39,11 +62,12 @@ const App = () => {
   );
 
   const handleFocus = useCallback(() => {
+    setShowRemaining(false);
     state.focusMode();
 
     requestAnimationFrame(() => {
       setTimeout(() => {
-        const nextId = state.selectedLeafId;
+        const nextId = state.nextReadyId;
         if (nextId) {
           graphRef.current?.focusRingOfNode(nextId);
         } else {
@@ -51,7 +75,7 @@ const App = () => {
         }
       }, 50);
     });
-  }, [state.focusMode, state.selectedLeafId]);
+  }, [state.focusMode, state.nextReadyId]);
 
   const handleOverview = useCallback(() => {
     if (!state.rendered) return;
@@ -65,6 +89,7 @@ const App = () => {
   }, [state.learned.size, state.setResetConfirmOpen]);
 
   useEffect(() => {
+    setShowRemaining(false);
     if (state.selectedLeafId) {
       requestAnimationFrame(() => {
         graphRef.current?.focusRingOfNode(state.selectedLeafId!);
@@ -91,7 +116,8 @@ const App = () => {
     (tab: import('./types').BottomTab) => {
       const isSameTab = state.activeTab === tab;
 
-      if (state.panelCollapsed) {
+      if (remainingOpen || state.panelCollapsed) {
+        setShowRemaining(false);
         state.setPanelCollapsed(false);
         state.setActiveTab(tab);
         return;
@@ -106,12 +132,29 @@ const App = () => {
         state.setActiveTab(tab);
       }
     },
-    [state.activeTab, state.panelCollapsed, state.setActiveTab, state.setPanelCollapsed],
+    [remainingOpen, state.activeTab, state.panelCollapsed, state.setActiveTab, state.setPanelCollapsed],
   );
 
   return (
     <div id="app">
       <div className="viewport">
+        {celebration && state.learned.has(celebration.id) && (
+          <div
+            key={celebration.id}
+            className={`learnCelebration ${celebration.level === null ? 'definitionWin' : 'levelWin'}`}
+            role="status"
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget) setCelebration(null);
+            }}
+          >
+            <span className="winBadge">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10l4 4 8-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {celebration.level === null ? 'Learned!' : `Level ${celebration.level} complete!`}
+            </span>
+          </div>
+        )}
         <button
           className="infoFab"
           type="button"
@@ -137,17 +180,29 @@ const App = () => {
           onResetProgress={handleResetProgress}
         />
 
-        <div className={`mainPanel ${!state.panelCollapsed ? 'expanded' : ''}`}>
+        <div className={`mainPanel ${remainingOpen || !state.panelCollapsed ? 'expanded' : ''}`}>
           <GraphCanvas
             ref={graphRef}
             graph={state.rendered}
+            track={state.trackGraph}
+            focusLevel={level}
+            recentLevels={state.filters.visualization.recentLevels}
             learned={state.learned}
             selectedNodeId={state.selectedLeafId}
             onNodeClick={handleNodeClick}
+            onProgressRingClick={toggleRemaining}
           />
 
+          {remainingOpen && focusProgress && (
+            <RemainingDefinitions
+              remaining={focusProgress.remaining}
+              selectedId={state.selectedLeafId}
+              onSelect={handleNodeClick}
+            />
+          )}
+
           <BottomPanel
-            expanded={!state.panelCollapsed}
+            expanded={!remainingOpen && !state.panelCollapsed}
             activeTab={state.activeTab ?? 'definition'}
             selectedNode={state.selectedNode}
             renderedNodes={state.rendered?.nodes ?? []}
@@ -171,7 +226,9 @@ const App = () => {
 
         <BottomMenu
           panelCollapsed={state.panelCollapsed}
-          activeTab={state.activeTab}
+          activeTab={remainingOpen ? null : state.activeTab}
+          trackGraph={state.trackGraph}
+          learned={state.learned}
           onTabClick={handleBottomMenuTabClick}
         />
       </div>

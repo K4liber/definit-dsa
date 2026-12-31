@@ -5,6 +5,13 @@ from definit_db.data.field import FieldName
 
 
 class _Object(Definition):
+    forms = ("instance", "instances", "objects")
+
+    plain_mentions = (
+        "call",
+        "context",
+    )
+
     def _get_content(self) -> str:
         return """
 An object is any entity that can be considered, named, or manipulated within a mathematical context.

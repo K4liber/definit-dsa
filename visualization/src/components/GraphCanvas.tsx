@@ -2,11 +2,17 @@ import { useEffect, useRef, useCallback, useImperativeHandle, forwardRef } from 
 import * as d3 from 'd3';
 import type { DefGraph, DefNode, LearnState } from '../types';
 import {
+  NODE_LABEL_OFFSET,
+  GROUPED_LEVELS_ID,
+  groupEarlierLevels,
   radialLayout,
   learnStateForNode,
   colorForLearnState,
   computeVisibleSet,
+  levelProgress,
+  ringSegments,
   type RadialLayout,
+  type RingSegment,
 } from '../lib/graph';
 
 export type GraphCanvasHandle = {
@@ -17,13 +23,18 @@ export type GraphCanvasHandle = {
 
 type Props = {
   graph: DefGraph | null;
+  track: DefGraph | null;
+  focusLevel: number | undefined;
+  recentLevels: number;
   learned: Set<string>;
   selectedNodeId: string | null;
   onNodeClick: (id: string) => void;
+  /** The ring of the Focus level was clicked. */
+  onProgressRingClick: () => void;
 };
 
 const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
-  ({ graph, learned, selectedNodeId, onNodeClick }, ref) => {
+  ({ graph, track, focusLevel, recentLevels, learned, selectedNodeId, onNodeClick, onProgressRingClick }, ref) => {
     const svgRef = useRef<SVGSVGElement>(null);
     const gRootRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
     const gRingsRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
@@ -86,12 +97,12 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
       (level: number) => {
         if (!svgRef.current || !zoomRef.current || !layoutRef.current) return;
         const layout = layoutRef.current;
-        const r = layout.base + level * layout.ringGap;
+        const r = layout.base + Math.max(0, Math.min(level, layout.maxLevel) - layout.firstLevel) * layout.ringGap;
         const pad = 60;
         const width = W();
         const height = H();
-        const diameter = 2 * r + pad;
-        const scale = Math.max(0.12, Math.min(6, Math.min(width / diameter, height / diameter)));
+        const ringWidth = 2 * (layout.halfWidths[level] ?? r) + pad;
+        const scale = Math.max(0.12, Math.min(6, width / ringWidth, height / (2 * r + pad)));
         const tx = width / 2 - layout.cx * scale;
         const ty = height / 2 - layout.cy * scale;
 
@@ -145,7 +156,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
 
     // Draw graph whenever graph or learned changes
     useEffect(() => {
-      if (!graph || !gRingsRef.current || !gLinksRef.current || !gNodesRef.current) return;
+      if (!graph || !track || !gRingsRef.current || !gLinksRef.current || !gNodesRef.current) return;
 
       const gRings = gRingsRef.current;
       const gLinks = gLinksRef.current;
@@ -153,22 +164,40 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
 
       graphRef.current = graph;
 
-      // Levels on the rendered graph are absolute db levels assigned in
-      // `renderGraph`; recomputing them here would collapse hidden
-      // prerequisites and move nodes to wrong rings.
-
+      const view = groupEarlierLevels(graph, track, focusLevel, recentLevels, learned);
       const width = W();
       const height = H();
-      const layout = radialLayout(graph, width, height);
+      const layout = radialLayout(view, width, height, view.firstLevel);
+      const previous = layoutRef.current;
       layoutRef.current = layout;
+      if (view.groupedCount) {
+        layout.pos.set(GROUPED_LEVELS_ID, { x: layout.cx, y: layout.cy });
+      }
+      if (previous && (previous.firstLevel !== view.firstLevel ||
+          previous.pos.has(GROUPED_LEVELS_ID) !== layout.pos.has(GROUPED_LEVELS_ID))) {
+        focusRing(focusLevel ?? layout.maxLevel);
+      }
 
       const visibleNodeIds = computeVisibleSet(graph, learned);
 
+      const fillFor = (d: DefNode) => {
+        const base = learnStateForNode(d, learned);
+        const s: LearnState = base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
+        return colorForLearnState(s);
+      };
+
+      const stateFor = (d: DefNode): LearnState => {
+        const base = learnStateForNode(d, learned);
+        return base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
+      };
+
       // Rings
-      const ringData = d3.range(0, layout.maxLevel + 1).map((level: number) => ({
-        level,
-        r: layout.base + level * layout.ringGap,
-      }));
+      const ringData = d3.range(layout.firstLevel, view.nodes.length ? layout.maxLevel + 1 : 0)
+        .filter((level) => !view.levels.has(level))
+        .map((level) => ({
+          level,
+          r: layout.base + (level - layout.firstLevel) * layout.ringGap,
+        }));
 
       gRings
         .selectAll<SVGCircleElement, { level: number; r: number }>('circle.ring')
@@ -176,12 +205,53 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         .join((enter) => enter.append('circle').attr('class', 'ring'))
         .attr('cx', layout.cx)
         .attr('cy', layout.cy)
-        .attr('r', (d) => d.r);
+        .attr('r', (d) => d.r)
+        .classed('progress', (d) => d.level === focusLevel);
 
       applyRingHighlight();
 
+      // Progress ring: the ring of the Focus level, colored by its definitions
+      // in place of a separate progress bar.
+      const focusNodes = focusLevel === undefined ? [] : view.nodes.filter((n) => n.level === focusLevel);
+      const focusRingData = ringData.find((d) => d.level === focusLevel);
+      const segments = focusRingData
+        ? ringSegments(focusNodes, layout.pos, { x: layout.cx, y: layout.cy }, focusRingData.r)
+        : [];
+      const colorOf = new Map(focusNodes.map((n) => [n.id, fillFor(n)] as const));
+      const progress = focusLevel === undefined ? null : levelProgress(track, focusLevel, learned);
+
+      gRings
+        .selectAll<SVGPathElement, RingSegment>('path.ringSegment')
+        .data(segments, (d) => d.id)
+        .join((enter) => {
+          const path = enter.append('path').attr('class', 'ringSegment');
+          path.append('title');
+          return path;
+        })
+        .attr('d', (d) => d.d)
+        .attr('stroke', (d) => colorOf.get(d.id) ?? null)
+        .on('mouseenter', () => {
+          hoveredLevelRef.current = focusLevel ?? null;
+          applyRingHighlight();
+        })
+        .on('mouseleave', () => {
+          hoveredLevelRef.current = null;
+          applyRingHighlight();
+        })
+        .on('click', (event: MouseEvent) => {
+          event.preventDefault();
+          event.stopPropagation();
+          onProgressRingClick();
+        })
+        .select('title')
+        .text(
+          progress
+            ? `Level ${focusLevel}: ${progress.count} of ${progress.total} learned.\nClick to see the remaining definitions`
+            : '',
+        );
+
       // Edges
-      type Edge = { source: string; target: string };
+      type Edge = typeof view.edges[number];
 
       const edgePath = (d: Edge) => {
         const s = layout.pos.get(d.source);
@@ -195,11 +265,9 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         return `M${s.x},${s.y} Q${cx},${cy} ${t.x},${t.y}`;
       };
 
-      const byId = new Map(graph.nodes.map((n) => [n.id, n] as const));
-
       const linkSel = gLinks
         .selectAll<SVGPathElement, Edge>('path.link')
-        .data(graph.edges as Edge[], (d) => `${d.source}->${d.target}`)
+        .data(view.edges, (d) => `${d.source}->${d.target}`)
         .join((enter) =>
           enter
             .append('path')
@@ -211,53 +279,37 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
 
       linkSel
         .attr('d', edgePath)
-        .classed('link-on', (d) => {
-          const prereq = byId.get(d.target);
-          const s = prereq ? learnStateForNode(prereq, learned) : 'not-ready';
-          return s === 'learned';
+        .classed('link-on', (d) => d.active)
+        .classed('link-off', (d) => !d.active);
+
+      const count = view.groupedCount;
+      const summary = `${count} learned definition${count === 1 ? '' : 's'} in ${view.levels.size} completed level${view.levels.size === 1 ? '' : 's'}`;
+      const center = gNodes.selectAll<SVGGElement, string>('g.groupedLevels')
+        .data(count ? [summary] : [])
+        .join((enter) => {
+          const g = enter.append('g').attr('class', 'groupedLevels');
+          g.append('circle').attr('fill', colorForLearnState('learned'))
+            .attr('stroke', '#86efac').attr('stroke-width', 2);
+          g.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em')
+            .attr('font-size', 24).attr('font-weight', 700).attr('fill', '#062a18');
+          g.append('title');
+          return g;
         })
-        .classed('link-off', (d) => {
-          const prereq = byId.get(d.target);
-          const s = prereq ? learnStateForNode(prereq, learned) : 'not-ready';
-          return s !== 'learned';
-        })
-        .attr('stroke', (d) => {
-          const prereq = byId.get(d.target);
-          const s = prereq ? learnStateForNode(prereq, learned) : 'not-ready';
-          return s === 'learned' ? 'rgba(226, 232, 240, 0.85)' : 'rgba(148, 163, 184, 0.16)';
-        })
-        .attr('stroke-width', (d) => {
-          const prereq = byId.get(d.target);
-          const s = prereq ? learnStateForNode(prereq, learned) : 'not-ready';
-          return s === 'learned' ? 2.2 : 1.0;
-        })
-        .attr('stroke-dasharray', (d) => {
-          const prereq = byId.get(d.target);
-          const s = prereq ? learnStateForNode(prereq, learned) : 'not-ready';
-          return s === 'learned' ? null : '3 5';
-        })
-        .attr('opacity', 1);
+        .attr('transform', `translate(${layout.cx},${layout.cy})`)
+        .attr('aria-label', summary);
+      center.select('circle').attr('r', Math.max(38, 10 + String(count).length * 8));
+      center.select('text').text(count);
+      center.select('title').text(summary);
 
       // Nodes
-      const fillFor = (d: DefNode) => {
-        const base = learnStateForNode(d, learned);
-        const s: LearnState = base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
-        return colorForLearnState(s);
-      };
-
-      const stateFor = (d: DefNode): LearnState => {
-        const base = learnStateForNode(d, learned);
-        return base === 'not-ready' && visibleNodeIds.has(d.id) ? 'pre-ready' : base;
-      };
-
       const nodeSel = gNodes
         .selectAll<SVGGElement, DefNode>('g.node')
-        .data(graph.nodes, (d) => d.id)
+        .data(view.nodes, (d) => d.id)
         .join((enter) => {
           const g = enter.append('g').attr('class', 'node');
           g.append('circle').attr('class', 'node-circle').attr('r', 8);
           g.append('circle').attr('class', 'leaf-underline').attr('r', 15);
-          g.append('text').attr('dx', 12).attr('dy', 5);
+          g.append('text').attr('dy', 5);
           g.append('title');
           return g;
         });
@@ -314,11 +366,13 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(
         .attr('opacity', 0.9);
 
       nodeSel
-        .select('text')
+        .select<SVGTextElement>('text')
+        .attr('text-anchor', (d) => layout.pos.get(d.id)!.x < layout.cx ? 'end' : 'start')
+        .attr('dx', (d) => layout.pos.get(d.id)!.x < layout.cx ? -NODE_LABEL_OFFSET : NODE_LABEL_OFFSET)
         .text((d: DefNode) => d.title)
         .attr('fill', '#e6edf3')
         .attr('opacity', (d: DefNode) => (stateFor(d) === 'not-ready' ? 0.22 : 1));
-    }, [graph, learned, selectedNodeId, onNodeClick, W, H, applyRingHighlight]);
+    }, [graph, track, focusLevel, recentLevels, learned, selectedNodeId, onNodeClick, onProgressRingClick, W, H, applyRingHighlight, focusRing]);
 
     return (
       <div className="canvasArea">

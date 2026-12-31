@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.definitions.fundamental.condition import CONDITION
 from definit_db.data.field.mathematics.definitions.fundamental.control_structure import CONTROL_STRUCTURE
 from definit_db.data.field.mathematics.definitions.fundamental.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.definitions.fundamental.iteration import ITERATION
@@ -11,9 +12,9 @@ from definit_db.data.field.mathematics.definitions.fundamental.sequence import S
 class _Loop(Definition):
     def _get_content(self) -> str:
         return f"""
-A {CONTROL_STRUCTURE.key.get_reference()} that repeats a {SEQUENCE.key.get_reference()} of 
-{INSTRUCTION.key.get_reference("instructions")} until a specified condition is met or for a predetermined 
-number of {ITERATION.key.get_reference("iterations")}.
+A {CONTROL_STRUCTURE.key.get_reference(phrase="control structure")} that repeats a {SEQUENCE.key.get_reference()} of
+{INSTRUCTION.key.get_reference("instructions")} until a specified {CONDITION.key.get_reference()} is met or for a
+predetermined number of {ITERATION.key.get_reference("iterations")}.
 
 ---
 

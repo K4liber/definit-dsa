@@ -3,16 +3,21 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.intersection import INTERSECTION
+from definit_db.data.field.mathematics.definitions.fundamental.probability_event import PROBABILITY_EVENT
 from definit_db.data.field.mathematics.definitions.fundamental.set import SET
+from definit_db.data.field.mathematics.definitions.notations.term import TERM
 
 
 class _MutualExclusivity(Definition):
+    plain_mentions = ("means",)
+
     def _get_content(self) -> str:
         return f"""
-Mutual exclusivity means that two events cannot occur at the same time.
+Mutual exclusivity means that two {PROBABILITY_EVENT.key.get_reference(phrase="events")} cannot occur at the same time.
 
-In set terms, two {SET.key.get_reference(phrase="sets")} A and B are mutually exclusive if their
-{INTERSECTION.key.get_reference()} is empty.
+In {SET.key.get_reference(phrase="set")} {TERM.key.get_reference(phrase="terms")}, two
+{SET.key.get_reference(phrase="sets")} A and B are mutually
+exclusive if their {INTERSECTION.key.get_reference()} is empty.
 
 ---
 

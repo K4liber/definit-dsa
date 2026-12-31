@@ -5,7 +5,6 @@ from definit.db.md import DatabaseMd
 from definit.definition.definition import Definition
 
 from definit_db.data.field import FieldName
-from definit_db.serialize import _FIELDS  # type: ignore
 from definit_db.serialize import serialize
 from definit_db.serialize import verify_definitions_package
 
@@ -25,41 +24,53 @@ def test_generate_and_load() -> None:
 
     level_to_number_of_definitions = {level: len(definitions) for level, definitions in level_to_definitions.items()}
     expected_level_to_number_of_definitions = {
-        0: 3,
-        1: 8,
-        2: 18,
-        3: 15,
-        4: 19,
-        5: 14,
-        6: 19,
-        7: 21,
-        8: 12,
-        9: 6,
-        10: 5,
-        11: 14,
-        12: 19,
-        13: 29,
-        14: 14,
-        15: 21,
-        16: 29,
-        17: 16,
-        18: 7,
-        19: 17,
-        20: 8,
-        21: 3,
-        22: 2,
-        23: 7,
-        24: 7,
-        25: 10,
-        26: 13,
-        27: 12,
-        28: 9,
-        29: 3,
+        0: 10,
+        1: 10,
+        2: 9,
+        3: 17,
+        4: 12,
+        5: 15,
+        6: 13,
+        7: 9,
+        8: 17,
+        9: 14,
+        10: 19,
+        11: 11,
+        12: 11,
+        13: 9,
+        14: 9,
+        15: 11,
+        16: 18,
+        17: 17,
+        18: 9,
+        19: 7,
+        20: 5,
+        21: 8,
+        22: 22,
+        23: 15,
+        24: 24,
+        25: 23,
+        26: 21,
+        27: 20,
+        28: 18,
+        29: 16,
+        30: 18,
+        31: 20,
+        32: 17,
+        33: 18,
+        34: 18,
+        35: 13,
+        36: 7,
+        37: 9,
+        38: 7,
+        39: 14,
+        40: 5,
+        41: 1,
     }
     assert level_to_number_of_definitions == expected_level_to_number_of_definitions
 
 
-@pytest.mark.parametrize("field", _FIELDS)
+@pytest.mark.parametrize("field", list(FieldName))
 def test_verify_definitions_package(repo_root_dir: Path, field: FieldName) -> None:
     # Given
     definitions_path = repo_root_dir / "src" / "definit_db" / "data" / "field" / field / "definitions"

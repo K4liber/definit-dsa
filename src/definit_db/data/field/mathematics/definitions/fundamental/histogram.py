@@ -3,13 +3,15 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.distribution import DISTRIBUTION
+from definit_db.data.field.mathematics.definitions.fundamental.interval import INTERVAL
 
 
 class _Histogram(Definition):
     def _get_content(self) -> str:
         return f"""
 A chart that summarizes how values are 
-{DISTRIBUTION.key.get_reference(phrase="distributed")} by grouping them into ranges (bins) and showing 
+{DISTRIBUTION.key.get_reference(phrase="distributed")} by grouping them into
+{INTERVAL.key.get_reference(phrase="ranges")} (bins) and showing 
 the frequency in each bin.
 
 ---
@@ -21,7 +23,7 @@ Given the values (72, 85, 90, 63, 77, 95, 81, 68, 74, 89), grouping them into bi
   80-89: 3   (81, 85, 89)
   90-99: 2   (90, 95)
 
-This histogram shows that most values are concentrated in the 70-89 range.
+This histogram shows that most values are concentrated in the 70-89 {INTERVAL.key.get_reference(phrase="range")}.
 """
 
 

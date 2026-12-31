@@ -6,6 +6,10 @@ from definit_db.data.field.mathematics.definitions.fundamental.information impor
 
 
 class _Instruction(Definition):
+    forms = ("instructions",)
+
+    plain_mentions = ("key",)
+
     def _get_content(self) -> str:
         return f"""
 A piece of {INFORMATION.key.get_reference(phrase="information")} that describes how something should be done.

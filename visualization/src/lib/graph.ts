@@ -162,6 +162,44 @@ export function renderGraph(raw: Raw, includedIds: Set<string> | null): DefGraph
   return { nodes, edges };
 }
 
+// Only the drawing is grouped. Focus, progress and prerequisites use the original graph.
+export const GROUPED_LEVELS_ID = 'grouped-levels';
+
+export function groupEarlierLevels(
+  graph: DefGraph,
+  track: DefGraph,
+  focusLevel: number | undefined,
+  recentLevels: number,
+  learned: Set<string>,
+) {
+  // Hidden, unlearned definitions still prevent their track level from being complete.
+  const incomplete = new Set(track.nodes.filter((n) => !learned.has(n.id)).map((n) => n.level ?? 0));
+  const current = focusLevel ?? Math.max(0, ...track.nodes.map((n) => n.level ?? 0));
+  const cutoff = recentLevels === 0 ? Infinity : current - recentLevels + 1;
+  const grouped = new Set<string>();
+  const levels = new Set<number>();
+  for (const n of graph.nodes) {
+    const level = n.level ?? 0;
+    if (level < cutoff && !incomplete.has(level)) {
+      grouped.add(n.id);
+      levels.add(level);
+    }
+  }
+  const nodes = graph.nodes.filter((n) => !grouped.has(n.id));
+  const firstLevel = grouped.size && nodes.length ? Math.min(...nodes.map((n) => n.level ?? 0)) : 0;
+  const edges: Array<{ source: string; target: string; active: boolean }> = [];
+  const seen = new Set<string>();
+  for (const edge of graph.edges) {
+    const source = grouped.has(edge.source) ? GROUPED_LEVELS_ID : edge.source;
+    const target = grouped.has(edge.target) ? GROUPED_LEVELS_ID : edge.target;
+    const key = `${source}->${target}`;
+    if (source === target || seen.has(key)) continue;
+    seen.add(key);
+    edges.push({ source, target, active: learned.has(edge.target) });
+  }
+  return { nodes, edges, groupedCount: grouped.size, levels, firstLevel };
+}
+
 /* ------------------------------------------------------------------ */
 /*  Recompute included set from ready nodes                           */
 /* ------------------------------------------------------------------ */
@@ -266,86 +304,147 @@ export function buildFieldGroups(
 /* ------------------------------------------------------------------ */
 
 export type RadialLayout = {
+  firstLevel: number;
   cx: number;
   cy: number;
   ringGap: number;
   base: number;
   maxLevel: number;
+  halfWidths: number[];
   pos: Map<string, Pos>;
 };
 
-export function radialLayout(graph: DefGraph, width: number, height: number): RadialLayout {
+export const NODE_LABEL_OFFSET = 20;
+// Leave room for two 32-unit outlines, including their strokes, plus a small gap.
+const MIN_NODE_SPACING = 72;
+
+export function radialLayout(graph: DefGraph, width: number, height: number, firstLevel = 0): RadialLayout {
   const cx = width / 2;
   const cy = height / 2;
   const maxLevel = Math.max(0, ...graph.nodes.map((n) => n.level ?? 0));
   const maxLabel = Math.max(6, ...graph.nodes.map((n) => n.title?.length ?? 0));
   const ringGap = Math.max(54, Math.min(120, 30 + maxLabel * 2.4));
-  const base = 56;
-
   const byLevel = d3.group(graph.nodes, (n: DefNode) => n.level ?? 0);
   const placed = new Map<string, Pos>();
+  const halfWidths: number[] = [];
+  let base = firstLevel > 0 ? 84 : 56;
+
+  // Adjacent centers on a regular n-gon are 2r sin(pi/n) apart.
+  for (const [level, nodes] of byLevel) {
+    if (nodes.length < 2) continue;
+    const minRadius = MIN_NODE_SPACING / (2 * Math.sin(Math.PI / nodes.length));
+    base = Math.max(base, minRadius - (level - firstLevel) * ringGap);
+  }
 
   const levelOffset = (level: number) =>
     (hash01(String(level)) * 0.9 + level * 0.37) % (Math.PI * 2);
 
-  const relaxAngles = (nodes: DefNode[], r: number, baseAngles: number[]) => {
-    if (nodes.length <= 1) return baseAngles;
-    const angles = baseAngles.slice();
-    const widths = nodes.map((n) => textWidthPx(n.title));
-    const need = widths.map((w) => (w + 18) / Math.max(1, r));
-
-    for (let it = 0; it < 22; it++) {
-      const idx = d3.range(nodes.length).sort((a, b) => angles[a] - angles[b]);
-      for (let j = 0; j < idx.length; j++) {
-        const a = idx[j];
-        const b = idx[(j + 1) % idx.length];
-        let da = angles[b] - angles[a];
-        if (da < 0) da += Math.PI * 2;
-        const minSep = (need[a] + need[b]) / 2;
-        if (da < minSep) {
-          const push = (minSep - da) / 2;
-          angles[a] -= push;
-          angles[b] += push;
-        }
-      }
-    }
-
-    for (let i = 0; i < angles.length; i++) {
-      angles[i] = ((angles[i] % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    }
-    return angles;
-  };
-
-  for (let level = 0; level <= maxLevel; level++) {
-    const nodes = ((byLevel.get(level) ?? []) as DefNode[])
-      .slice()
-      .sort((a, b) => a.id.localeCompare(b.id));
+  for (let level = firstLevel; level <= maxLevel; level++) {
+    const nodes = (byLevel.get(level) ?? []).sort((a, b) => a.id.localeCompare(b.id));
     const count = nodes.length;
     if (!count) continue;
 
-    const r = base + level * ringGap;
-    const baseOff = levelOffset(level);
-
-    let baseAngles: number[];
-    if (count === 2) {
-      baseAngles = [baseOff + Math.PI / 4, baseOff + Math.PI + Math.PI / 4];
-    } else if (count === 3) {
-      baseAngles = [0, 1, 2].map((i) => baseOff + (i / 3) * Math.PI * 2 + Math.PI / 6);
-    } else {
-      baseAngles = nodes.map((_n, i) => baseOff + (i / count) * Math.PI * 2);
-    }
-
-    const angles = relaxAngles(nodes, r, baseAngles);
+    const r = base + (level - firstLevel) * ringGap;
+    const step = (2 * Math.PI) / count;
+    const offset = level === 0 ? -Math.PI / 2 + (count % 2 === 0 ? step / 2 : 0) : levelOffset(level);
+    halfWidths[level] = r;
 
     for (let i = 0; i < count; i++) {
-      placed.set(nodes[i].id, {
-        x: cx + r * Math.cos(angles[i]),
-        y: cy + r * Math.sin(angles[i]),
-      });
+      const angle = offset + i * step;
+      const dx = r * Math.cos(angle);
+      placed.set(nodes[i].id, { x: cx + dx, y: cy + r * Math.sin(angle) });
+      halfWidths[level] = Math.max(halfWidths[level], Math.abs(dx) + NODE_LABEL_OFFSET + textWidthPx(nodes[i].title));
     }
   }
 
-  return { cx, cy, ringGap, base, maxLevel, pos: placed };
+  return { cx, cy, ringGap, base, firstLevel, maxLevel, halfWidths, pos: placed };
+}
+
+/* ------------------------------------------------------------------ */
+/*  Progress ring                                                      */
+/* ------------------------------------------------------------------ */
+
+export type LevelProgress = {
+  /** Learned definitions of the level, hidden ones included. */
+  count: number;
+  /** Learned plus ready definitions; blocked ones are left out. */
+  total: number;
+  /** The ready definitions of the level, by id. */
+  remaining: DefNode[];
+};
+
+/**
+ * Progress of one track level. Excluded prerequisites can leave other
+ * definitions of the level blocked, so only ready ones are left to learn.
+ */
+export function levelProgress(track: DefGraph, level: number, learned: Set<string>): LevelProgress {
+  const nodes = track.nodes.filter((node) => node.level === level);
+  const count = nodes.filter((node) => learned.has(node.id)).length;
+  const remaining = nodes
+    .filter((node) => learnStateForNode(node, learned) === 'ready')
+    .sort((a, b) => a.id.localeCompare(b.id));
+  return { count, total: count + remaining.length, remaining };
+}
+
+/** Length of ring kept clear on each side of a node: its outline plus a gap. */
+export const RING_SEGMENT_GAP = 19;
+
+export type RingSegment = {
+  id: string;
+  /** Two arcs of the ring, to the left and to the right of the node. */
+  d: string;
+};
+
+const TAU = Math.PI * 2;
+
+/** Arc of radius `r` from angle `from` over `sweep` radians, in pieces of at most a half circle. */
+function arcPath(center: Pos, r: number, from: number, sweep: number): string {
+  const pieces = Math.max(1, Math.ceil(sweep / Math.PI - 1e-9));
+  const step = sweep / pieces;
+  const point = (angle: number) =>
+    `${(center.x + r * Math.cos(angle)).toFixed(2)},${(center.y + r * Math.sin(angle)).toFixed(2)}`;
+  const radius = +r.toFixed(2);
+  let d = `M${point(from)}`;
+  for (let i = 1; i <= pieces; i++) d += `A${radius},${radius} 0 0 1 ${point(from + step * i)}`;
+  return d;
+}
+
+/**
+ * The ring of `nodes` as a progress ring: every node colors the ring from
+ * halfway to its previous neighbour to halfway to its next one (in angular
+ * order around `center`), with a clear stretch of `gap` on each side of the
+ * node itself. Together the segments cover the whole ring.
+ */
+export function ringSegments(
+  nodes: DefNode[],
+  pos: Map<string, Pos>,
+  center: Pos,
+  r: number,
+  gap = RING_SEGMENT_GAP,
+): RingSegment[] {
+  const placed = nodes
+    .map((node) => {
+      const p = pos.get(node.id);
+      return p ? { node, angle: Math.atan2(p.y - center.y, p.x - center.x) } : null;
+    })
+    .filter((placed): placed is { node: DefNode; angle: number } => placed !== null)
+    .sort((a, b) => a.angle - b.angle);
+  const count = placed.length;
+  if (!count) return [];
+
+  // Angular distance from a node to its next neighbour; a lone node owns the whole ring.
+  const distance = (from: number, to: number) => (to - from + TAU) % TAU || TAU;
+
+  return placed.map(({ node, angle }, i) => {
+    const before = distance(placed[(i - 1 + count) % count].angle, angle) / 2;
+    const after = distance(angle, placed[(i + 1) % count].angle) / 2;
+    // Never more than the arc it bounds, so that each side keeps some length.
+    const clear = Math.min(gap / r, before / 2, after / 2);
+    return {
+      id: node.id,
+      d: `${arcPath(center, r, angle - before, before - clear)} ${arcPath(center, r, angle + clear, after - clear)}`,
+    };
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -398,6 +497,45 @@ export function computeStats(
     totalLevels,
     completedLevels,
   };
+}
+
+export function computeGroupStats(raw: Raw, learned: Set<string>) {
+  const groups = raw.def.groups ?? [];
+  const learnedGroups = groups.filter(({ definitions }) => {
+    const ids = referencesClosure(raw, definitions);
+    return ids.size > 0 && [...ids].every((id) => learned.has(id));
+  }).length;
+  return { learnedGroups, totalGroups: groups.length };
+}
+
+/** Learning states in the order they fill the progress bar, from the left. */
+const PROGRESS_BAR_STATES: LearnState[] = ['learned', 'ready', 'pre-ready', 'not-ready'];
+
+export type StateShare = {
+  state: LearnState;
+  count: number;
+  /** Count relative to all definitions in the graph (0 for an empty graph). */
+  fraction: number;
+};
+
+/**
+ * Share of definitions per learning state, in progress-bar order. States are
+ * the ones the graph draws the nodes in (`effectiveState`), so the bar always
+ * matches the node colors.
+ */
+export function computeStateShares(graph: DefGraph | null, learned: Set<string>): StateShare[] {
+  const counts: Record<LearnState, number> = { learned: 0, ready: 0, 'pre-ready': 0, 'not-ready': 0 };
+  if (graph) {
+    const visibleSet = computeVisibleSet(graph, learned);
+    for (const n of graph.nodes) counts[effectiveState(n, learned, visibleSet)]++;
+  }
+
+  const total = graph?.nodes.length ?? 0;
+  return PROGRESS_BAR_STATES.map((state) => ({
+    state,
+    count: counts[state],
+    fraction: total ? counts[state] / total : 0,
+  }));
 }
 
 /* ------------------------------------------------------------------ */

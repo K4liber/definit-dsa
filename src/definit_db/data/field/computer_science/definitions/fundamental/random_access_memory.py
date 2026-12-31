@@ -8,25 +8,33 @@ from definit_db.data.field.computer_science.definitions.fundamental.data import 
 from definit_db.data.field.computer_science.definitions.fundamental.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
+from definit_db.data.field.computer_science.definitions.fundamental.storage import STORAGE
+from definit_db.data.field.mathematics.definitions.fundamental.constant import CONSTANT
+from definit_db.data.field.mathematics.definitions.fundamental.index import INDEX
 from definit_db.data.field.mathematics.definitions.fundamental.item import ITEM
 
 
 class _RandomAccessMemory(Definition):
+    plain_mentions = ("type",)
+
     def _get_content(self) -> str:
         return f"""
-A type of {COMPUTER_MEMORY.key.get_reference()} that allows {DATA.key.get_reference()} 
-to be read or written in almost the same amount of time regardless of the physical location of the data within the 
-{COMPUTER_MEMORY.key.get_reference(phrase="memory")}. This enables fast access to any 
-{COMPUTER_MEMORY.key.get_reference(phrase="memory")} location, making it suitable for storing data that needs to be 
-quickly accessed and modified during {PROGRAM.key.get_reference()} execution.
+A type of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} that allows {DATA.key.get_reference()} to be read or written in almost
+the same amount of time regardless of the physical location of the {DATA.key.get_reference(phrase="data")} within the
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")}. This enables fast access to any
+{COMPUTER_MEMORY.key.get_reference(phrase="memory")} location, making it suitable for {STORAGE.key.get_reference(phrase="storing")}
+{DATA.key.get_reference(phrase="data")} that needs to be quickly accessed and modified during
+{PROGRAM.key.get_reference()} execution.
 
 ---
 
-When a {PROCESSOR.key.get_reference()} reads {ITEM.key.get_reference(phrase="element")} 5 of 
-a million-{ITEM.key.get_reference(phrase="element")} {ARRAY.key.get_reference()}, it reaches 
-that location just as fast as {ITEM.key.get_reference(phrase="element")} 0 - 
-there is no need to scan through the preceding {ITEM.key.get_reference(phrase="elements")} first. 
-This constant-time access is what lets programs index into {ARRAY.key.get_reference(phrase="arrays")} and other 
+When a {PROCESSOR.key.get_reference()} reads {ITEM.key.get_reference(phrase="element")} 5 of a
+million-{ITEM.key.get_reference(phrase="element")} {ARRAY.key.get_reference()}, it reaches that location just as fast as
+{ITEM.key.get_reference(phrase="element")} 0 - there is no need to scan through the preceding
+{ITEM.key.get_reference(phrase="elements")} first. This {CONSTANT.key.get_reference(phrase="constant")}-time access
+is what lets
+{PROGRAM.key.get_reference(phrase="programs")} {INDEX.key.get_reference(phrase="index")} into
+{ARRAY.key.get_reference(phrase="arrays")} and other
 {DATA_STRUCTURE.key.get_reference(phrase="data structures")} without slowdown.
 """
 

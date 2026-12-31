@@ -3,17 +3,26 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.definitions.fundamental.object import OBJECT
+from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _Operation(Definition):
+    forms = (
+        "operate",
+        "operates",
+        "operations",
+        "operating",
+    )
+
     def _get_content(self) -> str:
         return f"""
-A mathematical action performed on one or more {OBJECT.key.get_reference(phrase="objects")} to produce a result.
+A mathematical action performed on one or more {OBJECT.key.get_reference(phrase="objects")} to produce a
+{RESULT.key.get_reference(phrase="result")}.
 
 ---
 
 Addition is an operation: applied to the {OBJECT.key.get_reference(phrase="objects")} 2 and 3, it produces
-the result 5.
+the {RESULT.key.get_reference(phrase="result")} 5.
 """
 
 

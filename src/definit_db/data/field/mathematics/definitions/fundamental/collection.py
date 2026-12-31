@@ -6,6 +6,8 @@ from definit_db.data.field.mathematics.definitions.fundamental.object import OBJ
 
 
 class _Collection(Definition):
+    forms = ("collections",)
+
     def _get_content(self) -> str:
         return f"""
 A collection is a group of {OBJECT.key.get_reference(phrase="objects")} considered together.

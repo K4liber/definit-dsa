@@ -43,6 +43,7 @@ describe('storage helpers', () => {
     filters.track.groupIds = ['data_structures_and_algorithms'];
     filters.track.definitionIds = ['mathematics/fibonacci'];
     filters.visualization.showNotReady = true;
+    filters.visualization.recentLevels = 0;
 
     saveFiltersToStorage(filters);
     expect(loadFiltersFromStorage(KNOWN_GROUPS, KNOWN_NODES)).toEqual(filters);
@@ -62,11 +63,12 @@ describe('storage helpers', () => {
 
     expect(loadFiltersFromStorage(KNOWN_GROUPS, KNOWN_NODES)).toEqual({
       track: {
-        includeReferences: false,
+        includeReferences: true,
         groupIds: ['extra_group'],
         definitionIds: ['computer_science/array'],
       },
       visualization: {
+        recentLevels: 3,
         showLearned: false,
         showReady: true,
         showPreReady: false,

@@ -14,14 +14,16 @@ class _FullBinaryTree(Definition):
 A {BINARY_TREE.key.get_reference("binary tree")} 
 in which every {NODE.key.get_reference("node")} has either 0 or 2 {CHILD.key.get_reference(phrase="children")}.
 
-Equivalently, every internal (non-{LEAF.key.get_reference("leaf")}) node has exactly two children.
+Equivalently, every internal (non-{LEAF.key.get_reference("leaf")}) {NODE.key.get_reference(phrase="node")} has exactly
+two {CHILD.key.get_reference(phrase="children")}.
 
 ---
 
-Build a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_reference("node")} "A" has 
-children "B" and "C", and "B" has children "D" and "E". The {NODE.key.get_reference("nodes")} "C", "D", 
-and "E" have no children, so they are {LEAF.key.get_reference("leaves")}. Every node holds either 0 or 2 
-children, so this is a full binary tree.
+Build a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_reference("node")} "A" has
+{CHILD.key.get_reference(phrase="children")} "B" and "C", and "B" has {CHILD.key.get_reference(phrase="children")} "D"
+and "E". The {NODE.key.get_reference("nodes")} "C", "D", and "E" have no {CHILD.key.get_reference(phrase="children")},
+so they are {LEAF.key.get_reference("leaves")}. Every {NODE.key.get_reference(phrase="node")} holds either 0 or 2
+{CHILD.key.get_reference(phrase="children")}, so this is a full binary tree.
 """
 
 
