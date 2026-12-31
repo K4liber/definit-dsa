@@ -4,21 +4,19 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.computer_science.definitions.fundamental.bit import BIT
+from definit_db.data.field.computer_science.definitions.fundamental.computing import COMPUTING
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.computer_science.definitions.fundamental.signed_integer import SIGNED_INTEGER
 from definit_db.data.field.mathematics.definitions.fundamental.result import RESULT
 
 
 class _TwosComplement(Definition):
-    plain_mentions = (
-        "circuit",
-        "computing",
-    )
+    plain_mentions = ("circuit",)
 
     def _get_content(self) -> str:
         return f"""
 A {BINARY_REPRESENTATION.key.get_reference("binary representation")} method used to represent
-{SIGNED_INTEGER.key.get_reference(phrase="signed integers")} in computing. Positive numbers are written in
+{SIGNED_INTEGER.key.get_reference(phrase="signed integers")} in {COMPUTING.key.get_reference(phrase="computing")}. Positive numbers are written in
 standard {BINARY_REPRESENTATION.key.get_reference(phrase="binary")} form, while a negative number is represented by inverting all
 {BIT.key.get_reference("bits")} of its positive counterpart and adding 1. This lets the same
 {HARDWARE.key.get_reference(phrase="hardware")} circuitry perform

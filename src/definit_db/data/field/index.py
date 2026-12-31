@@ -131,6 +131,7 @@ from definit_db.data.field.computer_science.definitions.fundamental.code import 
 from definit_db.data.field.computer_science.definitions.fundamental.computational_state import COMPUTATIONAL_STATE
 from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
 from definit_db.data.field.computer_science.definitions.fundamental.computer_memory import COMPUTER_MEMORY
+from definit_db.data.field.computer_science.definitions.fundamental.computing import COMPUTING
 from definit_db.data.field.computer_science.definitions.fundamental.conceptual_test import CONCEPTUAL_TEST
 from definit_db.data.field.computer_science.definitions.fundamental.concurrency import CONCURRENCY
 from definit_db.data.field.computer_science.definitions.fundamental.core import CORE
@@ -891,6 +892,7 @@ DEFINITIONS: list[Definition] = [
     COMPUTER,
     CODE,
     COMPUTER_MEMORY,
+    COMPUTING,
     DISK,
     DIVISION_BY_ZERO,
     FILE_STORAGE,

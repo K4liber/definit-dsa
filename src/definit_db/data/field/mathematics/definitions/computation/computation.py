@@ -23,7 +23,6 @@ class _Computation(Definition):
         "recompute",
         "recomputes",
         "recomputing",
-        "computing",
         "precomputed",
         "recomputed",
         "calculate",

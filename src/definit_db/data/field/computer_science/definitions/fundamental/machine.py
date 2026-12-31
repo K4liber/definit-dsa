@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.definitions.fundamental.computer import COMPUTER
+from definit_db.data.field.computer_science.definitions.fundamental.computing import COMPUTING
 from definit_db.data.field.computer_science.definitions.fundamental.hardware import HARDWARE
 from definit_db.data.field.computer_science.definitions.fundamental.processor import PROCESSOR
 from definit_db.data.field.computer_science.definitions.fundamental.program import PROGRAM
@@ -13,11 +14,9 @@ from definit_db.data.field.mathematics.definitions.fundamental.instruction impor
 class _Machine(Definition):
     forms = ("machines",)
 
-    plain_mentions = ("computing",)
-
     def _get_content(self) -> str:
         return f"""
-In computing, a machine is a physical or virtual {COMPUTER.key.get_reference(phrase="computer")}
+In {COMPUTING.key.get_reference(phrase="computing")}, a machine is a physical or virtual {COMPUTER.key.get_reference(phrase="computer")}
 that can run {PROGRAM.key.get_reference(phrase="programs")} and perform 
 {COMPUTATION.key.get_reference(phrase="computation")}.
 

@@ -32,7 +32,7 @@ positions in one {ORDER.key.get_reference(phrase="ordered")} dimension.
 
 ---
 
-{COMPUTATION.key.get_reference(phrase="Computing")} the {FIBONACCI.key.get_reference(phrase="Fibonacci")} number F(6)
+{COMPUTATION.key.get_reference(phrase="Calculating")} the {FIBONACCI.key.get_reference(phrase="Fibonacci")} number F(6)
 using a 1D 
 {TABLE.key.get_reference(phrase="table")}, where each {SUBPROBLEM.key.get_reference()}
 {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} is a single
