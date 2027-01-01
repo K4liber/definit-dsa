@@ -34,6 +34,29 @@ async function closeInfoModalIfVisible(page: Page): Promise<void> {
   }
 }
 
+/**
+ * Mark the currently selected definition as learned: answer its ABCD question
+ * correctly when it has one (the first definitions in topological order), or
+ * click "Mark as learned" otherwise.
+ */
+async function markSelectedLearned(page: Page): Promise<void> {
+  const questionGroup = page.getByRole('group', { name: 'Question' });
+  const markButton = page.getByRole('button', { name: /Mark .* as learned/ });
+  // Wait for the auto-select after the previous click to settle: the displayed
+  // definition shows either its question or the "Mark as learned" button (a
+  // just-learned definition shows neither). The `sel` URL param is updated in
+  // the same effect, so it is fresh once one of the two is visible.
+  await questionGroup.or(markButton).first().waitFor();
+  if (await questionGroup.isVisible().catch(() => false)) {
+    const sel = new URL(page.url()).searchParams.get('sel');
+    const node = defs.nodes.find((n) => n.id === sel);
+    if (!node?.question) throw new Error(`Selected definition ${sel} has no question`);
+    await questionGroup.getByRole('button').nth(node.question.correct).click();
+  } else {
+    await markButton.click();
+  }
+}
+
 test('recent levels follow Focus and group only completed levels', async ({ page }) => {
   test.setTimeout(120_000);
   const raw = buildRaw(defs);
@@ -42,9 +65,8 @@ test('recent levels follow Focus and group only completed levels', async ({ page
     raw.def.nodes.filter((n) => track.has(n.id) && (n.level ?? 0) < level).length;
   await gotoApp(page);
   await closeInfoModalIfVisible(page);
-  const mark = page.getByRole('button', { name: /Mark .* as learned/ });
   // Complete levels 0–9, then leave level 10 partially learned.
-  for (let i = 0; i <= countBelow(10); i++) await mark.click();
+  for (let i = 0; i <= countBelow(10); i++) await markSelectedLearned(page);
   const summary = page.locator('g.groupedLevels');
   // The ring of level 10 is the progress ring: one arc pair per definition,
   // green for the learned one and yellow for the ready ones.
@@ -154,6 +176,35 @@ test('marks a definition as learned and restores progress from localStorage', as
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
   await expect(learnedCount).toBeVisible();
   await expect(learnedCount).toHaveText(/^1 out of \d+$/);
+});
+
+test('asks a question instead of "Mark as learned" and flashes red on a wrong answer', async ({ page }) => {
+  await page.goto('/?groups=&ref=0&defs=mathematics%2Fobject&sel=mathematics%2Fobject');
+  await page.evaluate(() => localStorage.clear());
+  await closeInfoModalIfVisible(page);
+
+  const node = defs.nodes.find((n) => n.id === 'mathematics/object');
+  expect(node?.question).toBeTruthy();
+
+  // The question replaces the "Mark as learned" button: four options A-D.
+  await expect(page.getByRole('button', { name: /Mark .* as learned/ })).toHaveCount(0);
+  const options = page.getByRole('group', { name: 'Question' }).getByRole('button');
+  await expect(options).toHaveCount(4);
+  await expect(options.first()).toBeEnabled();
+
+  // A wrong answer flashes red around the definition content and learns nothing.
+  const wrongIndex = ((node?.question?.correct ?? 0) + 1) % 4;
+  await options.nth(wrongIndex).click();
+  await expect(page.getByRole('status', { name: 'Wrong answer' })).toBeVisible();
+  await expect
+    .poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]').length))
+    .toBe(0);
+
+  // The correct answer marks the definition as learned.
+  await options.nth(node!.question!.correct).click();
+  await expect
+    .poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')))
+    .toEqual(['mathematics/object']);
 });
 
 type ProgressSegment = {

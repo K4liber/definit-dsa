@@ -150,3 +150,11 @@ Select a single definition with **Include prerequisites** off. Open Progress and
 **Manual test scenario**
 
 Hover over the "Progress" button and verify that the bar consists of up to four segments — dark green (learned) on the left, then dark yellow (ready to learn), dark grey (pre-ready) and black (not ready) — whose widths match the percentages in the tooltip. Mark a definition as learned and change the track filters, and verify that the segments are resized accordingly. Verify that the "Progress" label stays readable on top of every segment, also on hover and when the tab is active.
+
+### #17 **Questions instead of "Mark as learned"**
+
+**Importance**: High
+
+**Manual test scenario**
+
+Open a definition that has a question (the first 100 definitions in topological order, e.g. `object`) and verify that one question with four answer options A-D appears instead of the "Mark as learned" button, and that the references in the question text to already-learned definitions are clickable. Click a wrong option and verify that a red glow flashes around the definition content and nothing is marked as learned, then click the correct option and verify the usual green learning celebration. Verify that a not-ready definition shows its question with disabled options, and that a definition without a question (beyond the first 100) still shows the "Mark as learned" button.

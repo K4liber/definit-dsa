@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { extractAliases, generateData } from '../../scripts/gen-data.mjs';
+import { extractAliases, generateData, parseQuestions } from '../../scripts/gen-data.mjs';
 import type { DefGraph } from '../../src/types';
 
 const tempDirs: string[] = [];
@@ -138,5 +138,90 @@ describe('gen-data script', () => {
     await writeDefinition(defsRoot, 'mathematics/beta', '# beta\n\nSee [alpha](mathematics/alpha).\n');
 
     await expect(generateData({ indexPath, defsRoot, outPath })).rejects.toThrow(/Cycle detected/i);
+  });
+  it('attaches ABCD questions parsed from questions.md to the nodes', async () => {
+    const root = await makeTempDir();
+    const defsRoot = join(root, 'definitions');
+    const indexPath = join(root, 'index.md');
+    const questionsPath = join(root, 'questions.md');
+    const outPath = join(root, 'out', 'defs.json');
+
+    await writeFile(
+      indexPath,
+      ['- [object](mathematics/object)', '- [result](mathematics/result)'].join('\n'),
+      'utf8',
+    );
+    await writeDefinition(defsRoot, 'mathematics/object', '# object\n\nAn object.\n');
+    await writeDefinition(
+      defsRoot,
+      'mathematics/result',
+      '# result\n\nA [result](mathematics/result) of a process. See [object](mathematics/object).\n',
+    );
+    await writeFile(
+      questionsPath,
+      [
+        '# Questions',
+        '',
+        '## mathematics/result',
+        '',
+        'When is 5 the [result](mathematics/result) of adding 2 and 3?',
+        '',
+        '- A) Before the process starts',
+        '- B) At the end, when the process is finished',
+        '- C) Never',
+        '- D) Only for [objects](mathematics/object)',
+        '',
+        'Correct: B',
+        '',
+      ].join('\n'),
+      'utf8',
+    );
+
+    const { graph } = await generateData({ indexPath, defsRoot, questionsPath, outPath });
+
+    expect(graph.nodes.find((n) => n.id === 'mathematics/object')?.question).toBeUndefined();
+    expect(graph.nodes.find((n) => n.id === 'mathematics/result')?.question).toEqual({
+      text: 'When is 5 the [result](mathematics/result) of adding 2 and 3?',
+      options: [
+        'Before the process starts',
+        'At the end, when the process is finished',
+        'Never',
+        'Only for [objects](mathematics/object)',
+      ],
+      correct: 1,
+    });
+  });
+  it('parses questions and skips unknown definition ids', () => {
+    const md = [
+      '# Questions',
+      '',
+      '## mathematics/object',
+      '',
+      'What is an object?',
+      '',
+      '- A) One',
+      '- B) Two',
+      '- C) Three',
+      '- D) Four',
+      '',
+      'Correct: A',
+      '',
+      '## mathematics/unknown',
+      '',
+      'Skipped?',
+      '',
+      '- A) One',
+      '- B) Two',
+      '- C) Three',
+      '- D) Four',
+      '',
+      'Correct: B',
+      '',
+    ].join('\n');
+
+    const questions = parseQuestions(md, new Set(['mathematics/object']));
+    expect(Object.keys(questions)).toEqual(['mathematics/object']);
+    expect(questions['mathematics/object'].correct).toBe(0);
+    expect(questions['mathematics/object'].options).toHaveLength(4);
   });
 });

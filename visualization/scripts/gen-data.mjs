@@ -7,6 +7,7 @@ const repoRoot = path.resolve(__dirname, '..');
 const indexPath = path.resolve(repoRoot, '../src/definit_db/data_md/index.md');
 const defsRoot = path.resolve(repoRoot, '../src/definit_db/data_md/definitions');
 const groupsPath = path.resolve(repoRoot, '../src/definit_db/data_md/groups.md');
+const questionsPath = path.resolve(repoRoot, '../src/definit_db/data_md/questions.md');
 const outPath = path.resolve(repoRoot, './public/defs.json');
 
 export function normalizeGroupName(name) {
@@ -75,6 +76,62 @@ export async function parseIndex(md, defsRootPath = defsRoot) {
     items.push({ id, title, content });
   }
   return items;
+}
+
+export function parseQuestions(md, knownIds) {
+  // questions.md format written by definit_db.serialize.serialize_questions:
+  //   # Questions
+  //   ## <definition uid>
+  //   <question text, markdown>
+  //   - A) <option>
+  //   - B) <option>
+  //   - C) <option>
+  //   - D) <option>
+  //   Correct: <letter>
+  const questions = {};
+  let current = null;
+  let textLines = [];
+
+  const flush = () => {
+    if (!current) return;
+    if (current.options.length === 4 && current.correct !== null) {
+      questions[current.uid] = {
+        text: textLines.join('\n').trim(),
+        options: current.options,
+        correct: current.correct,
+      };
+    }
+    current = null;
+    textLines = [];
+  };
+
+  for (const line of md.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    const header = /^##\s+(.+?)\s*$/.exec(trimmed);
+    if (header) {
+      flush();
+      const uid = header[1];
+      if (knownIds && !knownIds.has(uid)) continue;
+      current = { uid, options: [], correct: null };
+      continue;
+    }
+    if (!current) continue;
+
+    const option = /^-\s+([A-D])\)\s+(.+?)\s*$/.exec(trimmed);
+    if (option) {
+      current.options.push(option[2]);
+      continue;
+    }
+    const correct = /^Correct:\s+([A-D])\s*$/.exec(trimmed);
+    if (correct) {
+      current.correct = 'ABCD'.indexOf(correct[1]);
+      continue;
+    }
+    if (trimmed && current.options.length === 0) textLines.push(trimmed);
+  }
+  flush();
+
+  return questions;
 }
 
 export async function readIfExists(p) {
@@ -216,6 +273,7 @@ export async function generateData({
   indexPath: customIndexPath = indexPath,
   defsRoot: customDefsRoot = defsRoot,
   groupsPath: customGroupsPath = groupsPath,
+  questionsPath: customQuestionsPath = questionsPath,
   outPath: customOutPath = outPath,
 } = {}) {
   const indexMd = await fs.readFile(customIndexPath, 'utf8');
@@ -246,6 +304,16 @@ export async function generateData({
   const groups = groupsMd
     ? parseGroups(groupsMd, knownIds)
     : [];
+
+  // ABCD questions come from questions.md; a node without a question keeps
+  // the plain "Mark as learned" button in the UI.
+  const questionsMd = await readIfExists(customQuestionsPath);
+  const questions = questionsMd
+    ? parseQuestions(questionsMd, knownIds)
+    : {};
+  for (const n of nodes) {
+    if (questions[n.id]) n.question = questions[n.id];
+  }
 
   const graph = { nodes, edges, groups };
   await fs.mkdir(path.dirname(customOutPath), { recursive: true });

@@ -1,3 +1,14 @@
+export type Question = {
+  /** Question text, markdown; may reference predecessor definitions. */
+  text: string;
+
+  /** The four answer options (A-D), markdown like the question text. */
+  options: string[];
+
+  /** Index of the correct option: 0 (A) to 3 (D). */
+  correct: number;
+};
+
 export type DefNode = {
   /**
    * Unique id used throughout the visualization, in the `<field>/<name>` form.
@@ -11,6 +22,12 @@ export type DefNode = {
 
   /** dependency ids */
   deps: string[];
+
+  /**
+   * ABCD question asked instead of "Mark as learned". Only the first
+   * definitions in topological order have one; the rest keep the button.
+   */
+  question?: Question;
 
   /**
    * Level used for the radial ring layout. Mirrors `absLevel` (assigned in
