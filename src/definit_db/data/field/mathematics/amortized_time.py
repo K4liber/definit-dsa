@@ -19,8 +19,8 @@ entire {SEQUENCE.key.get_reference(phrase="sequence")}, rather than analyzing in
 {OPERATION.key.get_reference(phrase="operations")} in isolation. This approach is particularly useful for
 {ALGORITHM.key.get_reference("algorithms")} where some {OPERATION.key.get_reference(phrase="operations")} are expensive
 but occur infrequently, while most {OPERATION.key.get_reference(phrase="operations")} are cheap. Amortized analysis
-guarantees that the average cost per {OPERATION.key.get_reference(phrase="operation")} over any
-{SEQUENCE.key.get_reference(phrase="sequence")} remains {BOUND.key.get_reference("bounded")}, even though individual
+gives a {BOUND.key.get_reference(phrase="bound")} on the average cost per {OPERATION.key.get_reference(phrase="operation")} over the
+{SEQUENCE.key.get_reference(phrase="sequence")} being analyzed, even though individual
 {OPERATION.key.get_reference(phrase="operations")} may occasionally be costly.
 
 ---

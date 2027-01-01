@@ -16,8 +16,9 @@ class _Tokenization(Definition):
     def _get_content(self) -> str:
         return f"""
 Tokenization is the process of splitting a {STRING.key.get_reference()} into {TOKEN.key.get_reference(phrase="tokens")}.
-It follows fixed rules, so the same text is always split into the same {TOKEN.key.get_reference(phrase="tokens")}, and
-joining the {TOKEN.key.get_reference(phrase="tokens")} gives back the original text. Tokenization is needed because a
+A {TOKENIZER.key.get_reference()} with fixed rules splits the same text into the same {TOKEN.key.get_reference(phrase="tokens")}, and
+joining the {TOKEN.key.get_reference(phrase="tokens")} can give back the original text. A second
+{TOKENIZER.key.get_reference(phrase="tokenizer")} can split the same text differently. Tokenization is needed because a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} does not read text directly: it receives a
 {SEQUENCE.key.get_reference(phrase="sequence")} of
 {TOKEN.key.get_reference(phrase="tokens")}.
@@ -27,15 +28,15 @@ joining the {TOKEN.key.get_reference(phrase="tokens")} gives back the original t
 With one {TOKENIZER.key.get_reference(phrase="tokenizer")}, the text `Don't stop!` may be split into the
 {TOKEN.key.get_reference(phrase="tokens")} `Don`, `'t`, ` stop` and `!`. With another
 {TOKENIZER.key.get_reference(phrase="tokenizer")}, the same text may be
-split differently, for example into `Do`, `n't`, ` stop` and `!`. How a text is split depends only on the text and on
+split differently, for example into `Do`, `n't`, ` stop` and `!`. How a text is split depends on the text and on
 the {TOKENIZER.key.get_reference(phrase="tokenizer")}, not on the
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that reads the
 {TOKEN.key.get_reference(phrase="tokens")}.
 
 :::question
-The same {TOKENIZER.key.get_reference(phrase="tokenizer")} splits the same text identically on every run. Which option explains why?
+A {TOKENIZER.key.get_reference(phrase="tokenizer")} with fixed rules splits the same text identically on every run. Which option explains why?
 - A) It uses {RANDOMNESS.key.get_reference(phrase="randomness")}
-- B) It follows fixed rules, so the same text is always split into the same {TOKEN.key.get_reference(phrase="tokens")}
+- B) Its fixed rules give the same {TOKEN.key.get_reference(phrase="tokens")} for the same text
 - C) It depends on the weather
 - D) It changes every run
 Correct: B

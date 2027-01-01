@@ -25,9 +25,8 @@ class _VectorDatabase(Definition):
 A vector database is a database that {STORAGE.key.get_reference(phrase="stores")} {VECTOR.key.get_reference(phrase="vectors")} together with
 other {DATA.key.get_reference(phrase="data")} and is built for
 {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")}. It uses special
-{DATA_STRUCTURE.key.get_reference(phrase="data structures")}, so that the closest
-{VECTOR.key.get_reference(phrase="vectors")} are found without comparing the query with every
-{STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}. It can also filter the
+{DATA_STRUCTURE.key.get_reference(phrase="data structures")} that need fewer comparisons, so many implementations do not
+compare the query with every {STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}. It can also filter the
 {VECTOR.key.get_reference(phrase="vectors")} by other {DATA.key.get_reference(phrase="data")} that is
 {STORAGE.key.get_reference(phrase="stored")} with
 them, such as a date or a category, before the search. Vector databases are used to {STORAGE.key.get_reference(phrase="store")}
@@ -45,8 +44,8 @@ address of the article in a vector database. When a user asks a question, the
 question to the database and gets back the 5 most similar articles in a few milliseconds.
 
 :::question
-An {APPLICATION.key.get_reference(phrase="application")} needs the closest article {VECTOR.key.get_reference(phrase="vectors")} without comparing the query with all 2 million {VECTOR.key.get_reference(phrase="vectors")}. Which option identifies what a vector database is built for?
-- A) {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="Nearest neighbor search")}: finding the closest {VECTOR.key.get_reference(phrase="vectors")} without comparing the query with every {STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}
+An {APPLICATION.key.get_reference(phrase="application")} needs fast {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="nearest neighbor search")} over 2 million article {VECTOR.key.get_reference(phrase="vectors")}. Which option identifies what a vector database is built for?
+- A) {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="Nearest neighbor search")}: finding close {VECTOR.key.get_reference(phrase="vectors")}, often without comparing the query with every {STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}
 - B) Comparing every {VECTOR.key.get_reference(phrase="vector")} with every other {VECTOR.key.get_reference(phrase="vector")}
 - C) {STORAGE.key.get_reference(phrase="Storing")} text only
 - D) {TRAINING.key.get_reference(phrase="Training")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}

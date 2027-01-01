@@ -29,9 +29,9 @@ class _Double(Definition):
 Double is a floating-point
 {DATA_TYPE.key.get_reference(phrase="data type")} used to represent an approximation of a
 {REAL_NUMBER.key.get_reference(phrase="real number")} with finite {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")}. In many systems, a double provides
-about twice the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of a {FLOAT.key.get_reference(phrase="float")} because it allocates more
-{BIT.key.get_reference(phrase="bits")} to its {MANTISSA.key.get_reference(phrase="mantissa")} and
-{EXPONENT.key.get_reference(phrase="exponent")}.
+more {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} than a {FLOAT.key.get_reference(phrase="float")} because it allocates more
+{BIT.key.get_reference(phrase="bits")} to its {MANTISSA.key.get_reference(phrase="mantissa")}. Its additional
+{EXPONENT.key.get_reference(phrase="exponent")} {BIT.key.get_reference(phrase="bits")} allow larger and smaller values.
 
 ---
 
@@ -47,7 +47,7 @@ more significant {BIT.key.get_reference(phrase="bits")}.
 :::question
 Which option explains why a double is used instead of a {FLOAT.key.get_reference(phrase="float")} for about 15 significant {DIGIT.key.get_reference(phrase="digits")}?
 - A) It uses no {EXPONENT.key.get_reference(phrase="exponent")}
-- B) It allocates more {BIT.key.get_reference(phrase="bits")} to its {MANTISSA.key.get_reference(phrase="mantissa")} and {EXPONENT.key.get_reference(phrase="exponent")}
+- B) It allocates more {BIT.key.get_reference(phrase="bits")} to its {MANTISSA.key.get_reference(phrase="mantissa")}, allowing more significant {DIGIT.key.get_reference(phrase="digits")}; its {EXPONENT.key.get_reference(phrase="exponent")} {BIT.key.get_reference(phrase="bits")} allow larger and smaller values
 - C) It {STORAGE.key.get_reference(phrase="stores")} exact values
 - D) It uses decimal arithmetic
 Correct: B

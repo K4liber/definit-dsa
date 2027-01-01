@@ -31,10 +31,11 @@ class _BigONotation(Definition):
 A mathematical notation used to describe the {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of a 
 {FUNCTION.key.get_reference()}, particularly the {UPPER_BOUND.key.get_reference(phrase="upper bound")} of 
 {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} or {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} as the 
-{INPUT_DATA.key.get_reference(phrase="input")} size grows. Big O notation characterizes the 
-{WORST_CASE.key.get_reference(phrase="worst-case")} growth rate, allowing comparison of 
-{ALGORITHM.key.get_reference(phrase="algorithm")} {EFFICIENCY.key.get_reference()} independent of 
-implementation details.
+{INPUT_DATA.key.get_reference(phrase="input")} size grows. Big O notation characterizes an {UPPER_BOUND.key.get_reference(phrase="upper bound")} on growth rate,
+not only the {WORST_CASE.key.get_reference(phrase="worst-case")} growth rate; the same
+{UPPER_BOUND.key.get_reference(phrase="upper bound")} can describe other {INPUT_DATA.key.get_reference(phrase="input")}
+behavior. This allows comparison of {ALGORITHM.key.get_reference(phrase="algorithm")}
+{EFFICIENCY.key.get_reference()} independent of implementation details.
 
 ---
 

@@ -39,8 +39,7 @@ the current {DIGIT.key.get_reference(phrase="digit")} and then collects them in
 {DIGIT.key.get_reference(phrase="digits")}) is treated as a {CONSTANT.key.get_reference(phrase="constant")}
 independent of
 n (the number of {ITEM.key.get_reference(phrase="elements")}), radix sort runs
-in O(n·k) = {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time — otherwise O(n·k)
-is no better than comparison-based {SORTING.key.get_reference(phrase="sorts")}.
+in O(n·k) = {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time. Otherwise its running time remains O(n·k), and whether that is faster than comparison-based {SORTING.key.get_reference(phrase="sorting")} depends on k and the implementation.
 
 ---
 

@@ -19,9 +19,8 @@ class _GenerativeAi(Definition):
 Generative AI is the part of
 {ARTIFICIAL_INTELLIGENCE.key.get_reference(phrase="artificial intelligence")} that produces new content in
 response to a request: text, images, audio, or {CODE.key.get_reference()}. A generative
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} does not look the
-answer up in a database. It creates the content step by step, based on patterns that it learned from its
-{TRAINING_DATA.key.get_reference(phrase="training data")}. For text, this is the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} creates the content step by step, based on patterns that it learned from its
+{TRAINING_DATA.key.get_reference(phrase="training data")}, rather than only returning a {STORAGE.key.get_reference(phrase="stored")} answer. For text, this is the
 {TEXT_GENERATION.key.get_reference(phrase="text generation")} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}. For images, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} creates a new picture that

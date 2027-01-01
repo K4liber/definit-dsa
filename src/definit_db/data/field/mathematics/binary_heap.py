@@ -28,7 +28,7 @@ and "5". Every level is filled from left to right, so the shape is a
 make it a binary heap.
 
 :::question
-Which {ROOT.key.get_reference(phrase="root")} and {CHILD.key.get_reference(phrase="children")} do not satisfy the {HEAP_TREE.key.get_reference(phrase="heap")} property?
+Which {ROOT.key.get_reference(phrase="root")} and {CHILD.key.get_reference(phrase="children")} do not satisfy the {HEAP_TREE.key.get_reference(phrase="heap")} property from the example, where a {PARENT.key.get_reference(phrase="parent")} is at least as large as its {CHILD.key.get_reference(phrase="children")}?
 - A) A {ROOT.key.get_reference(phrase="root")} of 9 with {CHILD.key.get_reference(phrase="children")} 7 and 6
 - B) A {ROOT.key.get_reference(phrase="root")} of 4 with {CHILD.key.get_reference(phrase="children")} 2 and 3
 - C) A {ROOT.key.get_reference(phrase="root")} of 1 with {CHILD.key.get_reference(phrase="children")} 3 and 2

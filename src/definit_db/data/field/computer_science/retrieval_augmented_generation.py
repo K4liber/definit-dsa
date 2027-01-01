@@ -18,7 +18,6 @@ from definit_db.data.field.mathematics.instruction import INSTRUCTION
 class _RetrievalAugmentedGeneration(Definition):
     plain_mentions = (
         "based",
-        "reduces",
     )
 
     def _get_content(self) -> str:
@@ -31,10 +30,10 @@ request. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers 
 {INFORMATION.key.get_reference(phrase="information")} and not only on
 what it learned during {TRAINING.key.get_reference()}. RAG makes it possible to use private
 {INFORMATION.key.get_reference(phrase="information")} and {INFORMATION.key.get_reference(phrase="information")} that
-changes often, without {TRAINING.key.get_reference(phrase="retraining")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. It also reduces
+changes often, without {TRAINING.key.get_reference(phrase="retraining")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. It can also give fewer
 {HALLUCINATION.key.get_reference(phrase="hallucinations")}
 about the retrieved {INFORMATION.key.get_reference(phrase="information")}, because the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} does not have to recall it.
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} does not have to recall it, but answers should still be checked.
 
 ---
 
@@ -43,9 +42,8 @@ describes the vacation days. It builds the {PROMPT.key.get_reference(phrase="pro
 {INSTRUCTION.key.get_reference(phrase="instruction")} `Answer the question using only the text below.`, the
 paragraph of the handbook, and the question of the
 employee. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers with the
-number from the handbook, although this
-number is not in its
-{TRAINING_DATA.key.get_reference(phrase="training data")}.
+number from the handbook, even if this
+number was not in its {TRAINING_DATA.key.get_reference(phrase="training data")}.
 
 :::question
 A system retrieves a handbook paragraph and places it in the {PROMPT.key.get_reference(phrase="prompt")} before the question. Which option describes how this changes the basis for the answer?

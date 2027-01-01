@@ -38,9 +38,8 @@ acceptance. It recognizes exactly the same languages as a {DETERMINISTIC_TURING_
 {PATH.key.get_reference(phrase="path")} in far fewer steps, which makes it a convenient model for reasoning about how
 hard a {PROBLEM.key.get_reference("problem")} is to {SOLUTION.key.get_reference(phrase="solve")}.
 
-No physical device implements a nondeterministic Turing machine, and none ever will. The model assumes a device that can
-always guess the correct {PATH.key.get_reference("path")} and explore every possible future at once, which no real
-device can do. It is a purely mathematical abstraction, useful for defining
+No known physical device implements a nondeterministic Turing machine. The model assumes a device that explores
+every possible future and accepts if any {PATH.key.get_reference("path")} accepts. It is a mathematical abstraction, useful for defining
 {COMPLEXITY_THEORY.key.get_reference(phrase="complexity classes")} and reasoning about
 {PROBLEM.key.get_reference(phrase="problem")} {COMPLEXITY.key.get_reference(phrase="hardness")}, not a blueprint for a
 buildable device.

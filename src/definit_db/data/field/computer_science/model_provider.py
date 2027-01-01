@@ -27,11 +27,11 @@ The provider runs the {INFERENCE.key.get_reference(phrase="inference")} on its o
 {HARDWARE.key.get_reference(phrase="hardware")}. An {APPLICATION.key.get_reference(phrase="application")} sends
 a {PROMPT.key.get_reference(phrase="prompt")}
 to the {APPLICATION_PROGRAMMING_INTERFACE.key.get_reference(phrase="API")} and receives the
-{COMPLETION.key.get_reference()}. The {APPLICATION.key.get_reference(phrase="application")} never runs the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself. Using a model provider means that no
+{COMPLETION.key.get_reference()}. In this case, the {APPLICATION.key.get_reference(phrase="application")} does not run the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself. Using a model provider means that no separate
 {HARDWARE.key.get_reference(phrase="hardware")} for {INFERENCE.key.get_reference(phrase="inference")} is needed, but
-every request leaves the {APPLICATION.key.get_reference(phrase="application")} and has to be paid for, usually
-per {TOKEN.key.get_reference()}.
+every request leaves the {APPLICATION.key.get_reference(phrase="application")} and is usually paid for according to the
+provider's rules, often per {TOKEN.key.get_reference()}.
 
 ---
 

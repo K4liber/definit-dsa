@@ -1009,6 +1009,54 @@
       }
     },
     {
+      "id": "mathematics/parent",
+      "title": "parent",
+      "content": "# parent (parent node)\n\n\nA parent of a [node](mathematics/node) in a [graph](mathematics/graph) is a\n[node](mathematics/node) that lies directly above it: a [node](mathematics/node) from\nwhich it can be reached by following exactly one [edge](mathematics/edge) upward. In a general\n[graph](mathematics/graph), a [node](mathematics/node) can have zero, one, or multiple\n[nodes](mathematics/node) directly above it.\n\n---\n\nIn a [graph](mathematics/graph) where \"A\" branches to \"B\" and \"C\", and \"B\" branches to \"D\", the\nparent of \"D\" is \"B\", the parent of \"B\" is \"A\", and the parent of \"C\" is also \"A\". \"A\" itself has no parent.",
+      "aliases": [
+        "parent node"
+      ],
+      "deps": [
+        "mathematics/node",
+        "mathematics/graph",
+        "mathematics/edge"
+      ],
+      "level": 6,
+      "question": {
+        "text": "In a [graph](mathematics/graph) where W branches to X and Y, and Y branches to Z, which [node](mathematics/node) is the parent of Z?",
+        "options": [
+          "W",
+          "X",
+          "Y",
+          "Z has no parent"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "mathematics/child",
+      "title": "child",
+      "content": "# child (child node)\n\n\nA child of a [node](mathematics/node) in a [graph](mathematics/graph) is a\n[node](mathematics/node) that lies directly below it: that [node](mathematics/node) is a\n[parent](mathematics/parent) of it. A [node](mathematics/node) can have zero or more\nchildren, and a child can have one or more [parent](mathematics/parent)\n[nodes](mathematics/node) in a general [graph](mathematics/graph).\n\n---\n\nWhere \"A\" branches to \"B\" and \"C\", and \"B\" branches to \"D\", the children of\n\"A\" are \"B\" and \"C\", the children of \"B\" consist of the single [node](mathematics/node) \"D\", and \"C\" has\nno children.",
+      "aliases": [
+        "child node"
+      ],
+      "deps": [
+        "mathematics/node",
+        "mathematics/graph",
+        "mathematics/parent"
+      ],
+      "level": 7,
+      "question": {
+        "text": "Where W branches to X and Y, and Y branches to Z, what are the children of W?",
+        "options": [
+          "X only",
+          "X and Y",
+          "X, Y, and Z",
+          "Z only"
+        ],
+        "correct": 1
+      }
+    },
+    {
       "id": "mathematics/square",
       "title": "square",
       "content": "# square (squaring)\n\n\nThe square of a number is the [result](mathematics/result) of\nmultiplying that\nnumber by itself\n(written n² = n × n).\n\n---\n\n3² = 3 × 3 = 9\n\n5² = 5 × 5 = 25\n\n7² = 7 × 7 = 49",
@@ -1228,54 +1276,6 @@
           "Uniqueness: there is exactly one [object](mathematics/object) satisfying a given description",
           "A [sequence](mathematics/sequence) of [solutions](mathematics/solution)",
           "That every [object](mathematics/object) occurs at most once in a [collection](mathematics/collection)"
-        ],
-        "correct": 1
-      }
-    },
-    {
-      "id": "mathematics/parent",
-      "title": "parent",
-      "content": "# parent (parent node)\n\n\nThe parent of a [node](mathematics/node) is the\n[unique](mathematics/uniqueness) [node](mathematics/node) that lies directly above it: the\nsingle [node](mathematics/node) from which it can be reached by following exactly one\n[edge](mathematics/edge) upward. Each\n[node](mathematics/node) has at most one parent, and a [node](mathematics/node) can also\nhave no parent at all.\n\n---\n\nIn a [graph](mathematics/graph) where \"A\" branches to \"B\" and \"C\", and \"B\" branches to \"D\", the\nparent of \"D\" is \"B\", the parent of \"B\" is \"A\", and the parent of \"C\" is also \"A\". \"A\" itself has no parent.",
-      "aliases": [
-        "parent node"
-      ],
-      "deps": [
-        "mathematics/node",
-        "mathematics/uniqueness",
-        "mathematics/edge",
-        "mathematics/graph"
-      ],
-      "level": 6,
-      "question": {
-        "text": "In a [graph](mathematics/graph) where W branches to X and Y, and Y branches to Z, which [node](mathematics/node) is the parent of Z?",
-        "options": [
-          "W",
-          "X",
-          "Y",
-          "Z has no parent"
-        ],
-        "correct": 2
-      }
-    },
-    {
-      "id": "mathematics/child",
-      "title": "child",
-      "content": "# child (child node)\n\n\nA child of a [node](mathematics/node) is a\n[node](mathematics/node) that lies directly below it: a [node](mathematics/node) whose\n[parent](mathematics/parent) is that [node](mathematics/node). A\n[node](mathematics/node) can have zero or more children, and every child is the child of exactly one\n[node](mathematics/node).\n\n---\n\nWhere \"A\" branches to \"B\" and \"C\", and \"B\" branches to \"D\", the children of\n\"A\" are \"B\" and \"C\", the children of \"B\" consist of the single [node](mathematics/node) \"D\", and \"C\" has\nno children.",
-      "aliases": [
-        "child node"
-      ],
-      "deps": [
-        "mathematics/node",
-        "mathematics/parent"
-      ],
-      "level": 7,
-      "question": {
-        "text": "Where W branches to X and Y, and Y branches to Z, what are the children of W?",
-        "options": [
-          "X only",
-          "X and Y",
-          "X, Y, and Z",
-          "Z only"
         ],
         "correct": 1
       }
@@ -1987,13 +1987,14 @@
     {
       "id": "mathematics/tree",
       "title": "tree",
-      "content": "# tree\n\n\nA tree is a [directed acyclic graph](mathematics/directed_acyclic_graph) with the restriction that \na [child](mathematics/child) can only have one [parent](mathematics/parent). Each\n[node](mathematics/node) can have zero or more [child nodes](mathematics/child).\n\n---\n\nArrange family members as [nodes](mathematics/node): \"A\" is the\n[parent](mathematics/parent) of \"B\" and \"C\", \nand \"B\" is the [parent](mathematics/parent) of \"D\". Every member has exactly one\n[parent](mathematics/parent) (except \"A\", which has none), and no \narrows ever loop back, so this [directed acyclic graph](mathematics/directed_acyclic_graph) \nis a tree.",
+      "content": "# tree\n\n\nA tree is a [connected](mathematics/connected_graph)\n[directed acyclic graph](mathematics/directed_acyclic_graph) with exactly one\n[node](mathematics/node) that has no [parent](mathematics/parent) and at most one\n[parent](mathematics/parent) for each [child](mathematics/child). Each\n[node](mathematics/node) can have zero or more [child nodes](mathematics/child).\n\n---\n\nArrange family members as [nodes](mathematics/node): \"A\" is the\n[parent](mathematics/parent) of \"B\" and \"C\", \nand \"B\" is the [parent](mathematics/parent) of \"D\". Every member has exactly one\n[parent](mathematics/parent) (except \"A\", which has none), and no \narrows ever loop back. All members are connected through these arrows, so this\n[directed acyclic graph](mathematics/directed_acyclic_graph) is a tree.",
       "aliases": [],
       "deps": [
+        "mathematics/connected_graph",
         "mathematics/directed_acyclic_graph",
-        "mathematics/child",
-        "mathematics/parent",
         "mathematics/node",
+        "mathematics/parent",
+        "mathematics/child",
         "mathematics/graph",
         "mathematics/cycle"
       ],
@@ -2071,7 +2072,7 @@
       ],
       "level": 14,
       "question": {
-        "text": "For a [binary tree](mathematics/binary_tree) where [node](mathematics/node) X has [children](mathematics/child) Y and Z, and Z has left [child](mathematics/child) W, which [order](mathematics/order) visits every [node](mathematics/node) before its [children](mathematics/child)?",
+        "text": "For a [binary tree](mathematics/binary_tree) where [node](mathematics/node) X has [children](mathematics/child) Y and Z, and Z has left [child](mathematics/child) W, which [order](mathematics/order) visits every [node](mathematics/node) before its [children](mathematics/child) and visits left [children](mathematics/child) before right [children](mathematics/child)?",
         "options": [
           "X, Y, Z, W",
           "W, Z, Y, X",
@@ -2203,7 +2204,7 @@
     {
       "id": "mathematics/leaf",
       "title": "leaf",
-      "content": "# leaf (leaf node, terminal node)\n\n\nA [node](mathematics/node) in a [tree](mathematics/tree) that does not have \nany [children](mathematics/child) ([descendants](mathematics/descendant)).\n\n---\n\nPicture a small [tree](mathematics/tree) where [node](mathematics/node) \"A\" branches to\n\"B\" and \"C\". Since \"B\" and \"C\" have no [children](mathematics/child) of their own, each of them is a\nleaf, while \"A\"\nis not.",
+      "content": "# leaf (leaf node, terminal node)\n\n\nA [node](mathematics/node) in a [tree](mathematics/tree) that has no\n[children](mathematics/child) and therefore no [descendants](mathematics/descendant).\n\n---\n\nPicture a small [tree](mathematics/tree) where [node](mathematics/node) \"A\" branches to\n\"B\" and \"C\". Since \"B\" and \"C\" have no [children](mathematics/child) of their own, each of them is a\nleaf, while \"A\"\nis not.",
       "aliases": [
         "leaf node",
         "terminal node"
@@ -2330,13 +2331,15 @@
     {
       "id": "mathematics/minimum_spanning_tree",
       "title": "minimum_spanning_tree",
-      "content": "# minimum_spanning_tree (MST)\n\n\nA [tree](mathematics/tree) that connects all the [nodes](mathematics/node) in a\n[weighted graph](mathematics/weighted_graph) with the minimum possible total\n[edge](mathematics/edge) [weight](mathematics/weight). In other words, it is a\n[subset](mathematics/subset)\nof the\n[edges](mathematics/edge) of the [graph](mathematics/graph) that forms a\n[tree](mathematics/tree) and includes every [node](mathematics/node), such that the sum of\nthe [weights](mathematics/weight) of the [edges](mathematics/edge) is minimized.\n\n---\n\nConsider a [weighted graph](mathematics/weighted_graph) of three cities \"A\", \"B\", and \"C\", where \nthe road A-B has [weight](mathematics/weight) 1, B-C has [weight](mathematics/weight)\n2, and A-C has [weight](mathematics/weight) 4. The minimum spanning \n[tree](mathematics/tree) connects all three cities using roads A-B and B-C (total\n[weight](mathematics/weight) 3), since \nincluding A-C instead would give a larger total [edge](mathematics/edge)\n[weight](mathematics/weight).",
+      "content": "# minimum_spanning_tree (MST)\n\n\nA [tree](mathematics/tree) that connects all the [nodes](mathematics/node) in a\n[connected](mathematics/connected_graph), [undirected](mathematics/directed_graph)\n[weighted graph](mathematics/weighted_graph) with the minimum possible total\n[edge](mathematics/edge) [weight](mathematics/weight). In other words, it is a\n[subset](mathematics/subset)\nof the\n[edges](mathematics/edge) of the [graph](mathematics/graph) that forms a\n[tree](mathematics/tree) and includes every [node](mathematics/node), such that the sum of\nthe [weights](mathematics/weight) of the [edges](mathematics/edge) is minimized.\n\n---\n\nConsider a [connected](mathematics/connected_graph), [undirected](mathematics/directed_graph)\n[weighted graph](mathematics/weighted_graph) of three cities \"A\", \"B\", and \"C\", where\nthe road A-B has [weight](mathematics/weight) 1, B-C has [weight](mathematics/weight)\n2, and A-C has [weight](mathematics/weight) 4. The minimum spanning \n[tree](mathematics/tree) connects all three cities using roads A-B and B-C (total\n[weight](mathematics/weight) 3), since \nincluding A-C instead would give a larger total [edge](mathematics/edge)\n[weight](mathematics/weight).",
       "aliases": [
         "MST"
       ],
       "deps": [
         "mathematics/tree",
         "mathematics/node",
+        "mathematics/connected_graph",
+        "mathematics/directed_graph",
         "mathematics/weighted_graph",
         "mathematics/edge",
         "mathematics/weight",
@@ -3398,7 +3401,7 @@
     {
       "id": "mathematics/partitioning",
       "title": "partitioning",
-      "content": "# partitioning\n\n\nThe process of dividing a [set](mathematics/set) into a [collection](mathematics/collection) of\nnon-empty, pairwise-[disjoint](mathematics/disjoint_sets) [subsets](mathematics/subset)\nwhose [union](mathematics/union) is the original\n[set](mathematics/set).\n\nEquivalently, a partition is a [set](mathematics/set) of [subsets](mathematics/subset)\nwhose pairwise [intersection](mathematics/intersection) is empty.\n\n---\n\nThe [set](mathematics/set) (1, 2, 3, 4, 5, 6) can be partitioned into the\n[subsets](mathematics/subset) (1, 3, 5) and (2, 4, 6): both are non-empty, their\n[intersection](mathematics/intersection) is empty, and their [union](mathematics/union) recovers the original\n[set](mathematics/set).\n\n(1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same [set](mathematics/set), since they\nshare the [element](mathematics/item) 3 — their\n[intersection](mathematics/intersection) is not empty.",
+      "content": "# partitioning\n\n\nThe process of dividing a [set](mathematics/set) into a [collection](mathematics/collection) of\nnon-empty, pairwise-[disjoint](mathematics/disjoint_sets) [subsets](mathematics/subset)\nwhose [union](mathematics/union) is the original\n[set](mathematics/set).\n\nEquivalently, a partition is a [set](mathematics/set) of non-empty, pairwise\n[disjoint](mathematics/disjoint_sets) [subsets](mathematics/subset) whose\n[union](mathematics/union) is the original [set](mathematics/set).\n\n---\n\nThe [set](mathematics/set) (1, 2, 3, 4, 5, 6) can be partitioned into the\n[subsets](mathematics/subset) (1, 3, 5) and (2, 4, 6): both are non-empty, their\n[intersection](mathematics/intersection) is empty, and their [union](mathematics/union) recovers the original\n[set](mathematics/set).\n\n(1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same [set](mathematics/set), since they\nshare the [element](mathematics/item) 3 — their\n[intersection](mathematics/intersection) is not empty.",
       "aliases": [],
       "deps": [
         "mathematics/set",
@@ -3507,7 +3510,7 @@
           "25 [units](mathematics/unit)",
           "30 [units](mathematics/unit)"
         ],
-        "correct": 3
+        "correct": 0
       }
     },
     {
@@ -4695,7 +4698,7 @@
         "text": "The [set](mathematics/set) of even [natural numbers](mathematics/natural_number) {0, 2, 4, ...} has which property?",
         "options": [
           "It contains negative numbers",
-          "For any n, n+2 is also in the [set](mathematics/set), so there is no [bound](mathematics/bound)",
+          "For any n in the [set](mathematics/set), n+2 is also in the [set](mathematics/set), so there is no [bound](mathematics/bound)",
           "Its largest [element](mathematics/item) is 100",
           "It has a largest [element](mathematics/item)"
         ],
@@ -5926,7 +5929,7 @@
     {
       "id": "mathematics/amortized_time",
       "title": "amortized_time",
-      "content": "# amortized time (amortized complexity)\n\n\nA method of analyzing the [time complexity](mathematics/time_complexity) of a [sequence](mathematics/sequence) of\n[operations](mathematics/operation) by [calculating](mathematics/computation) the average cost per [operation](mathematics/operation) over the\nentire [sequence](mathematics/sequence), rather than analyzing individual\n[operations](mathematics/operation) in isolation. This approach is particularly useful for\n[algorithms](mathematics/algorithm) where some [operations](mathematics/operation) are expensive\nbut occur infrequently, while most [operations](mathematics/operation) are cheap. Amortized analysis\nguarantees that the average cost per [operation](mathematics/operation) over any\n[sequence](mathematics/sequence) remains [bounded](mathematics/bound), even though individual\n[operations](mathematics/operation) may occasionally be costly.\n\n---\n\nOver a [sequence](mathematics/sequence) of \"4\" [operations](mathematics/operation) whose costs are the\nnumbers \"1\", \"1\", \"1\", and \"5\", the total cost \"8\" averages to an amortized cost of\n\"2\" per [operation](mathematics/operation), even though one\n[operation](mathematics/operation) was much more expensive than the rest.",
+      "content": "# amortized time (amortized complexity)\n\n\nA method of analyzing the [time complexity](mathematics/time_complexity) of a [sequence](mathematics/sequence) of\n[operations](mathematics/operation) by [calculating](mathematics/computation) the average cost per [operation](mathematics/operation) over the\nentire [sequence](mathematics/sequence), rather than analyzing individual\n[operations](mathematics/operation) in isolation. This approach is particularly useful for\n[algorithms](mathematics/algorithm) where some [operations](mathematics/operation) are expensive\nbut occur infrequently, while most [operations](mathematics/operation) are cheap. Amortized analysis\ngives a [bound](mathematics/bound) on the average cost per [operation](mathematics/operation) over the\n[sequence](mathematics/sequence) being analyzed, even though individual\n[operations](mathematics/operation) may occasionally be costly.\n\n---\n\nOver a [sequence](mathematics/sequence) of \"4\" [operations](mathematics/operation) whose costs are the\nnumbers \"1\", \"1\", \"1\", and \"5\", the total cost \"8\" averages to an amortized cost of\n\"2\" per [operation](mathematics/operation), even though one\n[operation](mathematics/operation) was much more expensive than the rest.",
       "aliases": [
         "amortized complexity"
       ],
@@ -5986,13 +5989,12 @@
     {
       "id": "mathematics/a_star_algorithm",
       "title": "a_star_algorithm",
-      "content": "# A-star algorithm (A*, A-star)\n\n\nA [greedy](mathematics/greedy_algorithm) [algorithm](mathematics/algorithm) that finds the shortest\n[path](mathematics/path) between two [nodes](mathematics/node) in a\n[weighted graph](mathematics/weighted_graph). It\nextends [Dijkstra's algorithm](mathematics/dijkstras_algorithm) by using a\n[heuristic function](mathematics/heuristic) to estimate the [distance](mathematics/graph_distance) from\nthe current [node](mathematics/node) to the goal [node](mathematics/node), allowing it to\nprioritize more promising [paths](mathematics/path) and find the shortest\n[path](mathematics/path) more [efficiently](mathematics/efficiency). The\n[algorithm](mathematics/algorithm) maintains two costs: the actual cost from the start\n[node](mathematics/node) (g-score) and the estimated total cost through the current\n[node](mathematics/node) to the goal (f-score = g-score +\n[heuristic](mathematics/heuristic)). It requires the [heuristic](mathematics/heuristic) to\nbe [admissible](mathematics/admissible_heuristic) (never overestimating the actual cost) to\nguarantee finding the\n[optimal](mathematics/optimal_solution) [path](mathematics/path).\n\n---\n\nConsider [nodes](mathematics/node) A, B, C, D, E with [weighted](mathematics/weight)\n[edges](mathematics/edge): \n(A, B)=1, (A, C)=2, (B, C)=2, (B, D)=5, (C, D)=1, (D, E)=3.\n\n\nGoal: find the shortest [path](mathematics/path) from A (start) to E (goal).\n\n\nCandidate [path](mathematics/path) 1: A -> B -> C -> D -> E has cost 1 + 2 + 1 + 3 = 7.\n\nCandidate [path](mathematics/path) 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is \n[optimal](mathematics/optimal_solution).\n\nBecause this is a tiny example, we can [compute](mathematics/computation) those two [path](mathematics/path) costs by hand at the\nstart. That is only a quick sanity check. In general, the [algorithm](mathematics/algorithm) does not know the best\n[path](mathematics/path) cost in advance, so it must still explore step by step.\n\n\nAssume [heuristic](mathematics/heuristic) estimates to E are: h(A)=6, h(B)=6, h(C)=4, h(D)=3, h(E)=0.\n\nThese [heuristic](mathematics/heuristic) values are chosen only for this small worked example to\nillustrate how A* ranks [nodes](mathematics/node). They are not a fixed built-in\n[heuristic](mathematics/heuristic); for a real [problem](mathematics/problem), the\n[heuristic function](mathematics/heuristic) is defined from domain knowledge (for example, geometry or\nother [problem](mathematics/problem)-specific structure).\n\n\nAt each step, expand the [node](mathematics/node) with lowest f-score, where f = g + h and g is known\ncost from A.\n\n\nStep 1: start at A with g(A)=0, h(A)=6, f(A)=6. Open={A:6}, Closed={}.\n\nStep 2: visit A. Discover B with g=1, h=6, f=7 and C with g=2, h=4, f=6. Open={C:6, B:7}, Closed={A}.\n\nStep 3: visit C. Discover D with g=3, h=3, f=6. Open={D:6, B:7}, Closed={A, C}.\n\nStep 4: visit D. Discover E with g=6, h=0, f=6. Open={E:6, B:7}, Closed={A, C, D}.\n\nStep 5: visit E. Goal reached.\n\n\n[Result](mathematics/result): the shortest [path](mathematics/path) is A -> C -> D ->\nE with total cost 6.\n[Node](mathematics/node) B is never expanded because its f-score (7) stays worse than the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) score (6), so the\n[heuristic](mathematics/heuristic) steers the search and improves\n[efficiency](mathematics/efficiency).",
+      "content": "# A-star algorithm (A*, A-star)\n\n\nAn informed best-first [algorithm](mathematics/algorithm) that finds the shortest\n[path](mathematics/path) between two [nodes](mathematics/node) in a\n[weighted graph](mathematics/weighted_graph). It\nextends [Dijkstra's algorithm](mathematics/dijkstras_algorithm) by using a\n[heuristic function](mathematics/heuristic) to estimate the [distance](mathematics/graph_distance) from\nthe current [node](mathematics/node) to the goal [node](mathematics/node), allowing it to\nprioritize more promising [paths](mathematics/path) and find the shortest\n[path](mathematics/path) more [efficiently](mathematics/efficiency). The\n[algorithm](mathematics/algorithm) maintains two costs: the actual cost from the start\n[node](mathematics/node) (g-score) and the estimated total cost through the current\n[node](mathematics/node) to the goal (f-score = g-score +\n[heuristic](mathematics/heuristic)). An [admissible](mathematics/admissible_heuristic) [heuristic](mathematics/heuristic)\n(never overestimating the actual cost) guarantees the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) when the search keeps other\n[paths](mathematics/path) open. If the search removes [nodes](mathematics/node) and never\nuses them again, it also needs another rule: each [heuristic](mathematics/heuristic) estimate must never\nexceed the cost of an [edge](mathematics/edge) plus the estimate at the next\n[node](mathematics/node).\n\n---\n\nConsider [nodes](mathematics/node) A, B, C, D, E with [weighted](mathematics/weight)\n[edges](mathematics/edge): \n(A, B)=1, (A, C)=2, (B, C)=2, (B, D)=5, (C, D)=1, (D, E)=3.\n\n\nGoal: find the shortest [path](mathematics/path) from A (start) to E (goal).\n\n\nCandidate [path](mathematics/path) 1: A -> B -> C -> D -> E has cost 1 + 2 + 1 + 3 = 7.\n\nCandidate [path](mathematics/path) 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is \n[optimal](mathematics/optimal_solution).\n\nBecause this is a tiny example, we can [compute](mathematics/computation) those two [path](mathematics/path) costs by hand at the\nstart. That is only a quick sanity check. In general, the [algorithm](mathematics/algorithm) does not know the best\n[path](mathematics/path) cost in advance, so it must still explore step by step.\n\n\nAssume [heuristic](mathematics/heuristic) estimates to E are: h(A)=6, h(B)=6, h(C)=4, h(D)=3, h(E)=0.\n\nThese [heuristic](mathematics/heuristic) values are chosen only for this small worked example to\nillustrate how A* ranks [nodes](mathematics/node). They are not a fixed built-in\n[heuristic](mathematics/heuristic); for a real [problem](mathematics/problem), the\n[heuristic function](mathematics/heuristic) is defined from domain knowledge (for example, geometry or\nother [problem](mathematics/problem)-specific structure).\n\n\nAt each step, expand the [node](mathematics/node) with lowest f-score, where f = g + h and g is known\ncost from A.\n\n\nStep 1: start at A with g(A)=0, h(A)=6, f(A)=6. Open={A:6}, Closed={}.\n\nStep 2: visit A. Discover B with g=1, h=6, f=7 and C with g=2, h=4, f=6. Open={C:6, B:7}, Closed={A}.\n\nStep 3: visit C. Discover D with g=3, h=3, f=6. Open={D:6, B:7}, Closed={A, C}.\n\nStep 4: visit D. Discover E with g=6, h=0, f=6. Open={E:6, B:7}, Closed={A, C, D}.\n\nStep 5: visit E. Goal reached.\n\n\n[Result](mathematics/result): the shortest [path](mathematics/path) is A -> C -> D ->\nE with total cost 6.\n[Node](mathematics/node) B is never expanded because its f-score (7) stays worse than the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) score (6), so the\n[heuristic](mathematics/heuristic) steers the search and improves\n[efficiency](mathematics/efficiency).",
       "aliases": [
         "A*",
         "A-star"
       ],
       "deps": [
-        "mathematics/greedy_algorithm",
         "mathematics/algorithm",
         "mathematics/path",
         "mathematics/node",
@@ -6003,8 +6005,8 @@
         "mathematics/efficiency",
         "mathematics/admissible_heuristic",
         "mathematics/optimal_solution",
-        "mathematics/weight",
         "mathematics/edge",
+        "mathematics/weight",
         "mathematics/computation",
         "mathematics/problem",
         "mathematics/result",
@@ -6712,7 +6714,7 @@
       ],
       "level": 24,
       "question": {
-        "text": "Which [root](mathematics/root) and [children](mathematics/child) do not satisfy the [heap](mathematics/heap_tree) property?",
+        "text": "Which [root](mathematics/root) and [children](mathematics/child) do not satisfy the [heap](mathematics/heap_tree) property from the example, where a [parent](mathematics/parent) is at least as large as its [children](mathematics/child)?",
         "options": [
           "A [root](mathematics/root) of 9 with [children](mathematics/child) 7 and 6",
           "A [root](mathematics/root) of 4 with [children](mathematics/child) 2 and 3",
@@ -8201,7 +8203,7 @@
     {
       "id": "mathematics/big_o_notation",
       "title": "big_o_notation",
-      "content": "# big_o_notation (Big O)\n\n\nA mathematical notation used to describe the [asymptotic behavior](mathematics/asymptotic_behavior) of a \n[function](mathematics/function), particularly the [upper bound](mathematics/upper_bound) of \n[time complexity](mathematics/time_complexity) or [space complexity](mathematics/space_complexity) as the \n[input](mathematics/input_data) size grows. Big O notation characterizes the \n[worst-case](mathematics/worst_case) growth rate, allowing comparison of \n[algorithm](mathematics/algorithm) [efficiency](mathematics/efficiency) independent of \nimplementation details.\n\n---\n\nExample Big O classes:\n\nO(1) — [constant](mathematics/constant): accessing an [element](mathematics/item) by\n[index](mathematics/index) \nin an [array](computer_science/array)\n\nO(n) — [linear](mathematics/linear_time_complexity): scanning every\n[element](mathematics/item) once\n\n\nBig O drops [constant factors](mathematics/constant_factor) and\n[lower-order terms](mathematics/lower_order_term). An\n[algorithm](mathematics/algorithm) that\nperforms 3n + 7 [operations](mathematics/operation) is O(n), not O(3n + 7), because for large n the\nleading [term](mathematics/term) dominates:\n\n\nn = 1 000 000:  3n + 7 = 3 000 007  ≈  3n\n\n\nThe notation captures growth rate, not exact [operation](mathematics/operation) count.",
+      "content": "# big_o_notation (Big O)\n\n\nA mathematical notation used to describe the [asymptotic behavior](mathematics/asymptotic_behavior) of a \n[function](mathematics/function), particularly the [upper bound](mathematics/upper_bound) of \n[time complexity](mathematics/time_complexity) or [space complexity](mathematics/space_complexity) as the \n[input](mathematics/input_data) size grows. Big O notation characterizes an [upper bound](mathematics/upper_bound) on growth rate,\nnot only the [worst-case](mathematics/worst_case) growth rate; the same\n[upper bound](mathematics/upper_bound) can describe other [input](mathematics/input_data)\nbehavior. This allows comparison of [algorithm](mathematics/algorithm)\n[efficiency](mathematics/efficiency) independent of implementation details.\n\n---\n\nExample Big O classes:\n\nO(1) — [constant](mathematics/constant): accessing an [element](mathematics/item) by\n[index](mathematics/index) \nin an [array](computer_science/array)\n\nO(n) — [linear](mathematics/linear_time_complexity): scanning every\n[element](mathematics/item) once\n\n\nBig O drops [constant factors](mathematics/constant_factor) and\n[lower-order terms](mathematics/lower_order_term). An\n[algorithm](mathematics/algorithm) that\nperforms 3n + 7 [operations](mathematics/operation) is O(n), not O(3n + 7), because for large n the\nleading [term](mathematics/term) dominates:\n\n\nn = 1 000 000:  3n + 7 = 3 000 007  ≈  3n\n\n\nThe notation captures growth rate, not exact [operation](mathematics/operation) count.",
       "aliases": [
         "Big O"
       ],
@@ -8270,7 +8272,7 @@
     {
       "id": "mathematics/logarithmic_complexity",
       "title": "logarithmic_complexity",
-      "content": "# logarithmic complexity (logarithmic time, O(log n))\n\n\nA [time complexity](mathematics/time_complexity) classification where an [algorithm](mathematics/algorithm)\nperforms a number of [operations](mathematics/operation) that grows\nlogarithmically with the size of the [input](mathematics/input_data). Expressed in\n[Big O notation](mathematics/big_o_notation) as O([log](mathematics/logarithm) n),\nlogarithmic complexity means that each\n[operation](mathematics/operation) reduces the [problem space](mathematics/problem_space) by a\n[constant factor](mathematics/constant_factor)\n(typically by half). This is highly [efficient](mathematics/efficiency) and commonly seen in\n[algorithms](mathematics/algorithm) that repeatedly divide the\n[problem space](mathematics/problem_space). Logarithmic complexity is significantly faster than\n[linear time complexity](mathematics/linear_time_complexity), especially for large\n[inputs](mathematics/input_data), as doubling the\n[input](mathematics/input_data) size only adds one additional [operation](mathematics/operation).\n\n---\n\nStarting with a [problem space](mathematics/problem_space) of n = 1,024 and halving it at each [operation](mathematics/operation):\n\nStep 0: 1,024 [elements](mathematics/item).\n\nStep 1: 512 [elements](mathematics/item) (divide by 2).\n\nStep 2: 256 [elements](mathematics/item) (divide by 2).\n\nStep 3: 128 [elements](mathematics/item) (divide by 2).\n\nStep 4: 64 [elements](mathematics/item) (divide by 2).\n\nStep 5: 32 [elements](mathematics/item) (divide by 2).\n\nStep 6: 16 [elements](mathematics/item) (divide by 2).\n\nStep 7: 8 [elements](mathematics/item) (divide by 2).\n\nStep 8: 4 [elements](mathematics/item) (divide by 2).\n\nStep 9: 2 [elements](mathematics/item) (divide by 2).\n\nStep 10: 1 [element](mathematics/item), done.\n\n10 = log₂(1 024) [operations](mathematics/operation) to reduce the \nentire [problem space](mathematics/problem_space).\nDoubling the [input](mathematics/input_data) to n = 2 048 adds just one more step (log₂(2 048) = 11).",
+      "content": "# logarithmic complexity (logarithmic time, O(log n))\n\n\nA [time complexity](mathematics/time_complexity) classification where an [algorithm](mathematics/algorithm)\nperforms a number of [operations](mathematics/operation) that grows\nlogarithmically with the size of the [input](mathematics/input_data). Expressed in\n[Big O notation](mathematics/big_o_notation) as O([log](mathematics/logarithm) n),\nIn the common case, logarithmic complexity means that each\n[operation](mathematics/operation) reduces the [problem space](mathematics/problem_space) by a\n[constant factor](mathematics/constant_factor)\n(typically by half). This is highly [efficient](mathematics/efficiency) and commonly seen in\n[algorithms](mathematics/algorithm) that repeatedly divide the\n[problem space](mathematics/problem_space). Logarithmic complexity is significantly faster than\n[linear time complexity](mathematics/linear_time_complexity), especially for large\n[inputs](mathematics/input_data). For an [algorithm](mathematics/algorithm) that halves the\n[problem space](mathematics/problem_space) at each [operation](mathematics/operation), doubling the\n[input](mathematics/input_data) size adds one [operation](mathematics/operation); in general, it adds a\n[constant](mathematics/constant) number of [operations](mathematics/operation).\n\n---\n\nStarting with a [problem space](mathematics/problem_space) of n = 1,024 and halving it at each [operation](mathematics/operation):\n\nStep 0: 1,024 [elements](mathematics/item).\n\nStep 1: 512 [elements](mathematics/item) (divide by 2).\n\nStep 2: 256 [elements](mathematics/item) (divide by 2).\n\nStep 3: 128 [elements](mathematics/item) (divide by 2).\n\nStep 4: 64 [elements](mathematics/item) (divide by 2).\n\nStep 5: 32 [elements](mathematics/item) (divide by 2).\n\nStep 6: 16 [elements](mathematics/item) (divide by 2).\n\nStep 7: 8 [elements](mathematics/item) (divide by 2).\n\nStep 8: 4 [elements](mathematics/item) (divide by 2).\n\nStep 9: 2 [elements](mathematics/item) (divide by 2).\n\nStep 10: 1 [element](mathematics/item), done.\n\n10 = log₂(1 024) [operations](mathematics/operation) to reduce the \nentire [problem space](mathematics/problem_space).\nDoubling the [input](mathematics/input_data) to n = 2 048 adds just one more step (log₂(2 048) = 11).",
       "aliases": [
         "logarithmic time",
         "O(log n)"
@@ -8286,6 +8288,7 @@
         "mathematics/constant_factor",
         "mathematics/efficiency",
         "mathematics/linear_time_complexity",
+        "mathematics/constant",
         "mathematics/item"
       ],
       "level": 24,
@@ -8637,7 +8640,7 @@
     {
       "id": "mathematics/radix_sort",
       "title": "radix_sort",
-      "content": "# radix sort\n\n\n[Radix](mathematics/radix) [Sort](mathematics/sorting) is a [sorting](mathematics/sorting)\n[algorithm](mathematics/algorithm) that [sorts](mathematics/sorting) a\n[sequence](mathematics/sequence) of [integers](mathematics/integer) (or other\n[objects](mathematics/object) that can be represented as [integers](mathematics/integer))\nby processing individual [digits](mathematics/digit) one position at a time, from least significant\n[digit](mathematics/digit) (LSD) to most or most to least\n(MSD).\n\nInstead of comparing [elements](mathematics/item) directly, it [distributes](mathematics/partitioning) them into buckets according to\nthe current [digit](mathematics/digit) and then collects them in\n[order](mathematics/order). When k (the number of\n[digits](mathematics/digit)) is treated as a [constant](mathematics/constant)\nindependent of\nn (the number of [elements](mathematics/item)), radix sort runs\nin O(n·k) = [O(n)](mathematics/big_o_notation) time — otherwise O(n·k)\nis no better than comparison-based [sorts](mathematics/sorting).\n\n---\n\n[Sorting](mathematics/sorting) [53, 21, 74, 42, 35] by LSD [radix](mathematics/radix)\n[sort](mathematics/sorting):\n\n\n[Pass](mathematics/iteration) 1 — [sort](mathematics/sorting) by ones\n[digit](mathematics/digit):  [21, 42, 53, 74, 35]\n\n[Pass](mathematics/iteration) 2 — [sort](mathematics/sorting) by tens\n[digit](mathematics/digit):  [21, 35, 42, 53, 74]  ✓",
+      "content": "# radix sort\n\n\n[Radix](mathematics/radix) [Sort](mathematics/sorting) is a [sorting](mathematics/sorting)\n[algorithm](mathematics/algorithm) that [sorts](mathematics/sorting) a\n[sequence](mathematics/sequence) of [integers](mathematics/integer) (or other\n[objects](mathematics/object) that can be represented as [integers](mathematics/integer))\nby processing individual [digits](mathematics/digit) one position at a time, from least significant\n[digit](mathematics/digit) (LSD) to most or most to least\n(MSD).\n\nInstead of comparing [elements](mathematics/item) directly, it [distributes](mathematics/partitioning) them into buckets according to\nthe current [digit](mathematics/digit) and then collects them in\n[order](mathematics/order). When k (the number of\n[digits](mathematics/digit)) is treated as a [constant](mathematics/constant)\nindependent of\nn (the number of [elements](mathematics/item)), radix sort runs\nin O(n·k) = [O(n)](mathematics/big_o_notation) time. Otherwise its running time remains O(n·k), and whether that is faster than comparison-based [sorting](mathematics/sorting) depends on k and the implementation.\n\n---\n\n[Sorting](mathematics/sorting) [53, 21, 74, 42, 35] by LSD [radix](mathematics/radix)\n[sort](mathematics/sorting):\n\n\n[Pass](mathematics/iteration) 1 — [sort](mathematics/sorting) by ones\n[digit](mathematics/digit):  [21, 42, 53, 74, 35]\n\n[Pass](mathematics/iteration) 2 — [sort](mathematics/sorting) by tens\n[digit](mathematics/digit):  [21, 35, 42, 53, 74]  ✓",
       "aliases": [],
       "deps": [
         "mathematics/radix",
@@ -8723,7 +8726,7 @@
     {
       "id": "mathematics/half_and_half_approach",
       "title": "half_and_half_approach",
-      "content": "# half_and_half_approach\n\n\nA [algorithm](mathematics/algorithm) design approach that [solves](mathematics/solution) a [problem](mathematics/problem) by dividing it \ninto two equal or nearly equal halves, [solving](mathematics/solution) each half independently (often using [recursion](mathematics/recursion)), \nand then combining the [solutions](mathematics/solution) from both halves. This approach is particularly \n[efficient](mathematics/efficiency) for [problems](mathematics/problem) where the \n[subproblems](mathematics/subproblem) can be balanced and \n[solved](mathematics/solution) in [parallel](computer_science/parallelism) or sequentially with reduced [complexity](mathematics/complexity).\n\n---\n\n[Binary search](mathematics/binary_search) applies the half-and-half approach: to find \"9\" in the \n[sequence](mathematics/sequence) \"1, 3, 5, 7, 9, 11, 13\", it compares \"9\" to the middle \n[element](mathematics/item) \"7\", \ndiscards the half that cannot contain the target, and repeats the same halving step on the remaining \n\"9, 11, 13\" until the [solution](mathematics/solution) is found.",
+      "content": "# half_and_half_approach\n\n\nA [algorithm](mathematics/algorithm) design approach that [solves](mathematics/solution) a [problem](mathematics/problem) by dividing it \ninto two equal or nearly equal halves, [solving](mathematics/solution) each half independently (often using [recursion](mathematics/recursion)), \nand then combining the [solutions](mathematics/solution) from both halves. This approach is particularly \n[efficient](mathematics/efficiency) for [problems](mathematics/problem) where the \n[subproblems](mathematics/subproblem) can be balanced and \n[solved](mathematics/solution) in [parallel](computer_science/parallelism) or sequentially with reduced [complexity](mathematics/complexity).\n\n---\n\n[Merge sort](mathematics/merge_sort) applies the half-and-half approach to the\n[sequence](mathematics/sequence) \"5, 2, 8, 1\": it divides the [sequence](mathematics/sequence) into \"5, 2\" and\n\"8, 1\", [solves](mathematics/solution) each half independently to obtain \"2, 5\" and \"1, 8\", and then\ncombines those two [solutions](mathematics/solution) into \"1, 2, 5, 8\". This approach discards no\nhalves and combines both [solutions](mathematics/solution).",
       "aliases": [],
       "deps": [
         "mathematics/algorithm",
@@ -8734,9 +8737,8 @@
         "mathematics/subproblem",
         "computer_science/parallelism",
         "mathematics/complexity",
-        "mathematics/binary_search",
-        "mathematics/sequence",
-        "mathematics/item"
+        "mathematics/merge_sort",
+        "mathematics/sequence"
       ],
       "level": 33,
       "question": {
@@ -8945,7 +8947,7 @@
     {
       "id": "computer_science/stack_memory",
       "title": "stack_memory",
-      "content": "# stack memory\n\n\nA region of [computer memory](computer_science/computer_memory) used for static [memory allocation](computer_science/memory_allocation) during\n[program](computer_science/program) execution. It [stores](computer_science/storage) [data](computer_science/data) in a\n[last in first out](mathematics/last_in_first_out) [order](mathematics/order), automatically [allocating](computer_science/memory_allocation) and\n[deallocating](computer_science/deallocation) memory as [functions](mathematics/function) are [called](mathematics/call)\nand return. The stack manages local [variables](computer_science/variable) and\n[function](mathematics/function) [call](mathematics/call)\n[data](computer_science/data).\n\n---\n\nFor example, when a [function](mathematics/function) A [calls](mathematics/call)\n[function](mathematics/function) B, which in turn [calls](mathematics/call)\n[function](mathematics/function)\nC, the stack grows as each [function](mathematics/function) is entered — C on top of B on top of A — and\nshrinks in the reverse [order](mathematics/order) as each\n[function](mathematics/function) returns: C first, then B, then A.\nThe local [data](computer_science/data) of each [function](mathematics/function) is removed as\nsoon as that [function](mathematics/function) returns, which is what makes the\n[ordering](mathematics/order)\n[last-in-first-out](mathematics/last_in_first_out).",
+      "content": "# stack memory\n\n\nA region of [computer memory](computer_science/computer_memory) used for automatic [memory allocation](computer_science/memory_allocation) during\n[program](computer_science/program) execution. It [stores](computer_science/storage) [data](computer_science/data) in a\n[last in first out](mathematics/last_in_first_out) [order](mathematics/order), automatically [allocating](computer_science/memory_allocation) and\n[deallocating](computer_science/deallocation) memory as [functions](mathematics/function) are [called](mathematics/call)\nand return. The stack manages local [variables](computer_science/variable) and\n[function](mathematics/function) [call](mathematics/call)\n[data](computer_science/data).\n\n---\n\nFor example, when a [function](mathematics/function) A [calls](mathematics/call)\n[function](mathematics/function) B, which in turn [calls](mathematics/call)\n[function](mathematics/function)\nC, the stack grows as each [function](mathematics/function) is entered — C on top of B on top of A — and\nshrinks in the reverse [order](mathematics/order) as each\n[function](mathematics/function) returns: C first, then B, then A.\nThe local [data](computer_science/data) of each [function](mathematics/function) is removed as\nsoon as that [function](mathematics/function) returns, which is what makes the\n[ordering](mathematics/order)\n[last-in-first-out](mathematics/last_in_first_out).",
       "aliases": [],
       "deps": [
         "computer_science/computer_memory",
@@ -9301,7 +9303,7 @@
     {
       "id": "computer_science/priority_queue",
       "title": "priority_queue",
-      "content": "# priority_queue (PQ, heap)\n\n\nA priority queue is an [abstract data type](computer_science/abstract_data_type) that \n[operates](computer_science/operation) similarly \nto a regular [queue](computer_science/queue) but with an added feature: each \n[element](mathematics/item) in the priority queue has a 'priority' associated with it. \n[Elements](mathematics/item) with higher priority are served before \n[elements](mathematics/item) with lower priority. \nIf two [elements](mathematics/item) have the same priority, they are served according to their \n[first in first out](mathematics/first_in_first_out) [order](mathematics/order).\n\n---\n\nSuppose four tasks arrive in [order](mathematics/order) A (priority 1), B (priority 3), C (priority\n3), D (priority 2), where a higher \nnumber means higher priority. They are served in the\n[order](mathematics/order) B, C, D, A: B and C \nshare the highest priority, so they are served in the [order](mathematics/order) they arrived; then\nD; finally A, the lowest priority, \nis served last.",
+      "content": "# priority_queue (PQ, heap)\n\n\nA priority queue is an [abstract data type](computer_science/abstract_data_type) that \n[operates](computer_science/operation) similarly \nto a regular [queue](computer_science/queue) but with an added feature: each \n[element](mathematics/item) in the priority queue has a 'priority' associated with it. \n[Elements](mathematics/item) with higher priority are served before \n[elements](mathematics/item) with lower priority. \nIf two [elements](mathematics/item) have the same priority, their [order](mathematics/order)\ndepends on the implementation. A priority queue can instead serve them according to their\n[first in first out](mathematics/first_in_first_out) [order](mathematics/order).\n\n---\n\nSuppose a priority queue that serves [elements](mathematics/item) with the same priority in the [order](mathematics/order) they arrived receives four tasks in\n[order](mathematics/order) A (priority 1), B (priority 3), C (priority\n3), D (priority 2), where a higher \nnumber means higher priority. They are served in the\n[order](mathematics/order) B, C, D, A: B and C \nshare the highest priority, so they are served in the [order](mathematics/order) they arrived; then\nD; finally A, the lowest priority, \nis served last.",
       "aliases": [
         "PQ",
         "heap"
@@ -9311,12 +9313,12 @@
         "computer_science/operation",
         "computer_science/queue",
         "mathematics/item",
-        "mathematics/first_in_first_out",
-        "mathematics/order"
+        "mathematics/order",
+        "mathematics/first_in_first_out"
       ],
       "level": 31,
       "question": {
-        "text": "X and Y have the same priority, and X arrived first. Which is served first?",
+        "text": "In a priority queue that serves [elements](mathematics/item) with the same priority in the [order](mathematics/order) they arrived, X and Y have the same priority, and X arrived first. Which is served first?",
         "options": [
           "X",
           "Y",
@@ -9667,16 +9669,16 @@
     {
       "id": "computer_science/boolean",
       "title": "boolean",
-      "content": "# boolean (bool)\n\n\nBoolean is a [primitive data type](computer_science/primitive_data_type)\nthat has one of two possible values usually denoted true and false. Boolean is a \n[bit field](computer_science/bit_field) that [stores](computer_science/storage) a single [bit](computer_science/bit) of \n[information](mathematics/information).\n\n---\n\nA boolean can represent whether a light is on (true) or off (false). Since there are only two possibilities, a \nsingle [bit](computer_science/bit) suffices to distinguish them.",
+      "content": "# boolean (bool)\n\n\nBoolean is a [primitive data type](computer_science/primitive_data_type)\nthat has one of two possible values usually denoted true and false. Boolean can be represented by a single\n[bit](computer_science/bit) of [information](mathematics/information), but a\n[bit field](computer_science/bit_field) can [store](computer_science/storage) it with more than one\n[bit](computer_science/bit).\n\n---\n\nA boolean can represent whether a light is on (true) or off (false). Since there are only two possibilities, a \nsingle [bit](computer_science/bit) suffices to distinguish them.",
       "aliases": [
         "bool"
       ],
       "deps": [
         "computer_science/primitive_data_type",
-        "computer_science/bit_field",
-        "computer_science/storage",
         "computer_science/bit",
-        "mathematics/information"
+        "mathematics/information",
+        "computer_science/bit_field",
+        "computer_science/storage"
       ],
       "level": 33,
       "question": {
@@ -9725,7 +9727,7 @@
     {
       "id": "mathematics/nondeterministic_turing_machine",
       "title": "nondeterministic_turing_machine",
-      "content": "# nondeterministic Turing machine (NDTM, NTM)\n\n\nA [Turing machine](mathematics/turing_machine) where each [instruction](mathematics/instruction) can have multiple\npossible next [states](computer_science/computational_state) and actions. Given the current\n[state](computer_science/computational_state) and the [symbol](mathematics/symbol) being\nread, the machine can \"choose\" among\nseveral possible [transitions](computer_science/state_transition), effectively exploring multiple\n[computational](mathematics/computation)\n[paths](mathematics/path) simultaneously and accepting if any [path](mathematics/path) leads to\nacceptance. It recognizes exactly the same languages as a [deterministic Turing machine](mathematics/deterministic_turing_machine), but this [branching](computer_science/branch) can reach an accepting\n[path](mathematics/path) in far fewer steps, which makes it a convenient model for reasoning about how\nhard a [problem](mathematics/problem) is to [solve](mathematics/solution).\n\nNo physical device implements a nondeterministic Turing machine, and none ever will. The model assumes a device that can\nalways guess the correct [path](mathematics/path) and explore every possible future at once, which no real\ndevice can do. It is a purely mathematical abstraction, useful for defining\n[complexity classes](mathematics/complexity_theory) and reasoning about\n[problem](mathematics/problem) [hardness](mathematics/complexity), not a blueprint for a\nbuildable device.\n\n---\n\nA [Turing machine](mathematics/turing_machine) that, upon reading \"0\", may either write \"1\" and move\nright or instead halt — two different [transitions](computer_science/state_transition) allowed for the\nsame ([state](computer_science/computational_state),\n[symbol](mathematics/symbol)) pair — is\n[nondeterministic](mathematics/determinism). Conceptually it follows both [instructions](mathematics/instruction) at once and\naccepts the [input](mathematics/input_data) if any of the explored\n[paths](mathematics/path) accepts.",
+      "content": "# nondeterministic Turing machine (NDTM, NTM)\n\n\nA [Turing machine](mathematics/turing_machine) where each [instruction](mathematics/instruction) can have multiple\npossible next [states](computer_science/computational_state) and actions. Given the current\n[state](computer_science/computational_state) and the [symbol](mathematics/symbol) being\nread, the machine can \"choose\" among\nseveral possible [transitions](computer_science/state_transition), effectively exploring multiple\n[computational](mathematics/computation)\n[paths](mathematics/path) simultaneously and accepting if any [path](mathematics/path) leads to\nacceptance. It recognizes exactly the same languages as a [deterministic Turing machine](mathematics/deterministic_turing_machine), but this [branching](computer_science/branch) can reach an accepting\n[path](mathematics/path) in far fewer steps, which makes it a convenient model for reasoning about how\nhard a [problem](mathematics/problem) is to [solve](mathematics/solution).\n\nNo known physical device implements a nondeterministic Turing machine. The model assumes a device that explores\nevery possible future and accepts if any [path](mathematics/path) accepts. It is a mathematical abstraction, useful for defining\n[complexity classes](mathematics/complexity_theory) and reasoning about\n[problem](mathematics/problem) [hardness](mathematics/complexity), not a blueprint for a\nbuildable device.\n\n---\n\nA [Turing machine](mathematics/turing_machine) that, upon reading \"0\", may either write \"1\" and move\nright or instead halt — two different [transitions](computer_science/state_transition) allowed for the\nsame ([state](computer_science/computational_state),\n[symbol](mathematics/symbol)) pair — is\n[nondeterministic](mathematics/determinism). Conceptually it follows both [instructions](mathematics/instruction) at once and\naccepts the [input](mathematics/input_data) if any of the explored\n[paths](mathematics/path) accepts.",
       "aliases": [
         "NDTM",
         "NTM"
@@ -9912,7 +9914,7 @@
     {
       "id": "mathematics/np_hard_class",
       "title": "np_hard_class",
-      "content": "# NP-Hard class (NP-Hard)\n\n\nA class of [problems](mathematics/problem) in [computational](mathematics/computation)\n[complexity theory](mathematics/complexity_theory) that are at least as hard as the hardest\n[problems](mathematics/problem) in\n[NP](mathematics/np_class).\nA [problem](mathematics/problem) is NP-Hard if every [problem](mathematics/problem) in\n[NP](mathematics/np_class) can be [reduced](mathematics/polynomial_reduction) to it in\n[polynomial](mathematics/polynomial) [time](mathematics/time_complexity). This means that if we had an\n[algorithm](mathematics/algorithm) to [solve](mathematics/solution) an NP-Hard\n[problem](mathematics/problem) [efficiently](mathematics/efficiency), we could use it to\n[solve](mathematics/solution) all [NP](mathematics/np_class)\n[problems](mathematics/problem) [efficiently](mathematics/efficiency). NP-Hard\n[problems](mathematics/problem) are not necessarily in [NP](mathematics/np_class)\nthemselves - they may be even harder, with no way to verify [solutions](mathematics/solution) quickly. The\n[polynomial reduction](mathematics/polynomial_reduction) is used as a theoretical tool to prove [hardness](mathematics/complexity), not to\n[solve](mathematics/solution) [problems](mathematics/problem). The size of the\n[input data](mathematics/input_data) determines the [complexity](mathematics/complexity) of\n[solving](mathematics/solution) NP-Hard\n[problems](mathematics/problem).\n\n---\n\nSuppose [problem](mathematics/problem) H is NP-Hard. This means every [problem](mathematics/problem) in\n[NP](mathematics/np_class) can be [reduced](mathematics/polynomial_reduction) to H in\n[polynomial](mathematics/polynomial) [time](mathematics/time_complexity):\n\nEvery [NP](mathematics/np_class) [problem](mathematics/problem) → (poly-[time](mathematics/time_complexity) [reduction](mathematics/reduction)) → H\n\nIn practice, proving H is NP-Hard does not require constructing a separate\n[reduction](mathematics/reduction) from each [NP](mathematics/np_class)\n[problem](mathematics/problem). Because [reductions](mathematics/reduction) are transitive, it\nsuffices to [reduce](mathematics/reduction) a single already-known NP-Hard [problem](mathematics/problem) to H:\n\nKnown NP-Hard [problem](mathematics/problem) → (poly-[time](mathematics/time_complexity) [reduction](mathematics/reduction)) → H\n\n↑\n\nAll of [NP](mathematics/np_class) already [reduces](mathematics/reduction) to this\n\n[NP](mathematics/np_class)-[hardness](mathematics/complexity) does not prove that an [efficient](mathematics/efficiency)\n[algorithm](mathematics/algorithm) for H cannot exist. If one did exist, every [problem](mathematics/problem) in\n[NP](mathematics/np_class) could be [reduced](mathematics/polynomial_reduction) to H in\n[polynomial](mathematics/polynomial) [time](mathematics/time_complexity) and then\n[solved](mathematics/solution) by that [algorithm](mathematics/algorithm). Every\n[problem](mathematics/problem) in [NP](mathematics/np_class) would therefore also be in\n[P](mathematics/p_class), implying [P](mathematics/p_class) =\n[NP](mathematics/np_class). Whether [P](mathematics/p_class) equals\n[NP](mathematics/np_class) remains an open question.\n\nThis consequence makes such an [algorithm](mathematics/algorithm) important, not logically impossible. H\nalso does not need to be in [NP](mathematics/np_class):\n[NP](mathematics/np_class)-[hardness](mathematics/complexity) does not require H's own [solutions](mathematics/solution) to\nbe verifiable in [polynomial](mathematics/polynomial) [time](mathematics/time_complexity).",
+      "content": "# NP-Hard class (NP-Hard)\n\n\nA class of [problems](mathematics/problem) in [computational](mathematics/computation)\n[complexity theory](mathematics/complexity_theory) that are at least as hard as the hardest\n[problems](mathematics/problem) in\n[NP](mathematics/np_class).\nA [problem](mathematics/problem) is NP-Hard if every [problem](mathematics/problem) in\n[NP](mathematics/np_class) can be [reduced](mathematics/polynomial_reduction) to it in\n[polynomial](mathematics/polynomial) [time](mathematics/time_complexity). This means that if we had an\n[algorithm](mathematics/algorithm) to [solve](mathematics/solution) an NP-Hard\n[problem](mathematics/problem) [efficiently](mathematics/efficiency), we could use it to\n[solve](mathematics/solution) all [NP](mathematics/np_class)\n[problems](mathematics/problem) [efficiently](mathematics/efficiency). NP-Hard\n[problems](mathematics/problem) are not necessarily in [NP](mathematics/np_class)\nthemselves - they may be even harder, and it may not be possible to verify their [solutions](mathematics/solution) quickly. The\n[polynomial reduction](mathematics/polynomial_reduction) is used as a theoretical tool to prove [hardness](mathematics/complexity), not to\n[solve](mathematics/solution) [problems](mathematics/problem). The size of the\n[input data](mathematics/input_data) determines the [complexity](mathematics/complexity) of\n[solving](mathematics/solution) NP-Hard\n[problems](mathematics/problem).\n\n---\n\nSuppose [problem](mathematics/problem) H is NP-Hard. This means every [problem](mathematics/problem) in\n[NP](mathematics/np_class) can be [reduced](mathematics/polynomial_reduction) to H in\n[polynomial](mathematics/polynomial) [time](mathematics/time_complexity):\n\nEvery [NP](mathematics/np_class) [problem](mathematics/problem) → (poly-[time](mathematics/time_complexity) [reduction](mathematics/reduction)) → H\n\nIn practice, proving H is NP-Hard does not require constructing a separate\n[reduction](mathematics/reduction) from each [NP](mathematics/np_class)\n[problem](mathematics/problem). Because [reductions](mathematics/reduction) are transitive, it\nsuffices to [reduce](mathematics/reduction) a single already-known NP-Hard [problem](mathematics/problem) to H:\n\nKnown NP-Hard [problem](mathematics/problem) → (poly-[time](mathematics/time_complexity) [reduction](mathematics/reduction)) → H\n\n↑\n\nAll of [NP](mathematics/np_class) already [reduces](mathematics/reduction) to this\n\n[NP](mathematics/np_class)-[hardness](mathematics/complexity) does not prove that an [efficient](mathematics/efficiency)\n[algorithm](mathematics/algorithm) for H cannot exist. If one did exist, every [problem](mathematics/problem) in\n[NP](mathematics/np_class) could be [reduced](mathematics/polynomial_reduction) to H in\n[polynomial](mathematics/polynomial) [time](mathematics/time_complexity) and then\n[solved](mathematics/solution) by that [algorithm](mathematics/algorithm). Every\n[problem](mathematics/problem) in [NP](mathematics/np_class) would therefore also be in\n[P](mathematics/p_class), implying [P](mathematics/p_class) =\n[NP](mathematics/np_class). Whether [P](mathematics/p_class) equals\n[NP](mathematics/np_class) remains an open question.\n\nThis consequence makes such an [algorithm](mathematics/algorithm) important, not logically impossible. H\nalso does not need to be in [NP](mathematics/np_class):\n[NP](mathematics/np_class)-[hardness](mathematics/complexity) does not require H's own [solutions](mathematics/solution) to\nbe verifiable in [polynomial](mathematics/polynomial) [time](mathematics/time_complexity).",
       "aliases": [
         "NP-Hard"
       ],
@@ -10199,7 +10201,7 @@
     {
       "id": "computer_science/right_shift",
       "title": "right_shift",
-      "content": "# right shift\n\n\nA [bitwise operation](computer_science/bitwise_operation) \nthat shifts all [bits](computer_science/bit) in a \n[binary representation](computer_science/binary_representation) to the right by a \nspecified number of positions. Right shift by one position is equivalent to\n[integer](mathematics/integer) division by 2.\n\n---\n\nShifting the 8-[bit](computer_science/bit) value 11001100 (204) right by two positions yields 00110011 (51),\nwhich is exactly 204 // 4. The two rightmost [bits](computer_science/bit) are discarded; what fills the\nvacated positions on the left depends on which variant of\nright shift is used.",
+      "content": "# right shift\n\n\nA [bitwise operation](computer_science/bitwise_operation) \nthat shifts all [bits](computer_science/bit) in a \n[binary representation](computer_science/binary_representation) to the right by a \nspecified number of positions. For non-negative [integer](mathematics/integer) values, right shift\nby one position is equivalent to [integer](mathematics/integer) division by 2.\n\n---\n\nShifting the 8-[bit](computer_science/bit) value 11001100 (204) right by two positions yields 00110011 (51),\nwhich is exactly 204 // 4. The two rightmost [bits](computer_science/bit) are discarded; what fills the\nvacated positions on the left depends on which variant of\nright shift is used.",
       "aliases": [],
       "deps": [
         "computer_science/bitwise_operation",
@@ -10222,7 +10224,7 @@
     {
       "id": "computer_science/arithmetic_right_shift",
       "title": "arithmetic_right_shift",
-      "content": "# arithmetic right shift (signed right shift, SAR)\n\n\nA [bitwise operation](computer_science/bitwise_operation) and a variant of\n[right shift](computer_science/right_shift) that preserves the sign [bit](computer_science/bit) when shifting\n[signed integers](computer_science/signed_integer). Instead of filling the leftmost positions with\nzeros, it replicates the sign\n[bit](computer_science/bit), maintaining the correct sign for negative\nnumbers in\n[two's complement](computer_science/twos_complement) representation. This\n[operation](computer_science/operation) effectively performs [signed integer](computer_science/signed_integer)\ndivision by [powers](mathematics/exponentiation) of 2.\n\n---\n\nThe 8-[bit](computer_science/bit) value 10110100 (-76 in\n[two's complement](computer_science/twos_complement)) shifted right by two with arithmetic shift\ngives 11101101 (-19): two copies of the sign [bit](computer_science/bit) (1) enter from the left, preserving\nthe negative sign, and the [result](mathematics/result) is exactly -76 // 4. A logical shift on the same\n[bits](computer_science/bit) would instead produce 00101101 (45), losing the sign.",
+      "content": "# arithmetic right shift (signed right shift, SAR)\n\n\nA [bitwise operation](computer_science/bitwise_operation) and a variant of\n[right shift](computer_science/right_shift) that preserves the sign [bit](computer_science/bit) when shifting\n[signed integers](computer_science/signed_integer). Instead of filling the leftmost positions with\nzeros, it replicates the sign\n[bit](computer_science/bit), maintaining the correct sign for negative\nnumbers in\n[two's complement](computer_science/twos_complement) representation. For negative values in\n[two's complement](computer_science/twos_complement), this [operation](computer_science/operation) effectively performs\n[signed integer](computer_science/signed_integer) division by [powers](mathematics/exponentiation) of 2\nwith rounding down.\n\n---\n\nThe 8-[bit](computer_science/bit) value 10110100 (-76 in\n[two's complement](computer_science/twos_complement)) shifted right by two with arithmetic shift\ngives 11101101 (-19): two copies of the sign [bit](computer_science/bit) (1) enter from the left, preserving\nthe negative sign, and the [result](mathematics/result) is exactly -76 // 4. A logical shift on the same\n[bits](computer_science/bit) would instead produce 00101101 (45), losing the sign.",
       "aliases": [
         "signed right shift",
         "SAR"
@@ -10995,7 +10997,7 @@
     {
       "id": "computer_science/double",
       "title": "double",
-      "content": "# Double (double precision, double-precision float)\n\n\nDouble is a floating-point\n[data type](computer_science/data_type) used to represent an approximation of a\n[real number](mathematics/real_number) with finite [precision](computer_science/floating_point_precision). In many systems, a double provides\nabout twice the [precision](computer_science/floating_point_precision) of a [float](computer_science/float) because it allocates more\n[bits](computer_science/bit) to its [mantissa](computer_science/mantissa) and\n[exponent](mathematics/exponent).\n\n---\n\nA 32-[bit](computer_science/bit) [single-precision float](computer_science/float) typically keeps\nabout 7 significant decimal [digits](mathematics/digit), while a\n64-[bit](computer_science/bit) double keeps about 15-16. For\nexample, the [constant](mathematics/constant) [pi](mathematics/pi)\n(approximately 3.14159265358979) can be [stored](computer_science/storage) more\naccurately in a double than in a\n[float](computer_science/float), because its larger [mantissa](computer_science/mantissa) retains\nmore significant [bits](computer_science/bit).",
+      "content": "# Double (double precision, double-precision float)\n\n\nDouble is a floating-point\n[data type](computer_science/data_type) used to represent an approximation of a\n[real number](mathematics/real_number) with finite [precision](computer_science/floating_point_precision). In many systems, a double provides\nmore [precision](computer_science/floating_point_precision) than a [float](computer_science/float) because it allocates more\n[bits](computer_science/bit) to its [mantissa](computer_science/mantissa). Its additional\n[exponent](mathematics/exponent) [bits](computer_science/bit) allow larger and smaller values.\n\n---\n\nA 32-[bit](computer_science/bit) [single-precision float](computer_science/float) typically keeps\nabout 7 significant decimal [digits](mathematics/digit), while a\n64-[bit](computer_science/bit) double keeps about 15-16. For\nexample, the [constant](mathematics/constant) [pi](mathematics/pi)\n(approximately 3.14159265358979) can be [stored](computer_science/storage) more\naccurately in a double than in a\n[float](computer_science/float), because its larger [mantissa](computer_science/mantissa) retains\nmore significant [bits](computer_science/bit).",
       "aliases": [
         "double precision",
         "double-precision float"
@@ -11018,7 +11020,7 @@
         "text": "Which option explains why a double is used instead of a [float](computer_science/float) for about 15 significant [digits](mathematics/digit)?",
         "options": [
           "It uses no [exponent](mathematics/exponent)",
-          "It allocates more [bits](computer_science/bit) to its [mantissa](computer_science/mantissa) and [exponent](mathematics/exponent)",
+          "It allocates more [bits](computer_science/bit) to its [mantissa](computer_science/mantissa), allowing more significant [digits](mathematics/digit); its [exponent](mathematics/exponent) [bits](computer_science/bit) allow larger and smaller values",
           "It [stores](computer_science/storage) exact values",
           "It uses decimal arithmetic"
         ],
@@ -11215,7 +11217,7 @@
     {
       "id": "computer_science/boyer_moore_majority_vote_algorithm",
       "title": "boyer_moore_majority_vote_algorithm",
-      "content": "# Boyer-Moore majority vote algorithm (Boyer-Moore voting algorithm)\n\n\nAn [algorithm](mathematics/algorithm) that finds the\n[majority element](mathematics/majority_element) in a [sequence](mathematics/sequence)\nusing a single [pass](mathematics/iteration) through the [data](computer_science/data). It\nis an\n[in-place algorithm](computer_science/in_place_algorithm) that maintains two\n[variables](computer_science/variable): a candidate [element](mathematics/item) and a counter.\nThe [algorithm](mathematics/algorithm) [iterates](mathematics/iteration) through the\n[sequence](mathematics/sequence); when the counter is zero it sets the current\n[element](mathematics/item) as the candidate, then increments the counter if the current\n[element](mathematics/item) matches the candidate or decrements it otherwise. It has a\n[time complexity](mathematics/time_complexity) of [O(n)](mathematics/big_o_notation) and a\n[space complexity](mathematics/space_complexity) of [O(1)](mathematics/big_o_notation).\n\n---\n\nFor the [sequence](mathematics/sequence) (1, 1, 2, 2, 2), the\n[algorithm](mathematics/algorithm) starts with candidate unset and counter 0.\n\nReading left to right:\n\n- [element](mathematics/item) 1: candidate = 1, counter = 1\n\n- [element](mathematics/item) 1: candidate = 1, counter = 2\n\n- [element](mathematics/item) 2: candidate = 1, counter = 1\n\n- [element](mathematics/item) 2: candidate = 1, counter = 0\n\n- [element](mathematics/item) 2: candidate = 2, counter = 1\n\nWith counter above zero the surviving candidate is 2, which is the\n[majority element](mathematics/majority_element).",
+      "content": "# Boyer-Moore majority vote algorithm (Boyer-Moore voting algorithm)\n\n\nAn [algorithm](mathematics/algorithm) that finds a candidate for the\n[majority element](mathematics/majority_element) in a [sequence](mathematics/sequence)\nusing a single [pass](mathematics/iteration) through the [data](computer_science/data). A second\n[pass](mathematics/iteration) must verify that the candidate appears more than half the time before it is used as the\n[majority element](mathematics/majority_element). It is an\n[in-place algorithm](computer_science/in_place_algorithm) that maintains two\n[variables](computer_science/variable): a candidate [element](mathematics/item) and a counter.\nThe [algorithm](mathematics/algorithm) [iterates](mathematics/iteration) through the\n[sequence](mathematics/sequence); when the counter is zero it sets the current\n[element](mathematics/item) as the candidate, then increments the counter if the current\n[element](mathematics/item) matches the candidate or decrements it otherwise. It has a\n[time complexity](mathematics/time_complexity) of [O(n)](mathematics/big_o_notation) and a\n[space complexity](mathematics/space_complexity) of [O(1)](mathematics/big_o_notation).\n\n---\n\nFor the [sequence](mathematics/sequence) (1, 1, 2, 2, 2), the\n[algorithm](mathematics/algorithm) starts with candidate unset and counter 0.\n\nReading left to right:\n\n- [element](mathematics/item) 1: candidate = 1, counter = 1\n\n- [element](mathematics/item) 1: candidate = 1, counter = 2\n\n- [element](mathematics/item) 2: candidate = 1, counter = 1\n\n- [element](mathematics/item) 2: candidate = 1, counter = 0\n\n- [element](mathematics/item) 2: candidate = 2, counter = 1\n\nWith counter above zero the surviving candidate is 2. A second [pass](mathematics/iteration) checks that 2 appears 3 times out of 5, so\nit is the [majority element](mathematics/majority_element).",
       "aliases": [
         "Boyer-Moore voting algorithm"
       ],
@@ -11570,13 +11572,13 @@
     {
       "id": "computer_science/unicode",
       "title": "unicode",
-      "content": "# unicode\n\n\nA [character encoding](computer_science/character_encoding) standard that aims to provide a \n[unique](mathematics/uniqueness) number for every\n[character](computer_science/character), regardless of the [system](computer_science/operating_system).\n\n---\n\nEach [character](computer_science/character) is assigned a code point, written as U+ followed by a\n[hexadecimal](computer_science/hexadecimal_code) number. For example, `A`\nis assigned U+0041, the [digit](mathematics/digit) `0` is U+0030, and the\n[symbol](mathematics/symbol) `€` is U+20AC. No two\n[characters](computer_science/character) share the same code point.",
+      "content": "# unicode\n\n\nA standard that assigns a [unique](mathematics/uniqueness) number (a code point) to every\n[character](computer_science/character), regardless of the [system](computer_science/operating_system). It is not itself a\n[character encoding](computer_science/character_encoding); encoding schemes represent each code point in different ways.\n\n---\n\nEach [character](computer_science/character) is assigned a code point, written as U+ followed by a\n[hexadecimal](computer_science/hexadecimal_code) number. For example, `A`\nis assigned U+0041, the [digit](mathematics/digit) `0` is U+0030, and the\n[symbol](mathematics/symbol) `€` is U+20AC. No two\n[characters](computer_science/character) share the same code point.",
       "aliases": [],
       "deps": [
-        "computer_science/character_encoding",
         "mathematics/uniqueness",
         "computer_science/character",
         "computer_science/operating_system",
+        "computer_science/character_encoding",
         "computer_science/hexadecimal_code",
         "mathematics/digit",
         "mathematics/symbol",
@@ -11597,7 +11599,7 @@
     {
       "id": "computer_science/utf",
       "title": "utf",
-      "content": "# utf (Unicode Transformation Format)\n\n\nUTF is a [character encoding](computer_science/character_encoding)\nstandard that represents [Unicode](computer_science/unicode) \n[characters](computer_science/character) using variable-length \n[sequences](mathematics/sequence) of [bytes](computer_science/byte).\n\n---\n\nThe [character](computer_science/character) `A` (code point U+0041) is represented by a single\n[byte](computer_science/byte), while `€`\n(code point U+20AC) requires three [bytes](computer_science/byte).\n[Characters](computer_science/character) with higher code points may\nneed up to four [bytes](computer_science/byte), so the number of\n[bytes](computer_science/byte) per\n[character](computer_science/character) varies.",
+      "content": "# utf (Unicode Transformation Format)\n\n\nUTF is a family of [character encoding](computer_science/character_encoding) schemes that represent\n[Unicode](computer_science/unicode) [characters](computer_science/character) using\n[sequences](mathematics/sequence) of [bytes](computer_science/byte). The number of [bytes](computer_science/byte) depends\non the particular scheme and [character](computer_science/character).\n\n---\n\nIn one common UTF scheme, the [character](computer_science/character) `A` (code point U+0041) is represented by a single\n[byte](computer_science/byte), while `€`\n(code point U+20AC) requires three [bytes](computer_science/byte).\n[Characters](computer_science/character) with higher code points may\nneed up to four [bytes](computer_science/byte) in that scheme, so the number of\n[bytes](computer_science/byte) per\n[character](computer_science/character) varies.",
       "aliases": [
         "Unicode Transformation Format"
       ],
@@ -11765,7 +11767,7 @@
     {
       "id": "computer_science/artificial_intelligence",
       "title": "artificial_intelligence",
-      "content": "# artificial intelligence (AI)\n\n\nArtificial intelligence is the ability of a [machine](computer_science/machine) to perform tasks that are typically\nassociated with intelligent beings, such as understanding language, recognizing images, reasoning, or making\ndecisions. It is also the name of the field of computer science that creates such\n[programs](computer_science/program). An AI system is not given an explicit rule for every possible\nsituation; instead, it is designed to act based on the [data](computer_science/data) it receives.\n\n---\n\nA spam filter is an example of AI: it examines each incoming email and decides whether the email is unwanted.\nInstead of relying only on a fixed [list](computer_science/list) of banned words written by a person, the\nfilter can notice patterns in\nthe emails that users have marked as spam, and use these patterns to judge new messages it has never seen before.",
+      "content": "# artificial intelligence (AI)\n\n\nArtificial intelligence is the ability of a [machine](computer_science/machine) to perform tasks that are typically\nassociated with intelligent beings, such as understanding language, recognizing images, reasoning, or making\ndecisions. It is also the name of the field of computer science that creates such\n[programs](computer_science/program). An AI system can follow explicit rules written by a person or learn\npatterns from [data](computer_science/data); not every AI system learns from [data](computer_science/data).\n\n---\n\nA spam filter is an example of AI: it examines each incoming email and decides whether the email is unwanted.\nInstead of relying only on a fixed [list](computer_science/list) of banned words written by a person, the\nfilter can notice patterns in\nthe emails that users have marked as spam, and use these patterns to judge new messages it has never seen before.",
       "aliases": [
         "AI"
       ],
@@ -11777,7 +11779,7 @@
       ],
       "level": 32,
       "question": {
-        "text": "Which spam filter is an example of AI: one with fixed banned words or one that learns patterns from [data](computer_science/data)?",
+        "text": "Which spam filter uses AI that learns patterns from [data](computer_science/data) rather than only fixed rules?",
         "options": [
           "The fixed [list](computer_science/list)",
           "The filter that learns patterns",
@@ -12103,7 +12105,7 @@
     {
       "id": "computer_science/vocabulary",
       "title": "vocabulary",
-      "content": "# vocabulary (token vocabulary)\n\n\nA vocabulary is the fixed [set](mathematics/set) of all [tokens](computer_science/token) that a\n[language model](computer_science/language_model) can read or produce. Each\n[token](computer_science/token) in the vocabulary has its own number,\ncalled\nits [token](computer_science/token) id, so every text is given to the\n[model](computer_science/machine_learning_model) as a\n[sequence](mathematics/sequence) of these numbers. A text can only be represented\nif all of its\n[tokens](computer_science/token) are in the\nvocabulary.\n\n---\n\nA vocabulary may contain the 50,000 most common [tokens](computer_science/token) of a language,\nincluding `the`, `cat`, `ing` and `,`. The text `the cat` is then represented by the\n[token](computer_science/token) ids of its two [tokens](computer_science/token), for example `18`\nand `2344`. A word that is not in the vocabulary, such as a rare name, cannot be passed to the\n[model](computer_science/machine_learning_model) as one piece; it\nhas to be split into smaller [tokens](computer_science/token) that are in the vocabulary.",
+      "content": "# vocabulary (token vocabulary)\n\n\nA vocabulary is the fixed [set](mathematics/set) of all [tokens](computer_science/token) that a\n[language model](computer_science/language_model) can read or produce. Each\n[token](computer_science/token) in the vocabulary has its own number,\ncalled\nits [token](computer_science/token) id, so a text is given to the\n[model](computer_science/machine_learning_model) as a\n[sequence](mathematics/sequence) of these numbers after it is split into [tokens](computer_science/token). A text can be represented\nwhen it can be split into [tokens](computer_science/token) in the vocabulary or when a rule gives other\n[tokens](computer_science/token) an unknown [token](computer_science/token) id.\n\n---\n\nA vocabulary may contain the 50,000 most common [tokens](computer_science/token) of a language,\nincluding `the`, `cat`, `ing` and `,`. The text `the cat` is then represented by the\n[token](computer_science/token) ids of its two [tokens](computer_science/token), for example `18`\nand `2344`. A word that is not in the vocabulary, such as a rare name, cannot be passed to the\n[model](computer_science/machine_learning_model) as one piece; it\ncan be split into smaller [tokens](computer_science/token) that are in the vocabulary or given an unknown\n[token](computer_science/token) id.",
       "aliases": [
         "token vocabulary"
       ],
@@ -12116,10 +12118,10 @@
       ],
       "level": 25,
       "question": {
-        "text": "If a rare name is absent from the vocabulary, what must happen before the [model](computer_science/machine_learning_model) reads it?",
+        "text": "If a rare name is absent from the vocabulary, which option can allow the [model](computer_science/machine_learning_model) to read it?",
         "options": [
           "Increase the [model](computer_science/machine_learning_model)'s size",
-          "Split it into smaller known [tokens](computer_science/token)",
+          "Split it into smaller known [tokens](computer_science/token) or use an unknown [token](computer_science/token) id",
           "Delete the name",
           "Use arbitrary ids"
         ],
@@ -12156,24 +12158,24 @@
     {
       "id": "computer_science/tokenization",
       "title": "tokenization",
-      "content": "# tokenization (tokenisation)\n\n\nTokenization is the process of splitting a [string](computer_science/string) into [tokens](computer_science/token).\nIt follows fixed rules, so the same text is always split into the same [tokens](computer_science/token), and\njoining the [tokens](computer_science/token) gives back the original text. Tokenization is needed because a\n[language model](computer_science/language_model) does not read text directly: it receives a\n[sequence](mathematics/sequence) of\n[tokens](computer_science/token).\n\n---\n\nWith one [tokenizer](computer_science/tokenizer), the text `Don't stop!` may be split into the\n[tokens](computer_science/token) `Don`, `'t`, ` stop` and `!`. With another\n[tokenizer](computer_science/tokenizer), the same text may be\nsplit differently, for example into `Do`, `n't`, ` stop` and `!`. How a text is split depends only on the text and on\nthe [tokenizer](computer_science/tokenizer), not on the\n[language model](computer_science/language_model) that reads the\n[tokens](computer_science/token).",
+      "content": "# tokenization (tokenisation)\n\n\nTokenization is the process of splitting a [string](computer_science/string) into [tokens](computer_science/token).\nA [tokenizer](computer_science/tokenizer) with fixed rules splits the same text into the same [tokens](computer_science/token), and\njoining the [tokens](computer_science/token) can give back the original text. A second\n[tokenizer](computer_science/tokenizer) can split the same text differently. Tokenization is needed because a\n[language model](computer_science/language_model) does not read text directly: it receives a\n[sequence](mathematics/sequence) of\n[tokens](computer_science/token).\n\n---\n\nWith one [tokenizer](computer_science/tokenizer), the text `Don't stop!` may be split into the\n[tokens](computer_science/token) `Don`, `'t`, ` stop` and `!`. With another\n[tokenizer](computer_science/tokenizer), the same text may be\nsplit differently, for example into `Do`, `n't`, ` stop` and `!`. How a text is split depends on the text and on\nthe [tokenizer](computer_science/tokenizer), not on the\n[language model](computer_science/language_model) that reads the\n[tokens](computer_science/token).",
       "aliases": [
         "tokenisation"
       ],
       "deps": [
         "computer_science/string",
         "computer_science/token",
+        "computer_science/tokenizer",
         "computer_science/language_model",
         "mathematics/sequence",
-        "computer_science/tokenizer",
         "mathematics/randomness"
       ],
       "level": 27,
       "question": {
-        "text": "The same [tokenizer](computer_science/tokenizer) splits the same text identically on every run. Which option explains why?",
+        "text": "A [tokenizer](computer_science/tokenizer) with fixed rules splits the same text identically on every run. Which option explains why?",
         "options": [
           "It uses [randomness](mathematics/randomness)",
-          "It follows fixed rules, so the same text is always split into the same [tokens](computer_science/token)",
+          "Its fixed rules give the same [tokens](computer_science/token) for the same text",
           "It depends on the weather",
           "It changes every run"
         ],
@@ -12323,7 +12325,7 @@
     {
       "id": "computer_science/context",
       "title": "context",
-      "content": "# context (model context)\n\n\nThe context is the [sequence](mathematics/sequence) of [tokens](computer_science/token) that a\n[language model](computer_science/language_model)\ntakes into account when it produces its [output](mathematics/output). It is the entire view that the\n[model](computer_science/machine_learning_model) has of a conversation: every\n[token](computer_science/token) in the context can influence the\n[output](mathematics/output), and nothing outside the context can.\nThe context starts with the [prompt](computer_science/prompt) and grows with every\n[token](computer_science/token) the\n[model](computer_science/machine_learning_model) generates.\n\n---\n\nA [model](computer_science/machine_learning_model) is given the [prompt](computer_science/prompt)\n`Translate to French: hello`, and\nthe [tokens](computer_science/token) of this\n[prompt](computer_science/prompt) form the context. After the\n[model](computer_science/machine_learning_model) generates `Bonjour`,\nthe context consists of the [prompt](computer_science/prompt) followed by `Bonjour`,\nand the next [token](computer_science/token) is\nchosen based on this longer context.",
+      "content": "# context (model context)\n\n\nThe context is the [sequence](mathematics/sequence) of [tokens](computer_science/token) that a\n[language model](computer_science/language_model)\ntakes into account when it produces its [output](mathematics/output). Every\n[token](computer_science/token) in the context can influence the\n[output](mathematics/output), but the [parameters](computer_science/model_parameter) and rules\nused to choose the next [token](computer_science/token) also influence it.\nThe context starts with the [prompt](computer_science/prompt) and grows with every\n[token](computer_science/token) the\n[model](computer_science/machine_learning_model) generates.\n\n---\n\nA [model](computer_science/machine_learning_model) is given the [prompt](computer_science/prompt)\n`Translate to French: hello`, and\nthe [tokens](computer_science/token) of this\n[prompt](computer_science/prompt) form the context. After the\n[model](computer_science/machine_learning_model) generates `Bonjour`,\nthe context consists of the [prompt](computer_science/prompt) followed by `Bonjour`,\nand the next [token](computer_science/token) is\nchosen based on this longer context.",
       "aliases": [
         "model context"
       ],
@@ -12332,14 +12334,15 @@
         "computer_science/token",
         "computer_science/language_model",
         "mathematics/output",
-        "computer_science/machine_learning_model",
-        "computer_science/prompt"
+        "computer_science/model_parameter",
+        "computer_science/prompt",
+        "computer_science/machine_learning_model"
       ],
       "level": 27,
       "question": {
         "text": "After `Translate to French: hello` and then `Bonjour`, what can influence what comes next?",
         "options": [
-          "Every [token](computer_science/token) in the context; nothing outside the context can",
+          "Every [token](computer_science/token) in the context, the [parameters](computer_science/model_parameter), and the rules used to choose the next [token](computer_science/token) can influence the [output](mathematics/output)",
           "Only the [prompt](computer_science/prompt)",
           "Only the last [token](computer_science/token)",
           "[Tokens](computer_science/token) outside the context"
@@ -12472,7 +12475,7 @@
     {
       "id": "computer_science/next_token_prediction",
       "title": "next_token_prediction",
-      "content": "# next-token prediction\n\n\nNext-token prediction is the task of predicting which [token](computer_science/token) follows a given\n[context](computer_science/context). A [language model](computer_science/language_model) [solves](mathematics/solution) it by [calculating](mathematics/computation) a\n[probability](mathematics/probability) for every [token](computer_science/token) in the\n[vocabulary](computer_science/vocabulary), using only the [tokens](computer_science/token) that come before. It is the\ntask a [language model](computer_science/language_model) is [trained](computer_science/training) on: during [training](computer_science/training),\nthe [model](computer_science/machine_learning_model) is shown texts and learns to give a high\n[probability](mathematics/probability) to the\n[token](computer_science/token) that actually comes next.\n\n---\n\nFor the [context](computer_science/context) `The cat sat on the`, the\n[model](computer_science/machine_learning_model) may give the\n[token](computer_science/token) ` mat` a [probability](mathematics/probability)\nof 0.4, ` floor` 0.2 and ` roof` 0.05, with the rest spread over other [tokens](computer_science/token). The\n[model](computer_science/machine_learning_model) does not see what actually follows; it estimates the\n[probabilities](mathematics/probability) from\nthe preceding [tokens](computer_science/token) alone.",
+      "content": "# next-token prediction\n\n\nNext-token prediction is the task of predicting which [token](computer_science/token) follows a given\n[context](computer_science/context). A [language model](computer_science/language_model) that produces text one\n[token](computer_science/token) at a time [solves](mathematics/solution) it by [calculating](mathematics/computation) a\n[probability](mathematics/probability) for every [token](computer_science/token) in the\n[vocabulary](computer_science/vocabulary), using only the [tokens](computer_science/token) that come before. It is the\n[training](computer_science/training) task for such a [language model](computer_science/language_model): during [training](computer_science/training),\nthe [model](computer_science/machine_learning_model) is shown texts and learns to give a high\n[probability](mathematics/probability) to the\n[token](computer_science/token) that actually comes next.\n\n---\n\nFor the [context](computer_science/context) `The cat sat on the`, the\n[model](computer_science/machine_learning_model) may give the\n[token](computer_science/token) ` mat` a [probability](mathematics/probability)\nof 0.4, ` floor` 0.2 and ` roof` 0.05, with the rest spread over other [tokens](computer_science/token). The\n[model](computer_science/machine_learning_model) does not see what actually follows; it estimates the\n[probabilities](mathematics/probability) from\nthe preceding [tokens](computer_science/token) alone.",
       "aliases": [],
       "deps": [
         "computer_science/token",
@@ -13116,7 +13119,7 @@
     {
       "id": "computer_science/training_data",
       "title": "training_data",
-      "content": "# training data (training set, training dataset)\n\n\nTraining data is the [dataset](computer_science/dataset) that a\n[machine learning model](computer_science/machine_learning_model) is\n[trained](computer_science/training) on: the [collection](mathematics/collection) of examples from which the\n[model](computer_science/machine_learning_model) learns. The training data determines what the\n[model](computer_science/machine_learning_model) can learn. Patterns, errors, and\n[biases](computer_science/bias) that are present in\nthe training data are learned as well, and what is not in the training data cannot be learned from it.\n\n---\n\nA [model](computer_science/machine_learning_model) that recognizes cats is\n[trained](computer_science/training) on 50,000 photos of cats, each\n[labeled](mathematics/label) \"cat\". All the photos are taken indoors, so the\n[model](computer_science/machine_learning_model) learns to connect cats with indoor backgrounds. On a photo of\na cat on a beach it fails, because nothing in its training\ndata connects a cat with a beach.",
+      "content": "# training data (training set, training dataset)\n\n\nTraining data is the [dataset](computer_science/dataset) that a\n[machine learning model](computer_science/machine_learning_model) is\n[trained](computer_science/training) on: the [collection](mathematics/collection) of examples from which the\n[model](computer_science/machine_learning_model) learns. The training data shapes what the\n[model](computer_science/machine_learning_model) can learn. Patterns, errors, and\n[biases](computer_science/bias) that are present in\nthe training data can be learned as well, and missing kinds of examples can give wrong answers on unseen cases.\n\n---\n\nA [model](computer_science/machine_learning_model) that recognizes cats is\n[trained](computer_science/training) on 50,000 photos of cats, each\n[labeled](mathematics/label) \"cat\". All the photos are taken indoors, so the\n[model](computer_science/machine_learning_model) learns to connect cats with indoor backgrounds. On a photo of\na cat on a beach it can fail because its training data contains no example of a cat on a beach.",
       "aliases": [
         "training set",
         "training dataset"
@@ -13133,7 +13136,7 @@
       "question": {
         "text": "All cat photos are indoors, and the [model](computer_science/machine_learning_model) fails on a cat at the beach. Which option explains what the training data determines?",
         "options": [
-          "Because the training data determines what the [model](computer_science/machine_learning_model) can learn; patterns, errors, and [biases](computer_science/bias) present in it are learned as well",
+          "Training data shapes what the [model](computer_science/machine_learning_model) can learn; patterns, errors, and [biases](computer_science/bias) present in it can be learned, and missing examples can give wrong answers on unseen cases",
           "Because training data is always correct",
           "Because [models](computer_science/machine_learning_model) are too small",
           "Because of the [dataset](computer_science/dataset) size"
@@ -13245,7 +13248,7 @@
     {
       "id": "computer_science/subword_tokenization",
       "title": "subword_tokenization",
-      "content": "# subword tokenization (subword tokenisation, subword splitting)\n\n\nSubword tokenization is a [tokenization](computer_science/tokenization) that splits words into pieces that are smaller than\nwords. Frequent words stay whole, and rare words are split into frequent parts. With this method, a\n[vocabulary](computer_science/vocabulary) of a fixed size covers every text, also words that were never seen before. The\n[model](computer_science/machine_learning_model) can recognize related words such as `play`, `player`, and\n`playing` through the parts that they share.\n\n---\n\nWith subword tokenization, the frequent word `playing` stays one [token](computer_science/token), while the rare\nword `unplayable` is split into `un`, `play`, and `able`. All three parts are frequent and already in the\n[vocabulary](computer_science/vocabulary), so the word can be [tokenized](computer_science/tokenizer) although the\n[tokenizer](computer_science/tokenizer) has never seen it.",
+      "content": "# subword tokenization (subword tokenisation, subword splitting)\n\n\nSubword tokenization is a [tokenization](computer_science/tokenization) that splits words into pieces that are smaller than\nwords. Frequent words stay whole, and rare words are split into frequent parts. With this method, a\n[vocabulary](computer_science/vocabulary) of a fixed size can represent many unseen words by combining known parts and can\nneed fewer [tokens](computer_science/token) outside the [vocabulary](computer_science/vocabulary), but unknown [tokens](computer_science/token) can still be needed. The\n[model](computer_science/machine_learning_model) can recognize related words such as `play`, `player`, and\n`playing` through the parts that they share.\n\n---\n\nWith subword tokenization, the frequent word `playing` stays one [token](computer_science/token), while the rare\nword `unplayable` is split into `un`, `play`, and `able`. All three parts are frequent and already in the\n[vocabulary](computer_science/vocabulary), so the word can be [tokenized](computer_science/tokenizer) although the\n[tokenizer](computer_science/tokenizer) has never seen it.",
       "aliases": [
         "subword tokenisation",
         "subword splitting"
@@ -13253,15 +13256,15 @@
       "deps": [
         "computer_science/tokenization",
         "computer_science/vocabulary",
-        "computer_science/machine_learning_model",
         "computer_science/token",
+        "computer_science/machine_learning_model",
         "computer_science/tokenizer"
       ],
       "level": 28,
       "question": {
         "text": "A [tokenizer](computer_science/tokenizer) has never seen `unplayable` but knows the frequent parts `un`, `play`, and `able`. Which option explains the benefit of splitting it?",
         "options": [
-          "A [vocabulary](computer_science/vocabulary) of a fixed size covers every text, also words never seen before",
+          "Known parts can represent many unseen words and need fewer [tokens](computer_science/token) outside the [vocabulary](computer_science/vocabulary), but unknown [tokens](computer_science/token) can still be needed",
           "It uses no [vocabulary](computer_science/vocabulary)",
           "It makes texts shorter",
           "It removes rare words"
@@ -13272,7 +13275,7 @@
     {
       "id": "computer_science/generative_ai",
       "title": "generative_ai",
-      "content": "# generative AI (gen AI, generative artificial intelligence)\n\n\nGenerative AI is the part of\n[artificial intelligence](computer_science/artificial_intelligence) that produces new content in\nresponse to a request: text, images, audio, or [code](computer_science/code). A generative\n[model](computer_science/machine_learning_model) does not look the\nanswer up in a database. It creates the content step by step, based on patterns that it learned from its\n[training data](computer_science/training_data). For text, this is the\n[text generation](computer_science/text_generation) of a\n[language model](computer_science/language_model). For images, the\n[model](computer_science/machine_learning_model) creates a new picture that\nmatches the request.\n\n---\n\nAsked to `Write a short poem about the sea`, a generative [model](computer_science/machine_learning_model)\nproduces new lines that no one has written\nbefore. Asked for `a red bicycle on a beach`, a [model](computer_science/machine_learning_model) for\nimages produces a new picture that shows exactly\nthis, although no such picture is in its [training data](computer_science/training_data).",
+      "content": "# generative AI (gen AI, generative artificial intelligence)\n\n\nGenerative AI is the part of\n[artificial intelligence](computer_science/artificial_intelligence) that produces new content in\nresponse to a request: text, images, audio, or [code](computer_science/code). A generative\n[model](computer_science/machine_learning_model) creates the content step by step, based on patterns that it learned from its\n[training data](computer_science/training_data), rather than only returning a [stored](computer_science/storage) answer. For text, this is the\n[text generation](computer_science/text_generation) of a\n[language model](computer_science/language_model). For images, the\n[model](computer_science/machine_learning_model) creates a new picture that\nmatches the request.\n\n---\n\nAsked to `Write a short poem about the sea`, a generative [model](computer_science/machine_learning_model)\nproduces new lines that no one has written\nbefore. Asked for `a red bicycle on a beach`, a [model](computer_science/machine_learning_model) for\nimages produces a new picture that shows exactly\nthis, although no such picture is in its [training data](computer_science/training_data).",
       "aliases": [
         "gen AI",
         "generative artificial intelligence"
@@ -13282,6 +13285,7 @@
         "computer_science/code",
         "computer_science/machine_learning_model",
         "computer_science/training_data",
+        "computer_science/storage",
         "computer_science/text_generation",
         "computer_science/language_model"
       ],
@@ -13328,7 +13332,7 @@
     {
       "id": "computer_science/pretraining",
       "title": "pretraining",
-      "content": "# pretraining (pre-training)\n\n\nPretraining is the first and largest phase in the [training](computer_science/training) of a\n[language model](computer_science/language_model). The\n[model](computer_science/machine_learning_model) is [trained](computer_science/training) on a massive\n[dataset](computer_science/dataset) of text to [solve](mathematics/solution) the task of\n[next token prediction](computer_science/next_token_prediction). From its\n[training data](computer_science/training_data) it learns the regularities of the language and a wide\nrange of knowledge that is expressed in texts. After pretraining, the\n[model](computer_science/machine_learning_model) can continue any text in a plausible\nway, but it does not yet follow [instructions](mathematics/instruction) or answer questions.\n\n---\n\nA [model](computer_science/machine_learning_model) is pretrained on a large\n[collection](mathematics/collection) of texts from the internet, books, and articles. The\n[training](computer_science/training) runs for months on many [machines](computer_science/machine).\nThe [pretrained model](computer_science/pretrained_model) continues the text `The capital of France is`\nwell. When it is given the\nquestion `What is the capital of France?`, it may answer with another question, because questions in its\n[training data](computer_science/training_data) are often followed by more\nquestions.",
+      "content": "# pretraining (pre-training)\n\n\nPretraining is a common initial phase in the [training](computer_science/training) of a\n[language model](computer_science/language_model). The\n[model](computer_science/machine_learning_model) is often [trained](computer_science/training) on a massive\n[dataset](computer_science/dataset) of text to [solve](mathematics/solution) the task of\n[next token prediction](computer_science/next_token_prediction). From its\n[training data](computer_science/training_data) it learns the regularities of the language and a wide\nrange of knowledge that is expressed in texts. After pretraining, the\n[model](computer_science/machine_learning_model) can continue any text in a plausible\nway, but it may not yet follow [instructions](mathematics/instruction) or answer questions well.\n\n---\n\nA [model](computer_science/machine_learning_model) is pretrained on a large\n[collection](mathematics/collection) of texts from the internet, books, and articles. The\n[training](computer_science/training) can run for months on many [machines](computer_science/machine).\nThe [pretrained model](computer_science/pretrained_model) continues the text `The capital of France is`\nwell. When it is given the\nquestion `What is the capital of France?`, it may answer with another question, because questions in its\n[training data](computer_science/training_data) are often followed by more\nquestions.",
       "aliases": [
         "pre-training"
       ],
@@ -13360,7 +13364,7 @@
     {
       "id": "computer_science/fine_tuning",
       "title": "fine_tuning",
-      "content": "# fine-tuning (fine tuning, finetuning)\n\n\nFine-tuning is a [training](computer_science/training) that continues the [pretraining](computer_science/pretraining) of a\n[model](computer_science/machine_learning_model) on a\nsmaller [dataset](computer_science/dataset) of one specific task. The [parameters](computer_science/model_parameter)\nof the [model](computer_science/machine_learning_model) are changed a little, so that the\n[model](computer_science/machine_learning_model) keeps what it learned before and gets better at the task.\nFine-tuning needs much less [data](computer_science/data) and much less [computation](mathematics/computation)\nthan\n[pretraining](computer_science/pretraining). It is used to improve the performance of a\n[model](computer_science/machine_learning_model) on one task, or\nto teach it a fixed style or format.\n\n---\n\nA company takes a [language model](computer_science/language_model) after\n[pretraining](computer_science/pretraining) and fine-tunes it on 5,000 of its own customer emails, each\ntogether with the answer that its support team wrote. After fine-tuning, the\n[model](computer_science/machine_learning_model) writes answers in the style of the\ncompany and uses the names of its products, which were not in the [pretraining](computer_science/pretraining)\n[data](computer_science/data).",
+      "content": "# fine-tuning (fine tuning, finetuning)\n\n\nFine-tuning is a [training](computer_science/training) that continues from the [pretraining](computer_science/pretraining) of a\n[model](computer_science/machine_learning_model) on a [dataset](computer_science/dataset) for one specific task, often\na smaller [dataset](computer_science/dataset). It updates some or all [parameters](computer_science/model_parameter)\nof the [model](computer_science/machine_learning_model) so that the\n[model](computer_science/machine_learning_model) gets better at the task.\nFine-tuning often needs less [data](computer_science/data) and less [computation](mathematics/computation)\nthan [pretraining](computer_science/pretraining). It is used to improve the performance of a\n[model](computer_science/machine_learning_model) on one task, or\nto teach it a fixed style or format.\n\n---\n\nA company takes a [language model](computer_science/language_model) after\n[pretraining](computer_science/pretraining) and fine-tunes it on 5,000 of its own customer emails, each\ntogether with the answer that its support team wrote. After fine-tuning, the\n[model](computer_science/machine_learning_model) writes answers in the style of the\ncompany and uses the names of its products, which may not have been in the [pretraining](computer_science/pretraining)\n[data](computer_science/data).",
       "aliases": [
         "fine tuning",
         "finetuning"
@@ -13379,7 +13383,7 @@
       "question": {
         "text": "A [language model](computer_science/language_model) is [trained](computer_science/training) further on 500 support emails with answers. Which option describes this step?",
         "options": [
-          "It continues [pretraining](computer_science/pretraining) on a smaller [dataset](computer_science/dataset) of one specific task, changing the [parameters](computer_science/model_parameter) only a little",
+          "It continues from [pretraining](computer_science/pretraining) on a [dataset](computer_science/dataset) for one specific task, updating some or all [parameters](computer_science/model_parameter) for that task",
           "It uses more [data](computer_science/data)",
           "It does not change [parameters](computer_science/model_parameter)",
           "It starts from scratch"
@@ -13390,7 +13394,7 @@
     {
       "id": "computer_science/instruction_tuning",
       "title": "instruction_tuning",
-      "content": "# instruction tuning (instruction fine-tuning)\n\n\nInstruction tuning is a [fine-tuning](computer_science/fine_tuning) in which a\n[language model](computer_science/language_model) after [pretraining](computer_science/pretraining) is [trained](computer_science/training) on a\n[dataset](computer_science/dataset) of pairs: an [instruction](mathematics/instruction) and a good answer to it. The\n[model](computer_science/machine_learning_model) learns\nto follow an [instruction](mathematics/instruction) that is written in natural language, instead of only\ncontinuing a text. Instruction tuning is what makes it possible to give a\n[language model](computer_science/language_model) a new task by describing it in a\n[prompt](computer_science/prompt).\n\n---\n\nA [model](computer_science/machine_learning_model) after\n[pretraining](computer_science/pretraining) continues the text `The capital of France is` well.\nWhen it is asked `What is the capital of France?`, it may continue with `What is the capital of Germany?`. After\ninstruction tuning on many pairs of questions and answers, the\n[model](computer_science/machine_learning_model) answers the same question with `Paris.`",
+      "content": "# instruction tuning (instruction fine-tuning)\n\n\nInstruction tuning is a [fine-tuning](computer_science/fine_tuning) in which a\n[language model](computer_science/language_model) after [pretraining](computer_science/pretraining) is [trained](computer_science/training) on a\n[dataset](computer_science/dataset) of pairs: an [instruction](mathematics/instruction) and a good answer to it. The\n[model](computer_science/machine_learning_model) learns\nto follow an [instruction](mathematics/instruction) that is written in natural language, instead of only\ncontinuing a text. Instruction tuning improves the ability to give a\n[language model](computer_science/language_model) a new task by describing it in a\n[prompt](computer_science/prompt); a [model](computer_science/machine_learning_model) can also use a\n[prompt](computer_science/prompt) for a new task without this tuning.\n\n---\n\nA [model](computer_science/machine_learning_model) after\n[pretraining](computer_science/pretraining) continues the text `The capital of France is` well.\nWhen it is asked `What is the capital of France?`, it may continue with `What is the capital of Germany?`. After\ninstruction tuning on many pairs of questions and answers, the\n[model](computer_science/machine_learning_model) answers the same question with `Paris.`",
       "aliases": [
         "instruction fine-tuning"
       ],
@@ -13449,7 +13453,7 @@
     {
       "id": "computer_science/knowledge_distillation",
       "title": "knowledge_distillation",
-      "content": "# knowledge distillation (distillation)\n\n\nKnowledge distillation is a method of [training](computer_science/training) in which a small\n[machine learning model](computer_science/machine_learning_model), the student, is [trained](computer_science/training) to behave like a\nlarger [model](computer_science/machine_learning_model), the teacher. The student is [trained](computer_science/training) to reproduce the\n[outputs](mathematics/output) of the teacher, often the whole [distribution](mathematics/distribution) of\n[probabilities](mathematics/probability) that the teacher gives, instead of being [trained](computer_science/training) only on the\noriginal [data](computer_science/data). The student reaches a quality close to the one of the teacher with far fewer\n[parameters](computer_science/model_parameter), which makes its [inference](computer_science/inference) faster and\ncheaper.\n\n---\n\nA [large language model](computer_science/large_language_model) answers a question with a\n[probability](mathematics/probability) for every possible next\n[token](computer_science/token). A small\n[model](computer_science/machine_learning_model) is [trained](computer_science/training) on many questions to produce the same\n[probabilities](mathematics/probability) as the large one. After\n[training](computer_science/training), the small [model](computer_science/machine_learning_model)\nanswers almost as well as the large one, and it runs several\ntimes faster.",
+      "content": "# knowledge distillation (distillation)\n\n\nKnowledge distillation is a method of [training](computer_science/training) in which a small\n[machine learning model](computer_science/machine_learning_model), the student, is [trained](computer_science/training) to behave like a\nlarger [model](computer_science/machine_learning_model), the teacher. The student is [trained](computer_science/training) to reproduce the\n[outputs](mathematics/output) of the teacher, often the whole [distribution](mathematics/distribution) of\n[probabilities](mathematics/probability) that the teacher gives, instead of being [trained](computer_science/training) only on the\noriginal [data](computer_science/data). The student aims to approach the quality of the teacher with far fewer\n[parameters](computer_science/model_parameter), which can make its [inference](computer_science/inference) faster and\ncheaper.\n\n---\n\nA [large language model](computer_science/large_language_model) answers a question with a\n[probability](mathematics/probability) for every possible next\n[token](computer_science/token). A small\n[model](computer_science/machine_learning_model) is [trained](computer_science/training) on many questions to produce the same\n[probabilities](mathematics/probability) as the large one. After\n[training](computer_science/training), the small [model](computer_science/machine_learning_model)\nanswers almost as well as the large one, and it runs several\ntimes faster.",
       "aliases": [
         "distillation"
       ],
@@ -13480,7 +13484,7 @@
     {
       "id": "computer_science/quantization",
       "title": "quantization",
-      "content": "# quantization (model quantization)\n\n\nQuantization is the process of reducing the [precision](computer_science/floating_point_precision) of the\nnumbers in which the [parameters](computer_science/model_parameter) of a\n[machine learning model](computer_science/machine_learning_model) are [stored](computer_science/storage), for example from 16\n[bits](computer_science/bit) per value to 8 [bits](computer_science/bit) or 4\n[bits](computer_science/bit). The [model](computer_science/machine_learning_model) then needs less\n[memory](computer_science/computer_memory) and runs faster on the same [hardware](computer_science/hardware), with a\nsmall loss of quality. Quantization makes it possible to run large\n[models](computer_science/machine_learning_model) on [hardware](computer_science/hardware) that\ncannot hold the original [model](computer_science/machine_learning_model).\n\n---\n\nA [model](computer_science/machine_learning_model) with 7 billion\n[parameters](computer_science/model_parameter) needs 14 GB of\n[memory](computer_science/computer_memory) when each [parameter](computer_science/model_parameter)\nis [stored](computer_science/storage) as a 16-[bit](computer_science/bit) value. With 4-[bit](computer_science/bit) quantization\nit needs about 3.5 GB, so it fits on a device with 4 GB of [memory](computer_science/computer_memory), while\nthe quality\nof its answers changes only slightly.",
+      "content": "# quantization (model quantization)\n\n\nQuantization is the process of reducing the [precision](computer_science/floating_point_precision) of the\nnumbers in which the [parameters](computer_science/model_parameter) of a\n[machine learning model](computer_science/machine_learning_model) are [stored](computer_science/storage), for example from 16\n[bits](computer_science/bit) per value to 8 [bits](computer_science/bit) or 4\n[bits](computer_science/bit). The [model](computer_science/machine_learning_model) then needs less\n[memory](computer_science/computer_memory) and can run faster on supported [hardware](computer_science/hardware), but its\nquality may get worse. Quantization makes it possible to run large\n[models](computer_science/machine_learning_model) on [hardware](computer_science/hardware) that\ncannot hold the original [model](computer_science/machine_learning_model).\n\n---\n\nA [model](computer_science/machine_learning_model) with 7 billion\n[parameters](computer_science/model_parameter) needs 14 GB of\n[memory](computer_science/computer_memory) when each [parameter](computer_science/model_parameter)\nis [stored](computer_science/storage) as a 16-[bit](computer_science/bit) value. With 4-[bit](computer_science/bit) quantization\nit needs about 3.5 GB, so it fits on a device with 4 GB of [memory](computer_science/computer_memory), while\nin this example the quality of its answers changes only slightly.",
       "aliases": [
         "model quantization"
       ],
@@ -13500,7 +13504,7 @@
           "Increases [precision](computer_science/floating_point_precision)",
           "Adds [parameters](computer_science/model_parameter)",
           "Removes [parameters](computer_science/model_parameter)",
-          "Lowers the [precision](computer_science/floating_point_precision) of the numbers in which [parameters](computer_science/model_parameter) are [stored](computer_science/storage), so the [model](computer_science/machine_learning_model) needs less memory and runs faster with a small loss of quality"
+          "Lowers the [precision](computer_science/floating_point_precision) of the numbers in which [parameters](computer_science/model_parameter) are [stored](computer_science/storage), so the [model](computer_science/machine_learning_model) needs less memory; it can run faster on supported [hardware](computer_science/hardware), and quality may get worse"
         ],
         "correct": 3
       }
@@ -13612,7 +13616,7 @@
     {
       "id": "computer_science/max_tokens",
       "title": "max_tokens",
-      "content": "# max tokens (maximum tokens, max completion tokens)\n\n\nMax tokens is a setting that limits the number of\n[tokens](computer_science/token) that a [completion](computer_science/completion) may contain. The\n[text generation](computer_science/text_generation) stops when the limit is reached, even if the text is not\nfinished. A [completion](computer_science/completion) that reaches the limit is cut in the middle of a\nsentence. The limit keeps the [output](mathematics/output) shorter, and it keeps a request from using\nmore\n[tokens](computer_science/token) than planned.\n\n---\n\nA [model](computer_science/machine_learning_model) is asked to `Write a story about a dragon`, and max\ntokens is set to 20. The\n[generation](computer_science/text_generation) stops after 20 [tokens](computer_science/token), and\nthe [completion](computer_science/completion) ends with an unfinished sentence, such\nas `The dragon opened its`. With a higher limit, the story can be completed.",
+      "content": "# max tokens (maximum tokens, max completion tokens)\n\n\nMax tokens is a setting that limits the number of\n[tokens](computer_science/token) that a [completion](computer_science/completion) may contain. The\n[text generation](computer_science/text_generation) stops when the limit is reached, even if the text is not\nfinished. A [completion](computer_science/completion) that reaches the limit can be cut off before a natural\nending, even in the middle of a sentence. The limit keeps the [output](mathematics/output) shorter, and it keeps a request from using\nmore\n[tokens](computer_science/token) than planned.\n\n---\n\nA [model](computer_science/machine_learning_model) is asked to `Write a story about a dragon`, and max\ntokens is set to 20. The\n[generation](computer_science/text_generation) stops after 20 [tokens](computer_science/token), and\nthe [completion](computer_science/completion) ends with an unfinished sentence, such\nas `The dragon opened its`. With a higher limit, the story can be completed.",
       "aliases": [
         "maximum tokens",
         "max completion tokens"
@@ -13666,7 +13670,7 @@
     {
       "id": "computer_science/reasoning_model",
       "title": "reasoning_model",
-      "content": "# reasoning model (reasoning LLM, thinking model)\n\n\nA reasoning model is a\n[large language model](computer_science/large_language_model) that is\n[trained](computer_science/training) to produce a long\n[chain-of-thought](computer_science/chain_of_thought) before its final answer. It spends more\n[tokens](computer_science/token) on thinking about a difficult [problem](mathematics/problem), which makes\nevery request slower and more expensive, but gives better [results](mathematics/result) on tasks such\nas mathematics, writing\n[code](computer_science/code), and [problems](mathematics/problem) with several steps. The\n[chain of thought](computer_science/chain_of_thought) is usually produced in a separate part of the\n[completion](computer_science/completion), which can be hidden\nfrom the user.\n\n---\n\nAsked to place five meetings into one day without overlaps, a regular\n[model](computer_science/machine_learning_model) may give a schedule in which\ntwo meetings overlap. A reasoning model first writes down the possible time slots and checks them against\neach other. Only then it gives the final schedule, in which no two meetings overlap.",
+      "content": "# reasoning model (reasoning LLM, thinking model)\n\n\nA reasoning model is a\n[large language model](computer_science/large_language_model) that is\n[trained](computer_science/training) to produce a long\n[chain-of-thought](computer_science/chain_of_thought) before its final answer. It can spend more\n[tokens](computer_science/token) on thinking about a difficult [problem](mathematics/problem), which can give better\n[results](mathematics/result) on tasks such as mathematics, writing [code](computer_science/code), and\n[problems](mathematics/problem) with several steps, but usually makes requests slower and more expensive.\nNot every request gets better [results](mathematics/result). The\n[chain of thought](computer_science/chain_of_thought) is usually produced in a separate part of the\n[completion](computer_science/completion), which can be hidden\nfrom the user.\n\n---\n\nAsked to place five meetings into one day without overlaps, a regular\n[model](computer_science/machine_learning_model) may give a schedule in which\ntwo meetings overlap. A reasoning model first writes down the possible time slots and checks them against\neach other. Only then it gives the final schedule, in which no two meetings overlap.",
       "aliases": [
         "reasoning LLM",
         "thinking model"
@@ -13684,9 +13688,9 @@
       ],
       "level": 36,
       "question": {
-        "text": "A [model](computer_science/machine_learning_model) produces a long chain before its final answer; requests are slower and more expensive, but answers are better. Which option describes the cost?",
+        "text": "A [model](computer_science/machine_learning_model) produces a long chain before its final answer and can give better answers on difficult tasks. Which option describes the cost?",
         "options": [
-          "Better [results](mathematics/result) but slower and more expensive requests, because it produces a long [chain-of-thought](computer_science/chain_of_thought) before the final answer",
+          "It can give better [results](mathematics/result) but usually makes requests slower and more expensive because it produces a long [chain-of-thought](computer_science/chain_of_thought) before the final answer",
           "Faster but worse",
           "Cheaper but no answers",
           "Nothing"
@@ -14178,7 +14182,7 @@
     {
       "id": "computer_science/model_provider",
       "title": "model_provider",
-      "content": "# model provider (inference provider, LLM provider)\n\n\nA model provider is a service that makes [machine learning models](computer_science/machine_learning_model)\navailable over a network through an [API](computer_science/application_programming_interface).\nThe provider runs the [inference](computer_science/inference) on its own\n[hardware](computer_science/hardware). An [application](computer_science/application) sends\na [prompt](computer_science/prompt)\nto the [API](computer_science/application_programming_interface) and receives the\n[completion](computer_science/completion). The [application](computer_science/application) never runs the\n[model](computer_science/machine_learning_model) itself. Using a model provider means that no\n[hardware](computer_science/hardware) for [inference](computer_science/inference) is needed, but\nevery request leaves the [application](computer_science/application) and has to be paid for, usually\nper [token](computer_science/token).\n\n---\n\nAn [application](computer_science/application) sends the [prompt](computer_science/prompt)\n`Translate to French: hello`\nto the [API](computer_science/application_programming_interface) of a model provider.\nThe provider runs a [language model](computer_science/language_model) on its own\n[hardware](computer_science/hardware) and returns the\n[completion](computer_science/completion) `Bonjour`. The\n[application](computer_science/application) pays for the\n[tokens](computer_science/token) of the [prompt](computer_science/prompt) and of the\n[completion](computer_science/completion). It does not know on which\n[hardware](computer_science/hardware) the [model](computer_science/machine_learning_model) runs.",
+      "content": "# model provider (inference provider, LLM provider)\n\n\nA model provider is a service that makes [machine learning models](computer_science/machine_learning_model)\navailable over a network through an [API](computer_science/application_programming_interface).\nThe provider runs the [inference](computer_science/inference) on its own\n[hardware](computer_science/hardware). An [application](computer_science/application) sends\na [prompt](computer_science/prompt)\nto the [API](computer_science/application_programming_interface) and receives the\n[completion](computer_science/completion). In this case, the [application](computer_science/application) does not run the\n[model](computer_science/machine_learning_model) itself. Using a model provider means that no separate\n[hardware](computer_science/hardware) for [inference](computer_science/inference) is needed, but\nevery request leaves the [application](computer_science/application) and is usually paid for according to the\nprovider's rules, often per [token](computer_science/token).\n\n---\n\nAn [application](computer_science/application) sends the [prompt](computer_science/prompt)\n`Translate to French: hello`\nto the [API](computer_science/application_programming_interface) of a model provider.\nThe provider runs a [language model](computer_science/language_model) on its own\n[hardware](computer_science/hardware) and returns the\n[completion](computer_science/completion) `Bonjour`. The\n[application](computer_science/application) pays for the\n[tokens](computer_science/token) of the [prompt](computer_science/prompt) and of the\n[completion](computer_science/completion). It does not know on which\n[hardware](computer_science/hardware) the [model](computer_science/machine_learning_model) runs.",
       "aliases": [
         "inference provider",
         "LLM provider"
@@ -14263,7 +14267,7 @@
     {
       "id": "computer_science/throughput",
       "title": "throughput",
-      "content": "# throughput\n\n\nThroughput is the number of [units](mathematics/unit) of work that a system completes in\na given time. For the [inference](computer_science/inference) of a\n[language model](computer_science/language_model), throughput is measured in\n[tokens](computer_science/token) per second, over all requests together. Throughput is raised by\nserving many requests at once. This is a [trade-off](mathematics/trade_off) with\n[latency](computer_science/latency): the more requests are served at once, the slower each single request is.\n\n---\n\nA server that handles one request at a time produces 500 [tokens](computer_science/token) per second. When it\nhandles 20 requests at once, it produces 2,000 [tokens](computer_science/token) per second in total, so its\nthroughput is four times higher. Each single request then receives about 100 [tokens](computer_science/token)\nper second, so the [latency](computer_science/latency) of each request is higher than\nbefore.",
+      "content": "# throughput\n\n\nThroughput is the number of [units](mathematics/unit) of work that a system completes in\na given time. For the [inference](computer_science/inference) of a\n[language model](computer_science/language_model), throughput is measured in\n[tokens](computer_science/token) per second, over all requests together. Serving many requests at once can\nincrease throughput. This is a [trade-off](mathematics/trade_off) with [latency](computer_science/latency): serving\nmore requests at once can increase [latency](computer_science/latency), but it does not always make each single\nrequest slower.\n\n---\n\nA server that handles one request at a time produces 500 [tokens](computer_science/token) per second. When it\nhandles 20 requests at once, it produces 2,000 [tokens](computer_science/token) per second in total, so its\nthroughput is four times higher. The average rate for each single request is then about 100\n[tokens](computer_science/token) per second, so the [latency](computer_science/latency) of each request is higher than\nbefore.",
       "aliases": [],
       "deps": [
         "mathematics/unit",
@@ -14275,7 +14279,7 @@
       ],
       "level": 29,
       "question": {
-        "text": "A server handles 20 requests and produces 3,000 [tokens](computer_science/token) per second in total. What rate does each request receive?",
+        "text": "A server handles 20 requests and produces 3,000 [tokens](computer_science/token) per second in total. If the total is shared equally among the 20 requests, what rate does each request receive?",
         "options": [
           "500 [tokens](computer_science/token) per second",
           "150 [tokens](computer_science/token) per second",
@@ -14319,7 +14323,7 @@
     {
       "id": "computer_science/prompt_caching",
       "title": "prompt_caching",
-      "content": "# prompt caching (prompt cache)\n\n\nPrompt caching is a technique in which the [result](mathematics/result) of processing a\n[prompt](computer_science/prompt), or of the\npart of it that is the same in many requests, is kept in a [cache](computer_science/cache) and used again for later\nrequests. The repeated part does not have to be processed again, so the later requests are faster and cheaper. Prompt\ncaching works only when the beginning of the [prompt](computer_science/prompt) is exactly the same in every request. This is\nwhy the parts that change are placed at the end of the [prompt](computer_science/prompt). A provider charges\nless for the [tokens](computer_science/token) that are found in the [cache](computer_science/cache).\n\n---\n\nAn [application](computer_science/application) sends 1,000 requests per hour. All of them start with the same\n[system prompt](computer_science/system_prompt) of 2,000 [tokens](computer_science/token), and they\nend with a different user question. With prompt caching, the [system prompt](computer_science/system_prompt)\nis processed once, and the [result](mathematics/result) is reused for the next requests. Each request\nonly has to process its own question,\nwhich makes the requests faster\nand cheaper.",
+      "content": "# prompt caching (prompt cache)\n\n\nPrompt caching is a technique in which the [result](mathematics/result) of processing a\n[prompt](computer_science/prompt), or of the\npart of it that is the same in many requests, is kept in a [cache](computer_science/cache) and used again for later\nrequests. The repeated part does not have to be processed again, so the later requests can be faster and cheaper. Prompt\ncaching works when a provider supports it and the beginning is exactly the same across requests. This is\nwhy the parts that change are placed at the end of the [prompt](computer_science/prompt). Sometimes a provider charges less for the [tokens](computer_science/token) that are found in the [cache](computer_science/cache).\n\n---\n\nAn [application](computer_science/application) sends 1,000 requests per hour. All of them start with the same\n[system prompt](computer_science/system_prompt) of 2,000 [tokens](computer_science/token), and they\nend with a different user question. With prompt caching, the [system prompt](computer_science/system_prompt)\nis processed once, and the [result](mathematics/result) is reused for the next requests. Each request\nonly has to process its own question,\nwhich makes the requests faster\nand cheaper.",
       "aliases": [
         "prompt cache"
       ],
@@ -14338,7 +14342,7 @@
           "Always",
           "Only for short [prompts](computer_science/prompt)",
           "Only for images",
-          "Only when the beginning of the [prompt](computer_science/prompt) is exactly the same in every request"
+          "When the provider supports this technique and the shared beginning of the [prompts](computer_science/prompt) is exactly the same"
         ],
         "correct": 3
       }
@@ -14534,7 +14538,7 @@
     {
       "id": "computer_science/vector_database",
       "title": "vector_database",
-      "content": "# vector database (vector store, vector DB)\n\n\nA vector database is a database that [stores](computer_science/storage) [vectors](mathematics/vector) together with\nother [data](computer_science/data) and is built for\n[nearest neighbor search](computer_science/nearest_neighbor_search). It uses special\n[data structures](computer_science/data_structure), so that the closest\n[vectors](mathematics/vector) are found without comparing the query with every\n[stored](computer_science/storage) [vector](mathematics/vector). It can also filter the\n[vectors](mathematics/vector) by other [data](computer_science/data) that is\n[stored](computer_science/storage) with\nthem, such as a date or a category, before the search. Vector databases are used to [store](computer_science/storage)\n[text embeddings](computer_science/text_embedding) and to search them by meaning.\n\n---\n\nAn [application](computer_science/application) [stores](computer_science/storage) 2 million\nhelp articles. For each article, it [computes](mathematics/computation) the\n[text embedding](computer_science/text_embedding) and [stores](computer_science/storage) the\n[embedding](computer_science/embedding) together with the title and the\naddress of the article in a vector database. When a user asks a question, the\n[application](computer_science/application) sends the\n[embedding](computer_science/embedding) of the\nquestion to the database and gets back the 5 most similar articles in a few milliseconds.",
+      "content": "# vector database (vector store, vector DB)\n\n\nA vector database is a database that [stores](computer_science/storage) [vectors](mathematics/vector) together with\nother [data](computer_science/data) and is built for\n[nearest neighbor search](computer_science/nearest_neighbor_search). It uses special\n[data structures](computer_science/data_structure) that need fewer comparisons, so many implementations do not\ncompare the query with every [stored](computer_science/storage) [vector](mathematics/vector). It can also filter the\n[vectors](mathematics/vector) by other [data](computer_science/data) that is\n[stored](computer_science/storage) with\nthem, such as a date or a category, before the search. Vector databases are used to [store](computer_science/storage)\n[text embeddings](computer_science/text_embedding) and to search them by meaning.\n\n---\n\nAn [application](computer_science/application) [stores](computer_science/storage) 2 million\nhelp articles. For each article, it [computes](mathematics/computation) the\n[text embedding](computer_science/text_embedding) and [stores](computer_science/storage) the\n[embedding](computer_science/embedding) together with the title and the\naddress of the article in a vector database. When a user asks a question, the\n[application](computer_science/application) sends the\n[embedding](computer_science/embedding) of the\nquestion to the database and gets back the 5 most similar articles in a few milliseconds.",
       "aliases": [
         "vector store",
         "vector DB"
@@ -14554,9 +14558,9 @@
       ],
       "level": 28,
       "question": {
-        "text": "An [application](computer_science/application) needs the closest article [vectors](mathematics/vector) without comparing the query with all 2 million [vectors](mathematics/vector). Which option identifies what a vector database is built for?",
+        "text": "An [application](computer_science/application) needs fast [nearest neighbor search](computer_science/nearest_neighbor_search) over 2 million article [vectors](mathematics/vector). Which option identifies what a vector database is built for?",
         "options": [
-          "[Nearest neighbor search](computer_science/nearest_neighbor_search): finding the closest [vectors](mathematics/vector) without comparing the query with every [stored](computer_science/storage) [vector](mathematics/vector)",
+          "[Nearest neighbor search](computer_science/nearest_neighbor_search): finding close [vectors](mathematics/vector), often without comparing the query with every [stored](computer_science/storage) [vector](mathematics/vector)",
           "Comparing every [vector](mathematics/vector) with every other [vector](mathematics/vector)",
           "[Storing](computer_science/storage) text only",
           "[Training](computer_science/training) [models](computer_science/machine_learning_model)"
@@ -14567,7 +14571,7 @@
     {
       "id": "computer_science/chunking",
       "title": "chunking",
-      "content": "# chunking (text chunking, text splitting)\n\n\nChunking is the process of splitting long texts into smaller pieces, called chunks, before the\npieces are turned into [text embeddings](computer_science/text_embedding) and [stored](computer_science/storage). Chunking\nis needed because a [text embedding](computer_science/text_embedding) represents a short text\nbetter than a long one, and because a text has to fit in the\n[context window](computer_science/context_window) of a\n[language model](computer_science/language_model). Chunks are often described by a\nnumber of [tokens](computer_science/token). The way a text is\nsplit, by a fixed length, by paragraphs, or by meaning, has a large influence on what a search finds later.\n\n---\n\nA manual of 50 pages cannot be used as one piece. An [embedding](computer_science/embedding) of the whole\nmanual would describe it only in general\n[terms](mathematics/term). The manual is split into chunks of about 300\n[tokens](computer_science/token), one for each paragraph\nor section. When a user asks about a specific setting, only the chunk that describes this setting is\nfound and given to the [model](computer_science/machine_learning_model).",
+      "content": "# chunking (text chunking, text splitting)\n\n\nChunking is the process of splitting long texts into smaller pieces, called chunks, before the\npieces are turned into [text embeddings](computer_science/text_embedding) and [stored](computer_science/storage). Chunking\ncan help a search find a relevant smaller piece and give that piece to a\n[language model](computer_science/language_model) within its [context window](computer_science/context_window). It is not needed for every text, and a\n[text embedding](computer_science/text_embedding) of a short text is not always better than one of a long text. Chunks are often described by a\nnumber of [tokens](computer_science/token). The way a text is\nsplit, by a fixed length, by paragraphs, or by meaning, has a large influence on what a search finds later.\n\n---\n\nA manual of 50 pages may be too long to use as one piece. An [embedding](computer_science/embedding) of the whole\nmanual can describe it only in general\n[terms](mathematics/term). The manual is split into chunks of about 300\n[tokens](computer_science/token), one for each paragraph\nor section. When a user asks about a specific setting, only the chunk that describes this setting is\nfound and given to the [model](computer_science/machine_learning_model).",
       "aliases": [
         "text chunking",
         "text splitting"
@@ -14575,8 +14579,8 @@
       "deps": [
         "computer_science/text_embedding",
         "computer_science/storage",
-        "computer_science/context_window",
         "computer_science/language_model",
+        "computer_science/context_window",
         "computer_science/token",
         "computer_science/embedding",
         "mathematics/term",
@@ -14586,7 +14590,7 @@
       "question": {
         "text": "Why is chunking useful when a user asks about one setting in a 50-page manual?",
         "options": [
-          "Because a [text embedding](computer_science/text_embedding) represents a short text better than a long one, and a text has to fit in the [context window](computer_science/context_window)",
+          "Because it can find a relevant part and give that part to the [model](computer_science/machine_learning_model) within the [context window](computer_science/context_window)",
           "Because long texts are illegal",
           "Because [embeddings](computer_science/embedding) cost nothing",
           "Because [models](computer_science/machine_learning_model) dislike documents"
@@ -14684,7 +14688,7 @@
     {
       "id": "computer_science/retrieval_augmented_generation",
       "title": "retrieval_augmented_generation",
-      "content": "# retrieval-augmented generation (RAG, retrieval augmented generation)\n\n\nRetrieval-augmented generation is a technique in which the [information](mathematics/information) that is relevant to a\nrequest is first found with [context retrieval](computer_science/context_retrieval) from a\n[knowledge base](computer_science/knowledge_base) and then given to a\n[language model](computer_science/language_model) in the [prompt](computer_science/prompt), together with the\nrequest. The [model](computer_science/machine_learning_model) answers based on the retrieved\n[information](mathematics/information) and not only on\nwhat it learned during [training](computer_science/training). RAG makes it possible to use private\n[information](mathematics/information) and [information](mathematics/information) that\nchanges often, without [retraining](computer_science/training) the [model](computer_science/machine_learning_model). It also reduces\n[hallucinations](computer_science/hallucination)\nabout the retrieved [information](mathematics/information), because the\n[model](computer_science/machine_learning_model) does not have to recall it.\n\n---\n\nAn employee asks `How many vacation days do I get?`. The system retrieves the paragraph of the employee handbook that\ndescribes the vacation days. It builds the [prompt](computer_science/prompt) from three parts: the\n[instruction](mathematics/instruction) `Answer the question using only the text below.`, the\nparagraph of the handbook, and the question of the\nemployee. The [model](computer_science/machine_learning_model) answers with the\nnumber from the handbook, although this\nnumber is not in its\n[training data](computer_science/training_data).",
+      "content": "# retrieval-augmented generation (RAG, retrieval augmented generation)\n\n\nRetrieval-augmented generation is a technique in which the [information](mathematics/information) that is relevant to a\nrequest is first found with [context retrieval](computer_science/context_retrieval) from a\n[knowledge base](computer_science/knowledge_base) and then given to a\n[language model](computer_science/language_model) in the [prompt](computer_science/prompt), together with the\nrequest. The [model](computer_science/machine_learning_model) answers based on the retrieved\n[information](mathematics/information) and not only on\nwhat it learned during [training](computer_science/training). RAG makes it possible to use private\n[information](mathematics/information) and [information](mathematics/information) that\nchanges often, without [retraining](computer_science/training) the [model](computer_science/machine_learning_model). It can also give fewer\n[hallucinations](computer_science/hallucination)\nabout the retrieved [information](mathematics/information), because the\n[model](computer_science/machine_learning_model) does not have to recall it, but answers should still be checked.\n\n---\n\nAn employee asks `How many vacation days do I get?`. The system retrieves the paragraph of the employee handbook that\ndescribes the vacation days. It builds the [prompt](computer_science/prompt) from three parts: the\n[instruction](mathematics/instruction) `Answer the question using only the text below.`, the\nparagraph of the handbook, and the question of the\nemployee. The [model](computer_science/machine_learning_model) answers with the\nnumber from the handbook, even if this\nnumber was not in its [training data](computer_science/training_data).",
       "aliases": [
         "RAG",
         "retrieval augmented generation"
@@ -14912,7 +14916,7 @@
     {
       "id": "computer_science/eval_dataset",
       "title": "eval_dataset",
-      "content": "# eval dataset (evaluation dataset, eval set)\n\n\nAn eval dataset is a [dataset](computer_science/dataset) that is used for an\n[evaluation](computer_science/evaluation) of a [language model](computer_science/language_model)\nsystem: a [set](mathematics/set) of [inputs](mathematics/input_data), together with the expected\n[results](mathematics/result). Each entry of an eval dataset is a\n[test case](computer_science/test_case). The\n[inputs](mathematics/input_data) are representative of the real use of the system, and each of them is\nfixed, so that every run of the [evaluation](computer_science/evaluation) uses the same cases and the\n[results](mathematics/result)\nof different runs can be compared. An eval dataset is usually created by hand from real examples, and it grows with\nevery failure that is\nfound.\n\n---\n\nFor a system that answers questions about a product, the eval dataset contains 200 questions. Each\nentry consists of a question, the expected answer, and the document that contains the answer. Every\ntime the [prompt](computer_science/prompt) or the\n[model](computer_science/machine_learning_model) changes, all 200 questions are answered again and\ncompared with the\nexpected answers.",
+      "content": "# eval dataset (evaluation dataset, eval set)\n\n\nAn eval dataset is a [dataset](computer_science/dataset) that is used for an\n[evaluation](computer_science/evaluation) of a [language model](computer_science/language_model)\nsystem: a [set](mathematics/set) of [inputs](mathematics/input_data), together with the expected\n[results](mathematics/result). Each entry of an eval dataset is a\n[test case](computer_science/test_case). The\n[inputs](mathematics/input_data) are representative of the real use of the system, and each of them is\nfixed, so that every run of the [evaluation](computer_science/evaluation) uses the same cases and the\n[results](mathematics/result)\nof different runs can be compared. An eval dataset is often created from real examples, and it can grow when a failure is found.\n\n---\n\nFor a system that answers questions about a product, the eval dataset contains 200 questions. Each\nentry consists of a question, the expected answer, and the document that contains the answer. Every\ntime the [prompt](computer_science/prompt) or the\n[model](computer_science/machine_learning_model) changes, all 200 questions are answered again and\ncompared with the\nexpected answers.",
       "aliases": [
         "evaluation dataset",
         "eval set"
@@ -14934,7 +14938,7 @@
         "options": [
           "To save memory",
           "To make it shorter",
-          "So that every run of the [evaluation](computer_science/evaluation) uses the same cases and [results](mathematics/result) of different runs can be compared",
+          "Because different cases can make scores hard to compare; fixed cases allow runs to be compared",
           "To hide it"
         ],
         "correct": 2
@@ -15000,7 +15004,7 @@
     {
       "id": "computer_science/llm_as_a_judge",
       "title": "llm_as_a_judge",
-      "content": "# LLM-as-a-judge (LLM as a judge, model-as-a-judge, AI judge)\n\n\nLLM-as-a-judge is a method of [evaluation](computer_science/evaluation) in which a\n[language model](computer_science/language_model) is used to judge the\n[output](mathematics/output) of another\n[model](computer_science/machine_learning_model) or system. The judge\n[model](computer_science/machine_learning_model) receives the\n[input](mathematics/input_data), the\n[output](mathematics/output), and the [criteria](mathematics/criterion), and it\nreturns a score or a\ncomparison, usually as a [structured output](computer_science/structured_output).\nLLM-as-a-judge is faster and cheaper than [human evaluation](computer_science/human_evaluation),\nand it can run after every change. Its judgments can be [biased](computer_science/bias),\nfor example toward longer\n[outputs](mathematics/output) or\ntoward its own style. They have to be checked against the judgments of people.\n\n---\n\nTo evaluate summaries, a judge [model](computer_science/machine_learning_model) receives for each summary\nthe original document, the summary,\nand the [instruction](mathematics/instruction)\n`Rate the summary from 1 to 5 for how well it covers the main points of the\ndocument. Reply with the number\nonly.`. The judge returns a number for each summary. The average of\nthe numbers is used to compare two\n[models](computer_science/machine_learning_model).",
+      "content": "# LLM-as-a-judge (LLM as a judge, model-as-a-judge, AI judge)\n\n\nLLM-as-a-judge is a method of [evaluation](computer_science/evaluation) in which a\n[language model](computer_science/language_model) is used to judge the\n[output](mathematics/output) of another\n[model](computer_science/machine_learning_model) or system. The judge\n[model](computer_science/machine_learning_model) receives the\n[input](mathematics/input_data), the\n[output](mathematics/output), and the [criteria](mathematics/criterion), and it\nreturns a score or a\ncomparison, usually as a [structured output](computer_science/structured_output).\nLLM-as-a-judge can be faster and cheaper than [human evaluation](computer_science/human_evaluation),\nand it can run after every change. Its judgments can be [biased](computer_science/bias),\nfor example toward longer\n[outputs](mathematics/output) or\ntoward its own style. They should be checked against the judgments of people.\n\n---\n\nTo evaluate summaries, a judge [model](computer_science/machine_learning_model) receives for each summary\nthe original document, the summary,\nand the [instruction](mathematics/instruction)\n`Rate the summary from 1 to 5 for how well it covers the main points of the\ndocument. Reply with the number\nonly.`. The judge returns a number for each summary. The average of\nthe numbers is used to compare two\n[models](computer_science/machine_learning_model).",
       "aliases": [
         "LLM as a judge",
         "model-as-a-judge",
@@ -15024,7 +15028,7 @@
         "options": [
           "It is slower",
           "It needs more people",
-          "It is faster and cheaper, and it can run after every change",
+          "It can be faster and cheaper, and it can run after every change",
           "It cannot return scores"
         ],
         "correct": 2
@@ -15425,6 +15429,30 @@
       "target": "mathematics/edge"
     },
     {
+      "source": "mathematics/parent",
+      "target": "mathematics/node"
+    },
+    {
+      "source": "mathematics/parent",
+      "target": "mathematics/graph"
+    },
+    {
+      "source": "mathematics/parent",
+      "target": "mathematics/edge"
+    },
+    {
+      "source": "mathematics/child",
+      "target": "mathematics/node"
+    },
+    {
+      "source": "mathematics/child",
+      "target": "mathematics/graph"
+    },
+    {
+      "source": "mathematics/child",
+      "target": "mathematics/parent"
+    },
+    {
       "source": "mathematics/square",
       "target": "mathematics/result"
     },
@@ -15515,30 +15543,6 @@
     {
       "source": "mathematics/uniqueness",
       "target": "mathematics/collection"
-    },
-    {
-      "source": "mathematics/parent",
-      "target": "mathematics/node"
-    },
-    {
-      "source": "mathematics/parent",
-      "target": "mathematics/uniqueness"
-    },
-    {
-      "source": "mathematics/parent",
-      "target": "mathematics/edge"
-    },
-    {
-      "source": "mathematics/parent",
-      "target": "mathematics/graph"
-    },
-    {
-      "source": "mathematics/child",
-      "target": "mathematics/node"
-    },
-    {
-      "source": "mathematics/child",
-      "target": "mathematics/parent"
     },
     {
       "source": "mathematics/distinctness",
@@ -15966,11 +15970,15 @@
     },
     {
       "source": "mathematics/tree",
+      "target": "mathematics/connected_graph"
+    },
+    {
+      "source": "mathematics/tree",
       "target": "mathematics/directed_acyclic_graph"
     },
     {
       "source": "mathematics/tree",
-      "target": "mathematics/child"
+      "target": "mathematics/node"
     },
     {
       "source": "mathematics/tree",
@@ -15978,7 +15986,7 @@
     },
     {
       "source": "mathematics/tree",
-      "target": "mathematics/node"
+      "target": "mathematics/child"
     },
     {
       "source": "mathematics/tree",
@@ -16223,6 +16231,14 @@
     {
       "source": "mathematics/minimum_spanning_tree",
       "target": "mathematics/node"
+    },
+    {
+      "source": "mathematics/minimum_spanning_tree",
+      "target": "mathematics/connected_graph"
+    },
+    {
+      "source": "mathematics/minimum_spanning_tree",
+      "target": "mathematics/directed_graph"
     },
     {
       "source": "mathematics/minimum_spanning_tree",
@@ -19098,10 +19114,6 @@
     },
     {
       "source": "mathematics/a_star_algorithm",
-      "target": "mathematics/greedy_algorithm"
-    },
-    {
-      "source": "mathematics/a_star_algorithm",
       "target": "mathematics/algorithm"
     },
     {
@@ -19142,11 +19154,11 @@
     },
     {
       "source": "mathematics/a_star_algorithm",
-      "target": "mathematics/weight"
+      "target": "mathematics/edge"
     },
     {
       "source": "mathematics/a_star_algorithm",
-      "target": "mathematics/edge"
+      "target": "mathematics/weight"
     },
     {
       "source": "mathematics/a_star_algorithm",
@@ -21618,6 +21630,10 @@
     },
     {
       "source": "mathematics/logarithmic_complexity",
+      "target": "mathematics/constant"
+    },
+    {
+      "source": "mathematics/logarithmic_complexity",
       "target": "mathematics/item"
     },
     {
@@ -22246,15 +22262,11 @@
     },
     {
       "source": "mathematics/half_and_half_approach",
-      "target": "mathematics/binary_search"
+      "target": "mathematics/merge_sort"
     },
     {
       "source": "mathematics/half_and_half_approach",
       "target": "mathematics/sequence"
-    },
-    {
-      "source": "mathematics/half_and_half_approach",
-      "target": "mathematics/item"
     },
     {
       "source": "mathematics/expected_case",
@@ -22906,11 +22918,11 @@
     },
     {
       "source": "computer_science/priority_queue",
-      "target": "mathematics/first_in_first_out"
+      "target": "mathematics/order"
     },
     {
       "source": "computer_science/priority_queue",
-      "target": "mathematics/order"
+      "target": "mathematics/first_in_first_out"
     },
     {
       "source": "computer_science/character",
@@ -23242,19 +23254,19 @@
     },
     {
       "source": "computer_science/boolean",
-      "target": "computer_science/bit_field"
-    },
-    {
-      "source": "computer_science/boolean",
-      "target": "computer_science/storage"
-    },
-    {
-      "source": "computer_science/boolean",
       "target": "computer_science/bit"
     },
     {
       "source": "computer_science/boolean",
       "target": "mathematics/information"
+    },
+    {
+      "source": "computer_science/boolean",
+      "target": "computer_science/bit_field"
+    },
+    {
+      "source": "computer_science/boolean",
+      "target": "computer_science/storage"
     },
     {
       "source": "mathematics/complexity_theory",
@@ -25410,10 +25422,6 @@
     },
     {
       "source": "computer_science/unicode",
-      "target": "computer_science/character_encoding"
-    },
-    {
-      "source": "computer_science/unicode",
       "target": "mathematics/uniqueness"
     },
     {
@@ -25423,6 +25431,10 @@
     {
       "source": "computer_science/unicode",
       "target": "computer_science/operating_system"
+    },
+    {
+      "source": "computer_science/unicode",
+      "target": "computer_science/character_encoding"
     },
     {
       "source": "computer_science/unicode",
@@ -25962,15 +25974,15 @@
     },
     {
       "source": "computer_science/tokenization",
+      "target": "computer_science/tokenizer"
+    },
+    {
+      "source": "computer_science/tokenization",
       "target": "computer_science/language_model"
     },
     {
       "source": "computer_science/tokenization",
       "target": "mathematics/sequence"
-    },
-    {
-      "source": "computer_science/tokenization",
-      "target": "computer_science/tokenizer"
     },
     {
       "source": "computer_science/tokenization",
@@ -26130,11 +26142,15 @@
     },
     {
       "source": "computer_science/context",
-      "target": "computer_science/machine_learning_model"
+      "target": "computer_science/model_parameter"
     },
     {
       "source": "computer_science/context",
       "target": "computer_science/prompt"
+    },
+    {
+      "source": "computer_science/context",
+      "target": "computer_science/machine_learning_model"
     },
     {
       "source": "computer_science/context_window",
@@ -27042,11 +27058,11 @@
     },
     {
       "source": "computer_science/subword_tokenization",
-      "target": "computer_science/machine_learning_model"
+      "target": "computer_science/token"
     },
     {
       "source": "computer_science/subword_tokenization",
-      "target": "computer_science/token"
+      "target": "computer_science/machine_learning_model"
     },
     {
       "source": "computer_science/subword_tokenization",
@@ -27067,6 +27083,10 @@
     {
       "source": "computer_science/generative_ai",
       "target": "computer_science/training_data"
+    },
+    {
+      "source": "computer_science/generative_ai",
+      "target": "computer_science/storage"
     },
     {
       "source": "computer_science/generative_ai",
@@ -28450,11 +28470,11 @@
     },
     {
       "source": "computer_science/chunking",
-      "target": "computer_science/context_window"
+      "target": "computer_science/language_model"
     },
     {
       "source": "computer_science/chunking",
-      "target": "computer_science/language_model"
+      "target": "computer_science/context_window"
     },
     {
       "source": "computer_science/chunking",

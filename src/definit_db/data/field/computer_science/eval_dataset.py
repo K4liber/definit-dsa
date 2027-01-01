@@ -26,9 +26,7 @@ system: a {SET.key.get_reference()} of {INPUT_DATA.key.get_reference(phrase="inp
 {INPUT_DATA.key.get_reference(phrase="inputs")} are representative of the real use of the system, and each of them is
 fixed, so that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and the
 {RESULT.key.get_reference(phrase="results")}
-of different runs can be compared. An eval dataset is usually created by hand from real examples, and it grows with
-every failure that is
-found.
+of different runs can be compared. An eval dataset is often created from real examples, and it can grow when a failure is found.
 
 ---
 
@@ -43,7 +41,7 @@ expected answers.
 Two runs of an eval dataset use different questions. Which option explains why their {RESULT.key.get_reference(phrase="results")} cannot be compared?
 - A) To save memory
 - B) To make it shorter
-- C) So that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and {RESULT.key.get_reference(phrase="results")} of different runs can be compared
+- C) Because different cases can make scores hard to compare; fixed cases allow runs to be compared
 - D) To hide it
 Correct: C
 :::

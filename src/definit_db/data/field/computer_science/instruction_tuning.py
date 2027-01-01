@@ -21,9 +21,10 @@ Instruction tuning is a {FINE_TUNING.key.get_reference(phrase="fine-tuning")} in
 {DATASET.key.get_reference()} of pairs: an {INSTRUCTION.key.get_reference()} and a good answer to it. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns
 to follow an {INSTRUCTION.key.get_reference(phrase="instruction")} that is written in natural language, instead of only
-continuing a text. Instruction tuning is what makes it possible to give a
+continuing a text. Instruction tuning improves the ability to give a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} a new task by describing it in a
-{PROMPT.key.get_reference()}.
+{PROMPT.key.get_reference()}; a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can also use a
+{PROMPT.key.get_reference(phrase="prompt")} for a new task without this tuning.
 
 ---
 

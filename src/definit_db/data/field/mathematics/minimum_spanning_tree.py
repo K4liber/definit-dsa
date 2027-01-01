@@ -2,6 +2,8 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.connected_graph import CONNECTED_GRAPH
+from definit_db.data.field.mathematics.directed_graph import DIRECTED_GRAPH
 from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.graph import GRAPH
 from definit_db.data.field.mathematics.node import NODE
@@ -15,6 +17,7 @@ class _MinimumSpanningTree(Definition):
     def _get_content(self) -> str:
         return f"""
 A {TREE.key.get_reference(phrase="tree")} that connects all the {NODE.key.get_reference(phrase="nodes")} in a
+{CONNECTED_GRAPH.key.get_reference(phrase="connected")}, {DIRECTED_GRAPH.key.get_reference(phrase="undirected")}
 {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with the minimum possible total
 {EDGE.key.get_reference(phrase="edge")} {WEIGHT.key.get_reference(phrase="weight")}. In other words, it is a
 {SUBSET.key.get_reference(phrase="subset")}
@@ -25,7 +28,8 @@ the {WEIGHT.key.get_reference(phrase="weights")} of the {EDGE.key.get_reference(
 
 ---
 
-Consider a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} of three cities "A", "B", and "C", where 
+Consider a {CONNECTED_GRAPH.key.get_reference(phrase="connected")}, {DIRECTED_GRAPH.key.get_reference(phrase="undirected")}
+{WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} of three cities "A", "B", and "C", where
 the road A-B has {WEIGHT.key.get_reference(phrase="weight")} 1, B-C has {WEIGHT.key.get_reference(phrase="weight")}
 2, and A-C has {WEIGHT.key.get_reference(phrase="weight")} 4. The minimum spanning 
 {TREE.key.get_reference(phrase="tree")} connects all three cities using roads A-B and B-C (total

@@ -19,10 +19,11 @@ class _NextTokenPrediction(Definition):
     def _get_content(self) -> str:
         return f"""
 Next-token prediction is the task of predicting which {TOKEN.key.get_reference()} follows a given
-{CONTEXT.key.get_reference()}. A {LANGUAGE_MODEL.key.get_reference(phrase="language model")} {SOLUTION.key.get_reference(phrase="solves")} it by {COMPUTATION.key.get_reference(phrase="calculating")} a
+{CONTEXT.key.get_reference()}. A {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that produces text one
+{TOKEN.key.get_reference(phrase="token")} at a time {SOLUTION.key.get_reference(phrase="solves")} it by {COMPUTATION.key.get_reference(phrase="calculating")} a
 {PROBABILITY.key.get_reference()} for every {TOKEN.key.get_reference(phrase="token")} in the
 {VOCABULARY.key.get_reference()}, using only the {TOKEN.key.get_reference(phrase="tokens")} that come before. It is the
-task a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is {TRAINING.key.get_reference(phrase="trained")} on: during {TRAINING.key.get_reference()},
+{TRAINING.key.get_reference()} task for such a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}: during {TRAINING.key.get_reference()},
 the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is shown texts and learns to give a high
 {PROBABILITY.key.get_reference(phrase="probability")} to the
 {TOKEN.key.get_reference(phrase="token")} that actually comes next.

@@ -13,9 +13,10 @@ class _Boolean(Definition):
     def _get_content(self) -> str:
         return f"""
 Boolean is a {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")}
-that has one of two possible values usually denoted true and false. Boolean is a 
-{BIT_FIELD.key.get_reference(phrase="bit field")} that {STORAGE.key.get_reference(phrase="stores")} a single {BIT.key.get_reference(phrase="bit")} of 
-{INFORMATION.key.get_reference(phrase="information")}.
+that has one of two possible values usually denoted true and false. Boolean can be represented by a single
+{BIT.key.get_reference(phrase="bit")} of {INFORMATION.key.get_reference(phrase="information")}, but a
+{BIT_FIELD.key.get_reference(phrase="bit field")} can {STORAGE.key.get_reference(phrase="store")} it with more than one
+{BIT.key.get_reference(phrase="bit")}.
 
 ---
 

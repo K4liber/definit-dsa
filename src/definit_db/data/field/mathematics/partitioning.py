@@ -30,8 +30,9 @@ non-empty, pairwise-{DISJOINT_SETS.key.get_reference(phrase="disjoint")} {SUBSET
 whose {UNION.key.get_reference()} is the original
 {SET.key.get_reference(phrase="set")}.
 
-Equivalently, a partition is a {SET.key.get_reference(phrase="set")} of {SUBSET.key.get_reference(phrase="subsets")}
-whose pairwise {INTERSECTION.key.get_reference()} is empty.
+Equivalently, a partition is a {SET.key.get_reference(phrase="set")} of non-empty, pairwise
+{DISJOINT_SETS.key.get_reference(phrase="disjoint")} {SUBSET.key.get_reference(phrase="subsets")} whose
+{UNION.key.get_reference()} is the original {SET.key.get_reference(phrase="set")}.
 
 ---
 

@@ -41,7 +41,7 @@ number n you name, n+1 is also in the {SET.key.get_reference(phrase="set")}, so 
 :::question
 The {SET.key.get_reference(phrase="set")} of even {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")} {{0, 2, 4, ...}} has which property?
 - A) It contains negative numbers
-- B) For any n, n+2 is also in the {SET.key.get_reference(phrase="set")}, so there is no {BOUND.key.get_reference(phrase="bound")}
+- B) For any n in the {SET.key.get_reference(phrase="set")}, n+2 is also in the {SET.key.get_reference(phrase="set")}, so there is no {BOUND.key.get_reference(phrase="bound")}
 - C) Its largest {ITEM.key.get_reference(phrase="element")} is 100
 - D) It has a largest {ITEM.key.get_reference(phrase="element")}
 Correct: B

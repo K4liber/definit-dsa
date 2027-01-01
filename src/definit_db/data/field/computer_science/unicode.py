@@ -17,9 +17,9 @@ class _Unicode(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} standard that aims to provide a 
-{UNIQUENESS.key.get_reference(phrase="unique")} number for every
-{CHARACTER.key.get_reference()}, regardless of the {OPERATING_SYSTEM.key.get_reference(phrase="system")}.
+A standard that assigns a {UNIQUENESS.key.get_reference(phrase="unique")} number (a code point) to every
+{CHARACTER.key.get_reference()}, regardless of the {OPERATING_SYSTEM.key.get_reference(phrase="system")}. It is not itself a
+{CHARACTER_ENCODING.key.get_reference(phrase="character encoding")}; encoding schemes represent each code point in different ways.
 
 ---
 

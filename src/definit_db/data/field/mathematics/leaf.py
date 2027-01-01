@@ -15,8 +15,8 @@ class _Leaf(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {NODE.key.get_reference(phrase="node")} in a {TREE.key.get_reference(phrase="tree")} that does not have 
-any {CHILD.key.get_reference(phrase="children")} ({DESCENDANT.key.get_reference(phrase="descendants")}).
+A {NODE.key.get_reference(phrase="node")} in a {TREE.key.get_reference(phrase="tree")} that has no
+{CHILD.key.get_reference(phrase="children")} and therefore no {DESCENDANT.key.get_reference(phrase="descendants")}.
 
 ---
 

@@ -21,7 +21,7 @@ class _StackMemory(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A region of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} used for static {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} during
+A region of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} used for automatic {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} during
 {PROGRAM.key.get_reference()} execution. It {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference()} in a
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically {MEMORY_ALLOCATION.key.get_reference(phrase="allocating")} and
 {DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are {CALL.key.get_reference(phrase="called")}

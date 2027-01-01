@@ -4,10 +4,9 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.parallelism import PARALLELISM
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
-from definit_db.data.field.mathematics.binary_search import BINARY_SEARCH
 from definit_db.data.field.mathematics.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
-from definit_db.data.field.mathematics.item import ITEM
+from definit_db.data.field.mathematics.merge_sort import MERGE_SORT
 from definit_db.data.field.mathematics.problem import PROBLEM
 from definit_db.data.field.mathematics.recursion import RECURSION
 from definit_db.data.field.mathematics.sequence import SEQUENCE
@@ -32,11 +31,11 @@ and then combining the {SOLUTION.key.get_reference("solutions")} from both halve
 
 ---
 
-{BINARY_SEARCH.key.get_reference("Binary search")} applies the half-and-half approach: to find "9" in the 
-{SEQUENCE.key.get_reference("sequence")} "1, 3, 5, 7, 9, 11, 13", it compares "9" to the middle 
-{ITEM.key.get_reference("element")} "7", 
-discards the half that cannot contain the target, and repeats the same halving step on the remaining 
-"9, 11, 13" until the {SOLUTION.key.get_reference("solution")} is found.
+{MERGE_SORT.key.get_reference("Merge sort")} applies the half-and-half approach to the
+{SEQUENCE.key.get_reference("sequence")} "5, 2, 8, 1": it divides the {SEQUENCE.key.get_reference()} into "5, 2" and
+"8, 1", {SOLUTION.key.get_reference(phrase="solves")} each half independently to obtain "2, 5" and "1, 8", and then
+combines those two {SOLUTION.key.get_reference(phrase="solutions")} into "1, 2, 5, 8". This approach discards no
+halves and combines both {SOLUTION.key.get_reference(phrase="solutions")}.
 
 :::question
 A {PROBLEM.key.get_reference(phrase="problem")} is split into two nearly equal parts, each part is {SOLUTION.key.get_reference(phrase="solved")} independently, and the {SOLUTION.key.get_reference(phrase="solutions")} are combined. Which option describes this approach?

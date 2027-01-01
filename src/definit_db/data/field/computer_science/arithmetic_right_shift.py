@@ -27,9 +27,10 @@ A {BITWISE_OPERATION.key.get_reference("bitwise operation")} and a variant of
 zeros, it replicates the sign
 {BIT.key.get_reference(phrase="bit")}, maintaining the correct sign for negative
 numbers in
-{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. This
-{OPERATION.key.get_reference()} effectively performs {SIGNED_INTEGER.key.get_reference(phrase="signed integer")}
-division by {EXPONENTIATION.key.get_reference(phrase="powers")} of 2.
+{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. For negative values in
+{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")}, this {OPERATION.key.get_reference()} effectively performs
+{SIGNED_INTEGER.key.get_reference(phrase="signed integer")} division by {EXPONENTIATION.key.get_reference(phrase="powers")} of 2
+with rounding down.
 
 ---
 

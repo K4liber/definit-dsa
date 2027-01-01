@@ -22,8 +22,8 @@ Knowledge distillation is a method of {TRAINING.key.get_reference()} in which a 
 larger {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, the teacher. The student is {TRAINING.key.get_reference(phrase="trained")} to reproduce the
 {OUTPUT.key.get_reference(phrase="outputs")} of the teacher, often the whole {DISTRIBUTION.key.get_reference()} of
 {PROBABILITY.key.get_reference(phrase="probabilities")} that the teacher gives, instead of being {TRAINING.key.get_reference(phrase="trained")} only on the
-original {DATA.key.get_reference()}. The student reaches a quality close to the one of the teacher with far fewer
-{MODEL_PARAMETER.key.get_reference(phrase="parameters")}, which makes its {INFERENCE.key.get_reference()} faster and
+original {DATA.key.get_reference()}. The student aims to approach the quality of the teacher with far fewer
+{MODEL_PARAMETER.key.get_reference(phrase="parameters")}, which can make its {INFERENCE.key.get_reference()} faster and
 cheaper.
 
 ---
