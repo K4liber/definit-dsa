@@ -203,6 +203,38 @@ test('asks a question instead of "Mark as learned" and flashes red on a wrong an
     .toEqual(['mathematics/object']);
 });
 
+test('marks a learned definition as unlearned and restores the question after reload', async ({ page }) => {
+  await page.goto('/?groups=&ref=0&defs=mathematics%2Fobject&sel=mathematics%2Fobject');
+  await page.evaluate(() => {
+    localStorage.setItem(
+      'definit-db.learned',
+      JSON.stringify(['mathematics/object', 'mathematics/observable']),
+    );
+  });
+  await page.reload();
+  await closeInfoModalIfVisible(page);
+
+  const unlearnButton = page.getByRole('button', { name: 'Mark object as unlearned' });
+  await expect(unlearnButton).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Question' })).toHaveCount(0);
+
+  await unlearnButton.click();
+
+  const question = page.getByRole('group', { name: 'Question' });
+  await expect(question).toBeVisible();
+  await expect(question.getByRole('button').first()).toBeEnabled();
+  await expect(page.getByRole('heading', { level: 3, name: 'object' })).toBeVisible();
+  await expect
+    .poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')))
+    .toEqual(['mathematics/observable']);
+
+  await page.reload();
+  await closeInfoModalIfVisible(page);
+  await expect(question).toBeVisible();
+  await expect(question.getByRole('button').first()).toBeEnabled();
+  await expect(unlearnButton).toHaveCount(0);
+});
+
 type ProgressSegment = {
   state: string;
   /** Number of definitions in this state (inline `flex-grow`). */

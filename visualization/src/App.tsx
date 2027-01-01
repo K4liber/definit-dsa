@@ -41,6 +41,15 @@ const App = () => {
     [state.markLearned, state.trackGraph, state.learned],
   );
 
+  const handleMarkUnlearned = useCallback(
+    (id: string) => {
+      setCelebration(null);
+      setWrongAnswer(null);
+      state.markUnlearned(id);
+    },
+    [state.markUnlearned],
+  );
+
   const handleWrongAnswer = useCallback((id: string) => {
     // The attempt counter keys the overlay, so repeated wrong answers on the
     // same definition replay the animation instead of being swallowed.
@@ -233,6 +242,7 @@ const App = () => {
             renderedNodes={state.rendered?.nodes ?? []}
             learned={state.learned}
             onMarkLearned={handleMarkLearned}
+            onMarkUnlearned={handleMarkUnlearned}
             onWrongAnswer={handleWrongAnswer}
             onDepClick={handleDepClick}
             raw={state.raw}

@@ -358,6 +358,37 @@ describe('App integration scenarios', () => {
     expect(screen.getByText(/Learned!|Level 0 complete!/)).toBeInTheDocument();
   });
 
+  it('marks a learned definition as unlearned and shows its question again', async () => {
+    localStorage.setItem(
+      'definit-db.learned',
+      JSON.stringify(['mathematics/object', 'mathematics/observable']),
+    );
+    const { user } = await renderApp([
+      '/?groups=&ref=0&defs=mathematics%2Fobject&sel=mathematics%2Fobject',
+    ]);
+
+    expect(screen.getByRole('heading', { level: 3, name: 'object' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Question' })).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Mark object as unlearned' }));
+
+    expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toEqual([
+      'mathematics/observable',
+    ]);
+    expect(screen.getByRole('heading', { level: 3, name: 'object' })).toBeInTheDocument();
+    expect(new URLSearchParams(currentRouterSearch).get('sel')).toBe('mathematics/object');
+    expect(screen.queryByRole('button', { name: 'Mark object as unlearned' })).toBeNull();
+    const options = within(screen.getByRole('group', { name: 'Question' })).getAllByRole('button');
+    expect(options).toHaveLength(4);
+    for (const option of options) expect(option).toBeEnabled();
+
+    await answerSelectedQuestion();
+    expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toEqual([
+      'mathematics/observable',
+      'mathematics/object',
+    ]);
+  });
+
   it('disables the question options for a not-ready definition', async () => {
     // mathematics/result depends on mathematics/object, which is not learned.
     await renderApp(['/?groups=&ref=0&defs=mathematics%2Fresult&sel=mathematics%2Fresult']);

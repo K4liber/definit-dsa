@@ -7,6 +7,7 @@ type Props = {
   renderedNodes: DefNode[];
   learned: Set<string>;
   onMarkLearned: (id: string) => void;
+  onMarkUnlearned: (id: string) => void;
   onWrongAnswer: (id: string) => void;
   onDepClick: (id: string) => void;
 };
@@ -22,7 +23,15 @@ function referencedIds(md: string): string[] {
   return [...ids];
 }
 
-const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLearned, onWrongAnswer, onDepClick }) => {
+const DefinitionTab: React.FC<Props> = ({
+  node,
+  renderedNodes,
+  learned,
+  onMarkLearned,
+  onMarkUnlearned,
+  onWrongAnswer,
+  onDepClick,
+}) => {
   const bodyRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const lastNodeIdRef = useRef<string | null>(null);
@@ -113,6 +122,16 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <div className="viewerActions">
+        {isLearned && (
+          <button
+            type="button"
+            className="btn"
+            aria-label={`Mark ${node.title} as unlearned`}
+            onClick={() => onMarkUnlearned(node.id)}
+          >
+            Mark as unlearned
+          </button>
+        )}
         {!isLearned && question && (
           <div className="questionBlock" role="group" aria-label="Question">
             <div className="questionText" dangerouslySetInnerHTML={{ __html: questionHtml }} />

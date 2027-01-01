@@ -81,6 +81,7 @@ const enum A {
   DATA_LOADED = 'DATA_LOADED',
   INIT_COMPLETE = 'INIT_COMPLETE',
   MARK_LEARNED = 'MARK_LEARNED',
+  MARK_UNLEARNED = 'MARK_UNLEARNED',
   AUTO_SELECT_NEXT = 'AUTO_SELECT_NEXT',
   RESET_PROGRESS = 'RESET_PROGRESS',
   SELECT_LEAF = 'SELECT_LEAF',
@@ -105,6 +106,7 @@ type Action =
   | { type: A.DATA_LOADED; raw: Raw; filters: PersistedFilters }
   | { type: A.INIT_COMPLETE; selectedLeafId: string | null; showInfo: boolean }
   | { type: A.MARK_LEARNED; id: string }
+  | { type: A.MARK_UNLEARNED; id: string }
   | { type: A.AUTO_SELECT_NEXT; selectedLeafId: string | null }
   | { type: A.RESET_PROGRESS }
   | { type: A.SELECT_LEAF; id: string }
@@ -143,6 +145,13 @@ function reducer(state: ReducerState, action: Action): ReducerState {
     case A.MARK_LEARNED: {
       const next = new Set(state.learned);
       next.add(action.id);
+      saveLearnedToStorage(next);
+      return { ...state, learned: next };
+    }
+
+    case A.MARK_UNLEARNED: {
+      const next = new Set(state.learned);
+      next.delete(action.id);
       saveLearnedToStorage(next);
       return { ...state, learned: next };
     }
@@ -269,6 +278,7 @@ export type AppState = {
 
 export type AppActions = {
   markLearned: (id: string) => void;
+  markUnlearned: (id: string) => void;
   resetProgress: () => void;
   selectLeaf: (id: string) => void;
   clearSelection: () => void;
@@ -489,6 +499,11 @@ export function useAppState(): AppState & AppActions {
     dispatch({ type: A.MARK_LEARNED, id });
   }, []);
 
+  const markUnlearned = useCallback((id: string) => {
+    pendingMarkId.current = null;
+    dispatch({ type: A.MARK_UNLEARNED, id });
+  }, []);
+
   const resetProgress = useCallback(() => {
     dispatch({ type: A.RESET_PROGRESS });
     // Resetting progress also restores default filters and clears the
@@ -617,6 +632,7 @@ export function useAppState(): AppState & AppActions {
     infoOpen: state.infoOpen,
     resetConfirmOpen: state.resetConfirmOpen,
     markLearned,
+    markUnlearned,
     resetProgress,
     selectLeaf,
     clearSelection,

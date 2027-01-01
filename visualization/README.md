@@ -104,6 +104,11 @@ mentions has already been learned; references in the question text are clickable
 while options render them as plain text so the whole option stays one click
 target. A not-ready definition shows its question with disabled options.
 
+A learned definition shows a "Mark as unlearned" button instead. Activating it
+removes only that definition from persisted learned progress, keeps it selected,
+and shows its question again. The options are enabled when its prerequisites are
+learned and disabled otherwise; other learned definitions are not changed.
+
 Each question is embedded in a `:::question` block at the end of its own
 definition's example; see the [format and validation rules](../README.md#generate-markdown-database).
 `npm run gen:data` rejects missing or malformed blocks, removes them from the

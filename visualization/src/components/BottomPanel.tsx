@@ -19,6 +19,7 @@ type Props = {
   renderedNodes: DefNode[];
   learned: Set<string>;
   onMarkLearned: (id: string) => void;
+  onMarkUnlearned: (id: string) => void;
   onWrongAnswer: (id: string) => void;
   onDepClick: (id: string) => void;
   // Filters tab
@@ -43,6 +44,7 @@ const BottomPanel: React.FC<Props> = ({
   renderedNodes,
   learned,
   onMarkLearned,
+  onMarkUnlearned,
   onWrongAnswer,
   onDepClick,
   raw,
@@ -75,6 +77,7 @@ const BottomPanel: React.FC<Props> = ({
               renderedNodes={renderedNodes}
               learned={learned}
               onMarkLearned={onMarkLearned}
+              onMarkUnlearned={onMarkUnlearned}
               onWrongAnswer={onWrongAnswer}
               onDepClick={onDepClick}
             />
