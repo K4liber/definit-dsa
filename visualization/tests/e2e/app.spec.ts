@@ -35,26 +35,20 @@ async function closeInfoModalIfVisible(page: Page): Promise<void> {
 }
 
 /**
- * Mark the currently selected definition as learned: answer its ABCD question
- * correctly when it has one (the first definitions in topological order), or
- * click "Mark as learned" otherwise.
+ * Mark the currently selected definition as learned by answering its ABCD
+ * question correctly. Every definition has a question.
  */
 async function markSelectedLearned(page: Page): Promise<void> {
   const questionGroup = page.getByRole('group', { name: 'Question' });
-  const markButton = page.getByRole('button', { name: /Mark .* as learned/ });
   // Wait for the auto-select after the previous click to settle: the displayed
-  // definition shows either its question or the "Mark as learned" button (a
-  // just-learned definition shows neither). The `sel` URL param is updated in
-  // the same effect, so it is fresh once one of the two is visible.
-  await questionGroup.or(markButton).first().waitFor();
-  if (await questionGroup.isVisible().catch(() => false)) {
-    const sel = new URL(page.url()).searchParams.get('sel');
-    const node = defs.nodes.find((n) => n.id === sel);
-    if (!node?.question) throw new Error(`Selected definition ${sel} has no question`);
-    await questionGroup.getByRole('button').nth(node.question.correct).click();
-  } else {
-    await markButton.click();
-  }
+  // definition shows its question (a just-learned definition shows none). The
+  // `sel` URL param is updated in the same effect, so it is fresh once the
+  // question is visible.
+  await questionGroup.waitFor();
+  const sel = new URL(page.url()).searchParams.get('sel');
+  const node = defs.nodes.find((n) => n.id === sel);
+  if (!node?.question) throw new Error(`Selected definition ${sel} has no question`);
+  await questionGroup.getByRole('button').nth(node.question.correct).click();
 }
 
 test('recent levels follow Focus and group only completed levels', async ({ page }) => {
@@ -111,14 +105,16 @@ test('shows the main layout and auto-selects an initial ready definition', async
   await expect(page.getByRole('toolbar', { name: 'Bottom panel tabs' })).toBeVisible();
 
   await expect(page.getByRole('heading', { level: 3 })).not.toHaveText('');
-  await expect(page.getByRole('button', { name: /Mark .* as learned/ })).toBeEnabled();
+  const options = page.getByRole('group', { name: 'Question' }).getByRole('button');
+  await expect(options).toHaveCount(4);
+  await expect(options.first()).toBeEnabled();
 });
 
 test('persists bottom panel collapse state across reloads', async ({ page }) => {
   await gotoApp(page);
   await closeInfoModalIfVisible(page);
   // we need to have at least one definition learned to not automatically collapse the panel
-  await page.getByRole('button', { name: /Mark .* as learned/ }).click();
+  await markSelectedLearned(page);
   // now we can hide the bottom panel by reselecting the open tab
   await page.getByRole('button', { name: 'Definition', exact: true }).click();
   await expect(page.locator('.bottomPanel[aria-label="Bottom panel"]')).toBeHidden();
@@ -159,9 +155,7 @@ test('marks a definition as learned and restores progress from localStorage', as
   await page.evaluate(() => localStorage.clear()); // initial clear
   await closeInfoModalIfVisible(page);
 
-  const markLearnedButton = page.getByRole('button', { name: /Mark .* as learned/ });
-  await expect(markLearnedButton).toBeEnabled();
-  await markLearnedButton.click();
+  await markSelectedLearned(page);
 
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
   const learnedCount = page.getByText('Definitions learned', { exact: true }).locator('+ div');
@@ -284,8 +278,8 @@ test('renders a progress bar on the "Progress" button', async ({ page }) => {
   // Nothing learned: only ready and not-ready definitions.
   await expectBar();
 
-  // Marking a definition as learned moves it to the learned segment.
-  await page.getByRole('button', { name: /Mark .* as learned/ }).click();
+  // Answering a definition's question moves it to the learned segment.
+  await markSelectedLearned(page);
   await expect
     .poll(async () => (await readProgressBar(page)).segments[0].count)
     .toBe(1);

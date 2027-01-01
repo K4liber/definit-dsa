@@ -24,8 +24,8 @@ export type DefNode = {
   deps: string[];
 
   /**
-   * ABCD question asked instead of "Mark as learned". Only the first
-   * definitions in topological order have one; the rest keep the button.
+   * ABCD question asked instead of "Mark as learned". Every definition has
+   * one; the button remains as a fallback for data without a question.
    */
   question?: Question;
 

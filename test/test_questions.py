@@ -1,7 +1,6 @@
 import re
 
 from definit_db.data.field.index import get_index
-from definit_db.data.questions import QUESTION_SCOPE
 from definit_db.data.questions import QUESTIONS
 from definit_db.serialize import _REFERENCE_PATTERN
 from definit_db.serialize import topological_sort
@@ -22,25 +21,25 @@ def _transitive_predecessors(uid: str, contents: dict[str, str]) -> set[str]:
     return seen
 
 
-def test_questions_cover_exactly_the_first_definitions_in_topological_order() -> None:
-    """Questions exist for the first QUESTION_SCOPE definitions, in that order.
+def test_questions_cover_all_definitions_in_topological_order() -> None:
+    """Every definition has exactly one question, in topological order.
 
-    The scope grows as more questions are written: add the questions and raise
-    QUESTION_SCOPE together.
+    A new definition fails this test until its question is added to
+    `src/definit_db/data/questions.py` in the right position.
     """
-    ordered_uids = [definition.key.uid for definition in topological_sort(list(get_index().values()))]
+    ordered_keys = [definition.key for definition in topological_sort(list(get_index().values()))]
 
-    assert list(QUESTIONS.keys()) == ordered_uids[:QUESTION_SCOPE]
+    assert list(QUESTIONS.keys()) == ordered_keys
 
 
 def test_every_question_is_a_well_formed_abcd_question() -> None:
-    for uid, question in QUESTIONS.items():
-        assert question.text.strip(), f"{uid}: question text is empty"
-        assert len(question.options) == 4, f"{uid}: expected exactly 4 options (A-D)"
-        assert 0 <= question.correct <= 3, f"{uid}: correct index {question.correct} is out of range"
+    for key, question in QUESTIONS.items():
+        assert question.text.strip(), f"{key.uid}: question text is empty"
+        assert len(question.options) == 4, f"{key.uid}: expected exactly 4 options (A-D)"
+        assert 0 <= question.correct <= 3, f"{key.uid}: correct index {question.correct} is out of range"
         for letter, option in zip("ABCD", question.options):
-            assert option.strip(), f"{uid}: option {letter} is empty"
-        assert len(set(question.options)) == 4, f"{uid}: options must be distinct"
+            assert option.strip(), f"{key.uid}: option {letter} is empty"
+        assert len(set(question.options)) == 4, f"{key.uid}: options must be distinct"
 
 
 def test_question_references_are_predecessors_of_the_definition() -> None:
@@ -54,7 +53,8 @@ def test_question_references_are_predecessors_of_the_definition() -> None:
     definitions = list(get_index().values())
     contents = {definition.key.uid: definition.content for definition in definitions}
 
-    for uid, question in QUESTIONS.items():
+    for key, question in QUESTIONS.items():
+        uid = key.uid
         assert uid in contents, f"{uid}: no such definition"
         predecessors = _transitive_predecessors(uid, contents)
         mentioned = set()

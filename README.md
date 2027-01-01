@@ -18,11 +18,10 @@ uv run python -m definit_db.serialize
 ```
 
 This also writes `data_md/questions.md` with the ABCD questions of
-`src/definit_db/data/questions.py` (one question per definition, currently for
-the first 100 definitions in topological order). A question may reference only
-predecessor definitions of its own definition, so the learner has already
-learned everything it mentions; `test/test_questions.py` enforces this, the
-ABCD shape and the scope.
+`src/definit_db/data/questions.py` (one question per definition). A question may
+reference only predecessor definitions of its own definition, so the learner has
+already learned everything it mentions; `test/test_questions.py` enforces this,
+the ABCD shape and full coverage of all definitions.
 
 ## Analyze non-definition words
 

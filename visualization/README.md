@@ -95,16 +95,14 @@ recipient's persisted filters; an unknown id falls back to auto-selection.
 
 ## Questions instead of "Mark as learned"
 
-The first definitions in topological order (currently the first 100) ask one ABCD
-question instead of showing the "Mark as learned" button. Answering correctly
-marks the definition as learned; a wrong answer flashes a red glow around the
-whole bottom panel with an "Incorrect, try again" badge in the style of the
-green "Learned!" one, and learns nothing. A question references only predecessor
-definitions (the acyclic principle), so everything it mentions has already been
-learned; references in the question text are clickable, while options render
-them as plain text so the whole option stays one click target. A not-ready
-definition shows its question with disabled options, and definitions without a
-question keep the "Mark as learned" button. The questions live in
+Every definition asks one ABCD question instead of showing the "Mark as learned"
+button. Answering correctly marks the definition as learned; a wrong answer
+flashes a red glow around the whole bottom panel with an "Incorrect, try again"
+badge in the style of the green "Learned!" one, and learns nothing. A question
+references only predecessor definitions (the acyclic principle), so everything it
+mentions has already been learned; references in the question text are clickable,
+while options render them as plain text so the whole option stays one click
+target. A not-ready definition shows its question with disabled options. The questions live in
 `src/definit_db/data/questions.py` and reach the app through
 `data_md/questions.md` and `npm run gen:data`.
 

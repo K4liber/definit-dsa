@@ -7,6 +7,7 @@ from pathlib import Path
 from definit.db.md import DatabaseMd
 from definit.definition.definition import Definition
 from definit.definition.definition_group import DefinitionGroup
+from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field.index import get_index
 from definit_db.data.group import get_groups
@@ -40,9 +41,9 @@ def verify_definitions_package(definitions_path: Path) -> None:
             raise ValueError(f"Invalid file in definitions package: {item}")
 
 
-def _serialize_question(uid: str, question: Question) -> list[str]:
+def _serialize_question(key: DefinitionKey, question: Question) -> list[str]:
     """Render one question as Markdown lines (see serialize_questions)."""
-    lines = [f"## {uid}", "", question.text, ""]
+    lines = [f"## {key.uid}", "", question.text, ""]
     for letter, option in zip("ABCD", question.options):
         lines.append(f"- {letter}) {option}")
     lines += ["", f"Correct: {'ABCD'[question.correct]}", ""]
@@ -66,8 +67,8 @@ def serialize_questions(db_path: Path) -> Path:
         Correct: <letter of the correct option>
     """
     lines = ["# Questions", ""]
-    for uid, question in QUESTIONS.items():
-        lines.extend(_serialize_question(uid, question))
+    for key, question in QUESTIONS.items():
+        lines.extend(_serialize_question(key, question))
     questions_path = db_path / "questions.md"
     questions_path.write_text("\n".join(lines), encoding="utf-8")
     return questions_path
