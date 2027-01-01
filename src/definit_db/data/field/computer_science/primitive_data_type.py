@@ -30,12 +30,12 @@ Each value of such a
 {DATA_TYPE.key.get_reference(phrase="type")}, it cannot be broken down into smaller named components.
 
 :::question
-What is a primitive data type?
-- A) A {DATA_TYPE.key.get_reference(phrase="data type")} built from other {DATA_TYPE.key.get_reference(phrase="types")}
-- B) A class
-- C) A {DATA_TYPE.key.get_reference(phrase="data type")} that can be decomposed into simpler parts
-- D) A basic {DATA_TYPE.key.get_reference(phrase="data type")} whose values are atomic and cannot be decomposed into simpler parts
-Correct: D
+Which value is not treated as an indivisible unit: a {INTEGER.key.get_reference(phrase="whole number")} within a fixed {INTERVAL.key.get_reference(phrase="range")}, or a group of named values?
+- A) The number
+- B) The group of named values
+- C) Both
+- D) Neither
+Correct: B
 :::
 """
 

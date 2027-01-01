@@ -40,12 +40,12 @@ and `2344`. A word that is not in the vocabulary, such as a rare name, cannot be
 has to be split into smaller {TOKEN.key.get_reference(phrase="tokens")} that are in the vocabulary.
 
 :::question
-In this example, why must all of a text's {TOKEN.key.get_reference(phrase="tokens")} be in the vocabulary?
-- A) Because the vocabulary {STORAGE.key.get_reference(phrase="stores")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
-- B) Because texts are too long
-- C) Because the vocabulary is the fixed {SET.key.get_reference(phrase="set")} of {TOKEN.key.get_reference(phrase="tokens")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can read or produce, each with its own {TOKEN.key.get_reference(phrase="token")} id
-- D) Because {TOKEN.key.get_reference(phrase="tokens")} are {RANDOMNESS.key.get_reference(phrase="random")}
-Correct: C
+If a rare name is absent from the vocabulary, what must happen before the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} reads it?
+- A) Increase the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- B) Split it into smaller known {TOKEN.key.get_reference(phrase="tokens")}
+- C) Delete the name
+- D) Use arbitrary ids
+Correct: B
 :::
 """
 

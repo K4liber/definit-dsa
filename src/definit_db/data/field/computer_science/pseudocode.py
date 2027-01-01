@@ -31,11 +31,11 @@ Each line is an {INSTRUCTION.key.get_reference(phrase="instruction")} a programm
 into any language without changing the underlying logic.
 
 :::question
-What is pseudocode?
-- A) Runs directly as {CODE.key.get_reference(phrase="code")} tied to one {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming language")}
-- B) An informal, human-readable description of the steps of an {ALGORITHM.key.get_reference(phrase="algorithm")} or {PROGRAM.key.get_reference(phrase="program")}, resembling {CODE.key.get_reference(phrase="code")} but not tied to any specific language
-- C) A {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming language")}
-- D) A {DATA_STRUCTURE.key.get_reference(phrase="data structure")}
+Pseudocode says to set max to the first {ITEM.key.get_reference(phrase="element")}, then update max when a larger {ITEM.key.get_reference(phrase="element")} appears. What does it return for the {LIST.key.get_reference(phrase="list")} [2, 7, 3]?
+- A) 2
+- B) 7
+- C) 3
+- D) 12
 Correct: B
 :::
 """

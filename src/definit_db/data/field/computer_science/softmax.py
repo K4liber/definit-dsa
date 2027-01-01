@@ -40,12 +40,12 @@ The highest score gets the largest {PROBABILITY.key.get_reference(phrase="probab
 {PROBABILITY.key.get_reference(phrase="probabilities")} add up to 1.
 
 :::question
-What does the softmax function produce from a {VECTOR.key.get_reference(phrase="vector")} of scores?
-- A) Positive values between 0 and 1 that add up to 1, in the same {ORDER.key.get_reference(phrase="order")} as the scores
-- B) Negative values
-- C) {INTEGER.key.get_reference(phrase="Integers")}
-- D) A {VECTOR.key.get_reference(phrase="vector")} in reverse {ORDER.key.get_reference(phrase="order")}
-Correct: A
+What {PROBABILITY.key.get_reference(phrase="probabilities")} does softmax produce for the scores `(0, 0, 0)`?
+- A) `(1, 0, 0)`
+- B) `(1/3, 1/3, 1/3)`
+- C) `(0, 0, 0)`
+- D) `(-1/3, -1/3, -1/3)`
+Correct: B
 :::
 """
 

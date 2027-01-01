@@ -41,7 +41,7 @@ Given the prompt `Write a one-sentence description of a rainy day. Answer in the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} did not change; only the prompt did.
 
 :::question
-What is a prompt?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} receives the text `Write a poem` and produces a {COMPLETION.key.get_reference(phrase="completion")}. Which option best classifies the {INPUT_DATA.key.get_reference(phrase="input")} text?
 - A) The {OUTPUT.key.get_reference(phrase="output")} text of a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 - B) A {TOKEN.key.get_reference(phrase="token")} id
 - C) A printed score

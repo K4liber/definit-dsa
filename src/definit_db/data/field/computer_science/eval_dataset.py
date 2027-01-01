@@ -40,7 +40,7 @@ compared with the
 expected answers.
 
 :::question
-Why is each {INPUT_DATA.key.get_reference(phrase="input")} of an eval dataset fixed?
+Two runs of an eval dataset use different questions. Which option explains why their {RESULT.key.get_reference(phrase="results")} cannot be compared?
 - A) To save memory
 - B) To make it shorter
 - C) So that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and {RESULT.key.get_reference(phrase="results")} of different runs can be compared

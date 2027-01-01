@@ -22,11 +22,11 @@ In the {PROBLEM.key.get_reference()} of finding the oldest person among a group 
 a {REDUCTION.key.get_reference(phrase="reduction")} to comparing the ages of two people.
 
 :::question
-In this example, what is the base case?
-- A) The largest {INPUT_DATA.key.get_reference(phrase="instance")}
-- B) The simplest {INPUT_DATA.key.get_reference(phrase="instance")}, which can be {SOLUTION.key.get_reference(phrase="solved")} directly without further {REDUCTION.key.get_reference(phrase="reduction")}
-- C) The final {SOLUTION.key.get_reference(phrase="solution")}
-- D) An impossible {INPUT_DATA.key.get_reference(phrase="instance")}
+For finding the oldest person, what is the base case when the group has one person?
+- A) The largest group
+- B) Return that person directly
+- C) The final answer
+- D) An impossible group
 Correct: B
 :::
 """

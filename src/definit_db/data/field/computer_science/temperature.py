@@ -50,7 +50,7 @@ temperature, the other
 {TOKEN.key.get_reference(phrase="tokens")} are selected much more often.
 
 :::question
-What does a low temperature do to the {DISTRIBUTION.key.get_reference(phrase="distribution")} over {TOKEN.key.get_reference(phrase="tokens")}?
+At a low temperature, one {TOKEN.key.get_reference(phrase="token")} gets {PROBABILITY.key.get_reference(phrase="probability")} 0.97 and the others share 0.03. Which option describes the {DISTRIBUTION.key.get_reference(phrase="distribution")}?
 - A) Sharpens it: almost all {PROBABILITY.key.get_reference(phrase="probability")} goes to the {TOKEN.key.get_reference(phrase="tokens")} with the highest {LOGIT.key.get_reference(phrase="logits")}
 - B) Flattens it
 - C) Makes it uniform

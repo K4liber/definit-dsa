@@ -43,7 +43,7 @@ gives:
 [4, 1, 7, 2, 9, 3]  →  [9, 7, 4, 3, 2, 1]
 
 :::question
-What does sorting do to the {ITEM.key.get_reference(phrase="elements")} of a {SEQUENCE.key.get_reference(phrase="sequence")}?
+The {SEQUENCE.key.get_reference(phrase="sequence")} `[3, 1, 2]` is changed to `[1, 2, 3]` using the ascending {RELATION.key.get_reference(phrase="relation")}. Which option describes this process?
 - A) Arranges them in a certain {ORDER.key.get_reference(phrase="order")} according to a specified {RELATION.key.get_reference(phrase="relation")}, such as ascending
 - B) Removes duplicates
 - C) Reverses them

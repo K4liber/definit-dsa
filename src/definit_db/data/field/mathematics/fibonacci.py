@@ -44,11 +44,11 @@ First few {TERM.key.get_reference(phrase="terms")} of the Fibonacci {SEQUENCE.ke
 The {SEQUENCE.key.get_reference()} begins with: 0, 1, 1, 2, 3, 5, 8.
 
 :::question
-The Fibonacci {SEQUENCE.key.get_reference(phrase="sequence")} starts F0 = 0, F1 = 1, and each later {TERM.key.get_reference(phrase="term")} is the sum of the two preceding ones. What is F5?
-- A) 3
-- B) 8
-- C) 5
-- D) 13
+Using the same rule, what is F7?
+- A) 11
+- B) 12
+- C) 13
+- D) 15
 Correct: C
 :::
 """

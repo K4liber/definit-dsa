@@ -35,7 +35,7 @@ by many
 different programs.
 
 :::question
-What is a program?
+A concrete {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} reads scores, adds them, and divides by the count. Which option best classifies this {SEQUENCE.key.get_reference(phrase="sequence")}?
 - A) A physical component of a {COMPUTER.key.get_reference(phrase="computer")}
 - B) A {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} that a {COMPUTER.key.get_reference(phrase="computer")} can execute to perform a specific task
 - C) A {DATA.key.get_reference(phrase="data")} value

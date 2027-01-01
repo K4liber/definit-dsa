@@ -44,11 +44,11 @@ P(disease | positive) = P(positive | disease) * P(disease) / P(positive) = 0.009
 So even after a positive test, there is only about a 15.4% chance of actually having the disease.
 
 :::question
-What does Bayes' theorem allow?
-- A) {COMPUTING.key.get_reference(phrase="Computing")} P(A) without any {INFORMATION.key.get_reference(phrase="information")}
-- B) Proving that the {PROBABILITY.key.get_reference(phrase="probabilities")} are equal
-- C) {COMPUTING.key.get_reference(phrase="Computing")} P(A | B) from the reverse {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probability")} P(B | A) together with the individual {PROBABILITY.key.get_reference(phrase="probabilities")} of A and B
-- D) Ignoring {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probabilities")}
+Given `P(A) = 0.2`, `P(B | A) = 0.5`, and `P(B | not A) = 0.1`, what is `P(A | B)`?
+- A) `0.1`
+- B) `0.5`
+- C) `5/9`
+- D) `0.2`
 Correct: C
 :::
 """

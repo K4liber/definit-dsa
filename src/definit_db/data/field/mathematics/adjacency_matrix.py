@@ -30,12 +30,12 @@ the {MATRIX.key.get_reference(phrase="matrix")} contains a 1
 at positions (1,2) and (2,3), and 0 everywhere else.
 
 :::question
-A {MATRIX.key.get_reference(phrase="matrix")} shows which {NODE.key.get_reference(phrase="nodes")} of a {GRAPH.key.get_reference(phrase="graph")} are {ADJACENT.key.get_reference(phrase="adjacent")}: the entry in row i, column j indicates whether there is an {EDGE.key.get_reference(phrase="edge")} from {NODE.key.get_reference(phrase="node")} i to {NODE.key.get_reference(phrase="node")} j. If the only {EDGE.key.get_reference(phrase="edges")} go from 1 to 2 and from 2 to 3, where does the {MATRIX.key.get_reference(phrase="matrix")} contain 1?
-- A) At positions (1,3) and (3,1)
-- B) Everywhere
-- C) Nowhere
-- D) At positions (1,2) and (2,3)
-Correct: D
+A {MATRIX.key.get_reference(phrase="matrix")} has rows and columns for {NODE.key.get_reference(phrase="nodes")} 1, 2, 3. If the only {EDGE.key.get_reference(phrase="edges")} go from 1 to 3 and from 3 to 2, where does it contain 1?
+- A) At positions (1,2) and (2,3)
+- B) At positions (1,3) and (3,2)
+- C) At positions (3,1) and (2,3)
+- D) Everywhere
+Correct: B
 :::
 """
 

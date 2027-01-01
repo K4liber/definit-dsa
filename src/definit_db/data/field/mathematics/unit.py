@@ -18,7 +18,7 @@ A unit is a fixed quantity used as a standard for measuring other quantities of 
 The second is a unit of time. A wait of 5 seconds is five times as long as a wait of one second.
 
 :::question
-In this example, what is the second in this comparison?
+A wait of 8 seconds is eight times as long as a wait of one second. Which option best classifies one second in this comparison?
 - A) A quantity that changes from one wait to the next
 - B) A fixed quantity used as a standard for measuring other quantities of the same kind
 - C) The total wait

@@ -48,7 +48,7 @@ number is not in its
 {TRAINING_DATA.key.get_reference(phrase="training data")}.
 
 :::question
-How does RAG change what a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers based on?
+A system retrieves a handbook paragraph and places it in the {PROMPT.key.get_reference(phrase="prompt")} before the question. Which option describes how this changes the basis for the answer?
 - A) It answers only from {TRAINING_DATA.key.get_reference(phrase="training data")}
 - B) It removes the {PROMPT.key.get_reference(phrase="prompt")}
 - C) It uses no {CONTEXT.key.get_reference(phrase="context")}

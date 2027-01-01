@@ -32,11 +32,11 @@ walks the
 {LIST.key.get_reference(phrase="list")} checks for null to know when to stop.
 
 :::question
-In this example, why is the last {NODE.key.get_reference(phrase="node")}'s {POINTER.key.get_reference(phrase="pointer")} set to null?
-- A) To mark the end of the {LIST.key.get_reference(phrase="list")}, since it has no successor
-- B) To delete the {NODE.key.get_reference(phrase="node")}
-- C) To start over
-- D) To remove every {NODE.key.get_reference(phrase="node")}
+In a {LINKED_LIST.key.get_reference(phrase="linked list")} A → B → C, what does the last {NODE.key.get_reference(phrase="node")}'s {POINTER.key.get_reference(phrase="pointer")} tell walking {CODE.key.get_reference(phrase="code")}?
+- A) There is no next {NODE.key.get_reference(phrase="node")}; the {LIST.key.get_reference(phrase="list")} stops here
+- B) {NODE.key.get_reference(phrase="Node")} A comes next
+- C) {NODE.key.get_reference(phrase="Node")} C repeats
+- D) The {LIST.key.get_reference(phrase="list")} has four {NODE.key.get_reference(phrase="nodes")}
 Correct: A
 :::
 """

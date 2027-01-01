@@ -33,7 +33,7 @@ For example, a {PROGRAM.key.get_reference(phrase="program")} that {MEMORY_ALLOCA
 {PROGRAM.key.get_reference(phrase="program")} must then either handle the failure or terminate.
 
 :::question
-What typically causes a heap overflow?
+A {LOOP.key.get_reference(phrase="loop")} {MEMORY_ALLOCATION.key.get_reference(phrase="allocates")} a block on each {ITERATION.key.get_reference(phrase="iteration")} without {DEALLOCATION.key.get_reference(phrase="freeing")} any. Which option predicts what can eventually happen?
 - A) Too much unused {DISK.key.get_reference(phrase="disk")} capacity
 - B) A fast network
 - C) Too few open files

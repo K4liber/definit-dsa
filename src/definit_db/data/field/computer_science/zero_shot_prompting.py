@@ -37,12 +37,12 @@ only on the {INSTRUCTION.key.get_reference(phrase="instruction")} and on what it
 was not adapted to the task.
 
 :::question
-What distinguishes zero-shot prompting?
-- A) It includes many examples
-- B) It requires {TRAINING.key.get_reference(phrase="training")}
-- C) The {PROMPT.key.get_reference(phrase="prompt")} contains only the {INSTRUCTION.key.get_reference(phrase="instruction")}, with no example of the task
-- D) It changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
-Correct: C
+A {PROMPT.key.get_reference(phrase="prompt")} contains an {INSTRUCTION.key.get_reference(phrase="instruction")} and two classified examples. Is this zero-shot prompting?
+- A) Yes, because it has an {INSTRUCTION.key.get_reference(phrase="instruction")}
+- B) No, because examples are included
+- C) Yes, because the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} was {TRAINING.key.get_reference(phrase="trained")}
+- D) No, because the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} changed
+Correct: B
 :::
 """
 

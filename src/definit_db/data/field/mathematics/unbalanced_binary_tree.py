@@ -36,7 +36,7 @@ difference of two — so the
 {TREE.key.get_reference(phrase="tree")} is {LOPSIDED.key.get_reference(phrase="unbalanced")}.
 
 :::question
-In this example, why is the {BINARY_TREE.key.get_reference(phrase="binary tree")} {LOPSIDED.key.get_reference(phrase="unbalanced")}?
+At {NODE.key.get_reference(phrase="node")} A, the left {SUBTREE.key.get_reference(phrase="subtree")} has {TREE_HEIGHT.key.get_reference(phrase="height")} 3 and the right {SUBTREE.key.get_reference(phrase="subtree")} has {TREE_HEIGHT.key.get_reference(phrase="height")} 1. Why is the {BINARY_TREE.key.get_reference(phrase="binary tree")} {LOPSIDED.key.get_reference(phrase="unbalanced")}?
 - A) When it has no {NODE.key.get_reference(phrase="nodes")}
 - B) When it is full
 - C) When the {TREE_HEIGHT.key.get_reference(phrase="heights")} of the two {SUBTREE.key.get_reference(phrase="subtrees")} of at least one {NODE.key.get_reference(phrase="node")} differ by more than one

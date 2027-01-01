@@ -34,12 +34,12 @@ instruction tuning on many pairs of questions and answers, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers the same question with `Paris.`
 
 :::question
-What {DATASET.key.get_reference(phrase="dataset")} is used in instruction tuning?
-- A) {LABEL.key.get_reference(phrase="Unlabeled")} text
-- B) Images only
-- C) Game replays
-- D) Pairs of an {INSTRUCTION.key.get_reference(phrase="instruction")} and a good answer to it
-Correct: D
+After tuning on many {INSTRUCTION.key.get_reference(phrase="instruction")}-answer pairs, how should a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} answer a new question?
+- A) Continue the question
+- B) Give an answer
+- C) Show images
+- D) Play games
+Correct: B
 :::
 """
 

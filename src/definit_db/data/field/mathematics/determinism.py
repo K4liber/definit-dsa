@@ -39,12 +39,12 @@ on the next, because the {OUTPUT.key.get_reference()} depends on more than just 
 {INPUT_DATA.key.get_reference(phrase="input")}.
 
 :::question
-In this example, why is f deterministic while g is not?
-- A) Because f is faster
-- B) Because every {CALL.key.get_reference(phrase="call")} of f with the same {INPUT_DATA.key.get_reference(phrase="input")} returns the same {RESULT.key.get_reference(phrase="result")}, while the {OUTPUT.key.get_reference(phrase="output")} of g depends on more than its {INPUT_DATA.key.get_reference(phrase="input")}
-- C) Because g has no {INPUT_DATA.key.get_reference(phrase="input")}
-- D) Because f uses repetition
-Correct: B
+A {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1 returns 6 on two {CALL.key.get_reference(phrase="calls")} with {INPUT_DATA.key.get_reference(phrase="input")} 5. Is it deterministic?
+- A) Yes, the same {INPUT_DATA.key.get_reference(phrase="input")} gives the same {RESULT.key.get_reference(phrase="result")}
+- B) No, the {OUTPUT.key.get_reference(phrase="output")} changes
+- C) No, because the {INPUT_DATA.key.get_reference(phrase="input")} is odd
+- D) Yes, because it is faster
+Correct: A
 :::
 """
 

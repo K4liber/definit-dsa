@@ -22,10 +22,10 @@ quantity on the continuous number line.
 
 :::question
 Which of the following is a real number but not an {INTEGER.key.get_reference(phrase="integer")}?
-- A) 3
-- B) -7
-- C) 0.5
-- D) 0
+- A) -2
+- B) 0
+- C) 1.25
+- D) 4
 Correct: C
 :::
 """

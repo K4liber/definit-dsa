@@ -37,7 +37,7 @@ at that line - making the false assumption visible instead of letting the later
 invalid value.
 
 :::question
-What does an assertion in {CODE.key.get_reference(phrase="code")} do?
+Before a division, `count` is `0` and the check `count > 0` is made. Which option describes what happens?
 - A) {STORAGE.key.get_reference(phrase="Stores")} {DATA.key.get_reference(phrase="data")}
 - B) Checks whether a {CONDITION.key.get_reference(phrase="condition")} holds, failing immediately and stopping the {PROGRAM.key.get_reference(phrase="program")} if it does not
 - C) {SORTING.key.get_reference(phrase="Sorts")} values

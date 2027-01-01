@@ -35,12 +35,12 @@ constraint is that a valid {SOLUTION.key.get_reference()} must sum to exactly "9
 this constraint, while "{{3, 1, 4}}", which sums to "8", does not.
 
 :::question
-In this example, which {SUBSET.key.get_reference(phrase="subset")} satisfies the constraint?
-- A) {{3, 1, 4}}
-- B) {{1, 4}}
-- C) {{3, 1, 5}}
-- D) {{3, 4}}
-Correct: C
+For the {SUBSET_SUM.key.get_reference(phrase="subset sum")} {PROBLEM.key.get_reference(phrase="problem")} with {SET.key.get_reference(phrase="set")} {{2, 4, 6, 8}} and target 10, which {SUBSET.key.get_reference(phrase="subset")} satisfies the constraint?
+- A) {{2, 4}}
+- B) {{4, 6}}
+- C) {{2, 6}}
+- D) {{4, 8}}
+Correct: B
 :::
 """
 

@@ -33,12 +33,12 @@ By contrast, 5 is not a divisor of 12: 12 ÷ 5 leaves remainder 2, so 5 does not
 A divisor of 7 is 1 (since 7 = 1 × 7), and 7 itself is also a divisor (since 7 = 7 × 1).
 
 :::question
-A divisor of a non-zero {INTEGER.key.get_reference(phrase="integer")} n is an {INTEGER.key.get_reference(phrase="integer")} d with n = d × k for some {INTEGER.key.get_reference(phrase="integer")} k. Which of the following divides 12 with no remainder?
-- A) 5
-- B) 4
-- C) 7
-- D) 8
-Correct: B
+Which of the following divides 20 with no remainder?
+- A) 6
+- B) 8
+- C) 10
+- D) 12
+Correct: C
 :::
 """
 

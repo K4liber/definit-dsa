@@ -26,7 +26,7 @@ word `unplayable` is split into `un`, `play`, and `able`. All three parts are fr
 {TOKENIZER.key.get_reference()} has never seen it.
 
 :::question
-In this example, what is the benefit of splitting `unplayable` into smaller {TOKEN.key.get_reference(phrase="tokens")}?
+A {TOKENIZER.key.get_reference(phrase="tokenizer")} has never seen `unplayable` but knows the frequent parts `un`, `play`, and `able`. Which option explains the benefit of splitting it?
 - A) A {VOCABULARY.key.get_reference(phrase="vocabulary")} of a fixed size covers every text, also words never seen before
 - B) It uses no {VOCABULARY.key.get_reference(phrase="vocabulary")}
 - C) It makes texts shorter

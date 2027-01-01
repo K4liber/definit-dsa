@@ -48,12 +48,12 @@ Running the machine performs a {SEQUENCE.key.get_reference()} of one step that r
 {INSTRUCTION.key.get_reference(phrase="instruction")}, and changes the tape from "0" to "1".
 
 :::question
-What does a Turing machine, a mathematical model of {COMPUTATION.key.get_reference(phrase="computation")}, consist of?
-- A) A single {INSTRUCTION.key.get_reference(phrase="instruction")} only
-- B) An {INFINITY.key.get_reference(phrase="infinite")} tape divided into cells, a head that reads and writes {SYMBOL.key.get_reference(phrase="symbols")}, a {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} register, and a finite {TABLE.key.get_reference(phrase="table")} of {INSTRUCTION.key.get_reference(phrase="instructions")}
-- C) A finite tape and no head
-- D) A {RANDOMNESS.key.get_reference(phrase="random")} number only
-Correct: B
+After the machine stops, which component holds its current {COMPUTATIONAL_STATE.key.get_reference(phrase="state")}?
+- A) The {INSTRUCTION.key.get_reference(phrase="instruction")} {TABLE.key.get_reference(phrase="table")}
+- B) The head
+- C) The {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} register
+- D) The tape
+Correct: C
 :::
 """
 

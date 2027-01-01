@@ -20,11 +20,11 @@ In the {COLLECTION.key.get_reference(phrase="collection")} `A, B, A, A`, the mul
 1, and that of C is 0.
 
 :::question
-In this example, what is the multiplicity of A?
-- A) 1
-- B) 2
-- C) 3
-- D) 0
+In the {COLLECTION.key.get_reference(phrase="collection")} A, B, A, A, how many more copies of A than B are there?
+- A) 0
+- B) 1
+- C) 2
+- D) 3
 Correct: C
 :::
 """

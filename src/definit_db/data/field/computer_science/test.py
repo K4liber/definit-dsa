@@ -40,12 +40,12 @@ the actual {OUTPUT.key.get_reference(phrase="output")} matches the expected
 {RESULT.key.get_reference(phrase="result")}.
 
 :::question
-In this example, when is the test successful?
-- A) When the {OUTPUT.key.get_reference(phrase="output")} is [3, 1, 2]
-- B) When the {FUNCTION.key.get_reference(phrase="function")} runs slowly
-- C) When no {INPUT_DATA.key.get_reference(phrase="input")} is given
-- D) When the actual {OUTPUT.key.get_reference(phrase="output")} matches the expected {OUTPUT.key.get_reference(phrase="output")} [1, 2, 3]
-Correct: D
+A {SORTING.key.get_reference(phrase="sorting")} {FUNCTION.key.get_reference(phrase="function")} receives {INPUT_DATA.key.get_reference(phrase="input")} [3, 1, 2]. The expected {OUTPUT.key.get_reference(phrase="output")} is [1, 2, 3], but the actual {OUTPUT.key.get_reference(phrase="output")} is [1, 3, 2]. Is the test successful?
+- A) Yes, the actual {OUTPUT.key.get_reference(phrase="output")} matches
+- B) No, the actual {OUTPUT.key.get_reference(phrase="output")} differs
+- C) Yes, the {INPUT_DATA.key.get_reference(phrase="input")} is {SORTING.key.get_reference(phrase="sorted")}
+- D) No, the {INPUT_DATA.key.get_reference(phrase="input")} is empty
+Correct: B
 :::
 """
 

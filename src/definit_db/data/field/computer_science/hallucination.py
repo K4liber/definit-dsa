@@ -37,7 +37,7 @@ novelist Anna Kovic in 1987`. Neither the book nor the author exists: the answer
 continuation of the question, written in the same confident tone as a correct answer.
 
 :::question
-Why can a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} produce a hallucination?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} confidently names a book and author that do not exist. Which option explains why this can happen?
 - A) They check facts carefully
 - B) They are always wrong
 - C) They run out of memory

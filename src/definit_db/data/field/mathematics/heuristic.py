@@ -30,12 +30,12 @@ To quickly find a large number in the
 guaranteeing the largest.
 
 :::question
-In this example, what is the strategy "return the first number greater than 5"?
-- A) A heuristic
-- B) A proof
-- C) A {SOLUTION.key.get_reference(phrase="solution")}
-- D) A repetition
-Correct: A
+Using the strategy "return the first number greater than 5" on the {SEQUENCE.key.get_reference(phrase="sequence")} 2, 4, 8, 10, which {SOLUTION.key.get_reference(phrase="solution")} is returned?
+- A) 2
+- B) 4
+- C) 8
+- D) 10
+Correct: C
 :::
 """
 

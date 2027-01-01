@@ -33,11 +33,11 @@ A {PROGRAM.key.get_reference(phrase="program")} that divides 100 by a
 check, the {BUG.key.get_reference(phrase="error")} can be caught and handled gracefully instead.
 
 :::question
-In this example, why does dividing 100 by `count` trigger an error when `count` is 0?
-- A) Because 100 is too large
-- B) Because division by zero is undefined: the {RESULT.key.get_reference(phrase="result")} cannot be {COMPUTATION.key.get_reference(phrase="computed")}
-- C) Because count is negative
-- D) Because the {PROGRAM.key.get_reference(phrase="program")} is too long
+A {PROGRAM.key.get_reference(phrase="program")} divides 50 by count. Which {CONDITION.key.get_reference(phrase="condition")} check avoids a division-by-zero crash?
+- A) Increase 50
+- B) Check whether count is 0 before dividing
+- C) Make it longer
+- D) Make count negative
 Correct: B
 :::
 """

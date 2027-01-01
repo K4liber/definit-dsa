@@ -33,11 +33,11 @@ The {EDGE.key.get_reference(phrase="edge")} "A→B" lets you travel from "A" to 
 A {GRAPH.key.get_reference(phrase="graph")} built from such one-way connections is a directed graph.
 
 :::question
-What makes a {GRAPH.key.get_reference(phrase="graph")} a directed graph?
-- A) Its {EDGE.key.get_reference(phrase="edges")} have a direction: each {EDGE.key.get_reference(phrase="edge")} connects an {ORDER.key.get_reference(phrase="ordered")} pair of {NODE.key.get_reference(phrase="nodes")}, as a one-way street from "A" to "B"
-- B) It has no {EDGE.key.get_reference(phrase="edges")}
-- C) All its {EDGE.key.get_reference(phrase="edges")} can be traveled in both directions
-- D) Its {NODE.key.get_reference(phrase="nodes")} have no {LABEL.key.get_reference(phrase="labels")}
+An {EDGE.key.get_reference(phrase="edge")} A→B allows travel from A to B but not back. Is the {GRAPH.key.get_reference(phrase="graph")} directed?
+- A) Yes, its {EDGE.key.get_reference(phrase="edges")} have direction
+- B) No, because it has no {EDGE.key.get_reference(phrase="edges")}
+- C) No, because both directions are allowed
+- D) No, because the {NODE.key.get_reference(phrase="nodes")} are missing
 Correct: A
 :::
 """

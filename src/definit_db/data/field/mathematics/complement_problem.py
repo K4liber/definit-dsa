@@ -26,12 +26,12 @@ problem "Is this number odd?". For the
 {INPUT_DATA.key.get_reference(phrase="input")} "3" the two answers are reversed.
 
 :::question
-In this example, what is the complement {PROBLEM.key.get_reference(phrase="problem")} of "Is this number even?"?
-- A) "Is this number even?"
-- B) "Is this number negative?"
-- C) "Is this number positive?"
-- D) "Is this number odd?"
-Correct: D
+A decision {PROBLEM.key.get_reference(phrase="problem")} asks "Is this number greater than 10?" What is its complement {PROBLEM.key.get_reference(phrase="problem")}?
+- A) Is this number greater than 10?
+- B) Is this number less than 10?
+- C) Is this number less than or equal to 10?
+- D) Is this number equal to 10?
+Correct: C
 :::
 """
 

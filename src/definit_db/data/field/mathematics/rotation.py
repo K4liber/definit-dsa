@@ -25,12 +25,12 @@ Rotating the {POINT.key.get_reference(phrase="point")} (1, 0) by 90 degrees coun
 {ANGLE.key.get_reference(phrase="angle")}.
 
 :::question
-In this example, which {POINT.key.get_reference(phrase="point")} does rotating (1, 0) by 90 degrees counterclockwise produce?
-- A) (1, 0)
+Which {POINT.key.get_reference(phrase="point")} does rotating (0, 1) by 90 degrees counterclockwise produce?
+- A) (0, -1)
 - B) (-1, 0)
-- C) (0, 1)
-- D) (0, -1)
-Correct: C
+- C) (1, 0)
+- D) (0, 1)
+Correct: B
 :::
 """
 

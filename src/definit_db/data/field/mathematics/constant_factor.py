@@ -28,12 +28,12 @@ In f(n) = 5n² the constant factor is 5: for every n, f(n) is 5 times as large a
 5n² about four times larger, so the constant factor does not change how f(n) grows with n.
 
 :::question
-In this example, what is the constant factor in f(n) = 5n²?
-- A) n²
-- B) 5: the {CONSTANT.key.get_reference(phrase="constant")} that multiplies the {TERM.key.get_reference(phrase="term")} n², changing only the size of the {RESULT.key.get_reference(phrase="result")}, not how fast it grows
-- C) 2
-- D) f(n)
-Correct: B
+If n becomes twice as large, by what {FACTOR.key.get_reference(phrase="factor")} does 7n² grow?
+- A) 4
+- B) 2
+- C) 7
+- D) 14
+Correct: A
 :::
 """
 

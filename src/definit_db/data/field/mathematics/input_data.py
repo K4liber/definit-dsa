@@ -29,12 +29,12 @@ is the input data; the {FUNCTION.key.get_reference(phrase="function")} processes
 {OUTPUT.key.get_reference(phrase="output")} 4.
 
 :::question
-In this example, what is 3?
-- A) The {OUTPUT.key.get_reference(phrase="output")} of the {FUNCTION.key.get_reference(phrase="function")}
-- B) An {OPERATION.key.get_reference(phrase="operation")} of the {FUNCTION.key.get_reference(phrase="function")}
-- C) The input data: the value that the {FUNCTION.key.get_reference(phrase="function")} operates on to produce an {OUTPUT.key.get_reference(phrase="output")}
-- D) The {RESULT.key.get_reference(phrase="result")} of f(4)
-Correct: C
+For `f(x) = x + 1`, using input 8 returns 9. Which value is the input data?
+- A) `8`
+- B) `9`
+- C) `x + 1`
+- D) `1`
+Correct: A
 :::
 """
 

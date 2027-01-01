@@ -29,7 +29,7 @@ A disk in a {COMPUTER.key.get_reference()} retains documents and photos even aft
 and are available again when it next starts.
 
 :::question
-Why is a disk non-{VOLATILE.key.get_reference(phrase="volatile")} {STORAGE.key.get_reference(phrase="storage")}?
+A document is saved on a disk and power is then turned off. Which option explains what happens to the document?
 - A) Because it loses {DATA.key.get_reference(phrase="data")} on shutdown
 - B) Because it is {PROGRAM.key.get_reference(phrase="software")}
 - C) Because it retains {DATA.key.get_reference(phrase="data")} even when power is turned off

@@ -32,7 +32,7 @@ A keyboard is hardware: a physical device with keys that lets a user type {INFOR
 into the {COMPUTER.key.get_reference(phrase="computer")}.
 
 :::question
-Why is a keyboard hardware rather than {PROGRAM.key.get_reference(phrase="software")}?
+A keyboard and the {INSTRUCTION.key.get_reference(phrase="instructions")} it helps enter differ in what way?
 - A) Because it runs {PROGRAM.key.get_reference(phrase="programs")}
 - B) Because it is a physical, tangible component of a {COMPUTER.key.get_reference(phrase="computer")}, unlike the intangible {INSTRUCTION.key.get_reference(phrase="instructions")} it helps enter
 - C) Because it {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference(phrase="data")} permanently

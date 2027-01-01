@@ -25,12 +25,12 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 {DESCENDANT.key.get_reference(phrase="descendants")} "D" and "E".
 
 :::question
-In this example, which {NODE.key.get_reference(phrase="nodes")} form the subtree {ROOT.key.get_reference(phrase="rooted")} at "B"?
-- A) "A, B, and C"
-- B) "B and C"
-- C) "B, D, and E"
-- D) "D and E only"
-Correct: C
+In a {TREE.key.get_reference(phrase="tree")} where W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, and X is the {PARENT.key.get_reference(phrase="parent")} of Z, which {NODE.key.get_reference(phrase="nodes")} form the subtree {ROOT.key.get_reference(phrase="rooted")} at X?
+- A) W, X, and Y
+- B) X and Z
+- C) X, Y, and Z
+- D) Z only
+Correct: B
 :::
 """
 

@@ -32,11 +32,11 @@ Rolling a fair six-sided die gives each {OUTCOME.key.get_reference()} "1" throug
 average {RESULT.key.get_reference(phrase="result")} over many rolls.
 
 :::question
-In this example, what is the expected value of rolling the die?
-- A) 6
-- B) 3.5
-- C) 1
-- D) 21
+A fair four-sided die gives each {OUTCOME.key.get_reference(phrase="outcome")} 1 through 4 {PROBABILITY.key.get_reference(phrase="probability")} 1/4. What is the expected value of a roll?
+- A) 2
+- B) 2.5
+- C) 4
+- D) 10
 Correct: B
 :::
 """

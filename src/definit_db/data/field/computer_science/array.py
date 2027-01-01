@@ -28,12 +28,12 @@ it sits, because the {INDEX.key.get_reference(phrase="index")} directly determin
 {ITEM.key.get_reference(phrase="element")}'s position.
 
 :::question
-In this example, why does reading at a given {INDEX.key.get_reference(phrase="index")} take the same time wherever the {ITEM.key.get_reference(phrase="element")} sits?
-- A) Because the {INDEX.key.get_reference(phrase="index")} is large
-- B) Because arrays are small
-- C) Because reading is {RANDOMNESS.key.get_reference(phrase="random")}
-- D) Because {ITEM.key.get_reference(phrase="elements")} are {STORAGE.key.get_reference(phrase="stored")} contiguously and the {INDEX.key.get_reference(phrase="index")} directly determines the {ITEM.key.get_reference(phrase="element")}'s location
-Correct: D
+In the array [10, 20, 30], what value is at {INDEX.key.get_reference(phrase="index")} 2?
+- A) 10
+- B) 20
+- C) 30
+- D) 60
+Correct: C
 :::
 """
 

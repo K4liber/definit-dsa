@@ -26,11 +26,11 @@ Counting how many {PERMUTATION.key.get_reference("orderings")} exist for 3 books
 {PROBLEM.key.get_reference(phrase="problems")} studied in combinatorics.
 
 :::question
-In this example, which branch of mathematics studies these {PROBLEM.key.get_reference(phrase="problems")}?
-- A) Geometry
-- B) Biology
-- C) Cooking
-- D) Combinatorics
+How many {PERMUTATION.key.get_reference(phrase="orderings")} exist for 4 books on a shelf?
+- A) 8
+- B) 12
+- C) 16
+- D) 24
 Correct: D
 :::
 """

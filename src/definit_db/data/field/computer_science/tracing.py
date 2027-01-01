@@ -48,7 +48,7 @@ its answer. The trace contains the exact {PROMPT.key.get_reference(phrase="promp
 reproduce the failure and add the case to the {EVAL_DATASET.key.get_reference(phrase="eval dataset")}.
 
 :::question
-What does a trace show?
+To find why an answer was wrong, a team inspects each {PROMPT.key.get_reference(phrase="prompt")}, {COMPLETION.key.get_reference(phrase="completion")}, and {TOOL_CALLING.key.get_reference(phrase="tool call")} one after another. Which option best classifies this record?
 - A) The full path of a request through all of its steps and {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {CALL.key.get_reference(phrase="calls")}: each {PROMPT.key.get_reference(phrase="prompt")}, {COMPLETION.key.get_reference(phrase="completion")}, {TOOL_CALLING.key.get_reference(phrase="tool call")}, {TOKEN.key.get_reference(phrase="token")} count, {LATENCY.key.get_reference(phrase="latency")}, and cost
 - B) Only the final answer
 - C) Only the cost

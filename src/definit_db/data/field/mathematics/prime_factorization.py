@@ -27,11 +27,11 @@ Both are {PRODUCT.key.get_reference("products")} of {PRIME_NUMBER.key.get_refere
 no other such representation exists (up to {REORDERING.key.get_reference(phrase="reordering")}).
 
 :::question
-What is the prime factorization of 12: its representation as a {PRODUCT.key.get_reference(phrase="product")} of {PRIME_NUMBER.key.get_reference(phrase="prime numbers")}?
-- A) 4 × 3
-- B) 2 × 6
-- C) 2 × 2 × 3
-- D) 1 × 12
+What is the prime factorization of 18?
+- A) 2 × 9
+- B) 3 × 6
+- C) 2 × 3 × 3
+- D) 1 × 18
 Correct: C
 :::
 """

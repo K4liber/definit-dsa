@@ -42,12 +42,12 @@ meaning of `cat`, which helps the {MACHINE_LEARNING_MODEL.key.get_reference(phra
 `it` refers to.
 
 :::question
-What does the attention mechanism {COMPUTATION.key.get_reference(phrase="compute")} for each {TOKEN.key.get_reference(phrase="token")}?
-- A) A fixed score
-- B) A new language
-- C) A loss value
-- D) Which other {TOKEN.key.get_reference(phrase="tokens")} in the {CONTEXT.key.get_reference(phrase="context")} are relevant, producing a {WEIGHT.key.get_reference(phrase="weighted")} average of their {EMBEDDING.key.get_reference(phrase="embeddings")}
-Correct: D
+In `The trophy did not fit in the suitcase because it was too large`, which word should receive the highest attention {WEIGHT.key.get_reference(phrase="weight")} for `it`?
+- A) `trophy`
+- B) `suitcase`
+- C) `fit`
+- D) `large`
+Correct: A
 :::
 """
 

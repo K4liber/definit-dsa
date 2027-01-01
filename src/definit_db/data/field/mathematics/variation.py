@@ -21,10 +21,10 @@ number of days in a week shows no variation, because it is always 7.
 
 :::question
 Which situation shows variation?
-- A) The number of days in a week, because it is always 7
-- B) The daily temperature: 15 degrees on one day and 20 degrees on the next
-- C) A fixed quantity used as a standard for comparison
-- D) Two groups of {OBJECT.key.get_reference(phrase="objects")} that never change
+- A) A score stays 500 across four attempts
+- B) A score changes from 500 to 550 between two attempts
+- C) The number of days in a week is always 7
+- D) Two fixed quantities never change
 Correct: B
 :::
 """

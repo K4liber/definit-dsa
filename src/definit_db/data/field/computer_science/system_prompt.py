@@ -37,12 +37,12 @@ translation. Without the system prompt, the same
 {MESSAGE.key.get_reference(phrase="messages")} would be treated as ordinary requests and answered in English.
 
 :::question
-What is a system prompt?
-- A) A {MESSAGE.key.get_reference(phrase="message")} from the user
-- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s answer
-- C) A final value
-- D) A {MESSAGE.key.get_reference(phrase="message")} that gives the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {INSTRUCTION.key.get_reference(phrase="instructions")} for a whole conversation, placed before the user's {MESSAGE.key.get_reference(phrase="message")}s and meant to take precedence over them
-Correct: D
+A system prompt says to translate into German and reply with only that translation. What should the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} return for the user {MESSAGE.key.get_reference(phrase="message")} `Good morning`?
+- A) An English reply
+- B) The German translation only
+- C) The user's {MESSAGE.key.get_reference(phrase="message")}
+- D) A final value
+Correct: B
 :::
 """
 

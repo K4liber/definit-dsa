@@ -23,7 +23,7 @@ Baking a cake uses resources: 30 minutes of time, one oven, and the ingredients.
 can be compared by their resources, and the recipe that needs 20 minutes instead of 30 saves time.
 
 :::question
-In this example, what does the second recipe save?
+One recipe uses 20 minutes and one oven; another uses 30 minutes and the same oven. Which option identifies what the first recipe saves?
 - A) The {RESULT.key.get_reference(phrase="result")}
 - B) Resources: the things needed and used up to carry something out, such as time
 - C) The number of cakes produced

@@ -27,11 +27,11 @@ numbers "3" and "5", an algorithm is the
 which yields "5".
 
 :::question
-What is an algorithm?
-- A) An endless row of values
-- B) A {FINITE_SEQUENCE.key.get_reference(phrase="finite sequence")} of rigorous {INSTRUCTION.key.get_reference(phrase="instructions")}, typically used to {SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference(phrase="problem")}
-- C) A single {INSTRUCTION.key.get_reference(phrase="instruction")}
-- D) A {RANDOMNESS.key.get_reference(phrase="random")} {PROBLEM.key.get_reference(phrase="problem")}
+An algorithm says to compare 4 and 7, then return the larger value. What does it return?
+- A) 4
+- B) 7
+- C) 11
+- D) 0
 Correct: B
 :::
 """

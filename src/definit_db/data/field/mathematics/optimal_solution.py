@@ -25,12 +25,12 @@ satisfies the {PROBLEM.key.get_reference(phrase="problem")}. Under the {CRITERIO
 of picking the largest such number, "4" is the optimal solution.
 
 :::question
-In this example, which number is the optimal {SOLUTION.key.get_reference(phrase="solution")}?
-- A) 2
-- B) 5
-- C) 7
-- D) 4
-Correct: D
+From 3, 6, 9, and 10, which number is the optimal {SOLUTION.key.get_reference(phrase="solution")} when the {PROBLEM.key.get_reference(phrase="problem")} is to choose the smallest odd number?
+- A) 3
+- B) 6
+- C) 9
+- D) 10
+Correct: A
 :::
 """
 

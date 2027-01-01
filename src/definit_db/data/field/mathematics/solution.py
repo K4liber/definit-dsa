@@ -31,7 +31,7 @@ The {PROBLEM.key.get_reference(phrase="problem")} "find a number that, when
 multiplied by itself, equals 9" has the solution "3", since "3" multiplied by "3" equals 9.
 
 :::question
-In this example, what is "3"?
+The {PROBLEM.key.get_reference(phrase="problem")} is to find a number that, multiplied by itself, equals 16, and the value 4 satisfies it. Which option best classifies 4?
 - A) The {PROBLEM.key.get_reference(phrase="problem")} itself
 - B) The method used to arrive at the answer
 - C) A solution: a value that satisfies the {PROBLEM.key.get_reference(phrase="problem")}, independent of the method used to arrive at it

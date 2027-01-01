@@ -20,9 +20,9 @@ A loss function can use the {SQUARE.key.get_reference(phrase="square")} of the d
 predicting 3 gives `4`, while predicting 6 gives `1`.
 
 :::question
-In this example, which prediction gives the lower loss: 3 or 6?
-- A) 3, with loss 4
-- B) 6, with loss 1
+For a target of 5 and a loss equal to the {SQUARE.key.get_reference(phrase="square")} of the difference, which prediction gives the lower loss: 1 or 2?
+- A) 1, with loss 16
+- B) 2, with loss 9
 - C) Both equal
 - D) Neither
 Correct: B

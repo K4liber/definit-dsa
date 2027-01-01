@@ -30,12 +30,12 @@ This bug makes every reported average too large, so the {PROGRAM.key.get_referen
 incorrect {RESULT.key.get_reference(phrase="results")} rather than failing visibly.
 
 :::question
-In this example, what is the division by the count minus one?
-- A) A feature
-- B) A bug: a defect that makes the {PROGRAM.key.get_reference(phrase="program")} produce incorrect {RESULT.key.get_reference(phrase="results")}
-- C) A user preference
-- D) A {DATA_TYPE.key.get_reference(phrase="data type")}
-Correct: B
+A {PROGRAM.key.get_reference(phrase="program")} averages scores 2, 4, and 6 but divides by count minus 1 instead of count. What incorrect {RESULT.key.get_reference(phrase="result")} does it produce?
+- A) 3
+- B) 4
+- C) 6
+- D) 12
+Correct: C
 :::
 """
 

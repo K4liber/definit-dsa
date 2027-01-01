@@ -25,11 +25,11 @@ By convention, 0! = 1.
 0! = 1  (by convention)
 
 :::question
-What is 5!: the {PRODUCT.key.get_reference(phrase="product")} of all positive {INTEGER.key.get_reference(phrase="integers")} up to 5?
-- A) 25
-- B) 15
-- C) 120
-- D) 60
+What is 4!?
+- A) 12
+- B) 18
+- C) 24
+- D) 48
 Correct: C
 :::
 """

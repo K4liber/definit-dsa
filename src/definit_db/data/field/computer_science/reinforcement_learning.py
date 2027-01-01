@@ -37,7 +37,7 @@ games it learns to prefer the moves that lead to wins, because these moves give 
 {REWARD.key.get_reference(phrase="reward")}.
 
 :::question
-How does a reinforcement learning {AGENT.key.get_reference(phrase="agent")} learn?
+An {AGENT.key.get_reference(phrase="agent")} takes actions, observes the new situation, receives {REWARD.key.get_reference(phrase="rewards")}, and improves its total {REWARD.key.get_reference(phrase="reward")} over time. Which option describes how it learns?
 - A) From {LABEL.key.get_reference(phrase="labeled")} examples
 - B) From a teacher {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 - C) By trial and error: it takes an action, observes the new situation, and receives a {REWARD.key.get_reference(phrase="reward")}, learning to choose actions with the highest total {REWARD.key.get_reference(phrase="reward")}

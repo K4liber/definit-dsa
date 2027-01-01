@@ -41,7 +41,7 @@ reused the second time, exploiting the
 {OVERLAPPING_SUBPROBLEMS.key.get_reference(phrase="overlapping subproblems")}.
 
 :::question
-In this example, how does the top-down approach {SOLUTION.key.get_reference(phrase="solve")} the {PROBLEM.key.get_reference(phrase="problem")}?
+`F(6)` is expressed as `F(5) + F(4)`, each {CALL.key.get_reference(phrase="call")} breaks the {PROBLEM.key.get_reference(phrase="problem")} into smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")}, and repeated {RESULT.key.get_reference(phrase="results")} are {STORAGE.key.get_reference(phrase="stored")}. Which option describes this approach?
 - A) By {SOLUTION.key.get_reference(phrase="solving")} repeatedly from {BASE_CASE.key.get_reference(phrase="base cases")}
 - B) By guessing
 - C) By {SOLUTION.key.get_reference(phrase="solving")} every {SUBPROBLEM.key.get_reference(phrase="subproblem")} independently

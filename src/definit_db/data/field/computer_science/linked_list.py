@@ -39,12 +39,12 @@ doubly linked list, each
 carry a backward {EDGE.key.get_reference(phrase="link")} to the previous {NODE.key.get_reference(phrase="node")}.
 
 :::question
-How does a singly linked list {STORAGE.key.get_reference(phrase="store")} its {ITEM.key.get_reference(phrase="elements")}?
-- A) In one contiguous block of memory
-- B) Each {ITEM.key.get_reference(phrase="element")} is {STORAGE.key.get_reference(phrase="stored")} in a {NODE.key.get_reference(phrase="node")} that contains a {POINTER.key.get_reference(phrase="reference")} to the next {NODE.key.get_reference(phrase="node")}
-- C) In a single file
-- D) In a printed book
-Correct: B
+A singly linked list holds `4 -> 8 -> 15`. Starting at the first {NODE.key.get_reference(phrase="node")} and following {EDGE.key.get_reference(phrase="links")}, which value is visited after 8?
+- A) `4`
+- B) `8`
+- C) `15`
+- D) `20`
+Correct: C
 :::
 """
 

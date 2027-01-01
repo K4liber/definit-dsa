@@ -31,12 +31,12 @@ completion. The same {INPUT_DATA.key.get_reference(phrase="input")} can lead to 
 {TOKEN.key.get_reference(phrase="token")} is selected.
 
 :::question
-In this example, what is the completion?
-- A) `The capital of France is`
-- B) The whole text
-- C) Everything after the {INPUT_DATA.key.get_reference(phrase="input")}: ` Paris, a city known for the Eiffel Tower`
-- D) The {INPUT_DATA.key.get_reference(phrase="input")}
-Correct: C
+For the {INPUT_DATA.key.get_reference(phrase="input")} `The capital of Italy is`, which text could be the completion?
+- A) `The capital of Italy is`
+- B) ` Rome`
+- C) `The capital of Italy is Rome`
+- D) Nothing
+Correct: B
 :::
 """
 

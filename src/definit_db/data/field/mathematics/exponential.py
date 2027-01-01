@@ -26,12 +26,12 @@ The {SEQUENCE.key.get_reference(phrase="sequence")} 1, 2, 4, 8, 16 is exponentia
 same number: 2.
 
 :::question
-In this example, why is the {SEQUENCE.key.get_reference(phrase="sequence")} 1, 2, 4, 8, 16 exponential?
-- A) Because each {TERM.key.get_reference(phrase="term")} is obtained by multiplying the previous one by the same number: 2
-- B) Because each {TERM.key.get_reference(phrase="term")} is obtained by adding the same number
-- C) Because all its {TERM.key.get_reference(phrase="terms")} are even
-- D) Because it has five {TERM.key.get_reference(phrase="terms")}
-Correct: A
+A {SEQUENCE.key.get_reference(phrase="sequence")} starts 3, 6, 12, 24, and each {TERM.key.get_reference(phrase="term")} is obtained by multiplying the previous one by the same number. What is the next {TERM.key.get_reference(phrase="term")}?
+- A) 30
+- B) 36
+- C) 48
+- D) 96
+Correct: C
 :::
 """
 

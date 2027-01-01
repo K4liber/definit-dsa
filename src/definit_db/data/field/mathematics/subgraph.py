@@ -22,12 +22,12 @@ Start with a {GRAPH.key.get_reference()} of cities "A", "B", "C", and "D" with t
 {GRAPH.key.get_reference(phrase="graph")}.
 
 :::question
-In this example, what does keeping only A, B, C and the {EDGE.key.get_reference(phrase="edges")} A-B and B-C give?
-- A) A subgraph: a {GRAPH.key.get_reference(phrase="graph")} formed from a {SUBSET.key.get_reference(phrase="subset")} of the {NODE.key.get_reference(phrase="nodes")} and {EDGE.key.get_reference(phrase="edges")} of another {GRAPH.key.get_reference(phrase="graph")}
-- B) The same {GRAPH.key.get_reference(phrase="graph")}
-- C) A {GRAPH.key.get_reference(phrase="graph")} with additional {NODE.key.get_reference(phrase="nodes")}
-- D) A single {NODE.key.get_reference(phrase="node")} without {EDGE.key.get_reference(phrase="edges")}
-Correct: A
+A {GRAPH.key.get_reference(phrase="graph")} has {NODE.key.get_reference(phrase="nodes")} A, B, C, D and {EDGE.key.get_reference(phrase="edges")} A-B, B-C, C-D. Which {EDGE.key.get_reference(phrase="edges")} form a subgraph with only {NODE.key.get_reference(phrase="nodes")} A, C, D?
+- A) A-B and B-C
+- B) C-D only
+- C) A-C
+- D) All three {EDGE.key.get_reference(phrase="edges")}
+Correct: B
 :::
 """
 

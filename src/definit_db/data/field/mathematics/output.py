@@ -22,12 +22,12 @@ For f(x) = x + 1, the output is 4 when x is 3 and 6 when x is 5. For a coffee ma
 comes out at the end.
 
 :::question
-In this example, what is 4 when x is 3?
-- A) The {RESULT.key.get_reference(phrase="result")} that f produces for x = 3
-- B) A value that f accepts
-- C) A fixed value that never changes
-- D) An {OBJECT.key.get_reference(phrase="object")} that f changes
-Correct: A
+For f(x) = x + 1, what is the output when x = 7?
+- A) 6
+- B) 7
+- C) 8
+- D) 9
+Correct: C
 :::
 """
 

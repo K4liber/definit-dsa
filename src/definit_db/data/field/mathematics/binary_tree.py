@@ -31,7 +31,7 @@ left {CHILD.key.get_reference(phrase="child")} "D" but no right {CHILD.key.get_r
 binary tree.
 
 :::question
-A binary {TREE.key.get_reference(phrase="tree")} is a special case of an {N_ARY_TREE.key.get_reference(phrase="n-ary tree")} with which n?
+A {TREE.key.get_reference(phrase="tree")} {NODE.key.get_reference(phrase="node")} has a left {CHILD.key.get_reference(phrase="child")} and a right {CHILD.key.get_reference(phrase="child")}, but never more than two {CHILD.key.get_reference(phrase="children")}. Which `n` makes this a special case of an {N_ARY_TREE.key.get_reference(phrase="n-ary tree")}?
 - A) n = 1
 - B) n = 2: each {NODE.key.get_reference(phrase="node")} has at most two {CHILD.key.get_reference(phrase="children")}, referred to as the left {CHILD.key.get_reference(phrase="child")} and the right {CHILD.key.get_reference(phrase="child")}
 - C) n = 3

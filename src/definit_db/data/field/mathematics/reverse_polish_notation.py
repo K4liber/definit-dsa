@@ -26,12 +26,12 @@ applying the addition
 which gives 7.
 
 :::question
-Reverse Polish notation writes a {SEQUENCE.key.get_reference(phrase="sequence")} of {OPERAND.key.get_reference(phrase="operands")} and {OPERATION.key.get_reference(phrase="operations")} so that each {OPERATION.key.get_reference(phrase="operation")} appears after the {OPERAND.key.get_reference(phrase="operands")} it applies to. How is the {EXPRESSION.key.get_reference(phrase="expression")} "3 + 4" written in Reverse Polish notation?
-- A) + 3 4
-- B) 3 4 +
-- C) 3 + 4
-- D) (3 + 4)
-Correct: B
+In Reverse Polish notation, what is the value of the {EXPRESSION.key.get_reference(phrase="expression")} "8 3 -"?
+- A) 5
+- B) 11
+- C) -5
+- D) 3
+Correct: A
 :::
 """
 

@@ -27,12 +27,12 @@ event occurs, the {STORAGE.key.get_reference(phrase="stored")} value is updated 
 the {DATA.key.get_reference(phrase="data")} at that location changes over time.
 
 :::question
-In this example, what stays the same throughout?
-- A) The value
-- B) The memory location's contents
-- C) Nothing
-- D) The name count, while the {DATA.key.get_reference(phrase="data")} at that {COMPUTER_MEMORY.key.get_reference(phrase="memory")} location changes
-Correct: D
+A variable named `count` starts at 0 and increases by 1 on each update. After 3 updates, what value does `count` hold?
+- A) 0
+- B) 1
+- C) 3
+- D) 4
+Correct: C
 :::
 """
 

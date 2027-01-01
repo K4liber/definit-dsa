@@ -27,11 +27,11 @@ Applying a transformation to the {POINT.key.get_reference(phrase="point")} (2, 3
 but it is still a {POINT.key.get_reference(phrase="point")} — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
 
 :::question
-In this example, what kind of {OPERATION.key.get_reference(phrase="operation")} moves the {POINT.key.get_reference(phrase="point")} from (2, 3) to (7, 3)?
-- A) One that destroys the {OBJECT.key.get_reference(phrase="object")}
-- B) One that changes the position of an {OBJECT.key.get_reference(phrase="object")}, producing a new configuration of the same {OBJECT.key.get_reference(phrase="object")}
-- C) One that creates a new kind of {OBJECT.key.get_reference(phrase="object")}
-- D) One that keeps everything unchanged
+A transformation moves the {POINT.key.get_reference(phrase="point")} (2, 3) to (2, 8). What changes?
+- A) The {OBJECT.key.get_reference(phrase="object")}'s kind
+- B) The position
+- C) The number of {POINT.key.get_reference(phrase="points")}
+- D) Nothing
 Correct: B
 :::
 """

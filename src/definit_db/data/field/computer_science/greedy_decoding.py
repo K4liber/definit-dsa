@@ -40,12 +40,12 @@ decoding selects ` Paris`. Repeating the same request always gives ` Paris`, and
 led to a better text.
 
 :::question
-Why is greedy decoding {DETERMINISM.key.get_reference(phrase="deterministic")}?
-- A) It uses {RANDOMNESS.key.get_reference(phrase="randomness")}
-- B) It chooses using a {DISTRIBUTION.key.get_reference(phrase="distribution")}
-- C) The font size
-- D) It always selects the {TOKEN.key.get_reference(phrase="token")} with the highest {PROBABILITY.key.get_reference(phrase="probability")}, so the same {PROMPT.key.get_reference(phrase="prompt")} always leads to the same {OUTPUT.key.get_reference(phrase="output")}
-Correct: D
+The next-{TOKEN.key.get_reference(phrase="token")} {PROBABILITY.key.get_reference(phrase="probabilities")} are `London = 0.4`, `Paris = 0.35`, and `Parisian = 0.25`. Which {TOKEN.key.get_reference(phrase="token")} does greedy decoding select?
+- A) `Paris`
+- B) `London`
+- C) `Parisian`
+- D) None
+Correct: B
 :::
 """
 

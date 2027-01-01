@@ -36,11 +36,11 @@ Because 20 °C and 30 °C are numbers on the same scale, they can be compared
 directly: 30 is warmer.
 
 :::question
-In this example, why can 20 °C and 30 °C be compared directly?
-- A) Because Celsius is the only possible {UNIT.key.get_reference(phrase="unit")}
-- B) Because they are numbers on the same scale, which fixes the zero point and the {UNIT.key.get_reference(phrase="unit")}
-- C) Because they are {ORDER.key.get_reference(phrase="ordered")} differently
-- D) Because temperature has no zero point
+Can 20 °C and 68 °F be compared directly?
+- A) Yes, because both are numbers
+- B) No, they use different scales with different zeros and {UNIT.key.get_reference(phrase="units")}
+- C) Yes, because Celsius is the only one
+- D) No, because temperature has no zero point
 Correct: B
 :::
 """

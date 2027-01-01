@@ -35,10 +35,10 @@ For f(n) = 3n² + 5n + 7, the asymptotic behavior is dominated by the n² {TERM.
 so the {LOWER_ORDER_TERM.key.get_reference(phrase="lower-order terms")} can be ignored.
 
 :::question
-In this example, what dominates the asymptotic behavior as n approaches {INFINITY.key.get_reference(phrase="infinity")}?
-- A) The {CONSTANT.key.get_reference(phrase="constant")} 7
-- B) The n² {TERM.key.get_reference(phrase="term")}: {LOWER_ORDER_TERM.key.get_reference(phrase="lower-order terms")} and {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")} are ignored
-- C) The 5n {TERM.key.get_reference(phrase="term")}
+For f(n) = 4n³ + 2n + 1, which {TERM.key.get_reference(phrase="term")} dominates as n approaches {INFINITY.key.get_reference(phrase="infinity")}?
+- A) The {CONSTANT.key.get_reference(phrase="constant")} 1
+- B) The n³ {TERM.key.get_reference(phrase="term")}
+- C) The 2n {TERM.key.get_reference(phrase="term")}
 - D) All {TERM.key.get_reference(phrase="terms")} equally
 Correct: B
 :::

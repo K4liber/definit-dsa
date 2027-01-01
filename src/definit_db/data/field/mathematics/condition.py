@@ -29,7 +29,7 @@ closed, it is false and the action does not go ahead. For a counter that stops a
 true for 1, 2, 3, 4, and 5, and false from 6 on.
 
 :::question
-In this example, what is "count <= 5"?
+At count 6, `count <= 5` is false and an action is skipped. Which option best classifies `count <= 5`?
 - A) A fixed {OBJECT.key.get_reference(phrase="object")} that never changes
 - B) An {OPERATION.key.get_reference(phrase="operation")} on two numbers
 - C) A {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} that is checked at a given moment and used to decide what happens next

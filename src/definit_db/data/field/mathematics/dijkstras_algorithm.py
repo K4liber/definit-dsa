@@ -84,12 +84,12 @@ At this point all {NODE.key.get_reference(phrase="nodes")} have been visited and
 - A to E: 7
 
 :::question
-What does Dijkstra's {GREEDY_ALGORITHM.key.get_reference(phrase="greedy algorithm")} find in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with non-negative {EDGE.key.get_reference(phrase="edge")} {WEIGHT.key.get_reference(phrase="weights")}?
-- A) The longest {PATH.key.get_reference(phrase="path")} between two {NODE.key.get_reference(phrase="nodes")}
-- B) A {PATH.key.get_reference(phrase="path")} through every {NODE.key.get_reference(phrase="node")}
-- C) The shortest {PATH.key.get_reference(phrase="paths")} from a single source {NODE.key.get_reference(phrase="node")} to all other {NODE.key.get_reference(phrase="node")}s
-- D) All {PATH.key.get_reference(phrase="paths")} in the {GRAPH.key.get_reference(phrase="graph")}
-Correct: C
+In a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with {NODE.key.get_reference(phrase="nodes")} A, B, C and {EDGE.key.get_reference(phrase="edges")} (A, B) = 1, (B, C) = 2, (A, C) = 5, what is the shortest {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from A to C?
+- A) 2
+- B) 3
+- C) 5
+- D) 8
+Correct: B
 :::
 """
 

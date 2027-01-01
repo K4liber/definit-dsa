@@ -44,7 +44,7 @@ makes the
 internal documents and {TEST.key.get_reference(phrase="tests")} again.
 
 :::question
-What is red teaming?
+Before release, a team deliberately works to make a support {AGENT.key.get_reference(phrase="agent")} reveal internal documents. Which option best classifies this?
 - A) {TEST.key.get_reference(phrase="Testing")} a system by trying to break it on purpose, in the way an attacker would
 - B) Painting servers red
 - C) Hiring new developers

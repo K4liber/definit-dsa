@@ -37,11 +37,11 @@ with text only cannot use
 the photo.
 
 :::question
-In this example, what can the multimodal model do that a text-only {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} cannot?
-- A) Run faster
-- B) Handle more than one kind of {INPUT_DATA.key.get_reference(phrase="input")} or {OUTPUT.key.get_reference(phrase="output")}, such as describing an image in words
-- C) Use less memory
-- D) Skip examples
+A text-only {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} receives a photo and a written question. Which {INPUT_DATA.key.get_reference(phrase="input")} can it use?
+- A) The photo
+- B) The written question
+- C) Numbers
+- D) A text answer
 Correct: B
 :::
 """

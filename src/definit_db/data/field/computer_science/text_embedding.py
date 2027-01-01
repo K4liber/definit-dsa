@@ -31,7 +31,7 @@ search with the first sentence therefore finds a help article that is written wi
 second one.
 
 :::question
-In this example, why are the two text embeddings close?
+Two sentences use different words but mean nearly the same thing, and their {VECTOR.key.get_reference(phrase="vectors")} are close. Which option explains why?
 - A) They have the same length
 - B) They rhyme
 - C) They have a similar meaning, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} was {TRAINING.key.get_reference(phrase="trained")} so that texts with similar meaning get close {VECTOR.key.get_reference(phrase="vectors")}

@@ -29,11 +29,11 @@ By contrast, let C be "the roll is even" (2, 4, 6). B and C are not mutually exc
 to both.
 
 :::question
-In this example, why are A and B mutually exclusive?
-- A) Because A and B are the same {PROBABILITY_EVENT.key.get_reference(phrase="event")}
-- B) Because their {INTERSECTION.key.get_reference(phrase="intersection")} is empty: a single roll cannot be both 1 and 2
-- C) Because they are independent
-- D) Because their {INTERSECTION.key.get_reference(phrase="intersection")} contains every {PROBABILITY_EVENT.key.get_reference(phrase="event")}
+Rolling one die, let A be "the roll is 3" and B be "the roll is odd" (1, 3, 5). Are A and B mutually exclusive?
+- A) Yes, a single roll cannot be both
+- B) No, a roll of 3 belongs to both {PROBABILITY_EVENT.key.get_reference(phrase="events")}
+- C) Yes, their {INTERSECTION.key.get_reference(phrase="intersection")} is empty
+- D) No, their {INTERSECTION.key.get_reference(phrase="intersection")} is empty
 Correct: B
 :::
 """

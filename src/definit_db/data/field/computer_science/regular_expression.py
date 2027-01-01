@@ -37,12 +37,12 @@ as `42` or `7` inside a longer {STRING.key.get_reference(phrase="string")}. The 
 as `hello` but not `Hello123`.
 
 :::question
-What does the regular expression `[0-9]+` match?
-- A) Exactly one {DIGIT.key.get_reference(phrase="digit")}
-- B) One or more {DIGIT.key.get_reference(phrase="digits")}
-- C) Zero or more {DIGIT.key.get_reference(phrase="digits")}
-- D) Any letter
-Correct: B
+Which {STRING.key.get_reference(phrase="string")} matches the pattern `^[a-z]+$`?
+- A) `Hello123`
+- B) `world123`
+- C) `world`
+- D) `123`
+Correct: C
 :::
 """
 

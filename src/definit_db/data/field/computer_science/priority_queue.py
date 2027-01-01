@@ -35,12 +35,12 @@ D; finally A, the lowest priority,
 is served last.
 
 :::question
-In a priority queue, how are two {ITEM.key.get_reference(phrase="elements")} with the same priority served?
-- A) Randomly
-- B) By value
-- C) According to their {FIRST_IN_FIRST_OUT.key.get_reference(phrase="first in first out")} {ORDER.key.get_reference(phrase="order")}
-- D) They are never served
-Correct: C
+X and Y have the same priority, and X arrived first. Which is served first?
+- A) X
+- B) Y
+- C) One is chosen randomly
+- D) Neither
+Correct: A
 :::
 """
 

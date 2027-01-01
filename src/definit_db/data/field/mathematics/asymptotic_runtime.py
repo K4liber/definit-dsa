@@ -52,11 +52,11 @@ more than 99.9%.
 For large n, only the growth rate of the leading {TERM.key.get_reference(phrase="term")} matters — hence O(n²).
 
 :::question
-In this example, what is the {ALGORITHM.key.get_reference(phrase="algorithm")}'s asymptotic runtime?
+An {ALGORITHM.key.get_reference(phrase="algorithm")} performs exactly 4n³ + 7n + 2 {OPERATION.key.get_reference(phrase="operations")} for {INPUT_DATA.key.get_reference(phrase="input data")} of size n. What is its asymptotic runtime?
 - A) {BIG_O_NOTATION.key.get_reference(phrase="O(n)")}
-- B) {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}
-- C) O(n²)
-- D) O(5n² + 3n + 100)
+- B) O(n²)
+- C) O(n³)
+- D) O(4n³ + 7n + 2)
 Correct: C
 :::
 """

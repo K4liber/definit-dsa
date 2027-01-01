@@ -27,11 +27,11 @@ A {SIGNED_INTEGER.key.get_reference(phrase="signed")} 8-{BIT.key.get_reference(p
 {BIT.key.get_reference(phrase="bits")} can hold.
 
 :::question
-In this example, which value does not fit?
-- A) 42
-- B) 0
-- C) 200
-- D) -128
+A {SIGNED_INTEGER.key.get_reference(phrase="signed")} 8-{BIT.key.get_reference(phrase="bit")} integer uses the same {INTERVAL.key.get_reference(phrase="range")}. Which value does not fit?
+- A) 100
+- B) -120
+- C) 129
+- D) 0
 Correct: C
 :::
 """

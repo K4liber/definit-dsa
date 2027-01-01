@@ -26,12 +26,12 @@ visits the {NODE.key.get_reference(phrase="node")} itself first ("A"), then the 
 reporting the {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "A", "B", "C".
 
 :::question
-In this example, in which {ORDER.key.get_reference(phrase="order")} does a pre-{ORDER.key.get_reference(phrase="order")} {BINARY_TREE_TRAVERSAL.key.get_reference(phrase="binary tree traversal")} report the {NODE.key.get_reference(phrase="nodes")}?
-- A) "A, B, C"
-- B) "B, A, C"
-- C) "B, C, A"
-- D) "A, C, B"
-Correct: A
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has left {CHILD.key.get_reference(phrase="child")} Y and right {CHILD.key.get_reference(phrase="child")} Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, in which {ORDER.key.get_reference(phrase="order")} does a pre-order traversal report the {NODE.key.get_reference(phrase="nodes")}?
+- A) Y, X, W, Z
+- B) X, Z, W, Y
+- C) X, Y, Z, W
+- D) Y, W, Z, X
+Correct: C
 :::
 """
 

@@ -45,11 +45,11 @@ Non-example: 3/x is not a polynomial because the {EXPONENT.key.get_reference(phr
 which is not a non-negative {INTEGER.key.get_reference("integer")}.
 
 :::question
-A polynomial is an {EXPRESSION.key.get_reference(phrase="expression")} involving only addition, subtraction, {PRODUCT.key.get_reference(phrase="multiplication")}, and non-negative {INTEGER.key.get_reference(phrase="integer")} {EXPONENTIATION.key.get_reference(phrase="exponentiation")} of {VARIABLE.key.get_reference(phrase="variables")}. Why is 3/x not a polynomial?
-- A) Because it has a {COEFFICIENT.key.get_reference(phrase="coefficient")} of 3
-- B) Because it contains a {VARIABLE.key.get_reference(phrase="variable")}
-- C) Because the {EXPONENT.key.get_reference(phrase="exponent")} of x is -1, not a non-negative {INTEGER.key.get_reference(phrase="integer")}
-- D) Because it uses a {CONSTANT.key.get_reference(phrase="constant")}
+Which {EXPRESSION.key.get_reference(phrase="expression")} is a polynomial?
+- A) 2/x
+- B) x^-1
+- C) 4x^3 + 2
+- D) 3x^-2
 Correct: C
 :::
 """

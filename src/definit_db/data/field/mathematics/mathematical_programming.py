@@ -39,12 +39,12 @@ is a case of mathematical programming: the profit formula is the
 {OPTIMAL_SOLUTION.key.get_reference("optimal solution")}.
 
 :::question
-What does mathematical programming do?
-- A) Finds a {FEASIBLE_SOLUTION.key.get_reference(phrase="feasible solution")} without an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")}
-- B) Proves that every {PROBLEM.key.get_reference(phrase="problem")} has an {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")}
-- C) Finds only the first {SOLUTION.key.get_reference(phrase="solution")}
-- D) Finds the {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")} to a {PROBLEM.key.get_reference(phrase="problem")} by {OPTIMIZATION.key.get_reference(phrase="optimizing")} an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} subject to {CONSTRAINT.key.get_reference(phrase="constraints")}
-Correct: D
+A factory {PROBLEM.key.get_reference(phrase="problem")} has feasible options with values 100 and 120, and an option that is not feasible with value 200. Which option is {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal")}?
+- A) The option with value 100
+- B) The option with value 120
+- C) The option with value 200
+- D) The first feasible option
+Correct: B
 :::
 """
 

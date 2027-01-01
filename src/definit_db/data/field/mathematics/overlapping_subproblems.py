@@ -43,7 +43,7 @@ So the {SUBPROBLEM.key.get_reference(phrase="subproblems")} "find F(3)", "find F
 {RECURSION.key.get_reference(phrase="recursion")}.
 
 :::question
-When does a {PROBLEM.key.get_reference(phrase="problem")} have overlapping {SUBPROBLEM.key.get_reference(phrase="subproblems")}?
+`F(5)` requires `F(3)` on two separate {BRANCH.key.get_reference(phrase="branches")}. Which option describes these {SUBPROBLEM.key.get_reference(phrase="subproblems")}?
 - A) When each {SUBPROBLEM.key.get_reference(phrase="subproblem")} is {SOLUTION.key.get_reference(phrase="solved")} once
 - B) When it can be broken down into smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")} that are reused several times
 - C) When it has no {SUBPROBLEM.key.get_reference(phrase="subproblems")}

@@ -46,12 +46,12 @@ selection, ` Paris` is part of the {CONTEXT.key.get_reference(phrase="context")}
 {TOKEN.key.get_reference(phrase="token")} that follows it.
 
 :::question
-In this example, what happens after a decoding rule selects a {TOKEN.key.get_reference(phrase="token")}?
-- A) The process stops
-- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size changes
-- C) The selected {TOKEN.key.get_reference(phrase="token")} is added to the {CONTEXT.key.get_reference(phrase="context")} and the step is repeated
-- D) The {VOCABULARY.key.get_reference(phrase="vocabulary")} changes
-Correct: C
+After a selected {TOKEN.key.get_reference(phrase="token")} is added to the {CONTEXT.key.get_reference(phrase="context")}, what does the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produce next?
+- A) A final stop
+- B) A {DISTRIBUTION.key.get_reference(phrase="distribution")} over the next {TOKEN.key.get_reference(phrase="token")}
+- C) A smaller {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+- D) A new {VOCABULARY.key.get_reference(phrase="vocabulary")}
+Correct: B
 :::
 """
 

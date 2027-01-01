@@ -34,12 +34,12 @@ The {OPERATION.key.get_reference(phrase="operation")} is preserved — both stru
 under their respective additions.
 
 :::question
-In this example, why are the two additions isomorphic via the {BIJECTION.key.get_reference(phrase="bijection")} f(n) = 2n?
-- A) Because both have the same {OBJECT.key.get_reference(phrase="objects")}
-- B) Because f is structure-preserving: f(a + b) = f(a) + f(b), so the {OPERATION.key.get_reference(phrase="operation")} is preserved
-- C) Because f is not a {FUNCTION.key.get_reference(phrase="function")}
-- D) Because the {OPERATION.key.get_reference(phrase="operations")} differ
-Correct: B
+For f(n) = 3n, which pair of values shows that addition is preserved?
+- A) f(2+4) = 18 and f(2)+f(4) = 18
+- B) f(2+4) = 6
+- C) f cannot be used
+- D) The {OPERATION.key.get_reference(phrase="operations")} differ
+Correct: A
 :::
 """
 

@@ -19,7 +19,7 @@ Choosing a shorter but more expensive route instead of a longer but cheaper rout
 travel time increases the cost, while reducing the cost increases the travel time.
 
 :::question
-In this example, why does choosing the shorter route involve a trade-off?
+A route takes 10 minutes and costs $20; another takes 20 minutes and costs $10. Which option explains the trade-off in choosing the first?
 - A) Because a better {OUTCOME.key.get_reference(phrase="outcome")} in one respect (travel time) requires accepting a worse {OUTCOME.key.get_reference(phrase="outcome")} in another (cost)
 - B) Because both routes give the same {OUTCOME.key.get_reference(phrase="outcome")} in every respect
 - C) Because the shorter route is also cheaper

@@ -38,12 +38,12 @@ Flipping it 1,000,000 times will produce heads approximately 500,000 times — t
 individual {OUTCOME.key.get_reference(phrase="outcomes")} averages out to a predictable long-run behavior.
 
 :::question
-In this example, why is a fair coin flip random even though its {DISTRIBUTION.key.get_reference(phrase="distribution")} is known?
-- A) Because the {PROBABILITY.key.get_reference(phrase="probabilities")} sum to more than 1
-- B) Because the coin has two sides
-- C) Because individual {OUTCOME.key.get_reference(phrase="outcomes")} cannot be predicted with certainty, while the long-run behavior is precise
-- D) Because the {DISTRIBUTION.key.get_reference(phrase="distribution")} is unknown
-Correct: C
+A coin has P(heads) = 0.8. Can the next flip be predicted with certainty?
+- A) Yes, heads is certain
+- B) No, the individual {OUTCOME.key.get_reference(phrase="outcome")} remains uncertain
+- C) Yes, tails is certain
+- D) No, the {DISTRIBUTION.key.get_reference(phrase="distribution")} is unknown
+Correct: B
 :::
 """
 

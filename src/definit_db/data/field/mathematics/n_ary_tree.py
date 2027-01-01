@@ -23,12 +23,12 @@ and "B" has a single {CHILD.key.get_reference(phrase="child")} "E". Every {NODE.
 within the limit of three {CHILD.key.get_reference(phrase="children")}, so this is an n-ary tree with n = 3.
 
 :::question
-In this example, what is the maximum number of {CHILD.key.get_reference(phrase="children")} that a {NODE.key.get_reference(phrase="node")} can have?
-- A) 2
-- B) Any number of {CHILD.key.get_reference(phrase="children")}
-- C) 3
-- D) 1
-Correct: C
+In an n-ary {TREE.key.get_reference(phrase="tree")} with n = 4, a {NODE.key.get_reference(phrase="node")} has 3 {CHILD.key.get_reference(phrase="children")}. How many more {CHILD.key.get_reference(phrase="children")} are allowed?
+- A) 0
+- B) 1
+- C) 2
+- D) 4
+Correct: B
 :::
 """
 

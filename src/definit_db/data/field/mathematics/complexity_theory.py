@@ -40,7 +40,7 @@ Complexity theory classifies {PROBLEM.key.get_reference(phrase="problems")} like
 {PROBLEM.key.get_reference(phrase="problem")} whose answer can be checked quickly can also be {SOLUTION.key.get_reference(phrase="solved")} quickly.
 
 :::question
-What does complexity theory study?
+A field groups {PROBLEM.key.get_reference(phrase="problems")} by the {RESOURCES.key.get_reference(phrase="resources")} they require and their intrinsic difficulty. Which option best classifies this field?
 - A) The {EFFICIENCY.key.get_reference(phrase="efficiency")} of one fixed {PROBLEM.key.get_reference(phrase="problem")} only
 - B) The {RESOURCES.key.get_reference(phrase="resources")} required to {SOLUTION.key.get_reference(phrase="solve")} {PROBLEM.key.get_reference(phrase="problems")}, grouping them by intrinsic difficulty into complexity classes
 - C) {COMPUTER.key.get_reference(phrase="Computer")} {HARDWARE.key.get_reference(phrase="hardware")}

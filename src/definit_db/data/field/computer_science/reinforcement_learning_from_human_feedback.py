@@ -43,7 +43,7 @@ than B. Many thousands of such comparisons are collected, and a {REWARD.key.get_
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} are changed in the direction of higher ratings.
 
 :::question
-Where does the {REWARD.key.get_reference(phrase="reward")} come from in RLHF?
+People compare pairs of {COMPLETION.key.get_reference(phrase="completions")}, and a {REWARD.key.get_reference(phrase="reward")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns from their judgments. Which option identifies the source of the {REWARD.key.get_reference(phrase="reward")}?
 - A) A game engine
 - B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself
 - C) {RANDOMNESS.key.get_reference(phrase="Random")} numbers

@@ -31,12 +31,12 @@ per second, so the {LATENCY.key.get_reference(phrase="latency")} of each request
 before.
 
 :::question
-In this example, what {TRADE_OFF.key.get_reference(phrase="trade-off")} does the server illustrate?
-- A) Higher throughput comes with higher {LATENCY.key.get_reference(phrase="latency")} for each single request
-- B) Higher throughput lowers {LATENCY.key.get_reference(phrase="latency")}
-- C) There is no {TRADE_OFF.key.get_reference(phrase="trade-off")}
-- D) {LATENCY.key.get_reference(phrase="Latency")} is unrelated
-Correct: A
+A server handles 20 requests and produces 3,000 {TOKEN.key.get_reference(phrase="tokens")} per second in total. What rate does each request receive?
+- A) 500 {TOKEN.key.get_reference(phrase="tokens")} per second
+- B) 150 {TOKEN.key.get_reference(phrase="tokens")} per second
+- C) 3,000 {TOKEN.key.get_reference(phrase="tokens")} per second
+- D) 20 {TOKEN.key.get_reference(phrase="tokens")} per second
+Correct: B
 :::
 """
 

@@ -35,12 +35,12 @@ increasing {INDEX.key.get_reference(phrase="indices")} produces
 the values 3 followed by 1.
 
 :::question
-In this example, is (1, 3, 5) a subsequence of (1, 2, 3, 4, 5)?
-- A) No: the {ITEM.key.get_reference(phrase="items")} are not contiguous
-- B) No: 5 is too large
-- C) Only if the {SEQUENCE.key.get_reference(phrase="sequence")} is in reverse {ORDER.key.get_reference(phrase="order")}
-- D) Yes: it is derived by deleting {ITEM.key.get_reference(phrase="items")} without changing the relative {ORDER.key.get_reference(phrase="order")} of the remaining ones
-Correct: D
+Which {SEQUENCE.key.get_reference(phrase="sequence")} is a subsequence of (1, 2, 3, 4, 5)?
+- A) (2, 4)
+- B) (4, 2)
+- C) (1, 6)
+- D) (5, 1)
+Correct: A
 :::
 """
 

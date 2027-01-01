@@ -40,12 +40,12 @@ To check whether the third {BIT.key.get_reference(phrase="bit")} of `1010` is se
 {BIT.key.get_reference(phrase="bit")} on without changing the others.
 
 :::question
-In this example, which {BITWISE_OPERATION.key.get_reference(phrase="bitwise operation")} checks whether the third {BIT.key.get_reference(phrase="bit")} is set using mask `0100`?
-- A) {AND_OPERATOR.key.get_reference(phrase="AND")}
-- B) {OR_OPERATOR.key.get_reference(phrase="OR")}
-- C) `XOR`
-- D) `NOT`
-Correct: A
+Applying mask `0010` with {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {AND_OPERATOR.key.get_reference(phrase="AND")} to `1010` yields which {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")}?
+- A) `0000`
+- B) `0010`
+- C) `1000`
+- D) `1011`
+Correct: B
 :::
 """
 

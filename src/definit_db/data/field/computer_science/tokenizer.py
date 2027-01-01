@@ -37,12 +37,12 @@ numbers that do not match the
 text.
 
 :::question
-In this example, what may the tokenizer return for `cat nap`?
-- A) The {TOKEN.key.get_reference(phrase="token")} ids `6849` and `5528`, the numbers of `cat` and ` nap` in its {VOCABULARY.key.get_reference(phrase="vocabulary")}
-- B) The letters `c`, `a`, `t`
-- C) A single number
-- D) The translated text
-Correct: A
+Using the same tokenizer, which {TOKEN.key.get_reference(phrase="token")} ids may it return for `nap cat`?
+- A) `6849`, `5528`
+- B) `5528`, `6849`
+- C) `6849` only
+- D) `5528` only
+Correct: B
 :::
 """
 

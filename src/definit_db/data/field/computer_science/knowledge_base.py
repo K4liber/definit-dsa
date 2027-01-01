@@ -35,12 +35,12 @@ system finds the paragraph of the handbook that answers the question and gives t
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}.
 
 :::question
-How is a knowledge base for a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} system usually prepared?
-- A) By hand only
-- B) By {TRAINING.key.get_reference(phrase="training")} a new {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
-- C) With {CHUNKING.key.get_reference(phrase="chunking")}: {CHUNKING.key.get_reference(phrase="chunks")} are turned into {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")} and {STORAGE.key.get_reference(phrase="stored")} in a {VECTOR_DATABASE.key.get_reference(phrase="vector database")}
-- D) By deleting documents
-Correct: C
+When an employee asks a vacation question, what does the system give the {LANGUAGE_MODEL.key.get_reference(phrase="language model")}?
+- A) All documents
+- B) The relevant handbook paragraph
+- C) A new system
+- D) Deleted documents
+Correct: B
 :::
 """
 

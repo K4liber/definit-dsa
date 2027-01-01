@@ -40,12 +40,12 @@ Taking `b` from two copies and `a` from the other three gives `a³b²`.
 There are 10 ways to do this, so together they give `10a³b²`.
 
 :::question
-The binomial coefficient counts how many ways to choose k {ITEM.key.get_reference(phrase="items")} from n, {COMPUTATION.key.get_reference(phrase="computed")} with {FACTORIAL.key.get_reference(phrase="factorials")} as n! / (k! × (n-k)!). How many ways are there to choose 2 {ITEM.key.get_reference(phrase="items")} from 5, ignoring {ORDER.key.get_reference(phrase="order")}?
-- A) 5
-- B) 20
-- C) 25
-- D) 10
-Correct: D
+How many ways are there to choose 2 {ITEM.key.get_reference(phrase="items")} from 6, ignoring {ORDER.key.get_reference(phrase="order")}?
+- A) 12
+- B) 15
+- C) 20
+- D) 30
+Correct: B
 :::
 """
 

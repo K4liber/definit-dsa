@@ -22,12 +22,12 @@ variables A and s stand for the area and the side length of any {SQUARE.key.get_
 change from one {SQUARE.key.get_reference(phrase="square")} to the next.
 
 :::question
-In this example, what is x in the equation x + 2 = 5?
-- A) A {SYMBOL.key.get_reference(phrase="symbol")} that stands for a value that is not fixed: here an unknown value, 3
-- B) A quantity that keeps the same value in every equation
-- C) The {RESULT.key.get_reference(phrase="result")} 5
-- D) The {SQUARE.key.get_reference(phrase="square")} of 2
-Correct: A
+In the equation x + 4 = 9, what is x?
+- A) 3
+- B) 4
+- C) 5
+- D) 6
+Correct: C
 :::
 """
 

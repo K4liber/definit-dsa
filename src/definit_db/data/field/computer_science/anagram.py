@@ -31,12 +31,12 @@ is a {REORDERING.key.get_reference(phrase="reordering")} of `listen`. The
 {MULTISET.key.get_reference(phrase="multisets")}.
 
 :::question
-In this example, why are `listen` and `silent` anagrams?
-- A) They have the same length
-- B) One is shorter than the other
-- C) One is a {REORDERING.key.get_reference(phrase="rearrangement")} of the {CHARACTER.key.get_reference(phrase="characters")} of the other; both share the same {MULTISET.key.get_reference(phrase="multiset")} of {CHARACTER.key.get_reference(phrase="characters")}
-- D) They rhyme
-Correct: C
+Are the {STRING.key.get_reference(phrase="strings")} `cart` and `tract` anagrams?
+- A) Yes, one is a {REORDERING.key.get_reference(phrase="reordering")} of the other's {CHARACTER.key.get_reference(phrase="characters")}
+- B) No, their lengths differ
+- C) No, they do not rhyme
+- D) No, their {MULTISET.key.get_reference(phrase="multisets")} differ
+Correct: A
 :::
 """
 

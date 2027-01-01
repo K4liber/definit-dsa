@@ -35,7 +35,7 @@ the first words appear after a fraction of a second, and the rest of the paragra
 is the same in both cases.
 
 :::question
-What does streaming change about a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}'s {COMPLETION.key.get_reference(phrase="completion")}?
+An {APPLICATION.key.get_reference(phrase="application")} displays each word as soon as it is generated rather than waiting for a paragraph. Which option describes what streaming changes?
 - A) The content of the {COMPLETION.key.get_reference(phrase="completion")}
 - B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
 - C) Only when its parts become available; the {APPLICATION.key.get_reference(phrase="application")} receives text piece by piece as it is generated

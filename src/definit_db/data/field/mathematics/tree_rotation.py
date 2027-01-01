@@ -37,11 +37,11 @@ unchanged — any {SUBTREE.key.get_reference(phrase="subtree")} that was between
 rotation.
 
 :::question
-In this example, what stays unchanged by the left rotation?
-- A) The position of every {NODE.key.get_reference(phrase="node")}
-- B) The in-{ORDER.key.get_reference(phrase="order")} {SEQUENCE.key.get_reference(phrase="sequence")} of {ITEM.key.get_reference(phrase="elements")}
-- C) The number of {NODE.key.get_reference(phrase="nodes")}
-- D) The {PARENT.key.get_reference(phrase="parent")} of every {NODE.key.get_reference(phrase="node")}
+In a {BINARY_TREE.key.get_reference(phrase="binary tree")}, X has right {CHILD.key.get_reference(phrase="child")} Y. After a left rotation at X, which {NODE.key.get_reference(phrase="node")} becomes the {PARENT.key.get_reference(phrase="parent")}?
+- A) X
+- B) Y
+- C) Neither
+- D) Both
 Correct: B
 :::
 """

@@ -44,12 +44,12 @@ difference to at
 most one.
 
 :::question
-How does an AVL tree restore {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} after an insertion violates the {INVARIANT.key.get_reference(phrase="invariant")}?
-- A) By deleting the {NODE.key.get_reference(phrase="node")}
-- B) By rebuilding the whole {TREE.key.get_reference(phrase="tree")}
-- C) By performing a {TREE_ROTATION.key.get_reference(phrase="rotation")}
-- D) By doing nothing
-Correct: C
+After an insertion, a {NODE.key.get_reference(phrase="node")} has a left {SUBTREE.key.get_reference(phrase="subtree")} of {TREE_HEIGHT.key.get_reference(phrase="height")} 3 and a right {SUBTREE.key.get_reference(phrase="subtree")} of {TREE_HEIGHT.key.get_reference(phrase="height")} 1. Does this satisfy the {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} rule?
+- A) Yes, the difference is 1
+- B) No, the difference is 2
+- C) No, the difference is 3
+- D) Yes, they are equal
+Correct: B
 :::
 """
 

@@ -26,11 +26,11 @@ Where "A" branches to "B" and "C", and "B" branches to "D", the children of
 no children.
 
 :::question
-In this example, what are the children of "A"?
-- A) "B" only
-- B) "B" and "C"
-- C) "B", "C", and "D"
-- D) "D" only
+Where W branches to X and Y, and Y branches to Z, what are the children of W?
+- A) X only
+- B) X and Y
+- C) X, Y, and Z
+- D) Z only
 Correct: B
 :::
 """

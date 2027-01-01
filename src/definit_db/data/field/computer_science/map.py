@@ -37,10 +37,10 @@ returns nothing. Assigning "Alice" a second time replaces 92 with the new value,
 value per {KEY.key.get_reference(phrase="key")}" rule intact.
 
 :::question
-In this example, what does looking up the {KEY.key.get_reference(phrase="key")} Alice return?
-- A) Alice
-- B) 92
-- C) 85
+A map contains ("Alice", 92) and ("Bob", 85). After assigning "Bob" the value 90, what does looking up the {KEY.key.get_reference(phrase="key")} "Bob" return?
+- A) 85
+- B) 90
+- C) 92
 - D) Nothing
 Correct: B
 :::

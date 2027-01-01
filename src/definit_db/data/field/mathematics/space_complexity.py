@@ -42,11 +42,11 @@ numbers require "6", so its space complexity grows in direct proportion to the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
 
 :::question
-Next to {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")}, which {METRIC.key.get_reference(phrase="measure")} of {COMPLEXITY.key.get_reference(phrase="complexity")} quantifies the space an {ALGORITHM.key.get_reference(phrase="algorithm")} requires as a {FUNCTION.key.get_reference(phrase="function")} of {INPUT_DATA.key.get_reference(phrase="input")} size?
-- A) {PROBABILITY.key.get_reference(phrase="Probability")}
-- B) {RANDOMNESS.key.get_reference(phrase="Randomness")}
-- C) Space complexity
-- D) {INFORMATION.key.get_reference(phrase="Information")}
+An {ALGORITHM.key.get_reference(phrase="algorithm")} {STORAGE.key.get_reference(phrase="stores")} 2 extra numbers per {INPUT_DATA.key.get_reference(phrase="input")}. How many extra numbers does it {STORAGE.key.get_reference(phrase="store")} for 5 {INPUT_DATA.key.get_reference(phrase="inputs")}?
+- A) 5
+- B) 7
+- C) 10
+- D) 25
 Correct: C
 :::
 """

@@ -22,7 +22,7 @@ If a {BYTE.key.get_reference(phrase="byte")} is at address 100 and the next
 {BYTE.key.get_reference(phrase="byte")} is at address 101, the two addresses identify different locations.
 
 :::question
-What does a memory address identify?
+A value is needed at location `101` rather than `100`. Which option describes what `101` identifies?
 - A) A file on {DISK.key.get_reference(phrase="disk")}
 - B) A location in {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}
 - C) A {PROGRAM.key.get_reference(phrase="program")}

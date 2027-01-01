@@ -37,7 +37,7 @@ equals the target, examining all candidates without applying any {OPTIMIZATION.k
 skip unpromising {SUBSET.key.get_reference(phrase="subsets")}.
 
 :::question
-How does a brute-force {ALGORITHM.key.get_reference(phrase="algorithm")} {SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference(phrase="problem")}?
+To {SOLUTION.key.get_reference(phrase="solve")} a {SUBSET_SUM.key.get_reference(phrase="subset-sum problem")}, an {ALGORITHM.key.get_reference(phrase="algorithm")} checks every {SUBSET.key.get_reference(phrase="subset")} one by one. Which option describes this approach?
 - A) By using a {SUBSET.key.get_reference(phrase="subset")} of candidates
 - B) By systematically checking all possible candidates for a {SOLUTION.key.get_reference(phrase="solution")} until the correct one is found
 - C) By choosing without looking

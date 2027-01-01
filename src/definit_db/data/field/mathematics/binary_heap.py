@@ -28,12 +28,12 @@ and "5". Every level is filled from left to right, so the shape is a
 make it a binary heap.
 
 :::question
-In this example, what makes this a binary heap?
-- A) Every {NODE.key.get_reference(phrase="node")} has one {CHILD.key.get_reference(phrase="child")}
-- B) Every level is filled from left to right and each {PARENT.key.get_reference(phrase="parent")} is at least as large as its {CHILD.key.get_reference(phrase="children")}
-- C) The {ROOT.key.get_reference(phrase="root")} is the smallest value
-- D) All {CHILD.key.get_reference(phrase="children")} have different values
-Correct: B
+Which {ROOT.key.get_reference(phrase="root")} and {CHILD.key.get_reference(phrase="children")} do not satisfy the {HEAP_TREE.key.get_reference(phrase="heap")} property?
+- A) A {ROOT.key.get_reference(phrase="root")} of 9 with {CHILD.key.get_reference(phrase="children")} 7 and 6
+- B) A {ROOT.key.get_reference(phrase="root")} of 4 with {CHILD.key.get_reference(phrase="children")} 2 and 3
+- C) A {ROOT.key.get_reference(phrase="root")} of 1 with {CHILD.key.get_reference(phrase="children")} 3 and 2
+- D) A {ROOT.key.get_reference(phrase="root")} of 5 with {CHILD.key.get_reference(phrase="children")} 5 and 4
+Correct: C
 :::
 """
 

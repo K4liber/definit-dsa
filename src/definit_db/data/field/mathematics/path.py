@@ -30,12 +30,12 @@ In a {GRAPH.key.get_reference(phrase="graph")} of cities "A", "B", "C", and "D" 
 {NODE.key.get_reference(phrase="nodes")} A, B, C, D without repeating any of them.
 
 :::question
-In this example, why is A-B, B-C, C-D a path?
-- A) Because it starts and ends at the same {NODE.key.get_reference(phrase="node")}
-- B) Because it uses the {EDGE.key.get_reference(phrase="edge")} "A-B" twice
-- C) Because it is a {SEQUENCE.key.get_reference(phrase="sequence")} of {EDGE.key.get_reference(phrase="edges")} which joins a {SEQUENCE.key.get_reference(phrase="sequence")} of {DISTINCTNESS.key.get_reference(phrase="distinct")} {NODE.key.get_reference(phrase="nodes")}: A, B, C, D, without repeating any of them
-- D) Because it repeats a {NODE.key.get_reference(phrase="node")}
-Correct: C
+In a {GRAPH.key.get_reference(phrase="graph")} with {EDGE.key.get_reference(phrase="edges")} W-X, X-Y, Y-Z, which {SEQUENCE.key.get_reference(phrase="sequence")} forms a path?
+- A) W-X, X-Y, Y-Z
+- B) W-X, X-W
+- C) W-X, X-Y, Y-X
+- D) W-Y, Y-Z
+Correct: A
 :::
 """
 

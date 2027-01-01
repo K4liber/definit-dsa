@@ -20,12 +20,12 @@ Concatenating `foo` and `bar` yields `foobar`. Concatenating `hello`, a single s
 `hello world`.
 
 :::question
-What does concatenating `foo` and `bar` yield?
-- A) `foobar`
-- B) `barfoo`
-- C) `foo bar`
-- D) `fbaro`
-Correct: A
+What does concatenating `cat`, a single space ` `, and `dog` yield?
+- A) `catdog`
+- B) `cat dog`
+- C) `dog cat`
+- D) `dogcat`
+Correct: B
 :::
 """
 

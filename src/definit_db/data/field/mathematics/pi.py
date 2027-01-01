@@ -22,7 +22,7 @@ For a circle with a {DIAMETER.key.get_reference()} of 10 {UNIT.key.get_reference
 of approximately 31.4159 {UNIT.key.get_reference(phrase="units")}, the ratio is approximately 31.4159 / 10 = 3.14159.
 
 :::question
-In this example, what is the value of π?
+A circle has {DIAMETER.key.get_reference(phrase="diameter")} 4 and {CIRCUMFERENCE.key.get_reference(phrase="circumference")} approximately 12.56636. Which option gives the best description of π from this ratio?
 - A) Exactly 3.14
 - B) Exactly 22/7
 - C) A ratio that depends on the size of the circle

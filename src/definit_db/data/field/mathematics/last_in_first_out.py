@@ -23,12 +23,12 @@ top, so the plate
 added most recently is the first one taken off.
 
 :::question
-In this example, which principle does the {STACK.key.get_reference(phrase="stack")} of plates follow?
-- A) First in last out
-- B) Last in first out
-- C) {RANDOMNESS.key.get_reference(phrase="Random")} {ORDER.key.get_reference(phrase="order")}
-- D) Priority {ORDER.key.get_reference(phrase="order")}
-Correct: B
+A {STACK.key.get_reference(phrase="stack")} contains a red plate at the bottom, a blue plate above it, and a green plate on top. Which plate is removed first?
+- A) Red
+- B) Blue
+- C) Green
+- D) All of them
+Correct: C
 :::
 """
 

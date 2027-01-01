@@ -31,12 +31,12 @@ possible values (0 through 255), a {SET.key.get_reference(phrase="set")} of allo
 {SEQUENCE.key.get_reference(phrase="sequence")} of 8 {BIT.key.get_reference(phrase="bits")}.
 
 :::question
-In this example, what is illustrated by the possible values, allowed {OPERATION.key.get_reference(phrase="operations")}, and representation?
-- A) A single number
-- B) A grouping of {DATA.key.get_reference(phrase="data")} values, specified by possible values, allowed {OPERATION.key.get_reference(phrase="operations")}, and/or a representation
-- C) A {COMPUTER.key.get_reference(phrase="computer")}
-- D) A physical device
-Correct: B
+A 3-{BIT.key.get_reference(phrase="bit")} {UNSIGNED_INTEGER.key.get_reference(phrase="unsigned integer")} type uses the same representation rule. Which values can it represent?
+- A) 0 through 7
+- B) 0 through 3
+- C) 1 through 7
+- D) 0 through 8
+Correct: A
 :::
 """
 

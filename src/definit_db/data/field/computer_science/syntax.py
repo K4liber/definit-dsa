@@ -17,11 +17,11 @@ Syntax specifies the rules for arranging {SYMBOL.key.get_reference(phrase="symbo
 If a language requires matching parentheses, `2 * (3 + 4)` follows its syntax but `2 * (3 + 4` does not.
 
 :::question
-In this example, which text follows the rules for arranging {SYMBOL.key.get_reference(phrase="symbols")} into valid {EXPRESSION.key.get_reference(phrase="expressions")}?
-- A) 2 * (3 + 4
-- B) 2 * (3 + 4)
-- C) (2 * 3 + 4
-- D) 2 * )3 + 4(
+If a language requires matching parentheses, which new text follows its syntax?
+- A) 3 * (4 + 5
+- B) 3 * (4 + 5)
+- C) (3 * 4 + 5
+- D) 3 * )4 + 5(
 Correct: B
 :::
 """

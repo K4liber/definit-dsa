@@ -32,7 +32,7 @@ the {EMBEDDING.key.get_reference(phrase="embeddings")} of these words are close 
 {EMBEDDING.key.get_reference(phrase="embedding")} of `car`.
 
 :::question
-What does semantic search find that exact-word search would miss?
+A query for `car` returns an article about `automobile` even though the exact word is absent. Which option explains what semantic search found?
 - A) Nothing
 - B) Only exact matches
 - C) Only images

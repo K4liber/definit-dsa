@@ -39,11 +39,11 @@ noticeably. Each group can then be assigned a {LABEL.key.get_reference(phrase="l
 "high" for later use.
 
 :::question
-What is the goal of clustering?
-- A) A numerical summary
-- B) {PARTITIONING.key.get_reference(phrase="Partitioning")} a {DATASET.key.get_reference(phrase="dataset")} into groups such that {ITEM.key.get_reference(phrase="items")} in the same cluster are more similar to each other than to {ITEM.key.get_reference(phrase="items")} in other clusters
-- C) {LABEL.key.get_reference(phrase="Labeling")} every {ITEM.key.get_reference(phrase="item")} by hand
-- D) Removing duplicates
+Monthly spending values are 10, 12, 11, 100, and 102. Which grouping best shows clustering?
+- A) `{{10, 100}}`, `{{12, 102}}`, `{{11}}`
+- B) `{{10, 11, 12}}`, `{{100, 102}}`
+- C) `{{10, 12}}`, `{{11, 100}}`, `{{102}}`
+- D) `{{10, 11, 12, 100, 102}}`
 Correct: B
 :::
 """

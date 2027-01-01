@@ -26,12 +26,12 @@ itself ("A"), and finally the right {SUBTREE.key.get_reference(phrase="subtree")
 {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "B", "A", "C".
 
 :::question
-In this example, in which {ORDER.key.get_reference(phrase="order")} does an in-{ORDER.key.get_reference(phrase="order")} {BINARY_TREE_TRAVERSAL.key.get_reference(phrase="binary tree traversal")} report the {NODE.key.get_reference(phrase="nodes")}?
-- A) "A, B, C"
-- B) "B, C, A"
-- C) "C, B, A"
-- D) "B, A, C"
-Correct: D
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has left {CHILD.key.get_reference(phrase="child")} Y and right {CHILD.key.get_reference(phrase="child")} Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, in which {ORDER.key.get_reference(phrase="order")} does an in-order traversal report the {NODE.key.get_reference(phrase="nodes")}?
+- A) X, Y, Z, W
+- B) Y, X, W, Z
+- C) Y, X, Z, W
+- D) W, Z, Y, X
+Correct: B
 :::
 """
 

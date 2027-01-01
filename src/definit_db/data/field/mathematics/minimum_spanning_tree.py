@@ -34,10 +34,10 @@ including A-C instead would give a larger total {EDGE.key.get_reference(phrase="
 {WEIGHT.key.get_reference(phrase="weight")}.
 
 :::question
-In this example, which roads form the minimum spanning {TREE.key.get_reference(phrase="tree")}?
-- A) A-B and B-C, with total {WEIGHT.key.get_reference(phrase="weight")} 3
-- B) A-B and A-C, with total {WEIGHT.key.get_reference(phrase="weight")} 5
-- C) B-C and A-C, with total {WEIGHT.key.get_reference(phrase="weight")} 6
+In the same {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}, suppose road A-C now has {WEIGHT.key.get_reference(phrase="weight")} 1 instead of 4. Which roads form the minimum spanning {TREE.key.get_reference(phrase="tree")}?
+- A) A-B and A-C, with total {WEIGHT.key.get_reference(phrase="weight")} 2
+- B) B-C and A-C, with total {WEIGHT.key.get_reference(phrase="weight")} 3
+- C) A-B and B-C, with total {WEIGHT.key.get_reference(phrase="weight")} 3
 - D) All three roads
 Correct: A
 :::

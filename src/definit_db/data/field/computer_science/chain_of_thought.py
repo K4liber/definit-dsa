@@ -32,7 +32,7 @@ the {COMPLETION.key.get_reference()} contains the steps: `Half of 24 is 12 loave
 afternoon 5 more are sold: 12 + 5 = 17. 24 - 17 = 7`. The final answer, 7 loaves, follows from the steps.
 
 :::question
-Why does chain-of-thought often lead to more correct answers?
+The steps `18 + 7 = 20 + 5 = 25` are written before the final answer `25`. Which option explains why this can help?
 - A) The intermediate steps let the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} use additional {TOKEN.key.get_reference(phrase="tokens")} on the {PROBLEM.key.get_reference(phrase="problem")} before stating the final answer
 - B) It uses fewer {TOKEN.key.get_reference(phrase="tokens")}
 - C) It changes the answer format

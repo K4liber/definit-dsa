@@ -22,12 +22,12 @@ The prefixes of `cat` are the empty {STRING.key.get_reference(phrase="string")},
 {CHARACTER.key.get_reference(phrase="character")}.
 
 :::question
-In this example, which of the following is not a prefix of `cat`?
-- A) The empty {STRING.key.get_reference(phrase="string")}
-- B) `c`
-- C) `ca`
-- D) `at`
-Correct: D
+Which of the following is not a prefix of `dog`?
+- A) `d`
+- B) `do`
+- C) `og`
+- D) `dog`
+Correct: C
 :::
 """
 

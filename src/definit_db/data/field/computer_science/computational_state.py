@@ -17,11 +17,11 @@ moment that, together with what happens next, determine how it can continue.
 For a light that can only be on or off, the current state shows what will happen when we press the switch.
 
 :::question
-In this example, what does the light's current state show?
-- A) The color of the light
-- B) What will happen when we press the switch
-- C) How many lights there are
-- D) How old the light is
+The switch turns the light on and off. If the light is on, what happens when you press it?
+- A) It stays on
+- B) It turns off
+- C) It changes color
+- D) It gets older
 Correct: B
 :::
 """

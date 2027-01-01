@@ -27,12 +27,12 @@ numbers laid out in two rows and two columns. Its rows can be read as the
 {VECTOR.key.get_reference("vectors")} ("1", "2") and ("3", "4").
 
 :::question
-In this example, what can the rows be read as?
-- A) Circles
-- B) A single {COLLECTION.key.get_reference(phrase="collection")}
-- C) {ANGLE.key.get_reference(phrase="Angles")}
-- D) {VECTOR.key.get_reference(phrase="Vectors")}
-Correct: D
+An arrangement has 3 rows with 4 numbers in each row. How many numbers does it contain?
+- A) 7
+- B) 12
+- C) 16
+- D) 34
+Correct: B
 :::
 """
 

@@ -23,11 +23,11 @@ If the estimate for u is 4 and the {EDGE.key.get_reference(phrase="edge")} has
 stays unchanged.
 
 :::question
-In this example, what does relaxing the {EDGE.key.get_reference(phrase="edge")} do?
-- A) It lowers the estimate for v to 4 + 3 = 7, because reaching u and then following the {EDGE.key.get_reference(phrase="edge")} gives a lower cost
-- B) It raises the estimate for v to 12
-- C) It keeps the estimate for v at 9
-- D) It changes the estimate for v to 3
+The estimate for u is 6, the {EDGE.key.get_reference(phrase="edge")} to v has {WEIGHT.key.get_reference(phrase="weight")} 4, and the current estimate for v is 12. What does relaxation do?
+- A) It lowers the estimate for v to 10
+- B) It raises the estimate for v to 16
+- C) It keeps the estimate for v at 12
+- D) It changes the estimate for v to 4
 Correct: A
 :::
 """

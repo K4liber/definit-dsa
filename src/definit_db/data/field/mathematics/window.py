@@ -35,11 +35,11 @@ then [7, 1, 9]. At each step the window drops its leftmost {ITEM.key.get_referen
 from the beginning.
 
 :::question
-In this example, which {ITEM.key.get_reference(phrase="items")} does the window of size 3 starting at the left cover?
-- A) [2, 7, 1]
-- B) [4, 2, 7]
-- C) [7, 1, 9]
-- D) [4, 2, 7, 1]
+On the {SEQUENCE.key.get_reference(phrase="sequence")} [3, 5, 8, 2, 6], which {ITEM.key.get_reference(phrase="items")} does a window of size 2 cover after moving one step right from the left?
+- A) [3, 5]
+- B) [5, 8]
+- C) [8, 2]
+- D) [2, 6]
 Correct: B
 :::
 """

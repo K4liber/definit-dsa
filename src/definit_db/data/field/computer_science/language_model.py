@@ -28,12 +28,12 @@ as ` banana`. For a complete sentence, it can score how natural the sentence is:
 {PROBABILITY.key.get_reference(phrase="probability")} than `I ate a song`.
 
 :::question
-In this example, what is assigned a high {PROBABILITY.key.get_reference(phrase="probability")} after `The capital of France is`?
-- A) ` pizza`
-- B) ` Paris`
-- C) ` banana`
-- D) ` running`
-Correct: B
+Which complete text should receive the higher {PROBABILITY.key.get_reference(phrase="probability")}?
+- A) `Paris is the capital of France`
+- B) `banana is the capital of France`
+- C) `France Paris capital is`
+- D) `banana France capital is`
+Correct: A
 :::
 """
 

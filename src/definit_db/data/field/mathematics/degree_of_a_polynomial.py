@@ -27,11 +27,11 @@ combined.
 because `7 = 7x^0`.
 
 :::question
-The degree of a {POLYNOMIAL.key.get_reference(phrase="polynomial")} is the largest {EXPONENT.key.get_reference(phrase="exponent")} with a nonzero {COEFFICIENT.key.get_reference(phrase="coefficient")} after like {TERM.key.get_reference(phrase="terms")} are combined. What is the degree of 4x^3 + 2x - 8?
+The degree of a {POLYNOMIAL.key.get_reference(phrase="polynomial")} is the largest {EXPONENT.key.get_reference(phrase="exponent")} with a nonzero {COEFFICIENT.key.get_reference(phrase="coefficient")} after like {TERM.key.get_reference(phrase="terms")} are combined. What is the degree of 7x^5 + x?
 - A) 1
 - B) 2
-- C) 3
-- D) 8
+- C) 5
+- D) 7
 Correct: C
 :::
 """

@@ -42,12 +42,12 @@ the book has to be split into parts that each fit in the
 context window.
 
 :::question
-In this example, what happens to content that does not fit?
-- A) It is compressed
-- B) It is {STORAGE.key.get_reference(phrase="stored")} for later
-- C) It is not seen by the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} at all
-- D) It replaces the {PROMPT.key.get_reference(phrase="prompt")}
-Correct: C
+The context window holds 8,000 {TOKEN.key.get_reference(phrase="tokens")}, and the {INPUT_DATA.key.get_reference(phrase="input")} already contains 5,000 {TOKEN.key.get_reference(phrase="tokens")}. About how many {TOKEN.key.get_reference(phrase="tokens")} can still be generated?
+- A) 2,000 {TOKEN.key.get_reference(phrase="tokens")}
+- B) 3,000 {TOKEN.key.get_reference(phrase="tokens")}
+- C) 5,000 {TOKEN.key.get_reference(phrase="tokens")}
+- D) 8,000 {TOKEN.key.get_reference(phrase="tokens")}
+Correct: B
 :::
 """
 

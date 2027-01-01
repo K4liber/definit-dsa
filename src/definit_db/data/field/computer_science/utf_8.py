@@ -38,12 +38,12 @@ representation. The {CHARACTER.key.get_reference(phrase="character")} `€` (cod
 while rarer {CHARACTER.key.get_reference(phrase="characters")} may need up to four units.
 
 :::question
-Why is {UTF.key.get_reference(phrase="UTF")}-8 backward compatible with {ASCII.key.get_reference(phrase="ASCII")}?
-- A) Because it uses 16-{BIT.key.get_reference(phrase="bit")} units
-- B) Because it only supports English
-- C) Because {CHARACTER.key.get_reference(phrase="characters")} like `A` are encoded as a single 8-{BIT.key.get_reference(phrase="bit")} unit matching their {ASCII.key.get_reference(phrase="ASCII")} representation
-- D) Because it {STORAGE.key.get_reference(phrase="stores")} text as images
-Correct: C
+In {UTF.key.get_reference(phrase="UTF")}-8, how many 8-{BIT.key.get_reference(phrase="bit")} units does the text `AB` require?
+- A) 1
+- B) 2
+- C) 3
+- D) 4
+Correct: B
 :::
 """
 

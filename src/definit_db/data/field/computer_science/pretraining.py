@@ -43,7 +43,7 @@ question `What is the capital of France?`, it may answer with another question, 
 questions.
 
 :::question
-What task is a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} {TRAINING.key.get_reference(phrase="trained")} on during pretraining?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TRAINING.key.get_reference(phrase="trained")} on massive text to predict what comes next. Which option best classifies this {TRAINING.key.get_reference(phrase="training")}?
 - A) Classification
 - B) Playing games
 - C) Memorizing {INSTRUCTION.key.get_reference(phrase="instructions")}

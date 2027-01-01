@@ -39,12 +39,12 @@ and {{1, 2, 3}}: each {ITEM.key.get_reference(phrase="element")} is paired with 
 {ITEM.key.get_reference(phrase="element")} on the other side.
 
 :::question
-What makes a {FUNCTION.key.get_reference(phrase="function")} between two {SET.key.get_reference(phrase="sets")} a bijection?
-- A) It maps every {ITEM.key.get_reference(phrase="element")} to the same value
-- B) It only works on {INTEGER.key.get_reference(phrase="integers")}
-- C) It pairs every {ITEM.key.get_reference(phrase="element")} of each {SET.key.get_reference(phrase="set")} with exactly one {ITEM.key.get_reference(phrase="element")} of the other, preserving {UNIQUENESS.key.get_reference(phrase="uniqueness")} in both directions
-- D) It maps some {ITEM.key.get_reference(phrase="elements")} to nothing
-Correct: C
+Which mapping is a bijection between the {SET.key.get_reference(phrase="sets")} {{A, B, C}} and {{1, 2, 3}}?
+- A) A↔1, B↔2
+- B) A↔1, B↔2, C↔3
+- C) A↔1, B↔1, C↔2
+- D) A↔nothing
+Correct: B
 :::
 """
 

@@ -22,12 +22,12 @@ exactly two positive {DIVISOR.key.get_reference(phrase="divisors")}: 1 and itsel
 1 is not a prime number because it has only one {DIVISOR.key.get_reference(phrase="divisor")}, not two.
 
 :::question
-A prime number is a positive {INTEGER.key.get_reference(phrase="integer")} greater than 1 with exactly two positive {DIVISOR.key.get_reference(phrase="divisors")}. Why is 4 not prime?
-- A) Because it is even
-- B) Because it has three {DIVISOR.key.get_reference(phrase="divisors")}: 1, 2, and 4
-- C) Because it is greater than 1
-- D) Because it has no {DIVISOR.key.get_reference(phrase="divisors")}
-Correct: B
+Which number is prime?
+- A) 9
+- B) 15
+- C) 17
+- D) 21
+Correct: C
 :::
 """
 

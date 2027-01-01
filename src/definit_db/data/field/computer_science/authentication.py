@@ -19,7 +19,7 @@ When a user signs in to an online store, the store checks whether the password
 the user enters is correct for that account.
 
 :::question
-What does authentication check?
+A user claims to own one account but enters the password for a different account. What must authentication check in this case?
 - A) Whether a user is tall
 - B) Whether a user is old
 - C) Whether a user, device or service is who or what it claims to be

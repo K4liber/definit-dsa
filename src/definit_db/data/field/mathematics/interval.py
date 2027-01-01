@@ -25,12 +25,12 @@ The interval [2, 5] is the {SET.key.get_reference(phrase="set")} of
 The interval (2, 5) is the same {SET.key.get_reference(phrase="set")}, except the endpoints 2 and 5 are excluded.
 
 :::question
-In this example, what differs between [2, 5] and (2, 5)?
-- A) Nothing
-- B) (2, 5) includes 2 but not 5
-- C) [2, 5] includes both endpoints; (2, 5) excludes them
-- D) [2, 5] excludes both endpoints
-Correct: C
+Which interval includes 5 but excludes 2?
+- A) [2, 5]
+- B) (2, 5)
+- C) [2, 5)
+- D) (2, 5]
+Correct: D
 :::
 """
 

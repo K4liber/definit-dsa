@@ -60,12 +60,12 @@ continues into the right
 {INTERVAL.key.get_reference(phrase="interval")} overlaps 9.
 
 :::question
-What does an interval tree {STORAGE.key.get_reference(phrase="store")} as its {KEY.key.get_reference(phrase="keys")}?
-- A) Single numbers only
-- B) {OPERATION.key.get_reference(phrase="Operations")} on {INTERVAL.key.get_reference(phrase="intervals")}
-- C) {INTERVAL.key.get_reference(phrase="Intervals")}, {ORDER.key.get_reference(phrase="ordered")} by each {INTERVAL.key.get_reference(phrase="interval")}'s start {POINT.key.get_reference(phrase="point")}
-- D) {EDGE.key.get_reference(phrase="Edges")}
-Correct: C
+In the same interval tree, a search concerns {POINT.key.get_reference(phrase="point")} 7. The left {SUBTREE.key.get_reference(phrase="subtree")} has annotation 8. Can that {SUBTREE.key.get_reference(phrase="subtree")} be skipped?
+- A) Yes, because 8 < 7
+- B) No, because 8 ≥ 7, so an {INTERVAL.key.get_reference(phrase="interval")} may reach 7
+- C) Yes, because the {ROOT.key.get_reference(phrase="root")} does not contain 7
+- D) No, because the annotation is 25
+Correct: B
 :::
 """
 

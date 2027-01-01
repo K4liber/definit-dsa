@@ -39,7 +39,7 @@ It describes the {ALGORITHM.key.get_reference(phrase="algorithm")}'s typical {AS
 "O(n²)".
 
 :::question
-What is the expected case of an {ALGORITHM.key.get_reference(phrase="algorithm")}?
+Across {RANDOMNESS.key.get_reference(phrase="random")} {INPUT_DATA.key.get_reference(phrase="inputs")}, an {ALGORITHM.key.get_reference(phrase="algorithm")} has average {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} `O(n log n)`, although some {INPUT_DATA.key.get_reference(phrase="inputs")} take `O(n²)`. Which option best classifies `O(n log n)` here?
 - A) Its {WORST_CASE.key.get_reference(phrase="worst-case")} {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
 - B) Its fastest {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
 - C) The {EXPECTED_VALUE.key.get_reference(phrase="expected value")} of its {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} over a probability {DISTRIBUTION.key.get_reference(phrase="distribution")} of {INPUT_DATA.key.get_reference(phrase="inputs")}: its typical {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}

@@ -32,12 +32,12 @@ equal to its
 single step.
 
 :::question
-In this example, where is the minimum {ITEM.key.get_reference(phrase="element")} {STORAGE.key.get_reference(phrase="stored")}?
-- A) At a {CHILD.key.get_reference(phrase="child")} of the {ROOT.key.get_reference(phrase="root")}
-- B) At the {ROOT.key.get_reference(phrase="root")}
-- C) In the middle
-- D) At the last position
-Correct: B
+A min-heap has {ROOT.key.get_reference(phrase="root")} 9 with {CHILD.key.get_reference(phrase="children")} 12 and 11, and 11 has {CHILD.key.get_reference(phrase="children")} 15 and 13. Which {ITEM.key.get_reference(phrase="element")} is the minimum?
+- A) 9
+- B) 11
+- C) 12
+- D) 15
+Correct: A
 :::
 """
 

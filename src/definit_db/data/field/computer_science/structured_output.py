@@ -40,7 +40,7 @@ answer directly and uses the two values, without having to understand a sentence
 language.
 
 :::question
-Why is structured output needed?
+A {PROGRAM.key.get_reference(phrase="program")} needs a name and an age as {JSON.key.get_reference(phrase="JSON")} fields rather than a sentence. Which option explains why structured output is used?
 - A) To make text prettier
 - B) To shorten the {PROMPT.key.get_reference(phrase="prompt")}
 - C) To avoid {TOKEN.key.get_reference(phrase="tokens")}

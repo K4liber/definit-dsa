@@ -35,12 +35,12 @@ execution depend on the {PROGRAM.key.get_reference(phrase="program")}'s
 {INSTRUCTION.key.get_reference(phrase="instruction")} is skipped and execution continues with whatever follows.
 
 :::question
-When does an if-statement execute its block of {INSTRUCTION.key.get_reference(phrase="instructions")}?
-- A) Always
-- B) Never
-- C) Only when the {CONDITION.key.get_reference(phrase="condition")} is false
-- D) Only when a given {CONDITION.key.get_reference(phrase="condition")} evaluates to true
-Correct: D
+The rule is `If temperature > 30, turn on the fan`. The temperature is 20. What happens to the {INSTRUCTION.key.get_reference(phrase="instruction")}?
+- A) It always runs
+- B) It is skipped
+- C) It runs twice
+- D) The {CONDITION.key.get_reference(phrase="condition")} is deleted
+Correct: B
 :::
 """
 

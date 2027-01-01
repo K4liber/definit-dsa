@@ -36,12 +36,12 @@ A keyboard provides {INPUT_DATA.key.get_reference(phrase="input")}: each key pre
 a running {PROGRAM.key.get_reference()}.
 
 :::question
-How does a keyboard provide {INPUT_DATA.key.get_reference(phrase="input")}?
-- A) It reads {DATA.key.get_reference(phrase="data")} from the {COMPUTER.key.get_reference(phrase="computer")}
-- B) It {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference(phrase="data")} permanently
-- C) Each key press sends {DATA.key.get_reference(phrase="data")} into the {COMPUTER.key.get_reference(phrase="computer")}
-- D) It executes {INSTRUCTION.key.get_reference(phrase="instructions")}
-Correct: C
+A {COMPUTER.key.get_reference(phrase="computer")} sends {DATA.key.get_reference(phrase="data")} to a display. Is this {INPUT_DATA.key.get_reference(phrase="input")} or {OUTPUT.key.get_reference(phrase="output")}?
+- A) {INPUT_DATA.key.get_reference(phrase="Input")}, because {DATA.key.get_reference(phrase="data")} enters the {COMPUTER.key.get_reference(phrase="computer")}
+- B) {OUTPUT.key.get_reference(phrase="Output")}, because {DATA.key.get_reference(phrase="data")} goes out of the {COMPUTER.key.get_reference(phrase="computer")}
+- C) Both
+- D) Neither
+Correct: B
 :::
 """
 

@@ -25,12 +25,12 @@ times as much as the homework. When three judges score a gymnast, their scores c
 that the first judge counts twice as much as each of the others.
 
 :::question
-In this example, how much more does the exam count than the homework?
-- A) The homework counts three times as much as the exam
-- B) Both count equally
-- C) The exam counts three times as much as the homework
-- D) The exam does not count at all
-Correct: C
+Two scores, 9 and 6, have weights 2 and 1. What value do you get from multiplying each score by its weight, adding them, and dividing by 3?
+- A) 7.5
+- B) 8
+- C) 8.5
+- D) 9
+Correct: B
 :::
 """
 

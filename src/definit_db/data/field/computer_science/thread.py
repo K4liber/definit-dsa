@@ -40,7 +40,7 @@ because they run as separate threads the {PROGRAM.key.get_reference(phrase="prog
 {PROCESS.key.get_reference(phrase="process")}.
 
 :::question
-What do threads within the same {PROCESS.key.get_reference(phrase="process")} typically share?
+Two threads belong to the same {PROCESS.key.get_reference(phrase="process")} and run different {OPERATION.key.get_reference(phrase="operations")}. Which option describes what they typically share?
 - A) Memory and {RESOURCES.key.get_reference(phrase="resources")}, while being able to run different {OPERATION.key.get_reference(phrase="operations")}
 - B) Nothing
 - C) Only {CODE.key.get_reference(phrase="code")}

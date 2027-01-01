@@ -60,12 +60,12 @@ adds the new {RESULT.key.get_reference(phrase="results")} to the {CONTEXT.key.ge
 {LOOP.key.get_reference(phrase="loop")} ends.
 
 :::question
-In the agent loop, what happens after the {PROGRAM.key.get_reference(phrase="program")} executes an action?
-- A) The {LOOP.key.get_reference(phrase="loop")} ends
-- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size changes
-- C) The {RESULT.key.get_reference(phrase="result")} is added to the {CONTEXT.key.get_reference(phrase="context")} and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} runs again with the longer {CONTEXT.key.get_reference(phrase="context")}
-- D) The {TOOL.key.get_reference(phrase="tools")} are deleted
-Correct: C
+In an agent {LOOP.key.get_reference(phrase="loop")}, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} repeats a search because a document is outdated. What is added to the {CONTEXT.key.get_reference(phrase="context")} before the final answer?
+- A) The new search {RESULT.key.get_reference(phrase="results")}
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- C) Deleted {TOOL.key.get_reference(phrase="tools")}
+- D) Nothing
+Correct: A
 :::
 """
 

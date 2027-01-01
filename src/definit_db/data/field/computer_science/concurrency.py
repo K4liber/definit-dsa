@@ -39,7 +39,7 @@ switches between the two {INSTRUCTION.key.get_reference(phrase="instruction")} s
 {APPLICATION.key.get_reference(phrase="application")} stays responsive.
 
 :::question
-What does concurrency allow a {PROGRAM.key.get_reference(phrase="program")} to do?
+Two tasks rapidly take turns on one {PROCESSOR.key.get_reference(phrase="processor")}, so both make progress. Which option best classifies this behavior?
 - A) Execute only one task at a time
 - B) Execute multiple tasks or {OPERATION.key.get_reference(phrase="operations")} simultaneously or in overlapping time periods
 - C) {STORAGE.key.get_reference(phrase="Store")} more {DATA.key.get_reference(phrase="data")}

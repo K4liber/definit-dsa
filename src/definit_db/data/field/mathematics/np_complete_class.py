@@ -59,11 +59,11 @@ at the {INTERSECTION.key.get_reference(phrase="intersection")} of
 the definition of NP-Complete class.
 
 :::question
-What makes a {PROBLEM.key.get_reference(phrase="problem")} NP-Complete?
-- A) It is in {P_CLASS.key.get_reference(phrase="P")} only
-- B) It is both in {NP_CLASS.key.get_reference(phrase="NP")} and {NP_HARD_CLASS.key.get_reference(phrase="NP-Hard")}
-- C) It is {SOLUTION.key.get_reference(phrase="solvable")} in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
-- D) It is not in {NP_CLASS.key.get_reference(phrase="NP")}
+Two {PROBLEM.key.get_reference(phrase="problems")} are considered: X is in {NP_CLASS.key.get_reference(phrase="NP")} but not known to be {NP_HARD_CLASS.key.get_reference(phrase="NP-Hard")}, while Y is both. Which can be classified NP-Complete?
+- A) X only
+- B) Y only
+- C) Both
+- D) Neither
 Correct: B
 :::
 """

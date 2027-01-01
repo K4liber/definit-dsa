@@ -38,7 +38,7 @@ answers almost as well as the large one, and it runs several
 times faster.
 
 :::question
-In knowledge distillation, what is the student {TRAINING.key.get_reference(phrase="trained")} to do?
+A small {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TRAINING.key.get_reference(phrase="trained")} to match a large {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s {OUTPUT.key.get_reference(phrase="output")} {PROBABILITY.key.get_reference(phrase="probabilities")}. Which option describes the small {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s task?
 - A) Behave like a larger {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, the teacher, often reproducing its whole {DISTRIBUTION.key.get_reference(phrase="distribution")} of {PROBABILITY.key.get_reference(phrase="probabilities")}
 - B) Ignore the teacher
 - C) {TRAINING.key.get_reference(phrase="Train")} the teacher

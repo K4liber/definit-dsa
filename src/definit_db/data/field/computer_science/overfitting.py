@@ -43,7 +43,7 @@ is not overfit captures only the general trend, that the price grows with the si
 price of a new house better.
 
 :::question
-How can you recognize an overfit {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gets 100% on previous examples but 60% on new {DATA.key.get_reference(phrase="data")}. Which option best classifies this behavior?
 - A) It gives good {RESULT.key.get_reference(phrase="results")} on {TRAINING_DATA.key.get_reference(phrase="training data")} and poor {RESULT.key.get_reference(phrase="results")} on new {DATA.key.get_reference(phrase="data")}
 - B) It gives poor {RESULT.key.get_reference(phrase="results")} everywhere
 - C) It refuses to answer

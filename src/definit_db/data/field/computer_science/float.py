@@ -32,12 +32,12 @@ as very large magnitudes such as 6.022e23 and very small ones such as 1.6e-19, s
 and its significant {DIGIT.key.get_reference(phrase="digits")}.
 
 :::question
-What does a float use to represent a {REAL_NUMBER.key.get_reference(phrase="real number")}?
-- A) An exact fraction
-- B) An approximation encoded as a sign {BIT.key.get_reference(phrase="bit")}, an {EXPONENT.key.get_reference(phrase="exponent")}, and significant {DIGIT.key.get_reference(phrase="digits")}
-- C) A printed value
-- D) An {INTEGER.key.get_reference(phrase="integer")}
-Correct: B
+In a float, which component records whether the value is negative?
+- A) The sign {BIT.key.get_reference(phrase="bit")}
+- B) The {EXPONENT.key.get_reference(phrase="exponent")}
+- C) The significant {DIGIT.key.get_reference(phrase="digits")}
+- D) An exact fraction
+Correct: A
 :::
 """
 

@@ -55,12 +55,12 @@ No matter what the {INPUT_DATA.key.get_reference(phrase="input")} is, the {ALGOR
 {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}.
 
 :::question
-A decision {PROBLEM.key.get_reference(phrase="problem")} is in P if what holds?
-- A) It can only be verified in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
-- B) It can be {SOLUTION.key.get_reference(phrase="solved")} in {CONSTANT.key.get_reference(phrase="constant")} time
-- C) It has no {ALGORITHM.key.get_reference(phrase="algorithm")}
-- D) There exists an {ALGORITHM.key.get_reference(phrase="algorithm")} that {SOLUTION.key.get_reference(phrase="solves")} any {INPUT_DATA.key.get_reference(phrase="instance")} in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time on a {DETERMINISTIC_TURING_MACHINE.key.get_reference(phrase="deterministic Turing machine")}
-Correct: D
+{PROBLEM.key.get_reference(phrase="Problem")} X has only a {POLYNOMIAL.key.get_reference(phrase="polynomial")}-time check; {PROBLEM.key.get_reference(phrase="problem")} Y has an {ALGORITHM.key.get_reference(phrase="algorithm")} that {SOLUTION.key.get_reference(phrase="solves")} every {INPUT_DATA.key.get_reference(phrase="instance")} in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time on a {DETERMINISTIC_TURING_MACHINE.key.get_reference(phrase="deterministic Turing machine")}. Which {PROBLEM.key.get_reference(phrase="problem")} is in P?
+- A) X only
+- B) Y only
+- C) Both
+- D) Neither
+Correct: B
 :::
 """
 

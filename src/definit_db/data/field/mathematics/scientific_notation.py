@@ -33,12 +33,12 @@ Likewise, 0.00032 is written as 3.2 × 10^-4, where the negative {EXPONENT.key.g
 magnitude.
 
 :::question
-Scientific notation writes a {REAL_NUMBER.key.get_reference(phrase="real number")} as the {PRODUCT.key.get_reference(phrase="product")} of a {COEFFICIENT.key.get_reference(phrase="coefficient")} and a {EXPONENTIATION.key.get_reference(phrase="power")} of ten, with 1 ≤ |a| < 10. How is 602200000000000000000000 written?
-- A) 6.022 × 10^22
-- B) 60.22 × 10^23
-- C) 6.022 × 10^23
-- D) 6.022 × 23
-Correct: C
+How is 0.000056 written in scientific notation?
+- A) 5.6 × 10^-6
+- B) 5.6 × 10^-5
+- C) 56 × 10^-6
+- D) 5.6 × 10^5
+Correct: B
 :::
 """
 

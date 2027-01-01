@@ -71,12 +71,12 @@ entire {PROBLEM_SPACE.key.get_reference(phrase="problem space")}.
 Doubling the {INPUT_DATA.key.get_reference("input")} to n = 2 048 adds just one more step (log₂(2 048) = 11).
 
 :::question
-What does O(log n) {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} describe?
-- A) The {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} grows in proportion to n
-- B) The {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} is {CONSTANT.key.get_reference(phrase="constant")}
-- C) The {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} grows very quickly
-- D) The number of {OPERATION.key.get_reference(phrase="operations")} grows logarithmically with {INPUT_DATA.key.get_reference(phrase="input")} size: each {OPERATION.key.get_reference(phrase="operation")} reduces the {PROBLEM_SPACE.key.get_reference(phrase="problem space")} by a {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")}, typically half
-Correct: D
+A {PROBLEM_SPACE.key.get_reference(phrase="problem space")} starts with 256 {ITEM.key.get_reference(phrase="elements")} and halves at each {OPERATION.key.get_reference(phrase="operation")}. How many {OPERATION.key.get_reference(phrase="operations")} are needed to reach one {ITEM.key.get_reference(phrase="element")}?
+- A) 6
+- B) 8
+- C) 16
+- D) 256
+Correct: B
 :::
 """
 

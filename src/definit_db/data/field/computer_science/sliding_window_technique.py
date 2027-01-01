@@ -51,7 +51,7 @@ The maximum sum is 9, from the {SUBARRAY.key.get_reference(phrase="subarray")} [
 is updated from the previous one instead of {COMPUTATION.key.get_reference(phrase="recomputed")}.
 
 :::question
-What does the sliding window technique maintain while processing a {SEQUENCE.key.get_reference(phrase="sequence")}?
+A length-3 {WINDOW.key.get_reference(phrase="window")} moves from `[2, 1, 5]` to `[1, 5, 1]`. Which option describes what the technique maintains?
 - A) A fixed file
 - B) A {SORTING.key.get_reference(phrase="sorted")} copy
 - C) A single {ITEM.key.get_reference(phrase="element")}

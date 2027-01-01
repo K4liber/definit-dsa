@@ -38,12 +38,12 @@ which is different from the original, so this
 reversal.
 
 :::question
-In this example, why does the {PALINDROME.key.get_reference(phrase="palindrome")} exhibit symmetry?
-- A) Because every {OPERATION.key.get_reference(phrase="operation")} changes it
-- B) Because reversing the {SEQUENCE.key.get_reference(phrase="sequence")} — an {OPERATION.key.get_reference(phrase="operation")} — leaves it unchanged
-- C) Because it has five {ITEM.key.get_reference(phrase="elements")}
-- D) Because it contains 3
-Correct: B
+Does reversing the {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 2, 1) leave it unchanged?
+- A) Yes, so it is symmetric under reversal
+- B) No, reversal changes it
+- C) No, because of its length
+- D) No, because it contains 2
+Correct: A
 :::
 """
 

@@ -21,12 +21,12 @@ When parsing `2 + 3 * 4`, the rules of arithmetic group `3 * 4` together before 
 {EXPRESSION.key.get_reference(phrase="expression")} has the same structure as `2 + (3 * 4)`.
 
 :::question
-In this example, which word describes identifying how the parts of a text fit together?
-- A) Evaluating the {EXPRESSION.key.get_reference(phrase="expression")}
-- B) Writing the text
-- C) Reversing the {SYMBOL.key.get_reference(phrase="symbols")}
-- D) Parsing
-Correct: D
+Which {EXPRESSION.key.get_reference(phrase="expression")} shows the same grouping required by arithmetic precedence for 8 + 2 * 5?
+- A) (8 + 2) * 5
+- B) 8 + (2 * 5)
+- C) (8 + 2 * 5)
+- D) 8 * (2 + 5)
+Correct: B
 :::
 """
 

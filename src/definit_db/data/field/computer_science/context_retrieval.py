@@ -41,12 +41,12 @@ A user asks `What is the return policy for shoes?`. The context retrieval compar
 {COLLECTION.key.get_reference(phrase="collection")} of documents.
 
 :::question
-In this example, what is the {RESULT.key.get_reference(phrase="result")} of context retrieval?
-- A) A new {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
-- B) A longer {CONTEXT_WINDOW.key.get_reference(phrase="context window")}
-- C) A {LIST.key.get_reference(phrase="list")} of pieces relevant to the query, usually ranked by relevance, of which only the first few are used
-- D) A {TRAINING.key.get_reference(phrase="trained")} judge
-Correct: C
+A query matches 5 relevant {CHUNKING.key.get_reference(phrase="chunks")} among 100,000. What is passed to the {LANGUAGE_MODEL.key.get_reference(phrase="language model")}?
+- A) A new system
+- B) Only the relevant {CHUNKING.key.get_reference(phrase="chunks")}
+- C) All 100,000 {CHUNKING.key.get_reference(phrase="chunks")}
+- D) A judge
+Correct: B
 :::
 """
 

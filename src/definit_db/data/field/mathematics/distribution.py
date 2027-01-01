@@ -38,7 +38,7 @@ Here the value 6 is five times more likely than any other {OUTCOME.key.get_refer
 because all {PROBABILITY.key.get_reference(phrase="probabilities")} are in [0, 1] and sum to 1.
 
 :::question
-In this example, what differs between the fair and loaded dice?
+One die assigns {PROBABILITY.key.get_reference(phrase="probabilities")} 0.2 and 0.8 to its two {OUTCOME.key.get_reference(phrase="outcomes")}, while another assigns 1/2 to each. Which option describes what differs?
 - A) The {PROBABILITY.key.get_reference(phrase="probabilities")} assigned to the {OUTCOME.key.get_reference(phrase="outcomes")}: how values are spread over the {DOMAIN.key.get_reference(phrase="domain")}
 - B) Their {DOMAIN.key.get_reference(phrase="domain")}
 - C) The number of sides

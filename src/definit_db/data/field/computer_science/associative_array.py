@@ -47,11 +47,11 @@ For example, a phone book can be modeled as an associative array where each pers
 number to "Alice" replaces the previous value rather than creating a duplicate entry.
 
 :::question
-What is an associative array?
-- A) A {SEQUENCE.key.get_reference(phrase="sequence")} of numbers
-- B) An {ABSTRACT_DATA_TYPE.key.get_reference(phrase="abstract data type")} that maps {KEY.key.get_reference(phrase="keys")} to values: a {COLLECTION.key.get_reference(phrase="collection")} of {KEY.key.get_reference(phrase="key")}-value pairs where each {KEY.key.get_reference(phrase="key")} is {DISTINCTNESS.key.get_reference(phrase="distinct")}
-- C) A {SORTING.key.get_reference(phrase="sorted")} {LIST.key.get_reference(phrase="list")}
-- D) A numerical formula
+An associative array maps {KEY.key.get_reference(phrase="key")} Bob to 123. After assigning Bob 456, what does lookup return?
+- A) 123
+- B) 456
+- C) Bob
+- D) Two entries
 Correct: B
 :::
 """

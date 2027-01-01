@@ -36,7 +36,7 @@ messages, so it knows that it should name a
 different color.
 
 :::question
-What does a message in a conversation with a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} consist of?
+A chat entry contains the text `Blue` and the author {ROLE.key.get_reference(phrase="role")} `assistant`. Which option best classifies this entry?
 - A) A piece of content together with the {ROLE.key.get_reference(phrase="role")} of its author
 - B) Only text
 - C) Only a {ROLE.key.get_reference(phrase="role")}

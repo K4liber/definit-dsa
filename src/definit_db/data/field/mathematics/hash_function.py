@@ -37,12 +37,12 @@ different {INPUT_DATA.key.get_reference(phrase="inputs")} such as 7 and 17 map t
 {HASH.key.get_reference(phrase="digest")}.
 
 :::question
-In this example, why can 7 and 17 produce the same {HASH.key.get_reference(phrase="digest")}?
-- A) Because the {FUNCTION.key.get_reference(phrase="function")} is not fixed
-- B) Because only ten {HASH.key.get_reference(phrase="digests")} exist for infinitely many {INPUT_DATA.key.get_reference(phrase="inputs")}
-- C) Because 7 and 17 are equal
-- D) Because the {HASH.key.get_reference(phrase="digest")} has arbitrary size
-Correct: B
+Under the same hash function, which pair of {INPUT_DATA.key.get_reference(phrase="inputs")} produces the same {HASH.key.get_reference(phrase="hash")}?
+- A) 38 and 48
+- B) 12 and 23
+- C) 19 and 28
+- D) 20 and 31
+Correct: A
 :::
 """
 

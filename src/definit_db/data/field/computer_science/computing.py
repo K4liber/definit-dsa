@@ -21,11 +21,11 @@ Finding a faster way to arrange names, proving that some questions have no step-
 better ways to keep values are all part of computing.
 
 :::question
-In this example, which field are these activities part of?
-- A) Geometry
-- B) Biology
-- C) History
-- D) Computing
+Which of these is not part of computing?
+- A) Finding a faster way to arrange names
+- B) Proving that some questions have no step-by-step answer
+- C) Designing better ways to keep values
+- D) Rolling a die
 Correct: D
 :::
 """

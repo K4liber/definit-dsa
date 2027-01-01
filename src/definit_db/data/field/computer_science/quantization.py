@@ -40,7 +40,7 @@ the quality
 of its answers changes only slightly.
 
 :::question
-What does quantization do to a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {STORAGE.key.get_reference(phrase="stores")} {MODEL_PARAMETER.key.get_reference(phrase="parameters")} with 4 {BIT.key.get_reference(phrase="bits")} instead of 16 and needs less memory. Which option describes what quantization did?
 - A) Increases {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")}
 - B) Adds {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
 - C) Removes {MODEL_PARAMETER.key.get_reference(phrase="parameters")}

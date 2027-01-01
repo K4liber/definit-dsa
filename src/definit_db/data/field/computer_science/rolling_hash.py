@@ -104,7 +104,7 @@ rolling hash pays O(k) once
 and then {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} per slide, for O(n + k) total. As k grows, the savings scale accordingly.
 
 :::question
-What is the main benefit of a rolling hash?
+A {WINDOW.key.get_reference(phrase="window")} slides from `[4, 7, 2]` to `[7, 2, 9]`. Which option describes the main benefit of updating the {HASH.key.get_reference(phrase="hash")} from the previous value?
 - A) It never collides
 - B) It uses no memory
 - C) It {COMPUTATION.key.get_reference(phrase="recomputes")} the {HASH.key.get_reference(phrase="hash")} for the whole {SEQUENCE.key.get_reference(phrase="sequence")} on every change

@@ -37,12 +37,12 @@ It is therefore a height-balanced
 binary search tree.
 
 :::question
-In this example, what makes this {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} {BALANCED_BINARY_TREE.key.get_reference(phrase="balanced")}?
-- A) Every {NODE.key.get_reference(phrase="node")} has two {CHILD.key.get_reference(phrase="children")}
-- B) All {LEAF.key.get_reference(phrase="leaves")} have the same {TREE_HEIGHT.key.get_reference(phrase="height")}
-- C) The {ROOT.key.get_reference(phrase="root")} is the largest {KEY.key.get_reference(phrase="key")}
-- D) For every {NODE.key.get_reference(phrase="node")}, the {TREE_HEIGHT.key.get_reference(phrase="heights")} of the left and right {SUBTREE.key.get_reference(phrase="subtrees")} differ by at most one
-Correct: D
+A {BINARY_SEARCH_TREE.key.get_reference(phrase="binary search tree")} has a {NODE.key.get_reference(phrase="node")} whose left {SUBTREE.key.get_reference(phrase="subtree")} has {TREE_HEIGHT.key.get_reference(phrase="height")} 2 and whose right {SUBTREE.key.get_reference(phrase="subtree")} has {TREE_HEIGHT.key.get_reference(phrase="height")} 1. Does it satisfy the {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property?
+- A) Yes, the difference is 1
+- B) No, the difference is 1
+- C) No, the difference is 2
+- D) Yes, they are equal
+Correct: A
 :::
 """
 

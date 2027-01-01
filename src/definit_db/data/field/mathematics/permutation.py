@@ -24,7 +24,7 @@ The {SEQUENCE.key.get_reference("sequence")} "1, 2, 3" has six permutations:
 the same three {ITEM.key.get_reference(phrase="elements")}.
 
 :::question
-In this example, what is each {REORDERING.key.get_reference(phrase="reordering")} of the same {ITEM.key.get_reference(phrase="elements")}?
+The {SEQUENCE.key.get_reference(phrase="sequence")} `(2, 3, 1)` contains the same {ITEM.key.get_reference(phrase="elements")} as `(1, 2, 3)` in a different arrangement. Which option best classifies `(2, 3, 1)`?
 - A) An arrangement
 - B) A permutation
 - C) A {SEQUENCE.key.get_reference(phrase="sequence")} with additional {ITEM.key.get_reference(phrase="elements")}

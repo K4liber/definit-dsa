@@ -25,7 +25,7 @@ numbers "2", "9", and "4" has optimal substructure: its
 {SUBPROBLEM.key.get_reference(phrase="subproblem")} "find the largest of "9" and "4"".
 
 :::question
-When does a {PROBLEM.key.get_reference(phrase="problem")} have optimal substructure?
+The best route from A to D combines the best routes from A to C and from C to D. Which option describes this property?
 - A) When it has no {SUBPROBLEM.key.get_reference(phrase="subproblems")}
 - B) When every {SOLUTION.key.get_reference(phrase="solution")} is {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal")}
 - C) When an {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")} can be constructed from {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solutions")} of its {SUBPROBLEM.key.get_reference(phrase="subproblems")}

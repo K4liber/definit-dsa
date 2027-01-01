@@ -33,12 +33,12 @@ performance because its {RESOURCES.key.get_reference(phrase="resource")} usage g
 {INPUT_DATA.key.get_reference(phrase="input")} grows.
 
 :::question
-In this example, why does the second {ALGORITHM.key.get_reference(phrase="algorithm")} have better performance?
-- A) Because it is older
-- B) Because it uses more memory
-- C) Because it uses {RESOURCES.key.get_reference(phrase="resources")} better, as its {COMPLEXITY.key.get_reference(phrase="complexity")} grows more slowly
-- D) Because it {SOLUTION.key.get_reference(phrase="solves")} a different {PROBLEM.key.get_reference(phrase="problem")}
-Correct: C
+Two {ALGORITHM.key.get_reference(phrase="algorithms")} reach the same {RESULT.key.get_reference(phrase="result")}: A uses 1,000 steps and B uses 10. Which has better performance?
+- A) A
+- B) B
+- C) Both equally
+- D) Neither
+Correct: B
 :::
 """
 

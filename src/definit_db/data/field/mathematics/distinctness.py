@@ -34,12 +34,12 @@ other, so the {COLLECTION.key.get_reference(phrase="collection")} does not have 
 and "a" are not (they are equal).
 
 :::question
-In this example, why does the {COLLECTION.key.get_reference(phrase="collection")} {{"a", "a", "b"}} not have distinct {ITEM.key.get_reference(phrase="elements")}?
-- A) Because the two copies of "a" are equal, and distinctness requires that no two {OBJECT.key.get_reference(phrase="objects")} in a {COLLECTION.key.get_reference(phrase="collection")} are equal to one another
-- B) Because it has three {ITEM.key.get_reference(phrase="elements")}
-- C) Because "a" and "b" differ
-- D) Because it has no {ORDER.key.get_reference(phrase="order")}
-Correct: A
+Does the {COLLECTION.key.get_reference(phrase="collection")} {{x, x, y}} have distinct {ITEM.key.get_reference(phrase="elements")}?
+- A) Yes, all {ITEM.key.get_reference(phrase="elements")} differ
+- B) No, the two x values are equal
+- C) No, because of its size
+- D) No, because x and y differ
+Correct: B
 :::
 """
 

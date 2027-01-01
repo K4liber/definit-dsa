@@ -22,11 +22,11 @@ A piece of {INFORMATION.key.get_reference(phrase="information")} that describes 
 {INFORMATION.key.get_reference(phrase="information")} that tells someone how to open a lock.
 
 :::question
-In this example, what is "Turn the key to the right"?
-- A) A piece of {INFORMATION.key.get_reference(phrase="information")} that describes how something should be done
-- B) A {RANDOMNESS.key.get_reference(phrase="random")} {OUTCOME.key.get_reference(phrase="outcome")}
-- C) A mathematical proof
-- D) A question without an answer
+Which is an instruction?
+- A) Turn the key left
+- B) The door is open
+- C) A guess
+- D) A mathematical proof
 Correct: A
 :::
 """

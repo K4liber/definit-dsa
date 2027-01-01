@@ -49,7 +49,7 @@ same "n" return the {STORAGE.key.get_reference(phrase="stored")} value instead o
 {CALL.key.get_reference(phrase="calls")}.
 
 :::question
-What does memoization {STORAGE.key.get_reference(phrase="store")}?
+`F(10)` is {COMPUTATION.key.get_reference(phrase="computed")} once, and a later request for `F(10)` returns the saved {RESULT.key.get_reference(phrase="result")} without {RECURSION.key.get_reference(phrase="recursion")}. Which option describes what memoization {STORAGE.key.get_reference(phrase="stores")}?
 - A) The {INPUT_DATA.key.get_reference(phrase="inputs")} only
 - B) Nothing
 - C) {RANDOMNESS.key.get_reference(phrase="Random")} values

@@ -38,7 +38,7 @@ examples, a sentiment after the word `Sentiment:`, instead of
 answering in a full sentence.
 
 :::question
-What does few-shot prompting include in the {PROMPT.key.get_reference(phrase="prompt")}?
+A {PROMPT.key.get_reference(phrase="prompt")} contains one completed example before a new {INPUT_DATA.key.get_reference(phrase="input")}. Which option best classifies this {PROMPT.key.get_reference(phrase="prompt")}?
 - A) A small number of examples of the task, each with its correct {COMPLETION.key.get_reference(phrase="completion")}
 - B) No {INSTRUCTION.key.get_reference(phrase="instruction")}
 - C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size

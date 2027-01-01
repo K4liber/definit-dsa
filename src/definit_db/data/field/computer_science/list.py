@@ -37,12 +37,12 @@ produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last
 different list from [90, 85, 72].
 
 :::question
-In this example, what does popping the last {ITEM.key.get_reference(phrase="element")} return?
-- A) 72
-- B) 90
-- C) 85
-- D) 91
-Correct: D
+A list holds [4, 8, 15]. After adding 16 to the end and removing 8, what does the list contain?
+- A) [4, 8, 15, 16]
+- B) [4, 15, 16]
+- C) [4, 8, 16]
+- D) [8, 15, 16]
+Correct: B
 :::
 """
 

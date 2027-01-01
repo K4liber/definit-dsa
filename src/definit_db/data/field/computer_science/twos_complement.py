@@ -32,12 +32,12 @@ negative. The same addition circuit works for both signs: adding `0101` (+5) and
 discarded carry, confirming the {RESULT.key.get_reference(phrase="result")} is 0.
 
 :::question
-In this example, how is -5 represented?
-- A) By adding a minus sign
-- B) By inverting all {BIT.key.get_reference(phrase="bits")} of its positive counterpart and adding 1
-- C) By inverting only the last {BIT.key.get_reference(phrase="bit")}
-- D) By adding 5
-Correct: B
+In a 4-{BIT.key.get_reference(phrase="bit")} system, how is -3 represented using two's complement?
+- A) `0011`
+- B) `1100`
+- C) `1101`
+- D) `0100`
+Correct: C
 :::
 """
 

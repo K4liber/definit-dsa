@@ -60,7 +60,7 @@ Because {SOLUTION.key.get_reference("solutions")} can be verified in
 {SUBSET_SUM.key.get_reference(phrase="subset-sum")} is in NP class.
 
 :::question
-A decision {PROBLEM.key.get_reference(phrase="problem")} is in NP if what holds?
+A proposed {SUBSET.key.get_reference(phrase="subset")} can be checked in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time, although finding it may take {EXPONENTIAL.key.get_reference(phrase="exponential")} time. Which option gives whether the {PROBLEM.key.get_reference(phrase="problem")} is in NP?
 - A) It can be {SOLUTION.key.get_reference(phrase="solved")} in {CONSTANT.key.get_reference(phrase="constant")} time
 - B) Given a proposed {SOLUTION.key.get_reference(phrase="solution")}, a {DETERMINISTIC_TURING_MACHINE.key.get_reference(phrase="deterministic Turing machine")} can verify its correctness in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
 - C) It has no {SOLUTION.key.get_reference(phrase="solution")}

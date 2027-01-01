@@ -36,12 +36,12 @@ y-{AXIS.key.get_reference(phrase="axis")} and four {UNIT.key.get_reference(phras
 in each combination of positive/negative x and y.
 
 :::question
-In this example, how is the {POINT.key.get_reference(phrase="point")} (3, 5) located?
-- A) Five {UNIT.key.get_reference(phrase="units")} along the x-{AXIS.key.get_reference(phrase="axis")} and three along the y-{AXIS.key.get_reference(phrase="axis")}
-- B) Three {UNIT.key.get_reference(phrase="units")} along the x-{AXIS.key.get_reference(phrase="axis")} and five along the y-{AXIS.key.get_reference(phrase="axis")}
-- C) At the origin
-- D) Three {UNIT.key.get_reference(phrase="units")} along both {AXIS.key.get_reference(phrase="axes")}
-Correct: B
+How is the {POINT.key.get_reference(phrase="point")} (-4, 2) located in the Cartesian plane?
+- A) Four {UNIT.key.get_reference(phrase="units")} left of the y-{AXIS.key.get_reference(phrase="axis")} and two {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}
+- B) Four {UNIT.key.get_reference(phrase="units")} right of the y-{AXIS.key.get_reference(phrase="axis")} and two {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}
+- C) Two {UNIT.key.get_reference(phrase="units")} left of the y-{AXIS.key.get_reference(phrase="axis")} and four {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}
+- D) Four {UNIT.key.get_reference(phrase="units")} left of the y-{AXIS.key.get_reference(phrase="axis")} and two {UNIT.key.get_reference(phrase="units")} below the x-{AXIS.key.get_reference(phrase="axis")}
+Correct: A
 :::
 """
 

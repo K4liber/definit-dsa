@@ -24,11 +24,11 @@ Given the {BOOLEAN_EXPRESSION.key.get_reference("boolean expressions")} "it is r
 because at least one of the two {EXPRESSION.key.get_reference(phrase="expressions")} is true.
 
 :::question
-When is A OR B false?
-- A) When at least one is true
-- B) Only when both A and B are false
-- C) Always
-- D) Never
+A is false and B is false. What is the value of A OR B?
+- A) True
+- B) False
+- C) True only when exactly one is true
+- D) Always false
 Correct: B
 :::
 """

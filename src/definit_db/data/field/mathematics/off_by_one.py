@@ -42,12 +42,12 @@ a 5-{ITEM.key.get_reference(phrase="element")} {SEQUENCE.key.get_reference(phras
 off-by-one error.
 
 :::question
-In this example, what kind of error does the {CONDITION.key.get_reference(phrase="condition")} `i <= 5` cause?
-- A) A {CONDITION.key.get_reference(phrase="condition")} that is never evaluated
-- B) An off-by-one error: the {LOOP.key.get_reference(phrase="loop")} {ITERATION.key.get_reference(phrase="iterates")} one time too many
-- C) A size error
-- D) No error
-Correct: B
+For 5 {ITEM.key.get_reference(phrase="elements")} with {INDEX.key.get_reference(phrase="indices")} 0 through 4, does the {LOOP.key.get_reference(phrase="loop")} {CONDITION.key.get_reference(phrase="condition")} i < 5 visit every {ITEM.key.get_reference(phrase="element")} exactly once?
+- A) Yes
+- B) No, it runs once too many
+- C) No, it runs once too few
+- D) No, it never runs
+Correct: A
 :::
 """
 

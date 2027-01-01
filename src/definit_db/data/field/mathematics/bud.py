@@ -17,6 +17,7 @@ from definit_db.data.field.mathematics.overlapping_subproblems import OVERLAPPIN
 from definit_db.data.field.mathematics.performance import PERFORMANCE
 from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.sequence import SEQUENCE
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
 
 
@@ -55,12 +56,12 @@ Replacing the nested
 and lowers the {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of the routine.
 
 :::question
-What do the letters B, U, and D in the BUD {OPTIMIZATION.key.get_reference(phrase="optimization")} framework stand for?
-- A) Begin, Update, Delete
-- B) {BINARY_REPRESENTATION.key.get_reference(phrase="Binary")}, Unary, Decimal
-- C) Bottlenecks, Unnecessary work, Duplicated work
-- D) Build, Use, Paint
-Correct: C
+A routine applies {SORTING.key.get_reference(phrase="sorting")} in `O(n log n)` before a scan, and the {SORTING.key.get_reference(phrase="sorting")} step dominates. Which BUD category applies?
+- A) {BOTTLENECK.key.get_reference(phrase="Bottlenecks")}, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+- B) Unnecessary work, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+- C) Duplicated work, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+- D) Build, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+Correct: A
 :::
 """
 

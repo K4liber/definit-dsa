@@ -30,12 +30,12 @@ a binary {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} that can convey
 one basic {UNIT.key.get_reference(phrase="unit")} of {INFORMATION.key.get_reference(phrase="information")}, such as on or off.
 
 :::question
-What does a bit represent?
-- A) A decimal number
-- B) A letter
-- C) A binary {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} of either 0 or 1: the smallest {UNIT.key.get_reference(phrase="unit")} of {DATA.key.get_reference(phrase="data")}
-- D) A {SEQUENCE.key.get_reference(phrase="sequence")} of {DATA.key.get_reference(phrase="data")}
-Correct: C
+How many bits are in 10010?
+- A) 4
+- B) 5
+- C) 6
+- D) 10
+Correct: B
 :::
 """
 

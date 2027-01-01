@@ -55,12 +55,12 @@ of 10, the {POINTER.key.get_reference(phrase="pointers")} skip past the 1, then 
 equals the target.
 
 :::question
-In the two {POINTER.key.get_reference(phrase="pointers")} technique on an {ARRAY.key.get_reference(phrase="array")}, where do the {POINTER.key.get_reference(phrase="pointers")} commonly start?
-- A) Both at the middle
-- B) At opposite ends moving toward each other, or at different speeds in the same direction
-- C) Both at the end
-- D) At {RANDOMNESS.key.get_reference(phrase="random")} positions
-Correct: B
+On a {SORTING.key.get_reference(phrase="sorted")} {ARRAY.key.get_reference(phrase="array")} `[1, 4, 6, 9]`, one {POINTER.key.get_reference(phrase="pointer")} starts at 1 and another {POINTER.key.get_reference(phrase="pointer")} at 9. The target is 12. After the appropriate {POINTER.key.get_reference(phrase="pointer")} move, what is the new sum?
+- A) 10
+- B) 12
+- C) 13
+- D) 15
+Correct: C
 :::
 """
 

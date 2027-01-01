@@ -35,12 +35,12 @@ same style, although this style is not in its
 task is in the {CONTEXT.key.get_reference(phrase="context")}.
 
 :::question
-What distinguishes in-context learning from {TRAINING.key.get_reference(phrase="training")}?
-- A) It changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
-- B) It requires new {TRAINING_DATA.key.get_reference(phrase="training data")}
-- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns a new task from examples in its {PROMPT.key.get_reference(phrase="prompt")} without any change of its {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
-- D) It uses scores
-Correct: C
+After a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers using 20 examples in its {CONTEXT.key.get_reference(phrase="context")}, what changed?
+- A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- B) Only the {CONTEXT.key.get_reference(phrase="context")}
+- C) The {TRAINING_DATA.key.get_reference(phrase="training data")}
+- D) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+Correct: B
 :::
 """
 

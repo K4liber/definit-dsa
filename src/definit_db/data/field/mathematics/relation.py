@@ -21,7 +21,7 @@ A relation describes a connection or association between
 (1, 2, 3) it connects 1 to 2, 1 to 3, and 2 to 3.
 
 :::question
-In this example, what is "is less than"?
+On the {COLLECTION.key.get_reference(phrase="collection")} `(2, 4, 6)`, `is less than` connects 2 to 4, 2 to 6, and 4 to 6. Which option best classifies `is less than`?
 - A) An {OBJECT.key.get_reference(phrase="object")} of the {COLLECTION.key.get_reference(phrase="collection")}
 - B) A single {ITEM.key.get_reference(phrase="item")} of the {COLLECTION.key.get_reference(phrase="collection")}
 - C) A relation: a connection or association between {ITEM.key.get_reference(phrase="elements")} of a {COLLECTION.key.get_reference(phrase="collection")}

@@ -33,7 +33,7 @@ the {TOKENIZER.key.get_reference(phrase="tokenizer")}, not on the
 {TOKEN.key.get_reference(phrase="tokens")}.
 
 :::question
-Why does tokenization always produce the same {TOKEN.key.get_reference(phrase="tokens")} for a given {TOKENIZER.key.get_reference(phrase="tokenizer")}?
+The same {TOKENIZER.key.get_reference(phrase="tokenizer")} splits the same text identically on every run. Which option explains why?
 - A) It uses {RANDOMNESS.key.get_reference(phrase="randomness")}
 - B) It follows fixed rules, so the same text is always split into the same {TOKEN.key.get_reference(phrase="tokens")}
 - C) It depends on the weather

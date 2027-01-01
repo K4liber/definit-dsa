@@ -29,12 +29,12 @@ such as accented letters and box-drawing
 {CHARACTER.key.get_reference(phrase="characters")}.
 
 :::question
-What does extended {ASCII.key.get_reference(phrase="ASCII")} add compared to {ASCII.key.get_reference(phrase="ASCII")}?
-- A) Nothing
-- B) It replaces {ASCII.key.get_reference(phrase="ASCII")} entirely
-- C) 16 {BIT.key.get_reference(phrase="bits")} instead of 7
-- D) A second {SET.key.get_reference(phrase="set")} of 128 code points (values 128-255) for additional {SYMBOL.key.get_reference(phrase="symbols")}, while the first 128 match {ASCII.key.get_reference(phrase="ASCII")}
-Correct: D
+In extended {ASCII.key.get_reference(phrase="ASCII")}, which group contains value 200?
+- A) The first 128 values matching {ASCII.key.get_reference(phrase="ASCII")}
+- B) The second group, values 128-255, for additional {SYMBOL.key.get_reference(phrase="symbols")}
+- C) A value outside all code points
+- D) The sign {BIT.key.get_reference(phrase="bit")}
+Correct: B
 :::
 """
 

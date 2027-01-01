@@ -34,11 +34,11 @@ replacing each {CHARACTER.key.get_reference(phrase="character")} in `egg` by its
 but the second `o` would need to map to `r`, contradicting the one-to-one rule since `o` already maps to `a`.
 
 :::question
-What makes two {STRING.key.get_reference(phrase="strings")} {ISOMORPHISM.key.get_reference(phrase="isomorphic")}?
-- A) They have the same length
-- B) A consistent one-to-one mapping between their {CHARACTER.key.get_reference(phrase="characters")} changes one into the other
-- C) They rhyme
-- D) They are equal
+Can `foo` be changed into `bar` by a consistent one-to-one mapping between their {CHARACTER.key.get_reference(phrase="characters")}?
+- A) Yes, because they have the same length
+- B) No, because the second `o` would need two different images
+- C) Yes, because they rhyme
+- D) No, because their lengths differ
 Correct: B
 :::
 """

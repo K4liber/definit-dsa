@@ -23,12 +23,12 @@ Add 3, 1, and 3 to an empty collection. If it keeps the {ORDER.key.get_reference
 If it does not allow duplicates, it holds only two {ITEM.key.get_reference("items")}: 3 and 1.
 
 :::question
-In this example, what does the collection hold if it keeps {ORDER.key.get_reference(phrase="order")} and allows duplicates?
-- A) 3, 1
-- B) 1, 3
-- C) 3, 1, 3
-- D) Empty
-Correct: C
+Add 2, 4, 2, and 5 to an empty collection that keeps {ORDER.key.get_reference(phrase="order")} and allows duplicates. What does it hold?
+- A) 2, 4, 5
+- B) 2, 4, 2, 5
+- C) 4, 2, 2, 5
+- D) 5, 2, 4, 2
+Correct: B
 :::
 """
 

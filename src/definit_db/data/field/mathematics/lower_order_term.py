@@ -30,12 +30,12 @@ contribute 57 of the total 357 (about 16%), but at n = 100 only 507 of 30 507 (a
 be ignored.
 
 :::question
-In this example, which {TERM.key.get_reference(phrase="terms")} are lower-order terms?
-- A) 3n² only
-- B) All three {TERM.key.get_reference(phrase="terms")}
-- C) No {TERM.key.get_reference(phrase="terms")}
-- D) 5n and 7
-Correct: D
+For f(n) = 4n³ + 2n + 9, what do the lower-order {TERM.key.get_reference(phrase="terms")} add up to at n = 10?
+- A) 11
+- B) 29
+- C) 40
+- D) 4029
+Correct: B
 :::
 """
 

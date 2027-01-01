@@ -24,12 +24,12 @@ number by itself
 7² = 7 × 7 = 49
 
 :::question
-What is the square of 5?
-- A) 5 + 5 = 10
-- B) 25: the {RESULT.key.get_reference(phrase="result")} of multiplying 5 by itself
-- C) 1/5
-- D) 5 × 2 = 10
-Correct: B
+What is the square of 6?
+- A) 12
+- B) 30
+- C) 36
+- D) 48
+Correct: C
 :::
 """
 

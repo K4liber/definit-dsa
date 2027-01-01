@@ -32,12 +32,12 @@ is greater than or equal to its
 single step.
 
 :::question
-In this example, how does each {PARENT.key.get_reference(phrase="parent")}'s {KEY.key.get_reference(phrase="key")} compare to its {CHILD.key.get_reference(phrase="children")}'s {KEY.key.get_reference(phrase="keys")}?
-- A) Less than or equal to them
-- B) Equal to their sum
-- C) Unrelated
-- D) Greater than or equal to them
-Correct: D
+A max-heap contains values 4, 6, and 2, with {ROOT.key.get_reference(phrase="root")} 4 and {CHILD.key.get_reference(phrase="children")} 6 and 2. Which {ITEM.key.get_reference(phrase="element")} must move to the {ROOT.key.get_reference(phrase="root")} to satisfy the property?
+- A) 2
+- B) 4
+- C) 6
+- D) 12
+Correct: C
 :::
 """
 

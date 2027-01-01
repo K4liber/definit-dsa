@@ -19,11 +19,11 @@ A line of customers waiting at a counter follows first in first out: the person 
 first one served.
 
 :::question
-In this example, which principle of {ORDER.key.get_reference(phrase="order")} does the line follow?
-- A) Last in last out
-- B) First in first out
-- C) Reverse {ORDER.key.get_reference(phrase="order")}
-- D) Priority {ORDER.key.get_reference(phrase="order")}
+Customers A, B, C, D, and E are in a line, with A first and E last. Who is served second?
+- A) Customer A
+- B) Customer B
+- C) Customer C
+- D) Customer E
 Correct: B
 :::
 """

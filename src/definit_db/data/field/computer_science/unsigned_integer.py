@@ -20,12 +20,12 @@ With eight {BIT.key.get_reference(phrase="bits")}, an unsigned integer can repre
 represent 200 but not -1.
 
 :::question
-In this example, which value can the representation not represent?
-- A) 200
-- B) 0
-- C) -1
-- D) 255
-Correct: C
+With eight {BIT.key.get_reference(phrase="bits")}, an unsigned integer can represent 0 through 255. Which new value can it not represent?
+- A) 0
+- B) 200
+- C) 255
+- D) 256
+Correct: D
 :::
 """
 

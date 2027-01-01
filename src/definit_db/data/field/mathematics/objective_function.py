@@ -29,11 +29,11 @@ minimizing this {FUNCTION.key.get_reference(phrase="function")}'s value to find 
 shortest route among all valid routes.
 
 :::question
-In this example, what does {OPTIMIZATION.key.get_reference(phrase="optimizing")} the route achieve?
-- A) Maximizing the distance
-- B) Minimizing this {FUNCTION.key.get_reference(phrase="function")}'s value to find the shortest route
-- C) Ignoring the distance
-- D) Choosing routes randomly
+A {DELIVERY_ROUTE_PROBLEM.key.get_reference(phrase="delivery-route problem")} has three valid routes with total distances 8, 5, and 6. If the objective {FUNCTION.key.get_reference(phrase="function")} is to minimize distance, which route is best?
+- A) Route 1
+- B) Route 2
+- C) Route 3
+- D) All are equal
 Correct: B
 :::
 """

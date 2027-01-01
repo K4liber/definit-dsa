@@ -38,7 +38,7 @@ reviews the article and lists its mistakes. The
 writer corrects the article, and the reviewer checks it again, until no mistakes are found.
 
 :::question
-What is a benefit of splitting a task between several {AGENT.key.get_reference(phrase="agents")}?
+One {AGENT.key.get_reference(phrase="agent")} searches, another writes, and a third reviews. Which option identifies a benefit of this split?
 - A) It uses more memory
 - B) It removes the need for {TOOL.key.get_reference(phrase="tools")}
 - C) It avoids {RESULT.key.get_reference(phrase="results")}

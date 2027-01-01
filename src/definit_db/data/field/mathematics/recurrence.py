@@ -27,7 +27,7 @@ F(2) = 1, F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8: each number in the
 numbers.
 
 :::question
-How does a recurrence define a {SEQUENCE.key.get_reference(phrase="sequence")}?
+A {SEQUENCE.key.get_reference(phrase="sequence")} defines `F(n) = F(n-1) + F(n-2)` with `F(0) = 0` and `F(1) = 1`. Which option describes this rule?
 - A) By a closed formula for every {TERM.key.get_reference(phrase="term")}
 - B) By defining each {TERM.key.get_reference(phrase="term")} as a {FUNCTION.key.get_reference(phrase="function")} of one or more earlier {TERM.key.get_reference(phrase="term")}s, together with starting values
 - C) By writing all {TERM.key.get_reference(phrase="terms")} explicitly

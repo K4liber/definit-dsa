@@ -18,10 +18,10 @@ The boolean expression 3 < 5 compares two numbers and evaluates to true.
 
 :::question
 Which of the following is a boolean {EXPRESSION.key.get_reference(phrase="expression")}?
-- A) 3 < 5, which evaluates to true
-- B) 2 + 3, which evaluates to 5
-- C) x + 2, which represents a value
-- D) The letter "a"
+- A) 4 < 7, which evaluates to true
+- B) 6 + 1, which evaluates to 7
+- C) x + 3, which represents a value
+- D) The letter "b"
 Correct: A
 :::
 """

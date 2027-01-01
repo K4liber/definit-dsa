@@ -27,12 +27,12 @@ substring, since those words are not {ADJACENT.key.get_reference(phrase="adjacen
 appear in {ORDER.key.get_reference(phrase="order")}.
 
 :::question
-In this example, why is `I was times` not a substring?
-- A) It is too long
-- B) Its {CHARACTER.key.get_reference(phrase="characters")} are not contiguous in the original {STRING.key.get_reference(phrase="string")}
-- C) It is not a {SUBSEQUENCE.key.get_reference(phrase="subsequence")}
-- D) It is a beginning
-Correct: B
+In the {STRING.key.get_reference(phrase="string")} `abcdef`, which segment is a substring?
+- A) `bcd`
+- B) `ace`
+- C) `fba`
+- D) `aef`
+Correct: A
 :::
 """
 

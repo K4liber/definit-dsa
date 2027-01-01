@@ -21,12 +21,12 @@ A video player can keep several seconds of video in a buffer. It can keep playin
 receiving more {DATA.key.get_reference(phrase="data")}.
 
 :::question
-In this example, what is the area of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}?
-- A) A {DISK.key.get_reference(phrase="disk")}
-- B) A file
-- C) A user screen
-- D) A buffer
-Correct: D
+If the delay in receiving more {DATA.key.get_reference(phrase="data")} is longer than the seconds of video in the buffer, what eventually happens?
+- A) The video continues indefinitely
+- B) The video stops when the buffer is empty
+- C) The video becomes audio
+- D) The file is deleted
+Correct: B
 :::
 """
 

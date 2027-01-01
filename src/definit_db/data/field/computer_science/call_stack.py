@@ -38,11 +38,11 @@ most recently {CALL.key.get_reference(phrase="called")} {FUNCTION.key.get_refere
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last-in-first-out")} rule.
 
 :::question
-What does the call stack {STORAGE.key.get_reference(phrase="store")}?
-- A) Only local {VARIABLE.key.get_reference(phrase="variables")}
-- B) {INFORMATION.key.get_reference(phrase="Information")} about each active {CALL.key.get_reference(phrase="function call")}, including where to return after it completes
-- C) The user's password
-- D) Files on {DISK.key.get_reference(phrase="disk")}
+`main` {CALL.key.get_reference(phrase="calls")} `load`, which {CALL.key.get_reference(phrase="calls")} `store`. When `store` returns, which {FUNCTION.key.get_reference(phrase="function")} resumes?
+- A) `main`
+- B) `load`
+- C) `store`
+- D) None
 Correct: B
 :::
 """

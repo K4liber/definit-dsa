@@ -42,11 +42,11 @@ otherwise the unexamined number could turn out to be the largest. The BCR for th
 {ALGORITHM.key.get_reference(phrase="algorithm")} can {SOLUTION.key.get_reference(phrase="solve")} it correctly any faster.
 
 :::question
-What is the best conceivable runtime (BCR) for a {PROBLEM.key.get_reference(phrase="problem")}?
-- A) The {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} of the fastest existing {ALGORITHM.key.get_reference(phrase="algorithm")}
-- B) The theoretical best {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} any {ALGORITHM.key.get_reference(phrase="algorithm")} could achieve: a lower {BOUND.key.get_reference(phrase="bound")} based on the fundamental {CONSTRAINT.key.get_reference(phrase="constraints")} of the {PROBLEM.key.get_reference(phrase="problem")}
-- C) The {WORST_CASE.key.get_reference(phrase="worst-case")} {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
-- D) The average {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
+For finding the largest in a {SEQUENCE.key.get_reference(phrase="sequence")} of n numbers, why can no {ALGORITHM.key.get_reference(phrase="algorithm")} correctly use fewer than n steps?
+- A) Because of the fastest existing {ALGORITHM.key.get_reference(phrase="algorithm")}
+- B) Because an unexamined number could be the largest
+- C) Because of the slowest run
+- D) Because of the typical run
 Correct: B
 :::
 """

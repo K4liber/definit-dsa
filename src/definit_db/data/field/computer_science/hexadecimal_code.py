@@ -21,12 +21,12 @@ The decimal number 255 is represented in hexadecimal as FF: reading right to lef
 F is 15 in the ones place and F is 15 in the sixteens place, so 15x16 + 15 = 240 + 15 = 255.
 
 :::question
-Why does FF in hexadecimal equal 255?
-- A) Because F is 16
-- B) Because F is 15: 15×16 + 15 = 255
-- C) Because FF represents 15 + 15
-- D) Because hexadecimal has ten {SYMBOL.key.get_reference(phrase="symbols")}
-Correct: B
+What decimal value does hexadecimal `1A` represent?
+- A) 16
+- B) 20
+- C) 26
+- D) 32
+Correct: C
 :::
 """
 

@@ -24,10 +24,10 @@ If the {KEY.key.get_reference(phrase="keys")} `cat` and `dog` both go to slot 3,
 {LIST.key.get_reference(phrase="list")}.
 
 :::question
-In this example, what does slot 3 hold?
-- A) Only cat
-- B) Only dog
-- C) A {LIST.key.get_reference(phrase="list")} of both entries
+If cat and dog already share slot 3 and bird is added to the same slot, what does the slot hold?
+- A) Only bird
+- B) Only cat and dog
+- C) A {LIST.key.get_reference(phrase="list")} containing cat, dog, and bird
 - D) Nothing
 Correct: C
 :::

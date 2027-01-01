@@ -35,7 +35,7 @@ underlying {ALGORITHM.key.get_reference()} {SQUARE.key.get_reference(phrase="squ
 the logic from behavior alone, without ever reading the original {CODE.key.get_reference(phrase="code")}.
 
 :::question
-What is reverse engineering?
+An engineer studies {INPUT_DATA.key.get_reference(phrase="inputs")} `5 -> 25` and `6 -> 36` and infers {SQUARE.key.get_reference(phrase="squaring")} without {CODE.key.get_reference(phrase="source code")}. Which option best classifies this work?
 - A) Writing new {CODE.key.get_reference(phrase="code")}
 - B) Analyzing a {PROGRAM.key.get_reference(phrase="program")} or system to discover its components, structure, and {OPERATION.key.get_reference(phrase="operation")}, often without access to its source {CODE.key.get_reference(phrase="code")}
 - C) Deleting {PROGRAM.key.get_reference(phrase="programs")}

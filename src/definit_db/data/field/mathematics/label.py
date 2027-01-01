@@ -33,12 +33,12 @@ The {OBJECT.key.get_reference(phrase="object")} "3" can be given the label "x". 
 {OBJECT.key.get_reference(phrase="object")} so we can refer to it by name instead of by its value.
 
 :::question
-In this example, what is "x"?
-- A) The value of the {OBJECT.key.get_reference(phrase="object")}
-- B) A group of {OBJECT.key.get_reference(phrase="objects")} considered together
-- C) An action performed on the {OBJECT.key.get_reference(phrase="object")}
-- D) A label: a {SYMBOL.key.get_reference(phrase="symbol")} attached to an {OBJECT.key.get_reference(phrase="object")} to identify it
-Correct: D
+{OBJECT.key.get_reference(phrase="Object")} 3 has label x, and {OBJECT.key.get_reference(phrase="object")} 4 has label y. Which label identifies the second {OBJECT.key.get_reference(phrase="object")}?
+- A) x
+- B) y
+- C) 3
+- D) 4
+Correct: B
 :::
 """
 

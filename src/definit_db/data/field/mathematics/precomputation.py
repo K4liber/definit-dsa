@@ -62,12 +62,12 @@ The {COMPUTATION.key.get_reference(phrase="precomputed")} {ARRAY.key.get_referen
 {TIME_COMPLEXITY.key.get_reference("time complexity")} from {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}.
 
 :::question
-In this example, what is precomputation?
-- A) {COMPUTING.key.get_reference(phrase="Computing")} {RESULT.key.get_reference(phrase="results")} twice
-- B) {SORTING.key.get_reference(phrase="Sorting")} {INPUT_DATA.key.get_reference(phrase="input")}
-- C) {STORAGE.key.get_reference(phrase="Storing")} {RESULT.key.get_reference(phrase="results")} without {COMPUTING.key.get_reference(phrase="computing")} them
-- D) {COMPUTING.key.get_reference(phrase="Computing")} {RESULT.key.get_reference(phrase="results")} in advance and {STORAGE.key.get_reference(phrase="storing")} them for later reuse
-Correct: D
+Using prefix sums P = [0, 3, 4, 8, 9, 14], what is the sum at {INDEX.key.get_reference(phrase="indices")} 0 through 2?
+- A) 3
+- B) 6
+- C) 8
+- D) 14
+Correct: C
 :::
 """
 

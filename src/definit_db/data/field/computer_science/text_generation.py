@@ -41,7 +41,7 @@ then ` a`, then ` little`. After a few more steps, the generated text
 reads ` there was a little girl who lived in a village`.
 
 :::question
-How does a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} produce new text?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} selects `there`, appends it to the {CONTEXT.key.get_reference(phrase="context")}, and then selects `was`. Which option describes this process?
 - A) All at once
 - B) By reversing the {SEQUENCE.key.get_reference(phrase="sequence")} of {TOKEN.key.get_reference(phrase="tokens")}
 - C) By retrieving text from a database

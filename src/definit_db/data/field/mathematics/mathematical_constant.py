@@ -26,11 +26,11 @@ comes from a convention and not from
 a mathematical definition.
 
 :::question
-In this example, why is this ratio a mathematical constant?
-- A) Because it changes with the circle's size
-- B) Because it is approximate
-- C) Because it equals {PI.key.get_reference(phrase="π")} for every circle, independent of the situation
-- D) Because circles are round
+If a circle becomes twice as large, what happens to the ratio of its {CIRCUMFERENCE.key.get_reference(phrase="circumference")} to its {DIAMETER.key.get_reference(phrase="diameter")}?
+- A) It becomes twice as large
+- B) It halves
+- C) It stays {PI.key.get_reference(phrase="π")}
+- D) It becomes 2{PI.key.get_reference(phrase="π")}
 Correct: C
 :::
 """

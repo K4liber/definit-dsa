@@ -48,11 +48,11 @@ efficiency captures exactly this: how {RESOURCES.key.get_reference(phrase="resou
 {BOUND.key.get_reference(phrase="bound")}.
 
 :::question
-How is asymptotic efficiency commonly expressed?
-- A) In seconds
-- B) Using {BIG_O_NOTATION.key.get_reference(phrase="Big O notation")}, focusing on the {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of {RESOURCES.key.get_reference(phrase="resource")} usage as {INPUT_DATA.key.get_reference(phrase="input")} size grows
-- C) In {UNIT.key.get_reference(phrase="units")} of {RESOURCES.key.get_reference(phrase="resources")}
-- D) In {UNIT.key.get_reference(phrase="units")} of {INPUT_DATA.key.get_reference(phrase="input")}
+As {INPUT_DATA.key.get_reference(phrase="input")} grows, which {ALGORITHM.key.get_reference(phrase="algorithm")} scales better: `O(n²)` or `O(n)`?
+- A) The `O(n²)` {ALGORITHM.key.get_reference(phrase="algorithm")}
+- B) The `O(n)` {ALGORITHM.key.get_reference(phrase="algorithm")}
+- C) Both equally
+- D) It cannot be determined
 Correct: B
 :::
 """

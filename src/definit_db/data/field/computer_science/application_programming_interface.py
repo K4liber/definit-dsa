@@ -25,7 +25,7 @@ and returns the larger number. A {PROGRAM.key.get_reference(phrase="program")} c
 and receive `7` as the {OUTPUT.key.get_reference(phrase="output")}.
 
 :::question
-In this example, what does the API specify?
+`larger(8, 3)` returns `8`. Which option describes the rules that make this request possible?
 - A) The speed of a {COMPUTER.key.get_reference(phrase="computer")}
 - B) The {OUTPUT.key.get_reference(phrase="output")} of a screen
 - C) The {STORAGE.key.get_reference(phrase="storage")} of {DATA.key.get_reference(phrase="data")}

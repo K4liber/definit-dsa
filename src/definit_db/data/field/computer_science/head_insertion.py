@@ -30,11 +30,11 @@ creates a new {NODE.key.get_reference(phrase="node")} `A`, points it to `B`, and
 follows unchanged.
 
 :::question
-In this example, what does head insertion of `A` produce?
-- A) `B -> C -> A`
-- B) `B -> A -> C`
-- C) `A -> B -> C`
-- D) `C -> B -> A`
+Given a {LINKED_LIST.key.get_reference(phrase="linked list")} `X -> Y`, what does head insertion of `Z` produce?
+- A) `X -> Y -> Z`
+- B) `X -> Z -> Y`
+- C) `Z -> X -> Y`
+- D) `Z -> Y -> X`
 Correct: C
 :::
 """

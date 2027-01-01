@@ -21,7 +21,7 @@ An object is any entity that can be considered, named, or manipulated within a m
 "3" can be named, compared, and used in a statement. We can call it an object.
 
 :::question
-What makes something an object in a mathematical context?
+The value 7 can be named, compared, and manipulated. Which option best classifies it?
 - A) It can be considered, named, or manipulated
 - B) It has a physical shape
 - C) It is written in Roman numerals

@@ -26,11 +26,11 @@ In a {GRAPH.key.get_reference(phrase="graph")} where "A" branches to "B" and "C"
 parent of "D" is "B", the parent of "B" is "A", and the parent of "C" is also "A". "A" itself has no parent.
 
 :::question
-In this example, which {NODE.key.get_reference(phrase="node")} is the parent of "D"?
-- A) "A"
-- B) "C"
-- C) "B"
-- D) "D" has no parent
+In a {GRAPH.key.get_reference(phrase="graph")} where W branches to X and Y, and Y branches to Z, which {NODE.key.get_reference(phrase="node")} is the parent of Z?
+- A) W
+- B) X
+- C) Y
+- D) Z has no parent
 Correct: C
 :::
 """

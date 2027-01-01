@@ -32,12 +32,12 @@ For f(x) = x + 1, one call with the {INPUT_DATA.key.get_reference(phrase="input"
 second call, and it returns 6.
 
 :::question
-In this example, how many calls were made?
+A {FUNCTION.key.get_reference(phrase="function")} is used as `f(2)`, `f(4)`, and `f(6)`. How many calls were made?
 - A) One
-- B) Two: each call is a single use of the {FUNCTION.key.get_reference(phrase="function")} with its own {INPUT_DATA.key.get_reference(phrase="input")} and its own {RESULT.key.get_reference(phrase="result")}
-- C) Four
-- D) None
-Correct: B
+- B) Two
+- C) Three
+- D) Four
+Correct: C
 :::
 """
 

@@ -23,12 +23,12 @@ It is the non-negative number y whose {SQUARE.key.get_reference()} is x.
 √2  ≈ 1.414 because 1.414² ≈ 2
 
 :::question
-The square root of a non-negative number x is its non-negative {NTH_ROOT.key.get_reference(phrase="nth root")} for n = 2. What is the square root of 9: the non-negative number whose {SQUARE.key.get_reference(phrase="square")} is 9?
-- A) 9
-- B) 3
-- C) 81
-- D) 4.5
-Correct: B
+What is the non-negative number whose {SQUARE.key.get_reference(phrase="square")} is 49?
+- A) 5
+- B) 6
+- C) 7
+- D) 24.5
+Correct: C
 :::
 """
 

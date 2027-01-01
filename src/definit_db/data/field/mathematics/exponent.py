@@ -26,12 +26,12 @@ In 10^-3 the exponent is -3: 1 / (10 × 10 × 10) = 0.001. In 5^0 the exponent i
 {RESULT.key.get_reference(phrase="result")} is 1.
 
 :::question
-In this example, what does the exponent 5 in 2^5 say?
-- A) That the {RESULT.key.get_reference(phrase="result")} is 5
-- B) That the base 2 is used as a {FACTOR.key.get_reference(phrase="factor")} five times in the {PRODUCT.key.get_reference(phrase="product")}: 2 × 2 × 2 × 2 × 2 = 32
-- C) That 2 is divided by 5
-- D) That the base is 5
-Correct: B
+What is the value of 3^4?
+- A) 12
+- B) 27
+- C) 64
+- D) 81
+Correct: D
 :::
 """
 

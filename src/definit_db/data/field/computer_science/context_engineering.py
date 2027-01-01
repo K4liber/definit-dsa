@@ -52,7 +52,7 @@ conversation, and the three help articles that are most relevant to the question
 are left out, so that everything fits in the {CONTEXT_WINDOW.key.get_reference(phrase="context window")}.
 
 :::question
-Why must content be selected and shortened in context engineering?
+A request has no room left, so older {MESSAGE.key.get_reference(phrase="messages")} and other articles are removed. Which option explains why?
 - A) Because the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} is limited, so the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} should get exactly the {INFORMATION.key.get_reference(phrase="information")} it needs and nothing more
 - B) Because {TOKEN.key.get_reference(phrase="tokens")} cost nothing
 - C) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} dislike text

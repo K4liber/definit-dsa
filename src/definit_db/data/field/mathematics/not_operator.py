@@ -29,12 +29,12 @@ NOT inverts it as "NOT it is raining", which evaluates to false since the origin
 {EXPRESSION.key.get_reference(phrase="expression")} was true.
 
 :::question
-In this example, what does NOT invert the {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} to?
-- A) true
-- B) Both
-- C) Undefined
-- D) false
-Correct: D
+A {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} has truth value false. What is its truth value after applying NOT twice?
+- A) It becomes true
+- B) It remains false
+- C) It becomes undefined
+- D) It changes to NOT
+Correct: B
 :::
 """
 

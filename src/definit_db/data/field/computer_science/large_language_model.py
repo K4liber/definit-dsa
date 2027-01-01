@@ -44,7 +44,7 @@ changed between the tasks; only the {INSTRUCTION.key.get_reference(phrase="instr
 {PROMPT.key.get_reference(phrase="prompt")} differs.
 
 :::question
-What typically underlies a large language model?
+The same {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} handles two different tasks without changes. Which option identifies what typically underlies it?
 - A) A small decision {TREE.key.get_reference(phrase="tree")}
 - B) A single text file
 - C) A {DEEP_LEARNING.key.get_reference(phrase="deep learning")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} based on the {TRANSFORMER.key.get_reference(phrase="transformer architecture")}, {TRAINING.key.get_reference(phrase="trained")} on a massive {DATASET.key.get_reference(phrase="dataset")} of text

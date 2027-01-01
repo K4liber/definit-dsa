@@ -41,11 +41,11 @@ the answer would not be grounded,
 although it is written in the same confident tone.
 
 :::question
-In this example, why is the answer grounded?
-- A) When every statement in it can be found in the {INFORMATION.key.get_reference(phrase="information")} given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in its {CONTEXT.key.get_reference(phrase="context")}
-- B) When it is long
-- C) When it is creative
-- D) When it uses many {TOKEN.key.get_reference(phrase="tokens")}
+A document says 20 vacation days, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answer says 20. Is the {COMPLETION.key.get_reference(phrase="completion")} grounded in the {CONTEXT.key.get_reference(phrase="context")}?
+- A) Yes, the statement is supported
+- B) No, because of its confident tone
+- C) No, because it is long
+- D) No, because it is creative
 Correct: A
 :::
 """

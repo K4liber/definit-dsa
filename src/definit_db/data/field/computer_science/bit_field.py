@@ -33,11 +33,11 @@ clearing it to 0 revokes read access, and the same idea applies independently to
 three can be inspected or changed in a single {OPERATION.key.get_reference()} without disturbing the others.
 
 :::question
-In this example, how can the 3-{BIT.key.get_reference(phrase="bit")} field {STORAGE.key.get_reference(phrase="store")} three independent permission flags?
-- A) One flag for all {BIT.key.get_reference(phrase="bits")} together
-- B) Flags cannot be {STORAGE.key.get_reference(phrase="stored")} in {BIT.key.get_reference(phrase="bits")}
-- C) One flag per {BIT.key.get_reference(phrase="bit")}: setting the read {BIT.key.get_reference(phrase="bit")} to 1 grants read access, clearing it to 0 revokes it
-- D) Only two flags fit
+A 3-{BIT.key.get_reference(phrase="bit")} field uses the first {BIT.key.get_reference(phrase="bit")} for read, the second for write, and the third for execute. If the {BIT.key.get_reference(phrase="bits")} are 1, 0, 1, which access is allowed?
+- A) Read and write access
+- B) Write and execute access
+- C) Read and execute access
+- D) Read, write, and execute access
 Correct: C
 :::
 """

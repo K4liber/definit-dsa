@@ -27,11 +27,11 @@ logical operator, taking two {BOOLEAN.key.get_reference(phrase="boolean")}
 {RESULT.key.get_reference(phrase="result")}.
 
 :::question
-In this example, what is the {OUTPUT.key.get_reference(phrase="output")}?
-- A) true
-- B) Both
-- C) false
-- D) Neither
+Which {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} produces the {OUTPUT.key.get_reference(phrase="output")} true?
+- A) true ∧ false
+- B) false ∧ true
+- C) true ∧ true
+- D) false ∧ false
 Correct: C
 :::
 """

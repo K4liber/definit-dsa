@@ -37,7 +37,7 @@ satisfying the target-sum {CONSTRAINT.key.get_reference()} is found avoids exami
 {SUBSET.key.get_reference(phrase="subsets")}, reducing the work performed.
 
 :::question
-What is optimization: the process of improving an {ALGORITHM.key.get_reference(phrase="algorithm")} or {SOLUTION.key.get_reference(phrase="solution")} to make it more {EFFICIENCY.key.get_reference(phrase="efficient")}?
+An {ALGORITHM.key.get_reference(phrase="algorithm")} is changed to use fewer {RESOURCES.key.get_reference(phrase="resources")} while still {SOLUTION.key.get_reference(phrase="solving")} within the same {CONSTRAINT.key.get_reference(phrase="constraints")}. Which option best classifies this change?
 - A) Increasing {RESOURCES.key.get_reference(phrase="resource")} usage
 - B) Reducing {RESOURCES.key.get_reference(phrase="resource")} consumption while {SOLUTION.key.get_reference(phrase="solving")} a {PROBLEM.key.get_reference(phrase="problem")} within given {CONSTRAINT.key.get_reference(phrase="constraints")}
 - C) Ignoring {CONSTRAINT.key.get_reference(phrase="constraints")}

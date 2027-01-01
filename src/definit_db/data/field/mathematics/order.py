@@ -29,7 +29,7 @@ their orders differ: in the first group "b" comes first, while in the second gro
 last.
 
 :::question
-In this example, when do the two groups of {OBJECT.key.get_reference(phrase="objects")} have a different order?
+The groups `(a, b, c)` and `(a, c, b)` contain the same {OBJECT.key.get_reference(phrase="objects")}. Which option explains why their orders differ?
 - A) Only when they contain different {OBJECT.key.get_reference(phrase="objects")}
 - B) When at least two of the {OBJECT.key.get_reference(phrase="objects")} have exchanged places
 - C) When one group has more {OBJECT.key.get_reference(phrase="objects")} than the other

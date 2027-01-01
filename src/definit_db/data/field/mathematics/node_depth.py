@@ -24,11 +24,11 @@ On the {PATH.key.get_reference(phrase="path")} `A → B → C` starting at the
 {ROOT.key.get_reference(phrase="root")} A, the depths of A, B and C are 0, 1 and 2.
 
 :::question
-In this example, what is the depth of {NODE.key.get_reference(phrase="node")} C?
-- A) 0
-- B) 2: the number of {EDGE.key.get_reference(phrase="edges")} on the {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to C
-- C) 1
-- D) 3
+On the {PATH.key.get_reference(phrase="path")} A → B → C → D from {ROOT.key.get_reference(phrase="root")} A, what is the depth of D?
+- A) 2
+- B) 3
+- C) 4
+- D) 0
 Correct: B
 :::
 """

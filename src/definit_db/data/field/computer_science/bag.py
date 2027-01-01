@@ -37,11 +37,11 @@ For example, a bag collecting exam scores might hold {72, 85, 72, 90}: the score
 every {STORAGE.key.get_reference(phrase="stored")} {ITEM.key.get_reference(phrase="item")}, but it cannot remove a specific one.
 
 :::question
-How does a bag differ from a {SET.key.get_reference(phrase="set")}?
-- A) A bag {STORAGE.key.get_reference(phrase="stores")} only {DISTINCTNESS.key.get_reference(phrase="distinct")} {ITEM.key.get_reference(phrase="items")}
-- B) A bag allows the same {ITEM.key.get_reference(phrase="item")} to be {STORAGE.key.get_reference(phrase="stored")} multiple times, and removing {ITEM.key.get_reference(phrase="item")}s is not supported
-- C) A bag supports removal while a {SET.key.get_reference(phrase="set")} does not
-- D) They are identical
+A bag holds `(85, 90)`. The score 85 is added again. What does it hold now?
+- A) `(85, 90)`
+- B) `(85, 90, 85)`
+- C) `(90, 85)`
+- D) `(85)`
 Correct: B
 :::
 """

@@ -31,7 +31,7 @@ a cat on a beach it fails, because nothing in its training
 data connects a cat with a beach.
 
 :::question
-In this example, why can't the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learn something absent from its training data?
+All cat photos are indoors, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} fails on a cat at the beach. Which option explains what the training data determines?
 - A) Because the training data determines what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can learn; patterns, errors, and {BIAS.key.get_reference(phrase="biases")} present in it are learned as well
 - B) Because training data is always correct
 - C) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} are too small

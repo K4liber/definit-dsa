@@ -37,7 +37,7 @@ for ` banana`. The scores only tell which {TOKEN.key.get_reference(phrase="token
 {PROBABILITY.key.get_reference(phrase="probabilities")} that add up to 1 afterwards.
 
 :::question
-What is a logit?
+Before scores are turned into {PROBABILITY.key.get_reference(phrase="probabilities")}, a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} assigns 9.2 to one possible {OUTPUT.key.get_reference(phrase="output")}. Which option best classifies this score?
 - A) A {PROBABILITY.key.get_reference(phrase="probability")} between 0 and 1
 - B) A {TOKEN.key.get_reference(phrase="token")} id
 - C) A printed score

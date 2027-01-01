@@ -52,11 +52,11 @@ preserves the yes/no answer, then A ≤ₚ B. This means B is at least as hard a
 {EFFICIENCY.key.get_reference(phrase="efficiently")} {SOLUTION.key.get_reference(phrase="solvable")}, A would be too (apply f first, then {SOLUTION.key.get_reference(phrase="solve")} B).
 
 :::question
-When is {PROBLEM.key.get_reference(phrase="problem")} A polynomially {REDUCTION.key.get_reference(phrase="reducible")} to {PROBLEM.key.get_reference(phrase="problem")} B?
-- A) When A is harder than B
-- B) When a {POLYNOMIAL.key.get_reference(phrase="polynomial")}-time {COMPUTATION.key.get_reference(phrase="computable")} {FUNCTION.key.get_reference(phrase="function")} {TRANSFORMATION.key.get_reference(phrase="transforms")} any {INPUT_DATA.key.get_reference(phrase="instance")} of A into an equivalent {INPUT_DATA.key.get_reference(phrase="instance")} of B
-- C) When A and B are equal
-- D) When B {REDUCTION.key.get_reference(phrase="reduces")} to A
+A {POLYNOMIAL.key.get_reference(phrase="polynomial")}-time {TRANSFORMATION.key.get_reference(phrase="transformation")} changes each {INPUT_DATA.key.get_reference(phrase="input")} for {PROBLEM.key.get_reference(phrase="problem")} A into an equivalent {INPUT_DATA.key.get_reference(phrase="input")} for B. If B can be {SOLUTION.key.get_reference(phrase="solved")} {EFFICIENCY.key.get_reference(phrase="efficiently")}, what follows for A?
+- A) A is harder
+- B) A is also {EFFICIENCY.key.get_reference(phrase="efficient")}
+- C) A and B are equal
+- D) B {REDUCTION.key.get_reference(phrase="reduces")} to A
 Correct: B
 :::
 """

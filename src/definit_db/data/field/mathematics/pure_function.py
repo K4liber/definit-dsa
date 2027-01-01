@@ -29,12 +29,12 @@ number 3 always returns 4. A
 between {CALL.key.get_reference(phrase="calls")}.
 
 :::question
-In this example, why is the {FUNCTION.key.get_reference(phrase="function")} that returns the current time not pure?
-- A) Because it has no {INPUT_DATA.key.get_reference(phrase="input")}
-- B) Because it is too slow
-- C) Because its {OUTPUT.key.get_reference(phrase="output")} changes between {CALL.key.get_reference(phrase="calls")} with the same {INPUT_DATA.key.get_reference(phrase="input")}
-- D) Because it returns a number
-Correct: C
+A {FUNCTION.key.get_reference(phrase="function")} returns its {INPUT_DATA.key.get_reference(phrase="input")} plus the number of previous {CALL.key.get_reference(phrase="calls")}. When {CALL.key.get_reference(phrase="called")} with 2 twice, it returns 2 then 3. Is it pure?
+- A) Yes, because the {INPUT_DATA.key.get_reference(phrase="input")} is the same
+- B) No, its {OUTPUT.key.get_reference(phrase="output")} changes between {CALL.key.get_reference(phrase="calls")} with the same {INPUT_DATA.key.get_reference(phrase="input")}
+- C) No, because 2 is negative
+- D) Yes, because it always returns the same {RESULT.key.get_reference(phrase="result")}
+Correct: B
 :::
 """
 

@@ -27,11 +27,11 @@ only A-B and B-C are joined by {EDGE.key.get_reference(phrase="edges")}, so A an
 red.
 
 :::question
-In this example, why can A and C share a color in the {PATH.key.get_reference(phrase="path")} A-B-C?
-- A) Because they are not joined by an {EDGE.key.get_reference(phrase="edge")}
-- B) Because they have the same {LABEL.key.get_reference(phrase="label")}
-- C) Because the {PATH.key.get_reference(phrase="path")} has three {NODE.key.get_reference(phrase="nodes")}
-- D) They cannot
+In the {PATH.key.get_reference(phrase="path")} A-B-C-D, can A and D share a color?
+- A) Yes, they are not joined by an {EDGE.key.get_reference(phrase="edge")}
+- B) No, because their names match
+- C) No, because the {PATH.key.get_reference(phrase="path")} has four {NODE.key.get_reference(phrase="nodes")}
+- D) No, they cannot
 Correct: A
 :::
 """

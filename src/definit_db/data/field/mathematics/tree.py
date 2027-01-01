@@ -29,7 +29,7 @@ arrows ever loop back, so this {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase=
 is a tree.
 
 :::question
-What restriction turns a {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")} into a tree?
+{NODE.key.get_reference(phrase="Node")} B has {PARENT.key.get_reference(phrase="parent")} A and another {PARENT.key.get_reference(phrase="parent")} C in a {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")}. Which tree restriction does this break?
 - A) A {CHILD.key.get_reference(phrase="child")} can only have one {PARENT.key.get_reference(phrase="parent")}, while each {NODE.key.get_reference(phrase="node")} can have zero or more {CHILD.key.get_reference(phrase="child nodes")}
 - B) Every {NODE.key.get_reference(phrase="node")} must have at least two {CHILD.key.get_reference(phrase="children")}
 - C) The {GRAPH.key.get_reference(phrase="graph")} must contain a {CYCLE.key.get_reference(phrase="cycle")}

@@ -37,12 +37,12 @@ need up to four {BYTE.key.get_reference(phrase="bytes")}, so the number of
 {CHARACTER.key.get_reference(phrase="character")} varies.
 
 :::question
-In this example, how is `A` represented compared to `€`?
-- A) `A` uses a single {BYTE.key.get_reference(phrase="byte")} while `€` requires three {BYTE.key.get_reference(phrase="byte")}s
-- B) Both use one {BYTE.key.get_reference(phrase="byte")}
-- C) `A` uses three {BYTE.key.get_reference(phrase="bytes")} while `€` uses one
-- D) Both use four {BYTE.key.get_reference(phrase="bytes")}
-Correct: A
+Under the same {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")}, how many {BYTE.key.get_reference(phrase="bytes")} does the text `A€` require?
+- A) 2
+- B) 3
+- C) 4
+- D) 6
+Correct: C
 :::
 """
 

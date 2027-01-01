@@ -21,12 +21,12 @@ With pivot 4, the {SEQUENCE.key.get_reference(phrase="sequence")} `7, 2, 4, 1, 6
 below 4, `4` equal to it, and `7, 6` above it.
 
 :::question
-A pivot is a value used in {PARTITIONING.key.get_reference(phrase="partitioning")} to group {ITEM.key.get_reference(phrase="items")} by how they compare with it. With pivot 4, how is the {SEQUENCE.key.get_reference(phrase="sequence")} 7, 2, 4, 1, 6 grouped?
-- A) 7, 2 below 4; 4, 1, 6 above
-- B) 1, 2, 4 below 4; 6, 7 above
-- C) 2, 1 below 4; 4 equal to it; 7, 6 above
-- D) All values below 4
-Correct: C
+With pivot 3, how is the {SEQUENCE.key.get_reference(phrase="sequence")} `7, 2, 4, 1, 6` grouped?
+- A) 2, 1 below 3; 7, 4, 6 above 3
+- B) 7, 2 below 3; 4, 1, 6 above 3
+- C) 2, 1, 3 below 3; 7, 4, 6 above 3
+- D) All values above 3
+Correct: A
 :::
 """
 

@@ -44,7 +44,7 @@ takes, and how many, is decided by the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} while it works.
 
 :::question
-How does an agent differ from a single {COMPLETION.key.get_reference(phrase="completion")}?
+A flight search finds no flight. Which option describes what an agent can do next?
 - A) It works in a {LOOP.key.get_reference(phrase="loop")}: the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} decides step by step what to do next through {TOOL_CALLING.key.get_reference(phrase="tool calling")}, and the {SEQUENCE.key.get_reference(phrase="sequence")} of actions is not fixed by the programmer
 - B) It uses no {TOOL.key.get_reference(phrase="tools")}
 - C) It has no goal

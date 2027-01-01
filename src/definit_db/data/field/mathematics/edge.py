@@ -28,12 +28,12 @@ directly between them is an edge: it links the two {NODE.key.get_reference(phras
 the {RELATION.key.get_reference(phrase="relationship")} "is connected by road to".
 
 :::question
-In this example, what is the road between the two cities?
-- A) Another {NODE.key.get_reference(phrase="node")}
-- B) An edge: a connection between two {NODE.key.get_reference(phrase="nodes")} that defines a {RELATION.key.get_reference(phrase="relationship")} between them
-- C) A {LABEL.key.get_reference(phrase="label")} of a city
-- D) A {COLLECTION.key.get_reference(phrase="collection")} of cities
-Correct: B
+Cities X, Y, and Z are {NODE.key.get_reference(phrase="nodes")}, with roads X-Y and Y-Z. Which roads are edges?
+- A) Only X-Y
+- B) Only Y-Z
+- C) Both X-Y and Y-Z
+- D) Neither road
+Correct: C
 :::
 """
 

@@ -26,11 +26,11 @@ you can never return to a task you already completed, so this
 and is a directed acyclic graph.
 
 :::question
-In this example, why is this {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} {ACYCLIC.key.get_reference(phrase="acyclic")}?
-- A) Because it has no {EDGE.key.get_reference(phrase="edges")}
-- B) Because following the arrows you can never return to a task you already completed, so it contains no {CYCLE.key.get_reference(phrase="cycle")}
-- C) Because every task depends on itself
-- D) Because the arrows form a {CYCLE.key.get_reference(phrase="cycle")}
+A {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} has {EDGE.key.get_reference(phrase="edges")} A→B, B→C, and C→A. Is it a directed acyclic graph?
+- A) Yes, it contains no {CYCLE.key.get_reference(phrase="cycle")}
+- B) No, it contains the {CYCLE.key.get_reference(phrase="cycle")} A→B→C→A
+- C) Yes, because every {NODE.key.get_reference(phrase="node")} has an {EDGE.key.get_reference(phrase="edge")}
+- D) No, because it has no {EDGE.key.get_reference(phrase="edges")}
 Correct: B
 :::
 """

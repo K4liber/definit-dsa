@@ -28,12 +28,12 @@ whether {BIT.key.get_reference(phrase="bit")} 1 is set: 0010 {AND_OPERATOR.key.g
 which is nonzero, so {BIT.key.get_reference(phrase="bit")} 1 of 0110 is set.
 
 :::question
-What does the bitmask 0010 {AND_OPERATOR.key.get_reference(phrase="AND")} 0110 equal, and what does it tell you?
-- A) 0000, so {BIT.key.get_reference(phrase="bit")} 1 is not set
-- B) 0110
-- C) 0010, nonzero, so {BIT.key.get_reference(phrase="bit")} 1 of 0110 is set
-- D) 1010
-Correct: C
+What does the bitmask `0100` {AND_OPERATOR.key.get_reference(phrase="AND")} `1010` equal, and what does it tell you about {BIT.key.get_reference(phrase="bit")} 2?
+- A) `0000`, so {BIT.key.get_reference(phrase="bit")} 2 is not set
+- B) `0100`, so {BIT.key.get_reference(phrase="bit")} 2 is set
+- C) `1010`, so {BIT.key.get_reference(phrase="bit")} 2 is set
+- D) `0000`, so {BIT.key.get_reference(phrase="bit")} 2 is set
+Correct: A
 :::
 """
 

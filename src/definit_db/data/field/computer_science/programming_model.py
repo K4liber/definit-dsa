@@ -36,12 +36,12 @@ focus on what each stage does without
 managing the details of how {DATA.key.get_reference(phrase="data")} moves between them.
 
 :::question
-What does a programming model define?
-- A) The {HARDWARE.key.get_reference(phrase="hardware")} of a {COMPUTER.key.get_reference(phrase="computer")}
-- B) A way to structure {DATA.key.get_reference(phrase="data")}
-- C) A consistent way to express {COMPUTATION.key.get_reference(phrase="computation")}, describing how {PROGRAM.key.get_reference(phrase="programs")} are structured and {OPERATION.key.get_reference(phrase="operations")} organized
-- D) A physical component of a {MACHINE.key.get_reference(phrase="machine")}
-Correct: C
+In a programming model, stage 2 takes the {OUTPUT.key.get_reference(phrase="output")} of stage 1 as {INPUT_DATA.key.get_reference(phrase="input")}. If stage 1 produces no {OUTPUT.key.get_reference(phrase="output")} for stage 2, what happens?
+- A) Stage 2 lacks the required {INPUT_DATA.key.get_reference(phrase="input")}
+- B) The {COMPUTER.key.get_reference(phrase="computer")} changes {HARDWARE.key.get_reference(phrase="hardware")}
+- C) A new language is needed
+- D) The physical {MACHINE.key.get_reference(phrase="machine")} is not involved
+Correct: A
 :::
 """
 

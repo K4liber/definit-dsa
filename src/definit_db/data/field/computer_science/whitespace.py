@@ -22,9 +22,9 @@ The space between `red` and `blue` in `red blue` is whitespace. A tab or a line 
 Which of the following is whitespace?
 - A) The letter 'r'
 - B) The {DIGIT.key.get_reference(phrase="digit")} '7'
-- C) The space between 'red' and 'blue'
-- D) The word 'red'
-Correct: C
+- C) The word 'red'
+- D) A tab between two words
+Correct: D
 :::
 """
 

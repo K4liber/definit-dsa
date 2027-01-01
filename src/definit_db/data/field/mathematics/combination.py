@@ -24,11 +24,11 @@ banana then apple is the same combination as picking apple then banana, since
 does not matter.
 
 :::question
-In this example, why is picking banana then apple the same selection as picking apple then banana?
-- A) Because the {ORDER.key.get_reference(phrase="order")} of selection does not matter for a combination
-- B) Because the fruits are equal
-- C) Because the {SET.key.get_reference(phrase="set")} is empty
-- D) Because {ORDER.key.get_reference(phrase="order")} always matters
+Choosing 2 numbers from the {SET.key.get_reference(phrase="set")} {{1, 2, 3, 4}}, how many combinations are there?
+- A) 6
+- B) 4
+- C) 8
+- D) 12
 Correct: A
 :::
 """

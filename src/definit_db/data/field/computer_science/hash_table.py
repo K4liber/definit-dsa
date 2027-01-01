@@ -40,12 +40,12 @@ The pair ("Alice", "555-0100") is then {STORAGE.key.get_reference(phrase="stored
 on average.
 
 :::question
-How does a hash table implement an {ASSOCIATIVE_ARRAY.key.get_reference(phrase="associative array")}?
-- A) By {SORTING.key.get_reference(phrase="sorting")} all {KEY.key.get_reference(phrase="keys")}
-- B) By scanning every entry on each lookup
-- C) By using only a single {ARRAY.key.get_reference(phrase="array")}
-- D) Using a {HASH_FUNCTION.key.get_reference(phrase="hash function")} to {COMPUTATION.key.get_reference(phrase="compute")} an {INDEX.key.get_reference(phrase="index")} into an {ARRAY.key.get_reference(phrase="array")} of buckets where the value is {STORAGE.key.get_reference(phrase="stored")}
-Correct: D
+A {HASH_FUNCTION.key.get_reference(phrase="hash function")} gives {KEY.key.get_reference(phrase="key")} Bob the {INDEX.key.get_reference(phrase="index")} 7. Where is Bob's value {STORAGE.key.get_reference(phrase="stored")} in the {ARRAY.key.get_reference(phrase="array")}?
+- A) With every {KEY.key.get_reference(phrase="key")}
+- B) In bucket 7
+- C) In every entry
+- D) In one value
+Correct: B
 :::
 """
 

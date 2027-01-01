@@ -43,7 +43,7 @@ company and uses the names of its products, which were not in the {PRETRAINING.k
 {DATA.key.get_reference(phrase="data")}.
 
 :::question
-How does fine-tuning differ from {PRETRAINING.key.get_reference(phrase="pretraining")}?
+A {LANGUAGE_MODEL.key.get_reference(phrase="language model")} is {TRAINING.key.get_reference(phrase="trained")} further on 500 support emails with answers. Which option describes this step?
 - A) It continues {PRETRAINING.key.get_reference(phrase="pretraining")} on a smaller {DATASET.key.get_reference(phrase="dataset")} of one specific task, changing the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} only a little
 - B) It uses more {DATA.key.get_reference(phrase="data")}
 - C) It does not change {MODEL_PARAMETER.key.get_reference(phrase="parameters")}

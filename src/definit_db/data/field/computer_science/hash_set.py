@@ -41,11 +41,11 @@ position is compared directly. Adding "alice" a second time is detected and igno
 once.
 
 :::question
-How does a hash set {STORAGE.key.get_reference(phrase="store")} {DISTINCTNESS.key.get_reference(phrase="distinct")} {ITEM.key.get_reference(phrase="elements")} {EFFICIENCY.key.get_reference(phrase="efficiently")}?
-- A) In a {SORTING.key.get_reference(phrase="sorted")} {LIST.key.get_reference(phrase="list")}
-- B) Using a {HASH_TABLE.key.get_reference(phrase="hash table")}, {MAP.key.get_reference(phrase="mapping")} each {ITEM.key.get_reference(phrase="element")} through a {HASH.key.get_reference(phrase="hash")}-based structure for {EFFICIENCY.key.get_reference(phrase="efficient")} membership tests
-- C) In an {ARRAY.key.get_reference(phrase="array")} without a {HASH.key.get_reference(phrase="hash")}
-- D) In a single file
+A hash set already contains `alice`. What happens when `alice` is added again?
+- A) A second copy is {STORAGE.key.get_reference(phrase="stored")}
+- B) Nothing changes; only {DISTINCTNESS.key.get_reference(phrase="distinct")} values are kept
+- C) All values are removed
+- D) The value is changed
 Correct: B
 :::
 """

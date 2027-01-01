@@ -38,12 +38,12 @@ update that reading without copying it. Many pointers can refer to the same loca
 one pointer is immediately visible through any other pointer to that location.
 
 :::question
-In this example, what does a pointer whose value is 100 let a {PROGRAM.key.get_reference(phrase="program")} do?
-- A) Delete the reading
-- B) Move the reading to {DISK.key.get_reference(phrase="disk")}
-- C) Read or update that reading without copying it
+Memory holds a reading at {MEMORY_ADDRESS.key.get_reference(phrase="address")} 100. Two pointers have value 100. If one pointer updates the reading to 25, what does the other pointer read?
+- A) 100
+- B) 25
+- C) 0
 - D) Nothing
-Correct: C
+Correct: B
 :::
 """
 

@@ -21,12 +21,12 @@ A space can have just one {POINT.key.get_reference(phrase="point")}, with a rule
 from that {POINT.key.get_reference(phrase="point")} to itself is zero.
 
 :::question
-What is a space?
-- A) A single {POINT.key.get_reference(phrase="point")} with no rules
-- B) A {SET.key.get_reference(phrase="set")} with no {POINT.key.get_reference(phrase="points")}
-- C) A {SET.key.get_reference(phrase="set")} of {POINT.key.get_reference(phrase="points")} with rules that describe how those {POINT.key.get_reference(phrase="points")} relate to one another
-- D) An {ORDER.key.get_reference(phrase="ordered")} {SET.key.get_reference(phrase="set")} of values
-Correct: C
+A {SET.key.get_reference(phrase="set")} of {POINT.key.get_reference(phrase="points")} has a rule defining distance between any two. What does the rule describe?
+- A) How the {POINT.key.get_reference(phrase="points")} relate to one another
+- B) A single value
+- C) A single number
+- D) A circle
+Correct: A
 :::
 """
 

@@ -62,12 +62,12 @@ so one {ARRAY.key.get_reference(phrase="array")} is sufficient to {STORAGE.key.g
 {RESULT.key.get_reference(phrase="results")}.
 
 :::question
-In 1D dynamic programming, how is each {SUBPROBLEM.key.get_reference(phrase="subproblem")} {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} represented?
-- A) By multiple {INDEX.key.get_reference(phrase="indices")}
-- B) By a single {INDEX.key.get_reference(phrase="index")} over a {SEQUENCE.key.get_reference(phrase="sequence")}
-- C) By a {TABLE.key.get_reference(phrase="table")} with two {INDEX.key.get_reference(phrase="indices")}
-- D) By a {RECURRENCE.key.get_reference(phrase="recurrence")} alone
-Correct: B
+Using the {FIBONACCI.key.get_reference(phrase="Fibonacci")} {RECURRENCE.key.get_reference(phrase="recurrence")}, with dp[5] = 5 and dp[6] = 8, what is dp[7]?
+- A) 8
+- B) 11
+- C) 13
+- D) 21
+Correct: C
 :::
 """
 

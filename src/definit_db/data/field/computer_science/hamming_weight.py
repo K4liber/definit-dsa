@@ -20,11 +20,11 @@ three of its four {BIT.key.get_reference(phrase="bits")} (the two rightmost {BIT
 the leftmost {BIT.key.get_reference(phrase="bit")}) are {SET.key.get_reference(phrase="set")} to 1.
 
 :::question
-In this example, what is the Hamming weight of 1011?
-- A) 4
-- B) 1
-- C) 3
-- D) 0
+What is the Hamming weight of the {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} 11101?
+- A) 2
+- B) 3
+- C) 4
+- D) 5
 Correct: C
 :::
 """

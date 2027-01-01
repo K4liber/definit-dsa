@@ -37,12 +37,12 @@ pair there is exactly one {INSTRUCTION.key.get_reference()} to follow, so it beh
 the same {INPUT_DATA.key.get_reference(phrase="input")}.
 
 :::question
-What makes a {TURING_MACHINE.key.get_reference(phrase="Turing machine")} {DETERMINISM.key.get_reference(phrase="deterministic")}?
-- A) It has no {INSTRUCTION.key.get_reference(phrase="instructions")}
-- B) It behaves randomly
-- C) Each {INSTRUCTION.key.get_reference(phrase="instruction")} {UNIQUENESS.key.get_reference(phrase="uniquely")} determines the next {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} and action: given the current {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} and {SYMBOL.key.get_reference(phrase="symbol")}, there is exactly one possible {STATE_TRANSITION.key.get_reference(phrase="transition")}
-- D) It has an {INFINITY.key.get_reference(phrase="infinite")} {TABLE.key.get_reference(phrase="table")}
-Correct: C
+A {TURING_MACHINE.key.get_reference(phrase="Turing machine")} has two possible {INSTRUCTION.key.get_reference(phrase="instructions")} for the same {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} and {SYMBOL.key.get_reference(phrase="symbol")}. Is it {DETERMINISM.key.get_reference(phrase="deterministic")}?
+- A) Yes, because it has {INSTRUCTION.key.get_reference(phrase="instructions")}
+- B) No, the {STATE_TRANSITION.key.get_reference(phrase="state transitions")} are not {UNIQUENESS.key.get_reference(phrase="unique")}
+- C) No, because it has many rows
+- D) Yes, because two {INSTRUCTION.key.get_reference(phrase="instructions")} are present
+Correct: B
 :::
 """
 

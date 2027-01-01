@@ -25,12 +25,12 @@ its longest {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_refer
 {LEAF.key.get_reference(phrase="leaf")} is `A → B → C`, its height is 2.
 
 :::question
-In this example, what is the {TREE.key.get_reference(phrase="tree")}'s height?
-- A) 1
+If the longest {PATH.key.get_reference(phrase="path")} from {ROOT.key.get_reference(phrase="root")} to {LEAF.key.get_reference(phrase="leaf")} is A → B → C → D, what is the {TREE.key.get_reference(phrase="tree")}'s height?
+- A) 2
 - B) 3
-- C) 0
-- D) 2: the largest number of {EDGE.key.get_reference(phrase="edges")} on a {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to a {LEAF.key.get_reference(phrase="leaf")}
-Correct: D
+- C) 4
+- D) 0
+Correct: B
 :::
 """
 

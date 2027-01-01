@@ -62,7 +62,7 @@ Both are {BIG_O_NOTATION.key.get_reference("O(n)")} — identical theoretical
 ignores.
 
 :::question
-In this example, why do the two implementations differ significantly in practice?
+Two implementations have the same `O(n)` {COMPLEXITY.key.get_reference(phrase="complexity")}, but one copies the {INPUT_DATA.key.get_reference(phrase="input")} first and performs n extra steps. Which option explains their practical difference?
 - A) {BIG_O_NOTATION.key.get_reference(phrase="Big-O notation")} is wrong
 - B) Real-life efficiency also depends on implementation, {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")}, and typical {INPUT_DATA.key.get_reference(phrase="inputs")}
 - C) One must be incorrect

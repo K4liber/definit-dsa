@@ -38,7 +38,7 @@ which makes the requests faster
 and cheaper.
 
 :::question
-When does prompt caching work?
+Two requests start with an identical 2,000-{TOKEN.key.get_reference(phrase="token")} {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")} but end with different questions. Which option describes when the same work can be used again?
 - A) Always
 - B) Only for short {PROMPT.key.get_reference(phrase="prompts")}
 - C) Only for images

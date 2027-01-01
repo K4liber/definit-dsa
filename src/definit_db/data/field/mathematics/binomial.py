@@ -24,11 +24,11 @@ Its two {TERM.key.get_reference(phrase="terms")} are `x` and `3`.
 `x + 2x` is not a binomial because it equals `3x`, which has only one {TERM.key.get_reference(phrase="term")}.
 
 :::question
-In this example, why is `x + 2x` not a binomial?
-- A) Because it has {DEGREE_OF_A_POLYNOMIAL.key.get_reference(phrase="degree")} 2
-- B) Because it equals 3x, which has only one {TERM.key.get_reference(phrase="term")}
-- C) Because it has no {VARIABLE.key.get_reference(phrase="variables")}
-- D) Because its {TERM.key.get_reference(phrase="terms")} are equal
+After like {TERM.key.get_reference(phrase="terms")} are combined, which of these is a binomial?
+- A) x + 2x
+- B) 2x + 3
+- C) x + x
+- D) 4x
 Correct: B
 :::
 """

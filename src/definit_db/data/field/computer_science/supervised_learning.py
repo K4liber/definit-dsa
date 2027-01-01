@@ -34,7 +34,7 @@ new email arrives, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")
 {LABEL.key.get_reference(phrase="label")}: it decides whether the email is spam, although nobody wrote rules for it.
 
 :::question
-What characterizes supervised learning?
+Each {TRAINING.key.get_reference(phrase="training")} email has the expected {LABEL.key.get_reference(phrase="label")} `spam` or `not spam`. Which option best classifies this learning?
 - A) The {DATASET.key.get_reference(phrase="dataset")} has no {LABEL.key.get_reference(phrase="labels")}
 - B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns by trial and error
 - C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TRAINING.key.get_reference(phrase="trained")} on a {DATASET.key.get_reference(phrase="dataset")} whose examples are {LABEL.key.get_reference(phrase="labeled")} with the expected {OUTPUT.key.get_reference(phrase="output")}

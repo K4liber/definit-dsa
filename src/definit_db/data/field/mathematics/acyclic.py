@@ -19,12 +19,12 @@ A → B → C is acyclic. Adding C → A creates the {CYCLE.key.get_reference(ph
 A → B → C → A, so it is no longer acyclic.
 
 :::question
-A → B → C contains no {CYCLE.key.get_reference(phrase="cycles")}. What happens when C → A is added?
-- A) It creates the {CYCLE.key.get_reference(phrase="cycle")} A → B → C → A, so it is no longer acyclic
-- B) It stays acyclic
-- C) It removes every {CYCLE.key.get_reference(phrase="cycle")}
-- D) It becomes a {PATH.key.get_reference(phrase="path")} whose {NODE.key.get_reference(phrase="nodes")} are all {DISTINCTNESS.key.get_reference(phrase="distinct")}
-Correct: A
+A → B → C → D contains no {CYCLE.key.get_reference(phrase="cycles")}. What happens when D → B is added?
+- A) It stays acyclic
+- B) It creates the {CYCLE.key.get_reference(phrase="cycle")} B → C → D → B, so it is no longer acyclic
+- C) It creates the {CYCLE.key.get_reference(phrase="cycle")} A → B → D
+- D) It removes every {CYCLE.key.get_reference(phrase="cycle")}
+Correct: B
 :::
 """
 

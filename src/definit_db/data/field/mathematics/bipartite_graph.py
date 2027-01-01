@@ -31,12 +31,12 @@ Put the students in one {SET.key.get_reference(phrase="set")} and the clubs in a
 and "S2-C1"), and never one student to another. This {GRAPH.key.get_reference(phrase="graph")} is bipartite.
 
 :::question
-In this example, why is this {GRAPH.key.get_reference(phrase="graph")} bipartite?
-- A) Because its {NODE.key.get_reference(phrase="nodes")} can be divided into two {DISJOINT_SETS.key.get_reference(phrase="disjoint sets")}, students and clubs, such that every {EDGE.key.get_reference(phrase="edge")} connects a {NODE.key.get_reference(phrase="node")} in one {SET.key.get_reference(phrase="set")} to a {NODE.key.get_reference(phrase="node")} in the other {SET.key.get_reference(phrase="set")}
-- B) Because it has exactly two {NODE.key.get_reference(phrase="nodes")}
-- C) Because every {EDGE.key.get_reference(phrase="edge")} connects two students
-- D) Because every {NODE.key.get_reference(phrase="node")} has the same {SET.key.get_reference(phrase="set")} of {EDGE.key.get_reference(phrase="edges")}
-Correct: A
+Students S1 and S2 form one {SET.key.get_reference(phrase="set")}, and clubs C1 and C2 form another. The {EDGE.key.get_reference(phrase="edges")} are S1-C1, S2-C2, and S1-S2. Is the {GRAPH.key.get_reference(phrase="graph")} bipartite?
+- A) Yes, every {EDGE.key.get_reference(phrase="edge")} crosses between the {SET.key.get_reference(phrase="sets")}
+- B) No, S1-S2 connects {NODE.key.get_reference(phrase="nodes")} within the same {SET.key.get_reference(phrase="set")}
+- C) Yes, because there are exactly two {NODE.key.get_reference(phrase="nodes")}
+- D) No, because there are no {EDGE.key.get_reference(phrase="edges")}
+Correct: B
 :::
 """
 

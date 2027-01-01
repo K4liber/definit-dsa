@@ -34,12 +34,12 @@ property holds and the maximum {ITEM.key.get_reference(phrase="element")} "9" si
 {ROOT.key.get_reference(phrase="root")}, ready to be read in a single step.
 
 :::question
-In a heap {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")}, what must hold for every {NODE.key.get_reference(phrase="node")}?
-- A) It has exactly two {CHILD.key.get_reference(phrase="children")}
-- B) It is a {ROOT.key.get_reference(phrase="root")}
-- C) Its value is greater than or equal to (or less than or equal to) the values of its {CHILD.key.get_reference(phrase="children")}
-- D) Its value is 0
-Correct: C
+Which {ROOT.key.get_reference(phrase="root")} and {CHILD.key.get_reference(phrase="children")} satisfy the heap property?
+- A) {ROOT.key.get_reference(phrase="Root")} 9 with {CHILD.key.get_reference(phrase="children")} 5 and 4
+- B) {ROOT.key.get_reference(phrase="Root")} 3 with {CHILD.key.get_reference(phrase="children")} 5 and 1
+- C) {ROOT.key.get_reference(phrase="Root")} 2 with {CHILD.key.get_reference(phrase="children")} 4 and 3
+- D) {ROOT.key.get_reference(phrase="Root")} 1 with {CHILD.key.get_reference(phrase="children")} 2 and 3
+Correct: A
 :::
 """
 

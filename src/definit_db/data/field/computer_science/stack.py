@@ -40,11 +40,11 @@ Starting empty, pushing A, then B, then C places C on top. The first pop removes
 The {ITEM.key.get_reference(phrase="element")} added last is always the one removed next.
 
 :::question
-A stack supports push and pop. Which {ITEM.key.get_reference(phrase="element")} does pop remove first?
-- A) The {ITEM.key.get_reference(phrase="element")} added first
-- B) The {ITEM.key.get_reference(phrase="element")} added last
-- C) The smallest {ITEM.key.get_reference(phrase="element")}
-- D) A {RANDOMNESS.key.get_reference(phrase="random")} {ITEM.key.get_reference(phrase="element")}
+Starting empty, push W, X, Y; pop once; push Z; pop once. Which {ITEM.key.get_reference(phrase="element")} does the next pop remove?
+- A) W
+- B) X
+- C) Y
+- D) Z
 Correct: B
 :::
 """

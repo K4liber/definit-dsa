@@ -26,12 +26,12 @@ For example, [2, 3, 4] is a subarray of [1, 2, 3, 4, 5], while [1, 3, 5] is not 
 {ARRAY.key.get_reference(phrase="array")}.
 
 :::question
-In this example, why is [1, 3, 5] not a subarray of [1, 2, 3, 4, 5]?
-- A) Because it is too short
-- B) Because 5 is too large
-- C) Because its {ITEM.key.get_reference(phrase="elements")} are not {ADJACENT.key.get_reference(phrase="adjacent")} in the original {ARRAY.key.get_reference(phrase="array")}: a subarray is a contiguous {SUBSEQUENCE.key.get_reference(phrase="subsequence")}
-- D) Because its {ITEM.key.get_reference(phrase="elements")} are in reverse {ORDER.key.get_reference(phrase="order")}
-Correct: C
+Which {ITEM.key.get_reference(phrase="elements")} form a subarray of the {ARRAY.key.get_reference(phrase="array")} [4, 5, 6, 7, 8]?
+- A) [5, 6]
+- B) [4, 6, 8]
+- C) [8, 4]
+- D) [5, 7]
+Correct: A
 :::
 """
 

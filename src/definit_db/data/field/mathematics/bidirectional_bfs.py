@@ -40,7 +40,7 @@ Both {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} reach B → {PATH.k
 → A → B → C → T
 
 :::question
-Bidirectional BFS is a {BIDIRECTIONAL_SEARCH.key.get_reference(phrase="bidirectional search")} technique that stops when the two {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} meet. Which search does it run from both the start and the target {NODE.key.get_reference(phrase="node")}?
+Two searches start at S and T and visit {NODE.key.get_reference(phrase="nodes")} one level at a time until their {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} meet. Which search are they running?
 - A) A walk from only the start {NODE.key.get_reference(phrase="node")}
 - B) A walk from only the target {NODE.key.get_reference(phrase="node")}
 - C) {BREADTH_FIRST_SEARCH.key.get_reference(phrase="Breadth-first search")}

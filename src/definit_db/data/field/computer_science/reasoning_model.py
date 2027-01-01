@@ -36,7 +36,7 @@ two meetings overlap. A reasoning model first writes down the possible time slot
 each other. Only then it gives the final schedule, in which no two meetings overlap.
 
 :::question
-What does a reasoning model give up for better {RESULT.key.get_reference(phrase="results")}?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces a long chain before its final answer; requests are slower and more expensive, but answers are better. Which option describes the cost?
 - A) Better {RESULT.key.get_reference(phrase="results")} but slower and more expensive requests, because it produces a long {CHAIN_OF_THOUGHT.key.get_reference(phrase="chain-of-thought")} before the final answer
 - B) Faster but worse
 - C) Cheaper but no answers

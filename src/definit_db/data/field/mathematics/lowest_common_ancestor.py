@@ -27,12 +27,12 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 the lowest common ancestor of "D" and "C" is "A".
 
 :::question
-In this example, what is the lowest common {ANCESTOR.key.get_reference(phrase="ancestor")} of "D" and "C"?
-- A) "B"
-- B) "D"
-- C) "E"
-- D) "A"
-Correct: D
+In a {TREE.key.get_reference(phrase="tree")} where W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, X is the {PARENT.key.get_reference(phrase="parent")} of Z, and Y is the {PARENT.key.get_reference(phrase="parent")} of V, what is the lowest common {ANCESTOR.key.get_reference(phrase="ancestor")} of Z and V?
+- A) W
+- B) X
+- C) Y
+- D) Z
+Correct: A
 :::
 """
 

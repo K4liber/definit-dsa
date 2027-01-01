@@ -34,12 +34,12 @@ to 11111111 in
 value 65.
 
 :::question
-How many {BIT.key.get_reference(phrase="bits")} make up a byte?
-- A) Two
-- B) Sixteen
-- C) Four
-- D) Eight
-Correct: D
+How many different values can 9 {BIT.key.get_reference(phrase="bits")} represent?
+- A) 256
+- B) 512
+- C) 1,024
+- D) 9
+Correct: B
 :::
 """
 

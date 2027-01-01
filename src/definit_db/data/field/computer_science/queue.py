@@ -32,12 +32,12 @@ the {ITEM.key.get_reference(phrase="element")} added earliest; the next removes 
 {ITEM.key.get_reference(phrase="element")} that has waited longest is always the one removed next.
 
 :::question
-A queue is a {DATA_STRUCTURE.key.get_reference(phrase="data structure")} providing {FIRST_IN_FIRST_OUT.key.get_reference(phrase="first in first out")} semantics, with enqueue, dequeue, and peek {OPERATION.key.get_reference(phrase="operations")}. Which {OPERATION.key.get_reference(phrase="operation")} adds an {ITEM.key.get_reference(phrase="element")} to the rear of the queue?
-- A) Dequeue
-- B) Peek
-- C) Pop
-- D) Enqueue
-Correct: D
+Starting empty, enqueue W, X, Y; dequeue once; enqueue Z. Which {ITEM.key.get_reference(phrase="element")} does the next dequeue remove?
+- A) W
+- B) X
+- C) Y
+- D) Z
+Correct: B
 :::
 """
 

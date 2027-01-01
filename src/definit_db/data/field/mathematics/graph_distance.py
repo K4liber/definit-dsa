@@ -26,12 +26,12 @@ graph distance between {NODE.key.get_reference(phrase="nodes")} "A" and "C" is t
 {PATH.key.get_reference(phrase="path")}.
 
 :::question
-In this example, what is the graph distance between "A" and "C"?
-- A) 2
-- B) 3
-- C) 0
-- D) 1: the length of the shortest {PATH.key.get_reference(phrase="path")} between the two {NODE.key.get_reference(phrase="nodes")}
-Correct: D
+In a {GRAPH.key.get_reference(phrase="graph")} with {EDGE.key.get_reference(phrase="edges")} A-B, B-C, C-D, what is the graph distance between {NODE.key.get_reference(phrase="nodes")} A and D?
+- A) 1
+- B) 2
+- C) 3
+- D) 4
+Correct: C
 :::
 """
 

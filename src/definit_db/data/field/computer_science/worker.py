@@ -39,12 +39,12 @@ The workers run at the same time, so the {PARALLELISM.key.get_reference(phrase="
 finish roughly four times faster than a single worker would.
 
 :::question
-In this example, what is each {THREAD.key.get_reference(phrase="thread")} acting as?
-- A) A coordinator
-- B) An {OPERATING_SYSTEM.key.get_reference(phrase="operating system")}
-- C) A monitor
-- D) A worker
-Correct: D
+A {PROGRAM.key.get_reference(phrase="program")} must process 600 images, split equally across 3 {THREAD.key.get_reference(phrase="threads")}, each acting as a worker. How many images does each worker handle?
+- A) 100
+- B) 200
+- C) 300
+- D) 600
+Correct: B
 :::
 """
 

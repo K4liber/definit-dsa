@@ -30,12 +30,12 @@ checked, giving a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} 
 {LIST.key.get_reference(phrase="list")}'s length.
 
 :::question
-In this example, when does the best case occur?
-- A) When the target is last
-- B) When the target is absent
-- C) When the {LIST.key.get_reference(phrase="list")} is in reverse {ORDER.key.get_reference(phrase="order")}
-- D) When the target is the first {ITEM.key.get_reference(phrase="item")} checked, giving a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of a single comparison
-Correct: D
+An {ALGORITHM.key.get_reference(phrase="algorithm")} searches a {LIST.key.get_reference(phrase="list")} of 500 {ITEM.key.get_reference(phrase="items")} one by one. How many comparisons does the best case require?
+- A) One comparison
+- B) 250 comparisons
+- C) 500 comparisons
+- D) 501 comparisons
+Correct: A
 :::
 """
 

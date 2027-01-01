@@ -43,11 +43,11 @@ soon as that {FUNCTION.key.get_reference(phrase="function")} returns, which is w
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last-in-first-out")}.
 
 :::question
-How does stack memory {MEMORY_ALLOCATION.key.get_reference(phrase="allocate")} and {DEALLOCATION.key.get_reference(phrase="deallocate")} memory as {FUNCTION.key.get_reference(phrase="functions")} run and return?
-- A) In {RANDOMNESS.key.get_reference(phrase="random")} {ORDER.key.get_reference(phrase="order")}
-- B) Manually, in any {ORDER.key.get_reference(phrase="order")}
-- C) In {LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically
-- D) Never
+{FUNCTION.key.get_reference(phrase="Function")} A {CALL.key.get_reference(phrase="calls")} {FUNCTION.key.get_reference(phrase="function")} B, which {CALL.key.get_reference(phrase="calls")} C, which {CALL.key.get_reference(phrase="calls")} D. After D returns, which {FUNCTION.key.get_reference(phrase="function")}'s local {DATA.key.get_reference(phrase="data")} is removed next when it returns?
+- A) A
+- B) B
+- C) C
+- D) D
 Correct: C
 :::
 """

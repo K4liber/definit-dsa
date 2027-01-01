@@ -32,12 +32,12 @@ vacated positions on the left depends on which variant of
 right shift is used.
 
 :::question
-In this example, what does the right shift yield?
-- A) 01100110
-- B) 11001100
-- C) 00110011
-- D) 00001100
-Correct: C
+Shifting the 8-{BIT.key.get_reference(phrase="bit")} value 11001100 (204) right by one position yields which decimal value?
+- A) 51
+- B) 102
+- C) 204
+- D) 25
+Correct: B
 :::
 """
 

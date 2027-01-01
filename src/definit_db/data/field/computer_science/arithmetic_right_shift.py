@@ -40,11 +40,11 @@ the negative sign, and the {RESULT.key.get_reference(phrase="result")} is exactl
 {BIT.key.get_reference(phrase="bits")} would instead produce 00101101 (45), losing the sign.
 
 :::question
-In this example, how does arithmetic right shift preserve the sign?
-- A) It always fills the leftmost {BIT.key.get_reference(phrase="bits")} with zeros
-- B) It preserves the sign {BIT.key.get_reference(phrase="bit")} by replicating it into the leftmost positions
-- C) It moves {BIT.key.get_reference(phrase="bits")} to the left
-- D) It discards the sign {BIT.key.get_reference(phrase="bit")}
+Using 8 {BIT.key.get_reference(phrase="bits")}, what is `11110000` shifted right by two with an arithmetic right shift?
+- A) `00111100`
+- B) `11111100`
+- C) `11110011`
+- D) `00001111`
 Correct: B
 :::
 """

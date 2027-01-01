@@ -31,7 +31,7 @@ differently with another role: with the role `user`, `What is the capital of Fra
 is a request to answer, not something the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} wrote.
 
 :::question
-In this example, what does the role `system` describe?
+The text `You are concise` is {LABEL.key.get_reference(phrase="labeled")} system rather than user. Which option describes what this role specifies?
 - A) The user's requests
 - B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s answers
 - C) {INSTRUCTION.key.get_reference(phrase="Instructions")} that define how the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} should behave

@@ -38,12 +38,12 @@ of 0.4, ` floor` 0.2 and ` roof` 0.05, with the rest spread over other {TOKEN.ke
 the preceding {TOKEN.key.get_reference(phrase="tokens")} alone.
 
 :::question
-What does a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} {COMPUTATION.key.get_reference(phrase="calculate")} for next-token prediction?
-- A) A {PROBABILITY.key.get_reference(phrase="probability")} for every {TOKEN.key.get_reference(phrase="token")} in the {VOCABULARY.key.get_reference(phrase="vocabulary")}, using only the {TOKEN.key.get_reference(phrase="token")}s that come before
-- B) A single {RANDOMNESS.key.get_reference(phrase="random")} {TOKEN.key.get_reference(phrase="token")}
-- C) The {LOSS_FUNCTION.key.get_reference(phrase="loss function")}
-- D) A new {VOCABULARY.key.get_reference(phrase="vocabulary")}
-Correct: A
+For the {CONTEXT.key.get_reference(phrase="context")} `The dog sat on the`, {TOKEN.key.get_reference(phrase="token")} `rug` has {PROBABILITY.key.get_reference(phrase="probability")} 0.5 and `mat` has 0.2. Which {TOKEN.key.get_reference(phrase="token")} is most probable?
+- A) `mat`
+- B) `rug`
+- C) `floor`
+- D) An arbitrary {TOKEN.key.get_reference(phrase="token")}
+Correct: B
 :::
 """
 

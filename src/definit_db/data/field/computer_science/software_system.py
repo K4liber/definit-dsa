@@ -34,7 +34,7 @@ and a third manages the product catalogue. Each is its own
 that delivers the shopping experience.
 
 :::question
-In this example, what do the {PROGRAM.key.get_reference(phrase="programs")} form together?
+One {PROGRAM.key.get_reference(phrase="program")} handles {AUTHENTICATION.key.get_reference(phrase="authentication")}, another payments, and a third the catalogue; together they deliver a store. Which option best classifies the combined whole?
 - A) A single {PROGRAM.key.get_reference(phrase="program")}
 - B) A physical component of a {COMPUTER.key.get_reference(phrase="computer")}
 - C) A software system: a {SET.key.get_reference(phrase="set")} of {PROGRAM.key.get_reference(phrase="programs")} designed to work together as a unified whole

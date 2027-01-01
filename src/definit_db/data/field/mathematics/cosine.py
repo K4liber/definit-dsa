@@ -30,12 +30,12 @@ of {PRODUCT.key.get_reference(phrase="products")} is 1×2 + 0×0 = 2, the {PRODU
 lengths is 1 × 2 = 2, and 2 / 2 = 1.
 
 :::question
-In this example, when is the cosine 0?
-- A) When the two sides point in the same direction
-- B) When they are {PERPENDICULAR.key.get_reference(phrase="perpendicular")}
-- C) When they point in opposite directions
-- D) When the {ANGLE.key.get_reference(phrase="angle")} is 0
-Correct: B
+For the {VECTOR.key.get_reference(phrase="vectors")} `(1, 1)` and `(1, 0)`, what is the cosine of the {ANGLE.key.get_reference(phrase="angle")} between them?
+- A) `0`
+- B) `1`
+- C) Approximately `0.707`
+- D) `-1`
+Correct: C
 :::
 """
 

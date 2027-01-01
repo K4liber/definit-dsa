@@ -56,7 +56,7 @@ accepts the {INPUT_DATA.key.get_reference(phrase="input")} if any of the explore
 {PATH.key.get_reference(phrase="paths")} accepts.
 
 :::question
-How does a nondeterministic Turing machine differ from a {DETERMINISTIC_TURING_MACHINE.key.get_reference(phrase="deterministic Turing machine")}?
+From the same {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} and {SYMBOL.key.get_reference(phrase="symbol")} `1`, a machine may write `0` and move left or move right without writing. Which option best classifies it?
 - A) It has no {INSTRUCTION.key.get_reference(phrase="instructions")}
 - B) It recognizes fewer languages
 - C) Each {INSTRUCTION.key.get_reference(phrase="instruction")} can have multiple possible next {COMPUTATIONAL_STATE.key.get_reference(phrase="states")} and actions, effectively exploring multiple {COMPUTATION.key.get_reference(phrase="computational")} {PATH.key.get_reference(phrase="paths")} simultaneously

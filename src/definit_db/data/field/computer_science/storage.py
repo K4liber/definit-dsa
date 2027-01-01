@@ -23,12 +23,12 @@ so they can be read back later is an act of storage: the values persist in the d
 until they are deliberately changed or removed.
 
 :::question
-In this example, what is writing the numbers into the document an act of?
-- A) Counting
-- B) Arithmetic
-- C) Storage: keeping {DATA.key.get_reference(phrase="data")} in a medium so it can be accessed later
-- D) Deletion
-Correct: C
+If a document is deleted before its {DATA.key.get_reference(phrase="data")} can be read, was later access possible?
+- A) Yes, because the document was there
+- B) No, the values are unavailable later
+- C) Yes, because arithmetic occurred
+- D) No, because counting occurred
+Correct: B
 :::
 """
 

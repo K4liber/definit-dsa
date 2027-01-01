@@ -23,12 +23,12 @@ is the {PRODUCT.key.get_reference(phrase="product")} of n copies of b.
 1, so `3^0 = 1`.
 
 :::question
-Exponentiation raises a base to an {EXPONENT.key.get_reference(phrase="exponent")}. For a positive {INTEGER.key.get_reference(phrase="integer")} {EXPONENT.key.get_reference(phrase="exponent")} n, what is b^n?
-- A) b multiplied by n
-- B) b plus n
-- C) The {PRODUCT.key.get_reference(phrase="product")} of n copies of b
-- D) b divided by n
-Correct: C
+Which option equals `b^4` for a positive {INTEGER.key.get_reference(phrase="integer")} {EXPONENT.key.get_reference(phrase="exponent")}?
+- A) `b + b + b + b`
+- B) `b × b × b × b`
+- C) `4 × b`
+- D) `b^2 + b^2`
+Correct: B
 :::
 """
 

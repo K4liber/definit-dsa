@@ -102,12 +102,12 @@ C: (A: 3, B: 6, C: 0, D: 1)
 D: (A: 2, B: 5, C: 7, D: 0)
 
 :::question
-What does the Floyd-Warshall {ALGORITHM.key.get_reference(phrase="algorithm")} find?
-- A) A {PATH.key.get_reference(phrase="path")} through every {NODE.key.get_reference(phrase="node")}
-- B) The shortest {PATH.key.get_reference(phrase="paths")} between all pairs of {NODE.key.get_reference(phrase="nodes")} in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}
-- C) A single shortest {PATH.key.get_reference(phrase="path")}
-- D) All {CYCLE.key.get_reference(phrase="cycles")}
-Correct: B
+In a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with {EDGE.key.get_reference(phrase="edges")} A→B = 2, B→C = 3, and A→C = 10, what shortest {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from A to C does Floyd-Warshall find?
+- A) 5
+- B) 10
+- C) 13
+- D) 2
+Correct: A
 :::
 """
 

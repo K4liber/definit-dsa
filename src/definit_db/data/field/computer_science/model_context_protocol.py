@@ -37,7 +37,7 @@ calendar is described once, in the format
 of the protocol.
 
 :::question
-What is the benefit of MCP's standard format?
+A calendar {TOOL.key.get_reference(phrase="tool")} is described once and used by two MCP-supporting {APPLICATION.key.get_reference(phrase="applications")}. Which option identifies the benefit?
 - A) It makes {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} smaller
 - B) It removes all costs
 - C) A {PROGRAM.key.get_reference(phrase="program")} that provides a {TOOL.key.get_reference(phrase="tool")} has to be written only once, and every {APPLICATION.key.get_reference(phrase="application")} supporting MCP can use it

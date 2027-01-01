@@ -23,7 +23,7 @@ Consider three cities {LABEL.key.get_reference(phrase="labeled")} "A", "B", and 
 that we place in a structure as a node.
 
 :::question
-In this example, what is each city in the structure?
+A city is represented as an abstract entity in a structure, with roads as connections. Which option best classifies the city?
 - A) A connection between two cities
 - B) A {LABEL.key.get_reference(phrase="label")} of the structure
 - C) A {SYMBOL.key.get_reference(phrase="symbol")} for a road

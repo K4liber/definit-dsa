@@ -31,12 +31,12 @@ numbers "1", "1", "1", and "5", the total cost "8" averages to an amortized cost
 {OPERATION.key.get_reference(phrase="operation")} was much more expensive than the rest.
 
 :::question
-What does amortized analysis of {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} {COMPUTATION.key.get_reference(phrase="calculate")}?
-- A) The highest cost of a single {OPERATION.key.get_reference(phrase="operation")}
-- B) The cost of the first {OPERATION.key.get_reference(phrase="operation")} only
-- C) The number of {OPERATION.key.get_reference(phrase="operations")} in the {SEQUENCE.key.get_reference(phrase="sequence")}
-- D) The average cost per {OPERATION.key.get_reference(phrase="operation")} over an entire {SEQUENCE.key.get_reference(phrase="sequence")}, rather than individual {OPERATION.key.get_reference(phrase="operation")}s in isolation
-Correct: D
+A {SEQUENCE.key.get_reference(phrase="sequence")} of 4 {OPERATION.key.get_reference(phrase="operations")} has costs 2, 2, 2, and 6. What is the average cost for each one?
+- A) 2
+- B) 3
+- C) 6
+- D) 12
+Correct: B
 :::
 """
 

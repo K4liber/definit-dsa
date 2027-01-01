@@ -33,12 +33,12 @@ The {ORDER.key.get_reference(phrase="order")} does not matter — (3, 1, 2) is t
 However, (1, 1, 2, 3) is not valid because "1" appears twice; sets only contain different things.
 
 :::question
-In this example, why is (1, 1, 2, 3) not a valid set?
-- A) Because a set must contain exactly four things
-- B) Because the {ORDER.key.get_reference(phrase="order")} of things matters in a set
-- C) Because numbers cannot be members of a set
-- D) Because a set is an {ORDER.key.get_reference(phrase="unordered")} {COLLECTION.key.get_reference(phrase="collection")} of {DISTINCTNESS.key.get_reference(phrase="distinct")} things, and "1" appears twice
-Correct: D
+Is (2, 2, 3) a valid set?
+- A) Yes, because {ORDER.key.get_reference(phrase="order")} matters
+- B) No, because 2 appears twice
+- C) No, because numbers cannot be members
+- D) Yes, because it has four things
+Correct: B
 :::
 """
 

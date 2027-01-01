@@ -26,11 +26,11 @@ leaf, while "A"
 is not.
 
 :::question
-In this example, which {NODE.key.get_reference(phrase="nodes")} are leaves?
-- A) "A" only
-- B) "B" and "C": the {NODE.key.get_reference(phrase="nodes")} that do not have any {CHILD.key.get_reference(phrase="children")}
-- C) All three {NODE.key.get_reference(phrase="nodes")}
-- D) No {NODE.key.get_reference(phrase="node")}
+A {TREE.key.get_reference(phrase="tree")} has A with {CHILD.key.get_reference(phrase="children")} B and C; B has {CHILD.key.get_reference(phrase="child")} D, and C has no {CHILD.key.get_reference(phrase="children")}. Which {NODE.key.get_reference(phrase="nodes")} are leaves?
+- A) B and C
+- B) C and D
+- C) A and D
+- D) A, B, C, and D
 Correct: B
 :::
 """

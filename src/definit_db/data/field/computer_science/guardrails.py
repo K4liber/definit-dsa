@@ -45,7 +45,7 @@ which is not
 allowed. An answer that fails the check is blocked, and the customer gets a standard reply instead.
 
 :::question
-What are guardrails?
+An {APPLICATION.key.get_reference(phrase="application")} blocks an answer containing financial advice before showing it to a user. Which option best classifies this check?
 - A) {MACHINE_LEARNING_MODEL.key.get_reference(phrase="Model")} sizes
 - B) New languages
 - C) Written contracts

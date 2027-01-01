@@ -25,12 +25,12 @@ columns as the new rows gives A^T with rows ("1", "4"), ("2", "5"), and ("3", "6
 "6" at row 2, column 3 of A moves to row 3, column 2 of A^T.
 
 :::question
-Transposing is an {OPERATION.key.get_reference(phrase="operation")} on a {MATRIX.key.get_reference(phrase="matrix")}. What does it do?
-- A) Reverses the {ORDER.key.get_reference(phrase="order")} of its rows
-- B) Multiplies all entries by 2
-- C) Exchanges its rows and columns
-- D) Removes the last row
-Correct: C
+What is A^T when the {MATRIX.key.get_reference(phrase="matrix")} A has rows (1, 2), (3, 4), and (5, 6)?
+- A) Rows (1, 2), (3, 4), (5, 6)
+- B) Rows (1, 3, 5), (2, 4, 6)
+- C) Rows (2, 1), (4, 3), (6, 5)
+- D) Rows (5, 6), (3, 4), (1, 2)
+Correct: B
 :::
 """
 

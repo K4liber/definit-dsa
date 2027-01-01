@@ -33,11 +33,11 @@ the same {NODE_DEPTH.key.get_reference(phrase="depth")}, so this {FULL_BINARY_TR
 {BINARY_TREE.key.get_reference(phrase="binary tree")} is also perfect.
 
 :::question
-A {FULL_BINARY_TREE.key.get_reference(phrase="full binary tree")} is perfect when which additional {CONDITION.key.get_reference(phrase="condition")} holds?
-- A) When every internal {NODE.key.get_reference(phrase="node")} has one {CHILD.key.get_reference(phrase="child")}
-- B) When all {LEAF.key.get_reference(phrase="leaves")} are at the same {NODE_DEPTH.key.get_reference(phrase="depth")}
-- C) When the {TREE.key.get_reference(phrase="tree")} has no {LEAF.key.get_reference(phrase="leaves")}
-- D) When every {NODE.key.get_reference(phrase="node")} has at most two {CHILD.key.get_reference(phrase="children")}
+A {FULL_BINARY_TREE.key.get_reference(phrase="full binary tree")} has {LEAF.key.get_reference(phrase="leaves")} at {NODE_DEPTH.key.get_reference(phrase="depths")} 2 and 3. Is it perfect?
+- A) Yes, being full is enough
+- B) No, the {LEAF.key.get_reference(phrase="leaves")} are not at the same {NODE_DEPTH.key.get_reference(phrase="depth")}
+- C) Yes, because internal {NODE.key.get_reference(phrase="nodes")} have two {CHILD.key.get_reference(phrase="children")}
+- D) No, because it has no {LEAF.key.get_reference(phrase="leaves")}
 Correct: B
 :::
 """

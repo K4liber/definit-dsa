@@ -68,7 +68,7 @@ arrows indicates depth of recursion. The
 {CALL.key.get_reference(phrase="called")} with 1 (no further recursive {CALL.key.get_reference(phrase="calls")} are made).
 
 :::question
-In this example, what is this method of {SOLUTION.key.get_reference(phrase="solving")} a {PROBLEM.key.get_reference(phrase="problem")}?
+To {COMPUTATION.key.get_reference(phrase="compute")} `sum(n)`, a {FUNCTION.key.get_reference(phrase="function")} returns `n + sum(n-1)` until `sum(1) = 1`. Which option best classifies this method?
 - A) A {FUNCTION.key.get_reference(phrase="function")} with no {BASE_CASE.key.get_reference(phrase="base case")}
 - B) A {LIST.key.get_reference(phrase="list")} of {PROBLEM.key.get_reference(phrase="problems")}
 - C) A guess

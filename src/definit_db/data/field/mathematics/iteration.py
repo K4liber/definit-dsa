@@ -31,12 +31,12 @@ Counting from 1 to 3 takes three iterations: one
 {INSTRUCTION.key.get_reference("instruction")} carried out for each number.
 
 :::question
-In this example, what are the three single executions?
-- A) Additions
-- B) {PROBLEM.key.get_reference(phrase="Problems")}
-- C) Iterations
-- D) {INSTRUCTION.key.get_reference(phrase="Instructions")}
-Correct: C
+An {INSTRUCTION.key.get_reference(phrase="instruction")} is carried out once for each even number from 2 through 10. How many times is it carried out?
+- A) 4
+- B) 5
+- C) 6
+- D) 10
+Correct: B
 :::
 """
 

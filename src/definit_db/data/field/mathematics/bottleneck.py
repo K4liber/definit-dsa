@@ -42,12 +42,12 @@ bottleneck, since its {COMPLEXITY.key.get_reference("complexity")} grows faster 
 increases, so it dominates the {ALGORITHM.key.get_reference(phrase="algorithm")}'s overall running time.
 
 :::question
-In this example, which step is the bottleneck?
-- A) The scan step
-- B) Both equally
-- C) The {SORTING.key.get_reference(phrase="sorting")} step, since its {COMPLEXITY.key.get_reference(phrase="complexity")} dominates
-- D) Neither
-Correct: C
+An {ALGORITHM.key.get_reference(phrase="algorithm")} has three steps with {COMPLEXITY.key.get_reference(phrase="complexity")} `O(n)`, `O(n²)`, and `O(log n)`. Which step is the bottleneck?
+- A) `O(n)`
+- B) `O(n²)`
+- C) `O(log n)`
+- D) All three equally
+Correct: B
 :::
 """
 

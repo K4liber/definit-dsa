@@ -27,11 +27,11 @@ In the {EXPRESSION.key.get_reference()} 4y - 7 the coefficient of y is 4. In 6.0
 {EXPONENTIATION.key.get_reference(phrase="power")} of ten.
 
 :::question
-In this example, what is the coefficient of y in 4y - 7?
-- A) y
-- B) 7
-- C) 4
-- D) -7
+In the {EXPRESSION.key.get_reference(phrase="expression")} 9y + 2, what is the coefficient of y?
+- A) 2
+- B) 4
+- C) 9
+- D) y
 Correct: C
 :::
 """

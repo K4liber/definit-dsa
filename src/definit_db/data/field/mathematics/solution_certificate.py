@@ -21,7 +21,7 @@ To show that some numbers in `2, 4, 5, 8` add up to 9, give `4, 5` as a witness.
 and that their sum is 9.
 
 :::question
-In this example, what does the witness `4, 5` provide for the {PROBLEM.key.get_reference(phrase="problem")}?
+To verify that some available numbers sum to 12, a person receives `{{5, 7}}` and checks that both numbers are available and sum to 12. Which option describes what `{{5, 7}}` provides?
 - A) A new {PROBLEM.key.get_reference(phrase="problem")}
 - B) The method to find all answers
 - C) A {RANDOMNESS.key.get_reference(phrase="random")} guess

@@ -32,12 +32,12 @@ and ` banana` = 0.001, top-k sampling with k = 2 keeps only ` Paris` and ` a`. T
 which is about 0.14. ` Paris` is still the most likely choice, and ` banana` can never be selected.
 
 :::question
-In this example, what does top-k sampling with k=2 allow?
-- A) Only ` Paris` and ` a`
-- B) All four {TOKEN.key.get_reference(phrase="tokens")}
-- C) Only ` banana`
-- D) No {TOKEN.key.get_reference(phrase="tokens")}
-Correct: A
+Using the same {PROBABILITY.key.get_reference(phrase="probabilities")}, what is the scaled {PROBABILITY.key.get_reference(phrase="probability")} of ` Paris` when top-k sampling uses k = 3?
+- A) 0.6
+- B) 0.75
+- C) 0.8
+- D) 0.86
+Correct: C
 :::
 """
 

@@ -31,11 +31,11 @@ to 1010 and 1100 produces 1000: each {OUTPUT.key.get_reference(phrase="output")}
 {INPUT_DATA.key.get_reference(phrase="input")} {BIT.key.get_reference(phrase="bits")} are 1.
 
 :::question
-In this example, what does applying bitwise {AND_OPERATOR.key.get_reference(phrase="AND")} to 1010 and 1100 produce?
-- A) 1110
-- B) 1000
-- C) 0010
-- D) 1010
+What does applying bitwise {AND_OPERATOR.key.get_reference(phrase="AND")} to 1010 and 0110 produce?
+- A) 1010
+- B) 0010
+- C) 1110
+- D) 0100
 Correct: B
 :::
 """

@@ -19,12 +19,12 @@ A photo and a written description of the photo give {INFORMATION.key.get_referen
 the same subject in two modalities.
 
 :::question
-In this example, what are the photo and written description two of?
-- A) Modalities
-- B) Languages
-- C) Pictures
-- D) Sounds
-Correct: A
+Which pair gives {INFORMATION.key.get_reference(phrase="information")} in two modalities?
+- A) Two photos
+- B) Two sounds
+- C) A photo and audio
+- D) Two written descriptions
+Correct: C
 :::
 """
 

@@ -39,12 +39,12 @@ gives 00100000 (32): two zeros enter from the left, and the original sign {BIT.k
 treated as ordinary {DATA.key.get_reference(phrase="data")}.
 
 :::question
-What fills the vacated leftmost positions in a logical right shift?
-- A) Copies of the sign {BIT.key.get_reference(phrase="bit")}
-- B) Ones
-- C) Zeros, regardless of the sign
-- D) {RANDOMNESS.key.get_reference(phrase="Random")} {BIT.key.get_reference(phrase="bits")}
-Correct: C
+What is the 8-{BIT.key.get_reference(phrase="bit")} value after a logical right shift of 10000000 by 1?
+- A) 10000000
+- B) 01000000
+- C) 11000000
+- D) 00100000
+Correct: B
 :::
 """
 

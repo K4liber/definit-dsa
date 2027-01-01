@@ -24,12 +24,12 @@ are just values, but when interpreted as "scores out of 100", they convey
 {INFORMATION.key.get_reference(phrase="information")} about how well a group of students performed.
 
 :::question
-In this example, when do the numbers (72, 85, 90) convey {INFORMATION.key.get_reference(phrase="information")}?
-- A) Always, on their own
-- B) Never
-- C) When interpreted as "scores out of 100": the values describe quantities that can be interpreted formally
-- D) Only when numbers are large
-Correct: C
+When do the values 80 and 90 convey {INFORMATION.key.get_reference(phrase="information")}?
+- A) When read as exam scores
+- B) When the numbers are larger
+- C) When they are written differently
+- D) Never
+Correct: A
 :::
 """
 

@@ -24,9 +24,9 @@ more than 7/2 = 3.5, 1 is the majority element of the {SEQUENCE.key.get_referenc
 3.5, so it is not a majority element.
 
 :::question
-In this example, which {ITEM.key.get_reference(phrase="item")} is the majority element?
+In the {SEQUENCE.key.get_reference(phrase="sequence")} (6, 6, 2, 6, 2, 6, 2), which {ITEM.key.get_reference(phrase="item")} is the majority element?
 - A) 2
-- B) 1
+- B) 6
 - C) Both
 - D) Neither
 Correct: B

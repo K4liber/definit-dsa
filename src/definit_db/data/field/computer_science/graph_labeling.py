@@ -30,11 +30,11 @@ assignment is a valid {LABEL.key.get_reference(phrase="labeling")}; whether it s
 receive different {LABEL.key.get_reference(phrase="labels")}.
 
 :::question
-What is graph labeling?
-- A) Assigning {LABEL.key.get_reference(phrase="labels")}, traditionally {MATHEMATICS_INTEGER.key.get_reference(phrase="integers")}, to {EDGE.key.get_reference(phrase="edges")} and/or {NODE.key.get_reference(phrase="nodes")} of a {GRAPH.key.get_reference(phrase="graph")}
-- B) Coloring a {GRAPH.key.get_reference(phrase="graph")}
-- C) Counting a {GRAPH.key.get_reference(phrase="graph")}
-- D) Drawing a {GRAPH.key.get_reference(phrase="graph")}
+In a {GRAPH.key.get_reference(phrase="graph")}, which assignment is a valid {LABEL.key.get_reference(phrase="labeling")}?
+- A) A = 2, B = 4, C = 6
+- B) Only the {EDGE.key.get_reference(phrase="edges")} are marked
+- C) The {GRAPH.key.get_reference(phrase="graph")} is large
+- D) The {GRAPH.key.get_reference(phrase="graph")} is drawn
 Correct: A
 :::
 """

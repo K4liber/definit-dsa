@@ -40,12 +40,12 @@ own language, but the underlying {INSTRUCTION.key.get_reference(phrase="instruct
 representation differs.
 
 :::question
-What is code?
-- A) A physical component
-- B) A {DATA.key.get_reference(phrase="data")} value
-- C) The textual form of a {PROGRAM.key.get_reference(phrase="program")} written in a {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming language")}: a {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} a {COMPUTER.key.get_reference(phrase="computer")} can {PARSING.key.get_reference(phrase="parse")} and execute
-- D) A user interface
-Correct: C
+The same {INSTRUCTION.key.get_reference(phrase="instruction")} is written `a+b` and `ADD a b` in two {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming languages")}. What changes?
+- A) Only the text used to write them
+- B) The underlying logic
+- C) The {COMPUTER.key.get_reference(phrase="computer")}
+- D) The physical component
+Correct: A
 :::
 """
 

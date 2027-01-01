@@ -25,12 +25,12 @@ A positive {INTEGER.key.get_reference("integer")} greater than 1 that is not a
 1 is not composite either, since it has no positive {DIVISOR.key.get_reference(phrase="divisor")} other than itself.
 
 :::question
-Which of the following is a composite number: a positive {INTEGER.key.get_reference(phrase="integer")} greater than 1 that is not {PRIME_NUMBER.key.get_reference(phrase="prime")}?
-- A) 2
-- B) 9
-- C) 7
-- D) 1
-Correct: B
+Which number is composite?
+- A) 11
+- B) 13
+- C) 15
+- D) 17
+Correct: C
 :::
 """
 

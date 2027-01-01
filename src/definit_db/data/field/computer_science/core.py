@@ -38,12 +38,12 @@ A quad-core {PROCESSOR.key.get_reference(phrase="processor")} has four cores, ea
 all at the same time, with each core unaware of the others' work.
 
 :::question
-What is a core?
-- A) A whole {COMPUTER.key.get_reference(phrase="computer")}
-- B) A {PROGRAM.key.get_reference(phrase="program")}
-- C) A user screen
-- D) An independent processing unit within a {PROCESSOR.key.get_reference(phrase="processor")} that can execute {INSTRUCTION.key.get_reference(phrase="instructions")} independently of other cores
-Correct: D
+One core fails while three others remain available. What can the other three do?
+- A) They must all stop
+- B) They can continue their work independently
+- C) They become one core
+- D) They share one task
+Correct: B
 :::
 """
 

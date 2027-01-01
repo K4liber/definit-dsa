@@ -30,10 +30,10 @@ space belongs to the token that follows it. A rare word is usually split into sm
 `unbelievable` may become the tokens `un`, `believ` and `able`.
 
 :::question
-In this example, how can `I like apples` be split into tokens?
-- A) `I`, ` like`, ` apples`
-- B) `Ilikeapples`
-- C) `I`, `l`, `i`, `k`, `e`
+How can the text `I like dogs` be split into tokens when the space belongs to the token that follows it?
+- A) `I`, ` like`, ` dogs`
+- B) `I`, `like`, `dogs`
+- C) `Ilike dogs`
 - D) One token per letter
 Correct: A
 :::

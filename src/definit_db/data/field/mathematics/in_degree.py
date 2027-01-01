@@ -27,12 +27,12 @@ into "A",
 so the in-degree of "A" is 0.
 
 :::question
-In this example, what is the in-degree of {NODE.key.get_reference(phrase="node")} "C"?
+In a {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} with {EDGE.key.get_reference(phrase="edges")} A→D, B→D, C→D, what is the in-degree of {NODE.key.get_reference(phrase="node")} D?
 - A) 0
 - B) 1
 - C) 2
 - D) 3
-Correct: C
+Correct: D
 :::
 """
 

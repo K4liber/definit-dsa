@@ -47,11 +47,11 @@ An {APPLICATION.key.get_reference(phrase="application")} uses a
 {TOKEN.key.get_reference(phrase="tokens")}, the oldest {MESSAGE.key.get_reference(phrase="messages")} are left out.
 
 :::question
-What is a token budget?
-- A) A price {LIST.key.get_reference(phrase="list")}
-- B) A limit on the number of {TOKEN.key.get_reference(phrase="tokens")} a request, conversation, or {AGENT.key.get_reference(phrase="agent")} may use, divided between parts of the {CONTEXT.key.get_reference(phrase="context")}
-- C) A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} size
-- D) A time limit
+A request has an 8,000 {TOKEN.key.get_reference(phrase="token")} budget: 500 for the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}, 2,000 for documents, 3,500 for history, and 2,000 for {COMPLETION.key.get_reference(phrase="completion")}. If history grows to 4,000, what happens?
+- A) The price increases
+- B) Some old history must be left out
+- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} size becomes twice as large
+- D) The time limit changes
 Correct: B
 :::
 """

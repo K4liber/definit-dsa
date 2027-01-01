@@ -40,7 +40,7 @@ answers `In 1564`. If only the last question were sent, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} would not know who `he` is.
 
 :::question
-Why must the conversation history be sent with every new {MESSAGE.key.get_reference(phrase="message")}?
+A user first asks `Who wrote Hamlet?` and then `When was he born?`, but only the second {MESSAGE.key.get_reference(phrase="message")} is sent. Why is the earlier {MESSAGE.key.get_reference(phrase="message")} needed to understand `he`?
 - A) To make {MESSAGE.key.get_reference(phrase="messages")} shorter
 - B) To increase the {CONTEXT_WINDOW.key.get_reference(phrase="context window")}
 - C) Because the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} keeps no {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} between requests; only through the history does it know what was said before

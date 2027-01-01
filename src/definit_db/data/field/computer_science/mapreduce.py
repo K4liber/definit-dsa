@@ -50,7 +50,7 @@ word. Because the {MAP.key.get_reference(phrase="map")} and reduce work is sprea
 {PARALLELISM.key.get_reference(phrase="parallel")} and finishes much faster than reading the documents one by one.
 
 :::question
-In MapReduce, what does the reduce phase do?
+After {MAP.key.get_reference(phrase="map")} {WORKER.key.get_reference(phrase="workers")} produce `(word, 1)` pairs, what does the reduce phase do with pairs for the same word?
 - A) {TRANSFORMATION.key.get_reference(phrase="Transforms")} {INPUT_DATA.key.get_reference(phrase="input")} records into {KEY.key.get_reference(phrase="key")}/value pairs
 - B) {SORTING.key.get_reference(phrase="Sorts")} the {DATASET.key.get_reference(phrase="dataset")}
 - C) Aggregates the intermediate values for each {KEY.key.get_reference(phrase="key")}

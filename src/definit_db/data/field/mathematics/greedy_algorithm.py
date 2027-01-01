@@ -36,12 +36,12 @@ could find a shorter {PATH.key.get_reference()} with a more {EFFICIENCY.key.get_
 how to omit obstacles.
 
 :::question
-How does a greedy {ALGORITHM.key.get_reference(phrase="algorithm")} build a {SOLUTION.key.get_reference(phrase="solution")}?
-- A) By trying every possibility
-- B) Piece by piece, always choosing the next piece with the most immediate benefit
-- C) By working backwards from the goal
-- D) By {RANDOMNESS.key.get_reference(phrase="random")} choices
-Correct: B
+A greedy algorithm selecting values for 15 always takes the largest available first. With values 1, 5, and 10, which does it take first?
+- A) 1
+- B) 5
+- C) 10
+- D) 15
+Correct: C
 :::
 """
 

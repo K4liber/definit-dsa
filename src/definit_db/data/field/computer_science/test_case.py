@@ -41,7 +41,7 @@ test case checks the {FUNCTION.key.get_reference(phrase="function")} against one
 cases build confidence that the {FUNCTION.key.get_reference(phrase="function")} works in general.
 
 :::question
-What defines a single test case?
+A single check uses the {INPUT_DATA.key.get_reference(phrase="input")} `[3, 1, 2]` and expects `[1, 2, 3]`. Which option best classifies this check?
 - A) Many {TEST.key.get_reference(phrase="tests")} together
 - B) A specific {MATHEMATICS_SET.key.get_reference(phrase="set")} of {INPUT_DATA.key.get_reference(phrase="inputs")}, evaluation {CRITERION.key.get_reference(phrase="criteria")}, and expected {RESULT.key.get_reference(phrase="results")}
 - C) A {TEST.key.get_reference(phrase="test")} {RESULT.key.get_reference(phrase="result")}

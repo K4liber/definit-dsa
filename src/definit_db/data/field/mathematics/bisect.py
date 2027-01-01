@@ -31,12 +31,12 @@ equal values are already present.
   bisect_right(5) → {INDEX.key.get_reference("index")} 4  (rightmost position after existing 5s)
 
 :::question
-On the {SORTING.key.get_reference(phrase="sorted")} {SEQUENCE.key.get_reference(phrase="sequence")} [1, 3, 5, 7, 9], what does bisect(4) return?
-- A) {INDEX.key.get_reference(phrase="Index")} 0
-- B) {INDEX.key.get_reference(phrase="Index")} 4
-- C) The value 4
-- D) {INDEX.key.get_reference(phrase="Index")} 2, the position between 3 and 5 where 4 should be inserted
-Correct: D
+On the {SORTING.key.get_reference(phrase="sorted")} {SEQUENCE.key.get_reference(phrase="sequence")} [1, 3, 5, 7, 9], what {INDEX.key.get_reference(phrase="index")} does bisect(6) return?
+- A) 2
+- B) 3
+- C) 6
+- D) 4
+Correct: B
 :::
 """
 

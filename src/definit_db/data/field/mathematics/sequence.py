@@ -25,7 +25,7 @@ The sequence (3, 3, 5) lists three {OBJECT.key.get_reference(phrase="objects")} 
 so it is different from the sequence (5, 3, 3).
 
 :::question
-In this example, why do these two sequences differ?
+The sequences `(2, 2, 5)` and `(5, 2, 2)` contain the same {OBJECT.key.get_reference(phrase="objects")}. Which option explains why they differ?
 - A) Because a sequence is a {COLLECTION.key.get_reference(phrase="collection")} in which repetitions are allowed and {ORDER.key.get_reference(phrase="order")} matters
 - B) Because sequences never allow repetitions
 - C) Because they contain different {OBJECT.key.get_reference(phrase="objects")}

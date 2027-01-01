@@ -30,12 +30,12 @@ but P(A) * P(B) = 1/2 * 1/6 = 1/12, which is not equal to 1/6 — so A and B are
 roll is 4 guarantees that it is also even.
 
 :::question
-When are two {PROBABILITY_EVENT.key.get_reference(phrase="events")} A and B independent?
-- A) When P(A and B) = 0
-- B) When A and B cannot occur at the same time
-- C) When P(A) = P(B)
-- D) When P(A and B) = P(A) × P(B): the occurrence of one does not change the {PROBABILITY.key.get_reference(phrase="probability")} of the other
-Correct: D
+For a coin used twice, P(A) = 1/2, P(B) = 1/2, and P(A and B) = 1/4. Are A and B independent?
+- A) Yes, P(A and B) equals P(A) × P(B)
+- B) No, they never occur together
+- C) No, they cannot occur together
+- D) No, only because the {PROBABILITY.key.get_reference(phrase="probabilities")} are equal
+Correct: A
 :::
 """
 

@@ -29,12 +29,12 @@ The {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 3, 4) is not a palind
 does not match position 3 (value 4).
 
 :::question
-In this example, why is the {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 3, 2, 1) a palindrome?
-- A) Because it has no repeated {ITEM.key.get_reference(phrase="items")}
-- B) Because it reads the same forwards and backwards: the {ITEM.key.get_reference(phrase="item")} at each {INDEX.key.get_reference(phrase="index")} i equals the {ITEM.key.get_reference(phrase="item")} at position n-1-i
-- C) Because all {ITEM.key.get_reference(phrase="items")} are equal
-- D) Because it has odd length
-Correct: B
+Is the {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 2, 1) a palindrome?
+- A) Yes, it reads the same forwards and backwards
+- B) No, because {ITEM.key.get_reference(phrase="items")} repeat
+- C) No, because not all {ITEM.key.get_reference(phrase="items")} are equal
+- D) No, because its length is even
+Correct: A
 :::
 """
 

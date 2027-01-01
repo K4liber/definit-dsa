@@ -31,7 +31,7 @@ is then combined with "4" to {SOLUTION.key.get_reference(phrase="solve")}
 the original {PROBLEM.key.get_reference(phrase="problem")}.
 
 :::question
-In this example, what is "add 2 and 3"?
+The {PROBLEM.key.get_reference(phrase="problem")} of adding 1, 2, and 3 is split so that adding 1 and 2 is {SOLUTION.key.get_reference(phrase="solved")} first, then combined with 3. Which option best classifies adding 1 and 2?
 - A) The original {PROBLEM.key.get_reference(phrase="problem")}
 - B) A {RESULT.key.get_reference(phrase="result")} of the original {PROBLEM.key.get_reference(phrase="problem")}
 - C) A smaller {PROBLEM.key.get_reference(phrase="problem")} derived from a larger one

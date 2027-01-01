@@ -22,7 +22,7 @@ A device reports slightly different values each time even when the actual temper
 small differences are noise.
 
 :::question
-In this example, what are these small differences?
+The same temperature produces slightly different values on repeated checks. Which option best classifies the differences?
 - A) Patterns
 - B) The {DATA.key.get_reference(phrase="data")} itself
 - C) Noise: {VARIATION.key.get_reference(phrase="variation")} in {DATA.key.get_reference(phrase="data")} that does not come from the pattern we want to learn

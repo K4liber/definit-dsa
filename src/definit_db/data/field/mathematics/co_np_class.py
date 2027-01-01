@@ -61,12 +61,12 @@ in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_referen
 satisfying the Co-NP definition.
 
 :::question
-A decision {PROBLEM.key.get_reference(phrase="problem")} is in Co-NP if what holds?
-- A) Its {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} has no {INPUT_DATA.key.get_reference(phrase="instances")}
-- B) It has no {SOLUTION.key.get_reference(phrase="solution")}
-- C) Its {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} is in {NP_CLASS.key.get_reference(phrase="NP")}: the 'no' {INPUT_DATA.key.get_reference(phrase="instances")} can be verified in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
-- D) It has no {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")}
-Correct: C
+The {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} of a decision {PROBLEM.key.get_reference(phrase="problem")} Z is in {NP_CLASS.key.get_reference(phrase="NP")}. For Z itself, which {INPUT_DATA.key.get_reference(phrase="instances")} can be verified in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time?
+- A) The yes {INPUT_DATA.key.get_reference(phrase="instances")}
+- B) The no {INPUT_DATA.key.get_reference(phrase="instances")}
+- C) Every {INPUT_DATA.key.get_reference(phrase="instance")}
+- D) No {INPUT_DATA.key.get_reference(phrase="instance")}
+Correct: B
 :::
 """
 

@@ -36,11 +36,11 @@ its last {BIT.key.get_reference(phrase="binary digit")} is 0, so the check can b
 {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} test instead of division.
 
 :::question
-In this example, what makes 'even {INTEGER.key.get_reference(phrase="integer")}' a special case?
-- A) It adds the {CONDITION.key.get_reference(phrase="condition")} '{DIVISOR.key.get_reference(phrase="divisible")} by 2', making it a more specific situation
-- B) It is a {BOUNDARY.key.get_reference(phrase="boundary")} {CONDITION.key.get_reference(phrase="condition")}
-- C) It is an edge case
-- D) It is a broader category
+Within {INTEGER.key.get_reference(phrase="integers")}, what makes "negative {INTEGER.key.get_reference(phrase="integer")}" a special case?
+- A) It adds the {CONDITION.key.get_reference(phrase="condition")} of being less than 0
+- B) It is a broader category
+- C) It is a {BOUNDARY.key.get_reference(phrase="boundary")}
+- D) It is an {EDGE_CASE.key.get_reference(phrase="edge case")}
 Correct: A
 :::
 """

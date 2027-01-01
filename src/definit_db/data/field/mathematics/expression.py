@@ -24,11 +24,11 @@ A combination of {OBJECT.key.get_reference(phrase="objects")} and
 {OPERATION.key.get_reference(phrase="operation")} produces the {RESULT.key.get_reference(phrase="result")} 5.
 
 :::question
-What is "2 + 3"?
-- A) An {OPERATION.key.get_reference(phrase="operation")} with no {OBJECT.key.get_reference(phrase="objects")}
-- B) A {RESULT.key.get_reference(phrase="result")} that needs no work
-- C) A combination of {OBJECT.key.get_reference(phrase="objects")} and {OPERATION.key.get_reference(phrase="operations")} that represents a value and produces the {RESULT.key.get_reference(phrase="result")} 5 when evaluated
-- D) A single {OBJECT.key.get_reference(phrase="object")}
+What does 4 + 6 produce when evaluated?
+- A) 4
+- B) 6
+- C) 10
+- D) 46
 Correct: C
 :::
 """

@@ -24,11 +24,11 @@ as `Hello` is built from five
 characters taken together, and each one can be inspected, compared, or replaced independently of the others.
 
 :::question
-In this example, how many characters is `Hello` built from?
-- A) One
-- B) Five
-- C) Ten
-- D) Two
+How many characters is `Hi!` built from?
+- A) Two
+- B) Three
+- C) Four
+- D) Five
 Correct: B
 :::
 """

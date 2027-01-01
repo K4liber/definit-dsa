@@ -50,12 +50,12 @@ a small file. The base
 unchanged, and it can be combined with many such files, one for each task.
 
 :::question
-How does LoRA fine-tune a {PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")}?
-- A) It changes all {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
-- B) It increases the {COMPUTER_MEMORY.key.get_reference(phrase="memory")} used by the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
-- C) It leaves the {PRETRAINING.key.get_reference(phrase="pretrained")} {MODEL_PARAMETER.key.get_reference(phrase="parameters")} unchanged and {TRAINING.key.get_reference(phrase="trains")} only a small number of new {MODEL_PARAMETER.key.get_reference(phrase="parameters")} organized as pairs of small {MATRIX.key.get_reference(phrase="matrices")}
-- D) It {TRAINING.key.get_reference(phrase="trains")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} from scratch
-Correct: C
+A {PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} has 7 billion {MODEL_PARAMETER.key.get_reference(phrase="parameters")}. LoRA {TRAINING.key.get_reference(phrase="trains")} new values equal to 0.5% of that count. How many values are {TRAINING.key.get_reference(phrase="trained")}?
+- A) 7 million
+- B) 35 million
+- C) 70 million
+- D) 700 million
+Correct: B
 :::
 """
 

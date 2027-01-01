@@ -36,12 +36,12 @@ only a limited count of significant {DIGIT.key.get_reference(phrase="digits")} c
 {DIGIT.key.get_reference(phrase="digits")} beyond that are rounded away.
 
 :::question
-In this example, what is the mantissa?
-- A) 23
-- B) 10
-- C) 6.022
-- D) 6.022 x 10^23
-Correct: C
+If the mantissa {STORAGE.key.get_reference(phrase="stores")} only 2 significant {DIGIT.key.get_reference(phrase="digits")}, what happens to 4.56?
+- A) It stays 4.56
+- B) It becomes 4.6
+- C) It becomes 4.5
+- D) It becomes 456
+Correct: B
 :::
 """
 

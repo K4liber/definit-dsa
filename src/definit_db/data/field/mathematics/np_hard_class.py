@@ -80,12 +80,12 @@ also does not need to be in {NP_CLASS.key.get_reference(phrase="NP")}:
 be verifiable in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}.
 
 :::question
-What makes a {PROBLEM.key.get_reference(phrase="problem")} NP-Hard?
-- A) It is in {P_CLASS.key.get_reference(phrase="P")}
-- B) It can be {SOLUTION.key.get_reference(phrase="solved")} in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
-- C) Every {PROBLEM.key.get_reference(phrase="problem")} in {NP_CLASS.key.get_reference(phrase="NP")} can be {POLYNOMIAL_REDUCTION.key.get_reference(phrase="reduced")} to it in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
-- D) It has no {SOLUTION.key.get_reference(phrase="solution")}
-Correct: C
+To prove that {PROBLEM.key.get_reference(phrase="problem")} H is NP-Hard using a known NP-Hard {PROBLEM.key.get_reference(phrase="problem")} G, which {REDUCTION.key.get_reference(phrase="reduction")} suffices?
+- A) {REDUCTION.key.get_reference(phrase="Reduce")} H to G in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}
+- B) {REDUCTION.key.get_reference(phrase="Reduce")} G to H in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}
+- C) {SOLUTION.key.get_reference(phrase="Solve")} H in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}
+- D) Prove that H is in {NP_CLASS.key.get_reference(phrase="NP")}
+Correct: B
 :::
 """
 

@@ -30,12 +30,12 @@ number of values, the median is the average of
 the two middle values, 2 and 3, which is 2.5.
 
 :::question
-In this example, what is the median of the {SEQUENCE.key.get_reference(phrase="sequence")} (3, 1, 4, 2)?
-- A) 2
-- B) 2.5
-- C) 3
-- D) 1.5
-Correct: B
+What is the median of the {SEQUENCE.key.get_reference(phrase="sequence")} (10, 2, 6, 4)?
+- A) 3
+- B) 4
+- C) 5
+- D) 6
+Correct: C
 :::
 """
 

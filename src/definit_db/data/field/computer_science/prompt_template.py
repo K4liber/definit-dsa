@@ -31,7 +31,7 @@ review: `Classify this review as positive or negative: The battery lasts forever
 {INSTRUCTION.key.get_reference(phrase="instruction")} is the same for every review; only the inserted text changes.
 
 :::question
-In this example, what is `{{review}}`?
+A template contains `{{review}}`, and an {APPLICATION.key.get_reference(phrase="application")} fills it with a different review each time. Which option best classifies `{{review}}`?
 - A) A placeholder filled with a concrete value each time the template is used
 - B) A final value
 - C) A fixed {INSTRUCTION.key.get_reference(phrase="instruction")}

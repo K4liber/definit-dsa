@@ -31,7 +31,7 @@ number (e.g. 6.5, 8.2, 11.0), allowing direct comparison — a vehicle rated 6.5
 uses less fuel than one rated 8.2.
 
 :::question
-In this example, what is the number assigned to each vehicle?
+Vehicles receive fuel-use numbers 7.1 and 9.4 so they can be compared on a common {SCALE.key.get_reference(phrase="scale")}. Which option best classifies these numbers?
 - A) A metric: a quantifiable measure, expressed as a number, that assigns a numerical value to each {OBJECT.key.get_reference(phrase="object")} being studied so they can be compared on a common {SCALE.key.get_reference(phrase="scale")}
 - B) A {UNIT.key.get_reference(phrase="unit")} of time
 - C) The starting {OBJECT.key.get_reference(phrase="object")} on a {SCALE.key.get_reference(phrase="scale")}

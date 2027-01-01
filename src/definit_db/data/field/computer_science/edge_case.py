@@ -38,12 +38,12 @@ For a {FUNCTION.key.get_reference(phrase="function")} that finds the smallest {I
 crashing or returning a wrong {RESULT.key.get_reference(phrase="result")}.
 
 :::question
-In this example, which {INPUT_DATA.key.get_reference(phrase="input")} is an edge case?
-- A) A {LIST.key.get_reference(phrase="list")} of 100 {SORTING.key.get_reference(phrase="sorted")} numbers
-- B) A {LIST.key.get_reference(phrase="list")} of {RANDOMNESS.key.get_reference(phrase="random")} numbers
-- C) A {LIST.key.get_reference(phrase="list")} of 10 numbers
-- D) The empty {LIST.key.get_reference(phrase="list")}
-Correct: D
+For a {FUNCTION.key.get_reference(phrase="function")} that divides one number by another, which {INPUT_DATA.key.get_reference(phrase="input")} is an edge case?
+- A) The second number is 0
+- B) The second number is 2
+- C) The first number is 10
+- D) Both numbers are positive
+Correct: A
 :::
 """
 

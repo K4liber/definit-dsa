@@ -46,7 +46,7 @@ the numbers is used to compare two
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}.
 
 :::question
-What is an advantage of LLM-as-a-judge over {HUMAN_EVALUATION.key.get_reference(phrase="human evaluation")}?
+A team runs the same check after every {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} change without asking people. Which option identifies the advantage over {HUMAN_EVALUATION.key.get_reference(phrase="human evaluation")}?
 - A) It is slower
 - B) It needs more people
 - C) It is faster and cheaper, and it can run after every change

@@ -37,7 +37,7 @@ rewrites its simple {LOOP.key.get_reference(phrase="loop")} into obfuscated
 {CODE.key.get_reference(phrase="code")} far harder to read, debug, and extend.
 
 :::question
-In this example, what is the developer's change an example of?
+A developer adds complex tricks to a {PROGRAM.key.get_reference(phrase="program")} used for only 10 records, making the {CODE.key.get_reference(phrase="code")} harder to read for a negligible gain. Which option classifies this change?
 - A) Justified {OPTIMIZATION.key.get_reference(phrase="optimization")}
 - B) Over-optimization
 - C) Under-{OPTIMIZATION.key.get_reference(phrase="optimization")}

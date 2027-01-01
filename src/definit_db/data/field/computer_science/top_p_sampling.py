@@ -37,12 +37,12 @@ probable {TOKEN.key.get_reference(phrase="token")} already has
 {TOKEN.key.get_reference(phrase="token")} alone.
 
 :::question
-How does top-p sampling differ from {TOP_K_SAMPLING.key.get_reference(phrase="top-k sampling")}?
-- A) The number of kept {TOKEN.key.get_reference(phrase="tokens")} is fixed
-- B) It uses no {PROBABILITY.key.get_reference(phrase="probabilities")}
-- C) The number of kept {TOKEN.key.get_reference(phrase="tokens")} changes from step to step: the smallest group of most probable {TOKEN.key.get_reference(phrase="tokens")} whose {PROBABILITY.key.get_reference(phrase="probabilities")} add up to at least p
-- D) It always keeps one {TOKEN.key.get_reference(phrase="token")}
-Correct: C
+The most probable {TOKEN.key.get_reference(phrase="tokens")} have {PROBABILITY.key.get_reference(phrase="probabilities")} 0.5, 0.3, and 0.2, and p = 0.7. Which {TOKEN.key.get_reference(phrase="tokens")} does top-p sampling keep?
+- A) Only the first {TOKEN.key.get_reference(phrase="token")}
+- B) The first two {TOKEN.key.get_reference(phrase="tokens")}
+- C) All three {TOKEN.key.get_reference(phrase="tokens")}
+- D) The last two {TOKEN.key.get_reference(phrase="tokens")}
+Correct: B
 :::
 """
 

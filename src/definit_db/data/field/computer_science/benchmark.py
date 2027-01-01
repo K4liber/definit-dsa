@@ -42,7 +42,7 @@ first {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} ranks higher, a
 other way around.
 
 :::question
-What does a high benchmark score guarantee?
+One system scores 90% on a school benchmark and 70% on another benchmark, while a second system gets the reverse scores. What does the school score alone guarantee?
 - A) Everything
 - B) General intelligence
 - C) Nothing beyond performance on its own tasks

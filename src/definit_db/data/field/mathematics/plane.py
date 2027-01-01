@@ -24,12 +24,12 @@ A straight line drawn between any two {POINT.key.get_reference(phrase="points")}
 line lies within the plane.
 
 :::question
-What is a plane?
-- A) An exact position with no size or shape
-- B) A {POINT.key.get_reference(phrase="point")} where two lines meet
-- C) A flat, two-dimensional surface that extends indefinitely, on which {POINT.key.get_reference(phrase="points")}, lines, and figures are studied
-- D) A finite sheet of paper and nothing more
-Correct: C
+Two {POINT.key.get_reference(phrase="points")} are drawn on a flat surface, and every straight line between them stays on it. What does this show about the surface?
+- A) It is flat and two-dimensional
+- B) It is an exact position
+- C) It is only a finite sheet
+- D) It is a circle
+Correct: A
 :::
 """
 

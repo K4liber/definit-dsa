@@ -20,12 +20,12 @@ A common signed representation using eight {BIT.key.get_reference(phrase="bits")
 represent -1 but not 200.
 
 :::question
-In this example, which value can the representation not represent?
+A common signed representation using eight {BIT.key.get_reference(phrase="bits")} covers -128 through 127. Which new value can it not represent?
 - A) -1
-- B) 200
-- C) 0
-- D) 127
-Correct: B
+- B) 0
+- C) 127
+- D) 128
+Correct: D
 :::
 """
 

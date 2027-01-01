@@ -39,11 +39,11 @@ repeating this cycle millions of times per second to run an entire {PROGRAM.key.
 containing thousands of {INSTRUCTION.key.get_reference(phrase="instructions")}.
 
 :::question
-In this example, what kind of {HARDWARE.key.get_reference(phrase="hardware")} component performs the addition?
-- A) The {DISK.key.get_reference(phrase="disk")}
-- B) The processor
-- C) The keyboard
-- D) The monitor
+The processor reads values 6 and 7 from {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and executes 6 × 7. What {RESULT.key.get_reference(phrase="result")} does it write back?
+- A) 13
+- B) 42
+- C) 67
+- D) 76
 Correct: B
 :::
 """

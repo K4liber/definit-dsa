@@ -29,7 +29,7 @@ case correctly,
 without yet building anything.
 
 :::question
-In this example, what does the conceptual {TEST.key.get_reference(phrase="test")} check?
+Before anything is built, a designer specifies how a failure case should be handled. Which option best classifies this check?
 - A) The correctness of running {CODE.key.get_reference(phrase="code")}
 - B) The speed of a {PROGRAM.key.get_reference(phrase="program")}
 - C) The understanding of an idea, model, or design, rather than the execution of {CODE.key.get_reference(phrase="code")}

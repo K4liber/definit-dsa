@@ -34,7 +34,7 @@ record {STORAGE.key.get_reference(phrase="storing")} student grades, the student
 {UNIQUENESS.key.get_reference(phrase="uniquely")} identifies each record.
 
 :::question
-In this example, what does a key enable?
+Student records are looked up by a {UNIQUENESS.key.get_reference(phrase="unique")} number. Which option describes what this key provides?
 - A) Slower searches
 - B) {RANDOMNESS.key.get_reference(phrase="Random")} access only
 - C) {EFFICIENCY.key.get_reference(phrase="Efficient")} search, insertion, and deletion by determining where {DATA.key.get_reference(phrase="data")} is {STORAGE.key.get_reference(phrase="stored")} or how it is {ORDER.key.get_reference(phrase="ordered")}

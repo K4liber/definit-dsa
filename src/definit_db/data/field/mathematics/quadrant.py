@@ -38,12 +38,12 @@ southwest, and southeast — which is the spatial layout a {QUADTREE.key.get_ref
 {CHILD.key.get_reference(phrase="child")} regions.
 
 :::question
-In this example, into how many quadrants do the {AXIS.key.get_reference(phrase="axes")} divide the {CARTESIAN_PLANE.key.get_reference(phrase="Cartesian plane")}?
-- A) Two
-- B) Four
-- C) Eight
-- D) One
-Correct: B
+In the {CARTESIAN_PLANE.key.get_reference(phrase="Cartesian plane")}, which quadrant contains the {POINT.key.get_reference(phrase="point")} (-2, -5)?
+- A) Quadrant I
+- B) Quadrant II
+- C) Quadrant III
+- D) Quadrant IV
+Correct: C
 :::
 """
 

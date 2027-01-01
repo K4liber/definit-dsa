@@ -38,12 +38,12 @@ even though both came from the same
 {PROGRAM.key.get_reference(phrase="program")}.
 
 :::question
-In this example, what does running the same {PROGRAM.key.get_reference(phrase="program")} twice create?
-- A) One process shared by both runs
-- B) Two {PROGRAM.key.get_reference(phrase="programs")}
-- C) No process
-- D) Two processes, each with its own memory and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")}
-Correct: D
+If the same {PROGRAM.key.get_reference(phrase="program")} is run three times, what is created?
+- A) One process shared by all runs
+- B) Three processes, each with its own {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")}
+- C) Three {PROGRAM.key.get_reference(phrase="programs")}
+- D) No process
+Correct: B
 :::
 """
 

@@ -61,7 +61,7 @@ n = 1 000 000:  3n + 7 = 3 000 007  ≈  3n
 The notation captures growth rate, not exact {OPERATION.key.get_reference(phrase="operation")} count.
 
 :::question
-What does Big O notation describe?
+An {ALGORITHM.key.get_reference(phrase="algorithm")} performs `3n + 7` {OPERATION.key.get_reference(phrase="operations")}. Which option best describes the growth captured by Big O notation?
 - A) The exact number of seconds
 - B) The {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of a {FUNCTION.key.get_reference(phrase="function")}, particularly the {UPPER_BOUND.key.get_reference(phrase="upper bound")} of {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} or {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} as {INPUT_DATA.key.get_reference(phrase="input")} size grows
 - C) The {INDEX.key.get_reference(phrase="index")} of {DATA.key.get_reference(phrase="data")}

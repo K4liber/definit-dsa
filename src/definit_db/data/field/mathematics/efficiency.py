@@ -25,12 +25,12 @@ book near the letter the name starts with. The second is more efficient, because
 few pages instead of all two hundred.
 
 :::question
-In this example, why is the second way more efficient?
-- A) Because it reaches the {RESULT.key.get_reference(phrase="result")} with little waste of {RESOURCES.key.get_reference(phrase="resources")}: it reads a few pages instead of all two hundred
-- B) Because it gives a different {RESULT.key.get_reference(phrase="result")}
-- C) Because it needs more {RESOURCES.key.get_reference(phrase="resources")} for the same {RESULT.key.get_reference(phrase="result")}
-- D) Because the second way gives no {RESULT.key.get_reference(phrase="result")}
-Correct: A
+Two ways reach the same {RESULT.key.get_reference(phrase="result")}: one uses 100 steps and the other uses 20. Which way is more efficient?
+- A) The 100-step way
+- B) The 20-step way
+- C) Both equally
+- D) Neither
+Correct: B
 :::
 """
 

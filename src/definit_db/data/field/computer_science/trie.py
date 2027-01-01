@@ -50,12 +50,12 @@ From `i`, a {CHILD.key.get_reference(phrase="child")} `n` completes `in`. Lookin
 {NODE.key.get_reference(phrase="node")} at a time.
 
 :::question
-In a trie, what does the {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to a {NODE.key.get_reference(phrase="node")} represent?
+In a trie {STORAGE.key.get_reference(phrase="storing")} `tea`, `ten`, and `team`, which {STRING.key.get_reference(phrase="string")} segment does the {PATH.key.get_reference(phrase="path")} {ROOT.key.get_reference(phrase="root")} -> t -> e -> a -> m represent?
 - A) A single {CHARACTER.key.get_reference(phrase="character")}
-- B) A single {NODE.key.get_reference(phrase="node")}
-- C) A {STRING_PREFIX.key.get_reference(phrase="prefix")} shared by every {STRING.key.get_reference(phrase="string")} through that {NODE.key.get_reference(phrase="node")}
-- D) An ending
-Correct: C
+- B) The {STRING_PREFIX.key.get_reference(phrase="prefix")} `team`
+- C) The ending `am`
+- D) The whole {TREE.key.get_reference(phrase="tree")}
+Correct: B
 :::
 """
 

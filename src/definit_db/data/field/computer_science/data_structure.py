@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.operation import OPERATION
+from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 
 
@@ -30,12 +31,12 @@ and paired with the {FUNCTION.key.get_reference(phrase="functions")}
 that act on them.
 
 :::question
-In this example, what do the scores and {OPERATION.key.get_reference(phrase="operations")} form?
-- A) A physical device
-- B) A data structure: values organized in a {SEQUENCE.key.get_reference(phrase="sequence")} and paired with the {FUNCTION.key.get_reference(phrase="functions")} that act on them, {STORAGE.key.get_reference(phrase="stored")} for {EFFICIENCY.key.get_reference(phrase="efficient")} access
-- C) A numerical summary
-- D) A written contract
-Correct: B
+A {LIST.key.get_reference(phrase="list")} of scores (60, 80, 70) supports the {OPERATION.key.get_reference(phrase="operation")} "find the highest score". What {RESULT.key.get_reference(phrase="result")} does it produce?
+- A) 60
+- B) 70
+- C) 80
+- D) 210
+Correct: C
 :::
 """
 

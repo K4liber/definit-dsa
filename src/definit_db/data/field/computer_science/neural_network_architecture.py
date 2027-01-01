@@ -25,12 +25,12 @@ Two {NEURAL_NETWORK.key.get_reference(phrase="neural networks")} can have the sa
 {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layer")} changes the architecture.
 
 :::question
-In this example, what does adding another {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layer")} change?
-- A) Only the {MODEL_PARAMETER.key.get_reference(phrase="weights")}
-- B) Nothing
-- C) The architecture
-- D) The {NEURAL_NETWORK.key.get_reference(phrase="neural network")}'s purpose
-Correct: C
+Two {NEURAL_NETWORK.key.get_reference(phrase="neural networks")} differ only in their {MODEL_PARAMETER.key.get_reference(phrase="weights")}. Does their architecture change?
+- A) Yes, because the values differ
+- B) No, because only the values differ
+- C) Yes, because the values are the same
+- D) No, because the values are identical
+Correct: B
 :::
 """
 

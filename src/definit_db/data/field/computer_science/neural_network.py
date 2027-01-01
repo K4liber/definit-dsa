@@ -51,12 +51,12 @@ combines them into the predicted price.
 Changing any {MODEL_PARAMETER.key.get_reference(phrase="weight")} changes the prediction.
 
 :::question
-In a neural network, what does each connection between two units have?
-- A) A {MODEL_PARAMETER.key.get_reference(phrase="parameter")} ({MODEL_PARAMETER.key.get_reference(phrase="weight")}) that scales the value passing through it
-- B) A fixed value of 1
-- C) No effect on the value
-- D) A fixed {INPUT_DATA.key.get_reference(phrase="input")}
-Correct: A
+In a neural network, an {INPUT_DATA.key.get_reference(phrase="input")} 2 passes through a connection with {MODEL_PARAMETER.key.get_reference(phrase="weight")} 3. What value comes out?
+- A) 5
+- B) 6
+- C) 9
+- D) 1
+Correct: B
 :::
 """
 

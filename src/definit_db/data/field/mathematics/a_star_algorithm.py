@@ -94,7 +94,7 @@ E with total cost 6.
 {EFFICIENCY.key.get_reference("efficiency")}.
 
 :::question
-How does A* extend {DIJKSTRAS_ALGORITHM.key.get_reference(phrase="Dijkstra's algorithm")}?
+A* ranks a {NODE.key.get_reference(phrase="node")} by `f = g + h`, where `h` estimates the remaining distance to the goal. Which option describes how it extends {DIJKSTRAS_ALGORITHM.key.get_reference(phrase="Dijkstra's algorithm")}?
 - A) By ignoring {EDGE.key.get_reference(phrase="edge")} {WEIGHT.key.get_reference(phrase="weights")}
 - B) By searching only from the goal
 - C) By using a {HEURISTIC.key.get_reference(phrase="heuristic")} function to estimate the {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from the current {NODE.key.get_reference(phrase="node")} to the goal, prioritizing more promising {PATH.key.get_reference(phrase="paths")}

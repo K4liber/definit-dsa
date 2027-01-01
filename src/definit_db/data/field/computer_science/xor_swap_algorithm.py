@@ -29,7 +29,7 @@ is the original value of b. The values are now exchanged using only {XOR.key.get
 temporary {VARIABLE.key.get_reference(phrase="variable")}.
 
 :::question
-How does the XOR swap algorithm exchange two {VARIABLE.key.get_reference(phrase="variables")}?
+Two {VARIABLE.key.get_reference(phrase="variables")} are exchanged using three {XOR.key.get_reference(phrase="XOR")} steps and no temporary {VARIABLE.key.get_reference(phrase="variable")}. Which option describes the {ALGORITHM.key.get_reference(phrase="algorithm")}?
 - A) Using a temporary {VARIABLE.key.get_reference(phrase="variable")}
 - B) By applying three {XOR.key.get_reference(phrase="XOR")} {BITWISE_OPERATION.key.get_reference(phrase="bitwise operations")} without a temporary {VARIABLE.key.get_reference(phrase="variable")}
 - C) By using two temporary {VARIABLE.key.get_reference(phrase="variables")}

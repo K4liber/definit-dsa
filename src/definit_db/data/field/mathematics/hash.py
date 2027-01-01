@@ -27,12 +27,12 @@ for a much larger {OBJECT.key.get_reference(phrase="object")}.
 Because the hash is much smaller than the document, two different documents may share the same hash.
 
 :::question
-In this example, what makes shared hashes possible?
-- A) Because a hash is always different for one document
-- B) Because documents of arbitrary size never differ
-- C) Because the hash is a fixed-size value, much smaller than the {OBJECT.key.get_reference(phrase="object")} it represents
-- D) Because a hash has arbitrary size
-Correct: C
+If every document had a different hash, how many possible hashes would be needed for 100 documents?
+- A) At least 100
+- B) Fewer than 100
+- C) Exactly 1
+- D) Any number
+Correct: A
 :::
 """
 

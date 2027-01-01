@@ -30,12 +30,12 @@ the two numbers 65 and 66, which can later be mapped back to the original
 {CHARACTER.key.get_reference(phrase="characters")}.
 
 :::question
-In this example, what does {STORAGE.key.get_reference(phrase="storing")} the text `AB` represent?
+Under the same encoding, what does {STORAGE.key.get_reference(phrase="storing")} the text `BA` represent?
 - A) {STORAGE.key.get_reference(phrase="Storing")} the two numbers 65 and 66
-- B) {STORAGE.key.get_reference(phrase="Storing")} one number 131
-- C) {STORAGE.key.get_reference(phrase="Storing")} the letters as images
-- D) {STORAGE.key.get_reference(phrase="Storing")} only A
-Correct: A
+- B) {STORAGE.key.get_reference(phrase="Storing")} the two numbers 66 and 65
+- C) {STORAGE.key.get_reference(phrase="Storing")} one number 131
+- D) {STORAGE.key.get_reference(phrase="Storing")} only B
+Correct: B
 :::
 """
 

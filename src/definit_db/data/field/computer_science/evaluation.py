@@ -47,11 +47,11 @@ is 92 percent. After a change of the {PROMPT.key.get_reference(phrase="prompt")}
 accuracy drops to 90 percent, so the change is reverted.
 
 :::question
-How is the {RESULT.key.get_reference(phrase="result")} of an evaluation expressed?
-- A) With {TOKEN.key.get_reference(phrase="tokens")}
-- B) With {METRIC.key.get_reference(phrase="metrics")}, such as the percentage of correct answers
-- C) With {INPUT_DATA.key.get_reference(phrase="inputs")}
-- D) With {OUTPUT.key.get_reference(phrase="outputs")}
+A system answers 950 of 1,000 known cases correctly. Which option gives the accuracy?
+- A) 90%
+- B) 95%
+- C) 950%
+- D) 1,000%
 Correct: B
 :::
 """

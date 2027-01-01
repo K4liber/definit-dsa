@@ -36,12 +36,12 @@ images produces a new picture that shows exactly
 this, although no such picture is in its {TRAINING_DATA.key.get_reference(phrase="training data")}.
 
 :::question
-How does a generative {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produce an answer?
-- A) It looks the answer up in a database
-- B) It retrieves a {STORAGE.key.get_reference(phrase="stored")} document
-- C) It creates the content step by step, based on patterns learned from its {TRAINING_DATA.key.get_reference(phrase="training data")}
-- D) It repeats existing texts
-Correct: C
+Which option best shows generative AI?
+- A) An existing document
+- B) New lines of text
+- C) A repeated text
+- D) A row of numbers
+Correct: B
 :::
 """
 

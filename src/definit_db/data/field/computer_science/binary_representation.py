@@ -31,12 +31,12 @@ The number 13 has the binary representation 1101: reading the
 gives 1x2^3 + 1x2^2 + 0x2^1 + 1x2^0 = 8 + 4 + 0 + 1 = 13.
 
 :::question
-In this example, why does 1101 equal 13?
-- A) Because 1101 is even
-- B) Because it has four {BIT.key.get_reference(phrase="bits")}
-- C) Because 13 is odd
-- D) Reading the {BIT.key.get_reference(phrase="bits")} as {EXPONENTIATION.key.get_reference(phrase="powers")} of two gives 1×8 + 1×4 + 0×2 + 1×1 = 13
-Correct: D
+What decimal number does the binary representation `1011` represent?
+- A) 9
+- B) 11
+- C) 13
+- D) 22
+Correct: B
 :::
 """
 

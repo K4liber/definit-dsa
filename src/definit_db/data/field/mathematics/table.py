@@ -27,12 +27,12 @@ A one-dimensional table of city populations might {STORAGE.key.get_reference(phr
 (3, 1, 8) for cities A, B, and C, letting each value be retrieved by its {INDEX.key.get_reference(phrase="index")}.
 
 :::question
-In this example, how can each entry be retrieved?
-- A) Only by guessing it
-- B) By its color
-- C) It cannot be retrieved
-- D) By its {INDEX.key.get_reference(phrase="index")}
-Correct: D
+In the one-dimensional table (5, 9, 4, 7), which value is at {INDEX.key.get_reference(phrase="index")} 2 when positions start at 0?
+- A) 5
+- B) 9
+- C) 4
+- D) 7
+Correct: C
 :::
 """
 

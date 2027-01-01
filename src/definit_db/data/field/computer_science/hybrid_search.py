@@ -38,7 +38,7 @@ problems, also those that do not mention this product. Hybrid search returns bot
 documents for the exact product as well as documents about the same kind of problem.
 
 :::question
-What does hybrid search combine?
+One search finds exact product names and another finds articles with similar meaning. Which option describes combining them?
 - A) Two text searches
 - B) Two databases
 - C) A search by exact words with a {SEMANTIC_SEARCH.key.get_reference(phrase="semantic search")}, {MERGE.key.get_reference(phrase="merging")} the {RESULT.key.get_reference(phrase="results")} into one {LIST.key.get_reference(phrase="list")}

@@ -50,11 +50,11 @@ two {KEY.key.get_reference(phrase="keys")} "10" and "20" and has three
 {NODE_DEPTH.key.get_reference(phrase="depth")}.
 
 :::question
-In this example, what do the {KEY.key.get_reference(phrase="keys")} of the {ROOT.key.get_reference(phrase="root node")} do?
-- A) They are always single values
-- B) They {PARTITIONING.key.get_reference(phrase="partition")} the values {STORAGE.key.get_reference(phrase="stored")} in its {CHILD.key.get_reference(phrase="child")} {SUBTREE.key.get_reference(phrase="subtrees")}, kept in {SORTING.key.get_reference(phrase="sorted")} {ORDER.key.get_reference(phrase="order")}
-- C) They are {SORTING.key.get_reference(phrase="unsorted")}
-- D) They have no {CHILD.key.get_reference(phrase="children")}
+A B-tree {ROOT.key.get_reference(phrase="root")} holds {KEY.key.get_reference(phrase="keys")} 30 and 60. Its left {SUBTREE.key.get_reference(phrase="subtree")} holds values below 30, its middle {SUBTREE.key.get_reference(phrase="subtree")} values from 30 to 60, and its right {SUBTREE.key.get_reference(phrase="subtree")} values above 60. Which {SUBTREE.key.get_reference(phrase="subtree")} contains 45?
+- A) The left {SUBTREE.key.get_reference(phrase="subtree")}
+- B) The middle {SUBTREE.key.get_reference(phrase="subtree")}
+- C) The right {SUBTREE.key.get_reference(phrase="subtree")}
+- D) No {SUBTREE.key.get_reference(phrase="subtree")}
 Correct: B
 :::
 """

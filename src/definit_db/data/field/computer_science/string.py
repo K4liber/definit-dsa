@@ -36,11 +36,11 @@ the string is recorded as the corresponding {SEQUENCE.key.get_reference(phrase="
 numbers and can later be decoded back into the original text.
 
 :::question
-In this example, what kind of structure is a string?
-- A) A {SET.key.get_reference(phrase="set")} of {CHARACTER.key.get_reference(phrase="characters")}
-- B) A {SEQUENCE.key.get_reference(phrase="sequence")} of {CHARACTER.key.get_reference(phrase="characters")}
-- C) A single {CHARACTER.key.get_reference(phrase="character")}
-- D) A number
+Using `H` → 72 and `e` → 101, which {SEQUENCE.key.get_reference(phrase="sequence")} of numbers represents `eH`?
+- A) 72, 101
+- B) 101, 72
+- C) 72, 72
+- D) 101, 101
 Correct: B
 :::
 """

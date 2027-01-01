@@ -30,7 +30,7 @@ require that any two {NODE.key.get_reference(phrase="nodes")} joined by an {EDGE
 receive different colors, while another may impose no such {CONSTRAINT.key.get_reference(phrase="constraint")}.
 
 :::question
-What distinguishes graph coloring from general {GRAPH_LABELING.key.get_reference(phrase="graph labeling")}?
+{NODE.key.get_reference(phrase="Nodes")} joined by an {EDGE.key.get_reference(phrase="edge")} receive different colors. Which option explains why this is graph coloring rather than arbitrary {LABEL.key.get_reference(phrase="labeling")}?
 - A) It uses numbers
 - B) The {LABEL.key.get_reference(phrase="labels")} are colors and must satisfy a specific rule, such as connected {ITEM.key.get_reference(phrase="elements")} differing
 - C) It applies only to {NODE.key.get_reference(phrase="nodes")} without {EDGE.key.get_reference(phrase="edges")}

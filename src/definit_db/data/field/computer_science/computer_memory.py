@@ -36,7 +36,7 @@ they are held only temporarily while you work, unlike files {STORAGE.key.get_ref
 persist.
 
 :::question
-In this example, where is the {INFORMATION.key.get_reference(phrase="information")} loaded for immediate use?
+Power fails before edits to a photo are saved. Which option identifies where the unsaved edits were held?
 - A) The {DISK.key.get_reference(phrase="disk")}
 - B) A file
 - C) Computer memory

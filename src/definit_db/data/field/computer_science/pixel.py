@@ -24,12 +24,12 @@ overall {INFORMATION.key.get_reference()}; changing many pixels changes what
 the image looks like.
 
 :::question
-In this example, what is each pixel?
-- A) A whole image
-- B) The smallest addressable unit in a digital image, typically {STORAGE.key.get_reference(phrase="storing")} {DATA.key.get_reference(phrase="data")} such as color and intensity values
-- C) A unit of sound
-- D) A written word
-Correct: B
+How many pixels are in a 100 × 50 image?
+- A) 5,000
+- B) 150
+- C) 500
+- D) 10,000
+Correct: A
 :::
 """
 

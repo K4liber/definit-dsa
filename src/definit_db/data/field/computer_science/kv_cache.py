@@ -52,7 +52,7 @@ has to be processed. Without the {CACHE.key.get_reference(phrase="cache")}, all 
 {TOKEN.key.get_reference(phrase="token")}.
 
 :::question
-What does the KV cache {STORAGE.key.get_reference(phrase="store")}?
+For {TOKEN.key.get_reference(phrase="token")} 501, earlier {ATTENTION.key.get_reference(phrase="attention")} {RESULT.key.get_reference(phrase="results")} are read from the KV cache. Which option describes what it {STORAGE.key.get_reference(phrase="stores")}?
 - A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
 - B) The letters
 - C) The key and value intermediate {RESULT.key.get_reference(phrase="results")} of {ATTENTION.key.get_reference(phrase="attention")} for every {TOKEN.key.get_reference(phrase="token")} of the {CONTEXT.key.get_reference(phrase="context")}, so they are not {COMPUTATION.key.get_reference(phrase="recomputed")} for each new {TOKEN.key.get_reference(phrase="token")}

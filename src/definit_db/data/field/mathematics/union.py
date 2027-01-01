@@ -19,12 +19,12 @@ The union of A and B is the {SET.key.get_reference("set")} (1, 2, 3, 4), because
 {ITEM.key.get_reference("element")} that appears in either {SET.key.get_reference(phrase="set")}, without repetition.
 
 :::question
-In this example, what is the union of A and B?
-- A) (2, 3)
-- B) (1, 4)
-- C) The empty {SET.key.get_reference(phrase="set")}
-- D) (1, 2, 3, 4): the {SET.key.get_reference(phrase="set")} of {ITEM.key.get_reference(phrase="elements")} that are in A or in B (or in both), without repetition
-Correct: D
+For {SET.key.get_reference(phrase="sets")} A = (1, 2, 5) and B = (2, 4, 5), what is their union?
+- A) (1, 2)
+- B) (2, 5)
+- C) (1, 2, 4, 5)
+- D) (4, 5)
+Correct: C
 :::
 """
 

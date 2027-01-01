@@ -23,11 +23,11 @@ A loop that repeats the {INSTRUCTION.key.get_reference("instruction")} "add 1 to
 changes the total from 0 to 5.
 
 :::question
-Which {CONTROL_STRUCTURE.key.get_reference(phrase="control structure")} repeats a {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} until a {CONDITION.key.get_reference(phrase="condition")} is met or for a predetermined number of {ITERATION.key.get_reference(phrase="iterations")}?
-- A) A single {INSTRUCTION.key.get_reference(phrase="instruction")}
-- B) A {DOMAIN.key.get_reference(phrase="domain")}
-- C) A {CONDITION.key.get_reference(phrase="condition")}
-- D) A loop
+A loop starts with a total of 2 and repeats "add 3 to the total" four times. What is the final total?
+- A) 7
+- B) 10
+- C) 12
+- D) 14
 Correct: D
 :::
 """

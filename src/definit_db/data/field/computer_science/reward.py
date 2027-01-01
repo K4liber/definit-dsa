@@ -17,7 +17,7 @@ that give higher total rewards over time.
 A game gives a reward of 1 for a win, 0 for a draw and -1 for a loss.
 
 :::question
-In this example, what is a reward?
+After a win, a learning system receives 1; after a loss, it receives -1. Which option best classifies these numbers?
 - A) A loss
 - B) A penalty
 - C) A hint

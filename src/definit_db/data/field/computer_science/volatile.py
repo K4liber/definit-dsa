@@ -18,7 +18,7 @@ Unsaved changes in a document editor are volatile: if the power is cut before yo
 the edits disappear. Once saved, the {DATA.key.get_reference(phrase="data")} persists.
 
 :::question
-In this example, what property of {DATA.key.get_reference(phrase="data")} do the unsaved changes illustrate?
+Power is cut and unsaved edits disappear while a saved file remains. Which option best classifies the unsaved edits?
 - A) Keeping changes after power is removed
 - B) Volatile: contents are not retained when power is removed
 - C) Keeping contents unchanged

@@ -36,12 +36,12 @@ a region of {COMPUTER_MEMORY.key.get_reference("memory")} is reserved, sized to 
 reserved region can be released so the {COMPUTER_MEMORY.key.get_reference(phrase="memory")} is available for later use.
 
 :::question
-What is memory allocation?
-- A) Releasing memory
-- B) Deleting files
-- C) The {OPERATION.key.get_reference(phrase="operation")} of assigning a block of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} to {STORAGE.key.get_reference(phrase="store")} {DATA.key.get_reference(phrase="data")} for use by a {PROGRAM.key.get_reference(phrase="program")}
-- D) Copying {DATA.key.get_reference(phrase="data")}
-Correct: C
+After the {DATA.key.get_reference(phrase="data")} is no longer needed, what should happen to the reserved {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}?
+- A) It is released for later use
+- B) A file is deleted
+- C) The {DATA.key.get_reference(phrase="data")} is changed
+- D) The region grows
+Correct: A
 :::
 """
 

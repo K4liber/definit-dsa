@@ -45,7 +45,7 @@ address of the article in a vector database. When a user asks a question, the
 question to the database and gets back the 5 most similar articles in a few milliseconds.
 
 :::question
-What is a vector database built for?
+An {APPLICATION.key.get_reference(phrase="application")} needs the closest article {VECTOR.key.get_reference(phrase="vectors")} without comparing the query with all 2 million {VECTOR.key.get_reference(phrase="vectors")}. Which option identifies what a vector database is built for?
 - A) {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="Nearest neighbor search")}: finding the closest {VECTOR.key.get_reference(phrase="vectors")} without comparing the query with every {STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}
 - B) Comparing every {VECTOR.key.get_reference(phrase="vector")} with every other {VECTOR.key.get_reference(phrase="vector")}
 - C) {STORAGE.key.get_reference(phrase="Storing")} text only

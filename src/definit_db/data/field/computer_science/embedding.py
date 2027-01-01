@@ -35,7 +35,7 @@ Comparing the {VECTOR.key.get_reference(phrase="vectors")} shows that `kitten` i
 although the {VECTOR.key.get_reference(phrase="vectors")} are only numbers.
 
 :::question
-In this example, what does the distance between the {VECTOR.key.get_reference(phrase="vectors")} reflect?
+Two word {VECTOR.key.get_reference(phrase="vectors")} are close while a third is far away. What does a small distance between the first two {VECTOR.key.get_reference(phrase="vectors")} indicate?
 - A) Alphabetical {ORDER.key.get_reference(phrase="order")}
 - B) Word length
 - C) Similarity of meaning, measured by comparing numbers

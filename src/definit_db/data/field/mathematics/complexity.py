@@ -40,12 +40,12 @@ require "6" steps, so its complexity grows in direct proportion to the {INPUT_DA
 size.
 
 :::question
-In this example, which {METRIC.key.get_reference(phrase="measure")} quantifies how the required {RESOURCES.key.get_reference(phrase="resources")} grow with {INPUT_DATA.key.get_reference(phrase="input")} size?
-- A) {PROBABILITY.key.get_reference(phrase="Probability")}
-- B) {RANDOMNESS.key.get_reference(phrase="Randomness")}
-- C) {INFORMATION.key.get_reference(phrase="Information")}
-- D) Complexity
-Correct: D
+An {ALGORITHM.key.get_reference(phrase="algorithm")} performs 2 steps for each number. How many steps does it perform for 7 numbers?
+- A) 7
+- B) 9
+- C) 14
+- D) 21
+Correct: C
 :::
 """
 

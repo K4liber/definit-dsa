@@ -40,12 +40,12 @@ Any concrete realization that provides those {OPERATION.key.get_reference(phrase
 is a valid implementation of that abstract data type.
 
 :::question
-What defines an abstract data type?
-- A) How it is implemented
-- B) Its memory layout
-- C) A mathematical model of a {DATA_TYPE.key.get_reference(phrase="data type")}, defined by its behavior for a user: possible values, possible {OPERATION.key.get_reference(phrase="operations")}, and their behavior
-- D) Its {HARDWARE.key.get_reference(phrase="hardware")}
-Correct: C
+If two implementations provide the same {OPERATION.key.get_reference(phrase="operations")} and behavior, are both valid implementations of an abstract {DATA_TYPE.key.get_reference(phrase="data type")}?
+- A) Yes, because behavior defines the {DATA_TYPE.key.get_reference(phrase="type")}
+- B) No, only one memory layout is valid
+- C) No, because they run at different speeds
+- D) Only if the text is identical
+Correct: A
 :::
 """
 

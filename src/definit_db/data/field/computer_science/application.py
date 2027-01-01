@@ -21,7 +21,7 @@ perform a specific task.
 A calendar app helps a user find a time for a meeting by showing which times are available.
 
 :::question
-What is an application?
+A calendar app helps users find available meeting times. Which option best classifies it?
 - A) A physical device
 - B) A text format
 - C) A {DATA_STRUCTURE.key.get_reference(phrase="data structure")}

@@ -32,7 +32,7 @@ one. Version A wins 68 of the pairs. The team decides to release version A, alth
 {EVALUATION.key.get_reference(phrase="evaluation")} did not show a difference between the two versions.
 
 :::question
-What is a disadvantage of human evaluation?
+Three people give different judgments and need a week to rate 100 pairs. Which option identifies the disadvantage?
 - A) It is fast and cheap
 - B) It cannot judge style
 - C) It uses no {CRITERION.key.get_reference(phrase="criteria")}

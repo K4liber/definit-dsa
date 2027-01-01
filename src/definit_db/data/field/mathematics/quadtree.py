@@ -37,7 +37,7 @@ can then skip entire regions that do not overlap the search area, instead of
 checking every {POINT.key.get_reference(phrase="point")} individually.
 
 :::question
-How does a quadtree organize a two-dimensional {SPACE.key.get_reference(phrase="space")}?
+A region with too many {POINT.key.get_reference(phrase="points")} is split into northwest, northeast, southwest, and southeast, and each {CHILD.key.get_reference(phrase="child")} with too many {POINT.key.get_reference(phrase="points")} is split again. Which option describes this approach?
 - A) By putting every {POINT.key.get_reference(phrase="point")} in one {NODE.key.get_reference(phrase="node")}
 - B) By giving every {NODE.key.get_reference(phrase="node")} two {CHILD.key.get_reference(phrase="children")}
 - C) By a single {LIST.key.get_reference(phrase="list")}

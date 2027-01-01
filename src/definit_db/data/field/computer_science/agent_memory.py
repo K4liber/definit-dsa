@@ -43,7 +43,7 @@ before the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers, s
 {APPLICATION.key.get_reference(phrase="application")} does.
 
 :::question
-Why is agent memory kept outside the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, in a file or database?
+A week later, the vegetarian fact is needed again. Why is agent memory kept in a file or database?
 - A) Because the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} is limited and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} keeps no {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} between requests
 - B) Because files are faster
 - C) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} cannot read

@@ -36,7 +36,7 @@ graph, so traveling A-B-C costs
 5 + 3 = 8 kilometers.
 
 :::question
-In this example, what makes this a weighted {GRAPH.key.get_reference(phrase="graph")}?
+{EDGE.key.get_reference(phrase="Edges")} A-B and B-C are {LABEL.key.get_reference(phrase="labeled")} 4 and 6 to represent distances. Which option explains what makes this {GRAPH.key.get_reference(phrase="graph")} {WEIGHT.key.get_reference(phrase="weighted")}?
 - A) Its {NODE.key.get_reference(phrase="nodes")} have numerical names
 - B) Each {EDGE.key.get_reference(phrase="edge")} has an associated numerical value called a {WEIGHT.key.get_reference(phrase="weight")}, here representing a distance
 - C) It has no {EDGE.key.get_reference(phrase="edges")}

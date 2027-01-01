@@ -25,12 +25,12 @@ In the {EXPRESSION.key.get_reference(phrase="expression")} 3x + 5, the values 3 
 matter what x is. The number of days in a week is also a constant: it is always 7.
 
 :::question
-In this example, which values in 3x + 5 are constants?
-- A) x, because it can take different values
-- B) 3, x, and 5
-- C) None of them
-- D) 3 and 5, because they keep the same value no matter what the {VARIABLE.key.get_reference(phrase="variable")} x is
-Correct: D
+In the {EXPRESSION.key.get_reference(phrase="expression")} 4y + 7, which values are constants?
+- A) 4 and 7
+- B) 4, y, and 7
+- C) y only
+- D) None of them
+Correct: A
 :::
 """
 

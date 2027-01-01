@@ -35,12 +35,12 @@ Non-integers (not whole numbers):
   0.5, -1.7, 3/4, {PI.key.get_reference(phrase="π")}  — these have fractional parts and are not integers.
 
 :::question
-Which of the following is zero, a positive {NATURAL_NUMBER.key.get_reference(phrase="natural number")}, or a negation of one?
-- A) 0.5
-- B) -3
-- C) 3/4
-- D) {PI.key.get_reference(phrase="π")}
-Correct: B
+Which of the following is an integer?
+- A) -4.2
+- B) 7/2
+- C) -8
+- D) 0.25
+Correct: C
 :::
 """
 

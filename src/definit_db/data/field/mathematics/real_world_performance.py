@@ -67,7 +67,7 @@ For real-world workloads where n is usually small, the {ALGORITHM.key.get_refere
 worse theoretical {COMPLEXITY.key.get_reference()} can be the better practical choice.
 
 :::question
-How does real-world performance differ from theoretical {COMPLEXITY.key.get_reference(phrase="complexity")} analysis?
+For small {INPUT_DATA.key.get_reference(phrase="inputs")}, an `O(n²)` {ALGORITHM.key.get_reference(phrase="algorithm")} runs faster than an `O(n)` {ALGORITHM.key.get_reference(phrase="algorithm")} because of {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")}. Which option best classifies this consideration?
 - A) It ignores actual {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} behavior
 - B) They are identical
 - C) It only {METRIC.key.get_reference(phrase="measures")} memory

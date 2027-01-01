@@ -38,12 +38,12 @@ numbers takes "8"; its time complexity grows in direct proportion to the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
 
 :::question
-In this example, which {METRIC.key.get_reference(phrase="measure")} of {COMPLEXITY.key.get_reference(phrase="complexity")} does summing the numbers describe?
-- A) The number of {OPERATION.key.get_reference(phrase="operations")}
-- B) Time complexity
-- C) {PROBABILITY.key.get_reference(phrase="Probability")}
-- D) {RANDOMNESS.key.get_reference(phrase="Randomness")}
-Correct: B
+An {ALGORITHM.key.get_reference(phrase="algorithm")} performs 2 additions per number. How many {OPERATION.key.get_reference(phrase="operations")} does it perform on 6 numbers?
+- A) 6
+- B) 8
+- C) 12
+- D) 18
+Correct: C
 :::
 """
 

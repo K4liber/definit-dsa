@@ -31,11 +31,11 @@ that builds a full copy of its {INPUT_DATA.key.get_reference(phrase="input")} in
 {INPUT_DATA.key.get_reference(phrase="input")} size.
 
 :::question
-In this example, what is the {ALGORITHM.key.get_reference(phrase="algorithm")}'s auxiliary space when it uses only a fixed number of temporary values?
-- A) `O(n)`
+An {ALGORITHM.key.get_reference(phrase="algorithm")} builds a full copy of its {INPUT_DATA.key.get_reference(phrase="input")}. What is its auxiliary space?
+- A) `O(1)`
 - B) `O(log n)`
-- C) `O(1)`
-- D) `O(n^2)`
+- C) `O(n)`
+- D) `O(n²)`
 Correct: C
 :::
 """

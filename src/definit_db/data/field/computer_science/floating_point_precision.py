@@ -37,11 +37,11 @@ Because 0.1 is {STORAGE.key.get_reference(phrase="stored")} approximately, addin
 are negative {EXPONENTIATION.key.get_reference(phrase="powers")} of two (2^-1 and 2^-2).
 
 :::question
-Why can 0.1 not be {STORAGE.key.get_reference(phrase="stored")} exactly as a {FLOAT.key.get_reference(phrase="float")}?
-- A) It is too large
-- B) A {FLOAT.key.get_reference(phrase="float")} cannot {STORAGE.key.get_reference(phrase="store")} decimals
-- C) It is a repeating fraction in {BINARY_REPRESENTATION.key.get_reference(phrase="binary")}, so only the nearest representable approximation is {STORAGE.key.get_reference(phrase="stored")}
-- D) It is negative
+Which value is exactly representable as a {FLOAT.key.get_reference(phrase="float")}: `0.1`, `0.2`, `0.125`, or `0.3`?
+- A) `0.1`
+- B) `0.2`
+- C) `0.125`
+- D) `0.3`
 Correct: C
 :::
 """

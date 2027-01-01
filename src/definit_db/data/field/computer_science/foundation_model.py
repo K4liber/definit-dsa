@@ -35,12 +35,12 @@ a small {SET.key.get_reference(phrase="set")} of examples for the task or with a
 separate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} for each task from scratch.
 
 :::question
-What characterizes a foundation model?
-- A) It is built for one task
-- B) It cannot be {FINE_TUNING.key.get_reference(phrase="fine-tuned")}
-- C) It is a large {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {TRAINING.key.get_reference(phrase="trained")} on a massive and general {SET.key.get_reference(phrase="set")} of {TRAINING_DATA.key.get_reference(phrase="training data")} that can be adapted to many different tasks
-- D) It has no {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
-Correct: C
+One {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is adapted to summaries, classification, and question answering using {PROMPT.key.get_reference(phrase="prompts")}. Is it a foundation model?
+- A) Yes, because it can be used for many tasks
+- B) No, because it has one task
+- C) No, because it cannot be {FINE_TUNING.key.get_reference(phrase="fine-tuned")}
+- D) No, because it has no values
+Correct: A
 :::
 """
 

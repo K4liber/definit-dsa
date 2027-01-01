@@ -28,12 +28,12 @@ no vehicle exceeds its capacity {CONSTRAINT.key.get_reference(phrase="constraint
 kept small, is a delivery-route problem.
 
 :::question
-What is the goal of a delivery route {OPTIMIZATION.key.get_reference(phrase="optimization")} {PROBLEM.key.get_reference(phrase="problem")}?
-- A) To maximize the total distance
-- B) To visit each location as many times as possible
-- C) To choose routes that satisfy the {CONSTRAINT.key.get_reference(phrase="constraints")}, such as vehicle capacity, while keeping a cost such as total distance as low as possible
-- D) To ignore vehicle capacity
-Correct: C
+A vehicle has a capacity {CONSTRAINT.key.get_reference(phrase="constraint")} of 10 packages. Which load satisfies it?
+- A) 8 packages
+- B) 12 packages
+- C) 15 packages
+- D) 20 packages
+Correct: A
 :::
 """
 

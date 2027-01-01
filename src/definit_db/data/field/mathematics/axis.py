@@ -39,12 +39,12 @@ across the x-axis gives (3, -5): the axis serves both as a basis for measuring p
 {REFLECTION.key.get_reference(phrase="reflection")}.
 
 :::question
-In this example, what are the x-axis and y-axis?
-- A) Two horizontal lines
-- B) Two {POINT.key.get_reference(phrase="points")}
-- C) Two {PERPENDICULAR.key.get_reference(phrase="perpendicular")} reference lines used to describe positions
-- D) Two circles
-Correct: C
+Reflecting the {POINT.key.get_reference(phrase="point")} (4, -2) across the x-axis gives which {POINT.key.get_reference(phrase="point")}?
+- A) (4, 2)
+- B) (-4, -2)
+- C) (-4, 2)
+- D) (4, -2)
+Correct: A
 :::
 """
 

@@ -43,7 +43,7 @@ emerge during
 {DATASET.key.get_reference()} of {LABEL.key.get_reference(phrase="labeled")} images.
 
 :::question
-What distinguishes deep learning within {MACHINE_LEARNING.key.get_reference(phrase="machine learning")}?
+An approach learns edges, then shapes, then whole {OBJECT.key.get_reference(phrase="objects")} across many {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")}. Which option identifies what distinguishes it?
 - A) It uses no {DATA.key.get_reference(phrase="data")}
 - B) It only works on images
 - C) It requires no {TRAINING.key.get_reference(phrase="training")}

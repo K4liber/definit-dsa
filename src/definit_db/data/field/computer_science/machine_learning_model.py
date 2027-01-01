@@ -34,7 +34,7 @@ they come from examples of previously
 sold houses. The finished model can then be run on a house that was not among the examples, to get a prediction for it.
 
 :::question
-In this example, where do the numbers inside the model come from?
+A price model's internal numbers change after many examples, then remain fixed for new houses. Which option explains where the numbers came from?
 - A) They are written by a programmer
 - B) They are {RANDOMNESS.key.get_reference(phrase="random")} and never change
 - C) They come from the {INPUT_DATA.key.get_reference(phrase="input")} only

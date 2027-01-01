@@ -20,10 +20,10 @@ A reviewer repeatedly gives higher scores to longer answers even when shorter an
 are equally correct. This is a bias toward length.
 
 :::question
-In this example, what is the reviewer's behavior an example of?
+A reviewer repeatedly gives higher scores to answers that mention Alice, even when other answers are equally correct. What is this an example of?
 - A) A personal preference
 - B) A scoring rule
-- C) Bias toward length
+- C) Bias toward Alice
 - D) A writing style
 Correct: C
 :::

@@ -31,12 +31,12 @@ Once it is known that B has occurred, only 3 {OUTCOME.key.get_reference(phrase="
 P(A | B) = 1/3 — higher than the unconditional 1/6, because knowing B narrowed down the possible {OUTCOME.key.get_reference(phrase="outcomes")}.
 
 :::question
-In this example, what is P(A | B)?
+Rolling a fair six-sided die, let A be "the roll is even" and B be "the roll is greater than 3". What is P(A | B)?
 - A) 1/6
-- B) 1/2
-- C) 1/3
-- D) 1
-Correct: C
+- B) 1/3
+- C) 1/2
+- D) 2/3
+Correct: D
 :::
 """
 

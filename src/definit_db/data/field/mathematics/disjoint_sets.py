@@ -22,11 +22,11 @@ The {SET.key.get_reference(phrase="sets")} `{{1, 2}}` and `{{3, 4}}` are disjoin
 {SET.key.get_reference(phrase="sets")} `{{1, 2}}` and `{{2, 3}}` are not, because both contain 2.
 
 :::question
-In this example, why are {{1, 2}} and {{3, 4}} disjoint?
-- A) Because they have no {ITEM.key.get_reference(phrase="elements")} in common: their {INTERSECTION.key.get_reference(phrase="intersection")} is empty
-- B) Because they share the {ITEM.key.get_reference(phrase="element")} 2
-- C) Because their {INTERSECTION.key.get_reference(phrase="intersection")} is {{1, 2}}
-- D) Because they are equal
+Are the {SET.key.get_reference(phrase="sets")} {{1, 3}} and {{2, 4}} disjoint?
+- A) Yes, their {INTERSECTION.key.get_reference(phrase="intersection")} is empty
+- B) No, they share 2
+- C) No, they are equal
+- D) No, their {INTERSECTION.key.get_reference(phrase="intersection")} is {{1, 2}}
 Correct: A
 :::
 """

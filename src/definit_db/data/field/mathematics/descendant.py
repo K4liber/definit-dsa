@@ -28,12 +28,12 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 descendants of "B" are "D" and "E".
 
 :::question
-In this example, what are the descendants of "B"?
-- A) "A"
-- B) "B", "D", and "E"
-- C) "D" and "E": the {NODE.key.get_reference(phrase="nodes")} that can be reached by repeatedly moving from "B" to one of its {CHILD.key.get_reference(phrase="children")}
-- D) "C"
-Correct: C
+In a {TREE.key.get_reference(phrase="tree")}, W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, and X is the {PARENT.key.get_reference(phrase="parent")} of Z. Which {NODE.key.get_reference(phrase="nodes")} are descendants of W?
+- A) X, Y, and Z
+- B) X and Z
+- C) Y and Z
+- D) W, X, Y, and Z
+Correct: A
 :::
 """
 

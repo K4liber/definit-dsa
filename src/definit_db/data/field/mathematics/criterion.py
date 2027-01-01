@@ -18,12 +18,12 @@ To decide whether a number is even, the criterion is whether it is
 {DIVISOR.key.get_reference(phrase="divisible")} by 2: 4 satisfies this criterion, while 7 does not.
 
 :::question
-In this example, what is the standard by which evenness is judged?
-- A) A number that divides another
-- B) A proof of a statement
-- C) A criterion
-- D) A guess
-Correct: C
+To decide whether a number is odd, which criterion should be used?
+- A) Whether it is {DIVISOR.key.get_reference(phrase="divisible")} by 2
+- B) Whether it is not {DIVISOR.key.get_reference(phrase="divisible")} by 2
+- C) Whether it is greater than 2
+- D) Whether it equals 2
+Correct: B
 :::
 """
 

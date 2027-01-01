@@ -57,12 +57,12 @@ With counter above zero the surviving candidate is 2, which is the
 {MAJORITY_ELEMENT.key.get_reference(phrase="majority element")}.
 
 :::question
-What does the Boyer-Moore majority vote algorithm maintain while scanning a {SEQUENCE.key.get_reference(phrase="sequence")}?
-- A) A single number
-- B) Two counters
-- C) A candidate {ITEM.key.get_reference(phrase="element")} and a counter
-- D) A waiting line
-Correct: C
+For the {SEQUENCE.key.get_reference(phrase="sequence")} (3, 1, 3), what candidate {ITEM.key.get_reference(phrase="element")} and counter remain after the scan?
+- A) Candidate 3, counter 1
+- B) Candidate 1, counter 1
+- C) Candidate 3, counter 2
+- D) Candidate 1, counter 0
+Correct: A
 :::
 """
 

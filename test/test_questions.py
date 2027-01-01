@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from types import SimpleNamespace
 
 import pytest
@@ -29,6 +30,13 @@ Correct: A
 _VALID_CONTENT = f"{_PREFIX}\n{_QUESTION}\n"
 
 
+def _normalize_effort_text(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text).replace("`", "").lower()
+    text = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9+./^%()\[\]{}<>=−-]+", " ", text)).strip()
+    return re.sub(r"\.(?=\s|$)", "", text)
+
+
 def _transitive_predecessors(uid: str, contents: dict[str, str]) -> set[str]:
     seen: set[str] = set()
     stack = [uid]
@@ -39,6 +47,29 @@ def _transitive_predecessors(uid: str, contents: dict[str, str]) -> set[str]:
                 seen.add(referenced)
                 stack.append(referenced)
     return seen
+
+
+def test_effort_normalization_preserves_mathematical_meaning() -> None:
+    assert _normalize_effort_text("-1") == "-1"
+    assert _normalize_effort_text("−1") == "−1"
+    assert _normalize_effort_text("[2, 7]") == "[2 7]"
+    assert _normalize_effort_text("O(n³)") == "o(n3)"
+    assert _normalize_effort_text("0.5 units.") == "0.5 units"
+
+
+def test_correct_answer_is_not_stated_verbatim_in_the_example() -> None:
+    leaks = []
+    for definition in get_index().values():
+        uid = definition.key.uid
+        parsed = parse_question(definition.content, uid)
+        example = re.split(r"^\s*---\s*$", parsed.content, flags=re.M)[-1]
+        correct = _normalize_effort_text(parsed.question.options[parsed.question.correct])
+        if len(correct.replace(" ", "")) < 2:
+            continue
+        if f" {correct} " in f" {_normalize_effort_text(example)} ":
+            leaks.append(uid)
+
+    assert leaks == [], f"Correct answers stated verbatim in examples: {leaks}"
 
 
 def test_parse_question_strips_the_embedded_block_from_display_content() -> None:

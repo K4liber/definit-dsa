@@ -42,12 +42,12 @@ then B then C then D, where D points back to B, forming a {CYCLE.key.get_referen
 Because the faster hare has caught the tortoise, a {CYCLE.key.get_reference(phrase="cycle")} is confirmed.
 
 :::question
-In Floyd's cycle detection {ALGORITHM.key.get_reference(phrase="algorithm")}, what does it indicate when the tortoise and hare {POINTER.key.get_reference(phrase="pointers")} meet?
-- A) The {LIST.key.get_reference(phrase="list")} is empty
-- B) A {CYCLE.key.get_reference(phrase="cycle")} exists
-- C) No {CYCLE.key.get_reference(phrase="cycle")} exists
-- D) The {LIST.key.get_reference(phrase="list")} is {SORTING.key.get_reference(phrase="sorted")}
-Correct: B
+In a {LINKED_LIST.key.get_reference(phrase="linked list")} A → B → C → A, which {NODE.key.get_reference(phrase="node")} do the tortoise and hare reach after 3 steps?
+- A) A
+- B) B
+- C) C
+- D) D
+Correct: A
 :::
 """
 

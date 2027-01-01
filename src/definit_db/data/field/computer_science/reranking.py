@@ -44,7 +44,7 @@ article and scores how well each article answers the question. The 3 articles wi
 are passed to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 
 :::question
-What does the reranker do?
+A reranker reads the query with each of 50 articles and sends only the top 3 to the next step. Which option describes its task?
 - A) It retrieves more candidates
 - B) It deletes {RESULT.key.get_reference(phrase="results")}
 - C) It {TRAINING.key.get_reference(phrase="trains")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}

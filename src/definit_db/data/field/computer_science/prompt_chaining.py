@@ -32,12 +32,12 @@ Each {PROMPT.key.get_reference(phrase="prompt")} does one thing, and the
 {INPUT_DATA.key.get_reference(phrase="input")} of the next one.
 
 :::question
-In {PROMPT.key.get_reference(phrase="prompt")} chaining, what becomes part of the {PROMPT.key.get_reference(phrase="prompt")} of the next step?
-- A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
-- B) A new language
-- C) The {COMPLETION.key.get_reference(phrase="completion")} of one step
+In {PROMPT.key.get_reference(phrase="prompt")} chaining, the first step extracts decisions and the second writes an email. What becomes the {INPUT_DATA.key.get_reference(phrase="input")} to a third checking step?
+- A) The original transcript
+- B) The {COMPLETION.key.get_reference(phrase="completion")} of the second step
+- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
 - D) The first {PROMPT.key.get_reference(phrase="prompt")} only
-Correct: C
+Correct: B
 :::
 """
 

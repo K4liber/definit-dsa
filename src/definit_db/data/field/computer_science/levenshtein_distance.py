@@ -23,11 +23,11 @@ The Levenshtein distance between `kitten` and `sitting` is 3: substitute `k` wit
 insert `g` at the end. The distance between `flaw` and `lawn` is 2: delete `f`, and insert `n` at the end.
 
 :::question
-In this example, what is the Levenshtein distance between `kitten` and `sitting`?
-- A) 2
-- B) 3
-- C) 4
-- D) 6
+What is the Levenshtein distance between `cat` and `cut`?
+- A) 0
+- B) 1
+- C) 2
+- D) 3
 Correct: B
 :::
 """

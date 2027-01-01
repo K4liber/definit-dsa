@@ -47,12 +47,12 @@ Adding two numbers by hand is a computation: starting from the
 carry if needed) to produce the {OUTPUT.key.get_reference()} 5.
 
 :::question
-What is computation?
-- A) A {RANDOMNESS.key.get_reference(phrase="random")} process
-- B) The process of {TRANSFORMATION.key.get_reference(phrase="transforming")} {INPUT_DATA.key.get_reference(phrase="input")} into {OUTPUT.key.get_reference(phrase="output")} by carrying out a {SEQUENCE.key.get_reference(phrase="sequence")} of well-defined {INSTRUCTION.key.get_reference(phrase="instructions")}
-- C) A single {INSTRUCTION.key.get_reference(phrase="instruction")}
-- D) A {STORAGE.key.get_reference(phrase="storage")} medium
-Correct: B
+Given {INPUT_DATA.key.get_reference(phrase="input")} 4 and 6, {INSTRUCTION.key.get_reference(phrase="instructions")} say to add them. What {OUTPUT.key.get_reference(phrase="output")} is produced?
+- A) 4
+- B) 6
+- C) 10
+- D) 46
+Correct: C
 :::
 """
 

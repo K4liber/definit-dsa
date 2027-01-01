@@ -35,11 +35,11 @@ existing {ADJACENT.key.get_reference(phrase="neighbor")} (3), which is greater. 
 {INDEX.key.get_reference(phrase="index")} 5 (value 1) is not a peak.
 
 :::question
-In this example, which of the following {ITEM.key.get_reference(phrase="elements")} is a peak?
-- A) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 0 (value 1)
-- B) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 1 (value 3)
-- C) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 2 (value 2)
-- D) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 5 (value 1)
+In the {SEQUENCE.key.get_reference(phrase="sequence")} (2, 5, 4, 6, 1), which {ITEM.key.get_reference(phrase="element")} is a peak?
+- A) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 0 (value 2)
+- B) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 1 (value 5)
+- C) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 2 (value 4)
+- D) The {ITEM.key.get_reference(phrase="element")} at {INDEX.key.get_reference(phrase="index")} 4 (value 1)
 Correct: B
 :::
 """

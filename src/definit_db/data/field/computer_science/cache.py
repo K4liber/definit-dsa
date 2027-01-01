@@ -38,7 +38,7 @@ the first. The first lookup {COMPUTATION.key.get_reference(phrase="computes")} t
 later lookup returns the cached value immediately instead of {COMPUTATION.key.get_reference(phrase="recomputing")} it.
 
 :::question
-In this example, what happens on a cache hit?
+The first request already placed a value in the cache. What happens on the second request for that value?
 - A) The {DATA.key.get_reference(phrase="data")} must be fetched from the original source
 - B) The cache is cleared
 - C) The {DATA.key.get_reference(phrase="data")} is found in the cache and retrieved quickly without accessing slower {STORAGE.key.get_reference(phrase="storage")}

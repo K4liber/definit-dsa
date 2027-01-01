@@ -33,7 +33,7 @@ and a large amount of {COMPUTATION.key.get_reference(phrase="computation")}. It 
 runs it on a few legal questions, and decides whether to fine-tune it on legal documents or to use it as it is.
 
 :::question
-What is the main benefit of using a pretrained model?
+A team starts with a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} already {TRAINING.key.get_reference(phrase="trained")} on a large amount of text instead of {TRAINING.key.get_reference(phrase="training")} from scratch. Which option identifies the main benefit?
 - A) It needs no {INFERENCE.key.get_reference(phrase="inference")}
 - B) It has no {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
 - C) It saves the cost of {TRAINING.key.get_reference(phrase="training")}, which is very high for {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="large language models")}

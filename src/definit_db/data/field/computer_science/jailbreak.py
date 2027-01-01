@@ -43,7 +43,7 @@ before. The jailbreak does not change the {MACHINE_LEARNING_MODEL.key.get_refere
 way in which the request is made.
 
 :::question
-How does a jailbreak differ from {PROMPT_INJECTION.key.get_reference(phrase="prompt injection")}?
+One user directly uses a {ROLE.key.get_reference(phrase="role")} to get content that was refused, while another attacker hides a request in a document. Which option correctly distinguishes these approaches?
 - A) There is no difference
 - B) A jailbreak uses {TOOL.key.get_reference(phrase="tools")}
 - C) A jailbreak is usually used by the user of the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} directly, while {PROMPT_INJECTION.key.get_reference(phrase="prompt injection")} hides {INSTRUCTION.key.get_reference(phrase="instructions")} in {DATA.key.get_reference(phrase="data")}

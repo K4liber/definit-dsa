@@ -26,12 +26,12 @@ so they are {LEAF.key.get_reference("leaves")}. Every {NODE.key.get_reference(ph
 {CHILD.key.get_reference(phrase="children")}, so this is a full binary tree.
 
 :::question
-In this example, what makes this a full {BINARY_TREE.key.get_reference(phrase="binary tree")}?
-- A) When every {NODE.key.get_reference(phrase="node")} has exactly two {CHILD.key.get_reference(phrase="children")}
-- B) When all {NODE.key.get_reference(phrase="nodes")} have at most one {CHILD.key.get_reference(phrase="child")}
-- C) When every {NODE.key.get_reference(phrase="node")} has either 0 or 2 {CHILD.key.get_reference(phrase="children")}
-- D) When every {NODE.key.get_reference(phrase="node")} has at most two {CHILD.key.get_reference(phrase="children")}
-Correct: C
+A {BINARY_TREE.key.get_reference(phrase="binary tree")} has {NODE.key.get_reference(phrase="node")} A with {CHILD.key.get_reference(phrase="children")} B and C. B is a {LEAF.key.get_reference(phrase="leaf")}, and C has one {CHILD.key.get_reference(phrase="child")} D. Is it a full binary tree?
+- A) Yes, every {NODE.key.get_reference(phrase="node")} has 0 or 2 {CHILD.key.get_reference(phrase="children")}
+- B) No, C has one {CHILD.key.get_reference(phrase="child")}
+- C) Yes, because A has two {CHILD.key.get_reference(phrase="children")}
+- D) No, because B is a {LEAF.key.get_reference(phrase="leaf")}
+Correct: B
 :::
 """
 

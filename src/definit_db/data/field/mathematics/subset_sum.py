@@ -32,11 +32,11 @@ Answer: yes. The {SUBSET.key.get_reference(phrase="subset")} {{3, 1, 5}} (and al
 Counter-example: S = {{2, 4, 6}},  T = 5 → no subset sums to 5, answer: no.
 
 :::question
-In this example, does a {SUBSET.key.get_reference(phrase="subset")} of S sum exactly to T?
-- A) No subset sums to 9
-- B) Yes: the {SUBSET.key.get_reference(phrase="subset")} {{3, 1, 5}} sums to 9
-- C) Yes: the whole {SET.key.get_reference(phrase="set")} sums to 9
-- D) Only for T = 14
+For {SET.key.get_reference(phrase="set")} S = {{2, 4, 6}} and target T = 8, which {SUBSET.key.get_reference(phrase="subset")} sums exactly to T?
+- A) No {SUBSET.key.get_reference(phrase="subset")} sums to 8
+- B) {{2, 6}}
+- C) The whole {SET.key.get_reference(phrase="set")}
+- D) {{4, 6}}
 Correct: B
 :::
 """

@@ -31,11 +31,11 @@ recent, giving {{B, C, A}}. Adding D now needs space, so the least recently used
 {CACHE.key.get_reference(phrase="cache")} becomes {{C, A, D}}.
 
 :::question
-In this example, which entry does the {CACHE.key.get_reference(phrase="cache")} remove when D is added?
-- A) The most recently used entry
-- B) A {RANDOMNESS.key.get_reference(phrase="random")} entry
-- C) The least recently used entry
-- D) The largest entry
+An LRU {CACHE.key.get_reference(phrase="cache")} with capacity 2 receives accesses W, X, W, Y. What does the {CACHE.key.get_reference(phrase="cache")} hold after Y is added?
+- A) {{W, X}}
+- B) {{X, Y}}
+- C) {{W, Y}}
+- D) {{W, X, Y}}
 Correct: C
 :::
 """

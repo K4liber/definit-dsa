@@ -24,11 +24,11 @@ is 3 — an {INTEGER.key.get_reference("integer")}.
 which is not an {INTEGER.key.get_reference("integer")}.
 
 :::question
-In this example, which number is a perfect square?
-- A) 8
-- B) 9
-- C) 2
-- D) 10
+Which number is a perfect square?
+- A) 20
+- B) 25
+- C) 30
+- D) 35
 Correct: B
 :::
 """

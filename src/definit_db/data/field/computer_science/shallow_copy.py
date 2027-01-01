@@ -24,7 +24,7 @@ shallow copy. Adding an {ITEM.key.get_reference(phrase="item")} to the nested
 change the original.
 
 :::question
-In this example, what happens when an {ITEM.key.get_reference(phrase="item")} is added to the nested {LIST.key.get_reference(phrase="list")}?
+After a shallow copy, a nested {LIST.key.get_reference(phrase="list")} is changed through one copy. What happens in the other copy?
 - A) Only the copy changes
 - B) Only the original changes
 - C) Nothing changes

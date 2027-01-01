@@ -27,7 +27,7 @@ As a {SET.key.get_reference(phrase="set")} it would collapse to (1, 2, 3), but a
 {ITEM.key.get_reference(phrase="elements")} are kept.
 
 :::question
-How does a multiset differ from a {SET.key.get_reference(phrase="set")}?
+A {COLLECTION.key.get_reference(phrase="collection")} keeps two copies of 1 and three copies of 3 instead of keeping just one copy of each value. Which option best classifies it?
 - A) A multiset is a {COLLECTION.key.get_reference(phrase="collection")} that allows the same {ITEM.key.get_reference(phrase="element")} to occur more than once and records how many times each appears, while a {SET.key.get_reference(phrase="set")} contains only {DISTINCTNESS.key.get_reference(phrase="distinct")} {ITEM.key.get_reference(phrase="elements")}
 - B) A multiset can never contain repeated {ITEM.key.get_reference(phrase="elements")}
 - C) A multiset is always {ORDER.key.get_reference(phrase="ordered")}, while a {SET.key.get_reference(phrase="set")} is not

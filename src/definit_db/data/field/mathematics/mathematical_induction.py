@@ -27,7 +27,7 @@ Then 1 + 2 + ... + k + (k+1) = k(k+1)/2 + (k+1) = (k+1)(k+2)/2. ✓
 Since both steps hold, the formula is true for all {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")}.
 
 :::question
-To prove a statement for all {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")} by induction, which two things are proved?
+A proof checks a statement at `n = 1` and shows that if it holds at `k`, it also holds at `k + 1`. Which option describes what the proof establishes?
 - A) Two {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")} only
 - B) Only the largest value
 - C) The statement for negative numbers

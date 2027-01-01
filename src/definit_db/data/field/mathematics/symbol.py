@@ -21,7 +21,7 @@ The same number is written as "VII" in Roman numerals and as the word "seven": t
 symbols for one number.
 
 :::question
-In this example, where does what a symbol stands for come from?
+The mark `7` and the Roman numeral `VII` stand for the same number, although their shapes differ. Which option explains what determines what they stand for?
 - A) From its shape
 - B) From the number of letters it has
 - C) From its size

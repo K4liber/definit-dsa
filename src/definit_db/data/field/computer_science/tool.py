@@ -34,7 +34,7 @@ The {PROGRAM.key.get_reference(phrase="program")} that runs the
 to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
 
 :::question
-Who executes a tool in these systems?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} requests a weather tool with the city set to Berlin. Which component executes the request?
 - A) The {PROGRAM.key.get_reference(phrase="program")} that runs the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}; the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} only decides that the tool should be used and with which values
 - B) The {LANGUAGE_MODEL.key.get_reference(phrase="language model")} itself
 - C) The user manually

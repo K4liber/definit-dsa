@@ -27,12 +27,12 @@ it can represent the {POINT.key.get_reference(phrase="point")} two {UNIT.key.get
 another, or the direction {POINT.key.get_reference(phrase="pointing")} that way from the origin.
 
 :::question
-What is a vector?
-- A) A single number
-- B) An {ORDER.key.get_reference(phrase="ordered")} {SEQUENCE.key.get_reference(phrase="sequence")} of numbers, often representing a {POINT.key.get_reference(phrase="point")} or a direction in {SPACE.key.get_reference(phrase="space")}
-- C) An {ORDER.key.get_reference(phrase="unordered")} {SET.key.get_reference(phrase="set")} of numbers
-- D) A circle
-Correct: B
+What is (2, 3) + (1, 4)?
+- A) (3, 7)
+- B) (2, 7)
+- C) (3, 12)
+- D) (1, 7)
+Correct: A
 :::
 """
 

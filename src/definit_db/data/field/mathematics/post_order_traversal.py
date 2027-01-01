@@ -26,12 +26,12 @@ visits the left {SUBTREE.key.get_reference("subtree")} first ("B"), then the rig
 ("A"), reporting the {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "B", "C", "A".
 
 :::question
-In this example, in which {ORDER.key.get_reference(phrase="order")} does a post-{ORDER.key.get_reference(phrase="order")} {BINARY_TREE_TRAVERSAL.key.get_reference(phrase="binary tree traversal")} report the {NODE.key.get_reference(phrase="nodes")}?
-- A) "A, B, C"
-- B) "B, A, C"
-- C) "B, C, A"
-- D) "C, B, A"
-Correct: C
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has left {CHILD.key.get_reference(phrase="child")} Y and right {CHILD.key.get_reference(phrase="child")} Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, in which {ORDER.key.get_reference(phrase="order")} does a post-order traversal report the {NODE.key.get_reference(phrase="nodes")}?
+- A) X, Y, Z, W
+- B) Y, X, W, Z
+- C) W, Z, Y, X
+- D) Y, W, Z, X
+Correct: D
 :::
 """
 

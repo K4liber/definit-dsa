@@ -24,12 +24,12 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 exactly once.
 
 :::question
-In this example, in which {ORDER.key.get_reference(phrase="order")} are the {NODE.key.get_reference(phrase="nodes")} reported?
-- A) "B", "C", "A"
-- B) "C", "B", "A"
-- C) "B", "A", "C"
-- D) "A", "B", "C"
-Correct: D
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has {CHILD.key.get_reference(phrase="children")} Y and Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, which {ORDER.key.get_reference(phrase="order")} visits every {NODE.key.get_reference(phrase="node")} before its {CHILD.key.get_reference(phrase="children")}?
+- A) X, Y, Z, W
+- B) W, Z, Y, X
+- C) X, Z, W, Y
+- D) Y, X, W, Z
+Correct: A
 :::
 """
 

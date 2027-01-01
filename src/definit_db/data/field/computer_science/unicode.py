@@ -30,7 +30,7 @@ is assigned U+0041, the {DIGIT.key.get_reference(phrase="digit")} `0` is U+0030,
 {CHARACTER.key.get_reference(phrase="characters")} share the same code point.
 
 :::question
-What is the goal of Unicode?
+Two systems use the same code point to `€`. Which option explains how Unicode helps?
 - A) To compress text
 - B) To replace all languages with English
 - C) To {STORAGE.key.get_reference(phrase="store")} images

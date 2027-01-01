@@ -30,12 +30,12 @@ implemented in {PROGRAM.key.get_reference(phrase="software")} that emulates phys
 {HARDWARE.key.get_reference(phrase="hardware")}.
 
 :::question
-What distinguishes a virtual machine from a physical machine?
-- A) It cannot run {PROGRAM.key.get_reference(phrase="programs")}
-- B) It has no {PROCESSOR.key.get_reference(phrase="processor")}
-- C) It is implemented in {PROGRAM.key.get_reference(phrase="software")} that emulates physical {HARDWARE.key.get_reference(phrase="hardware")}
-- D) It is always faster
-Correct: C
+A {COMPUTER.key.get_reference(phrase="computer")} runs {PROGRAM.key.get_reference(phrase="programs")} directly on its {HARDWARE.key.get_reference(phrase="hardware")}. Is it a physical or virtual machine?
+- A) Physical, because {PROGRAM.key.get_reference(phrase="programs")} use {HARDWARE.key.get_reference(phrase="hardware")} directly
+- B) Virtual, because {PROGRAM.key.get_reference(phrase="programs")} use {HARDWARE.key.get_reference(phrase="hardware")} directly
+- C) Both
+- D) Neither
+Correct: A
 :::
 """
 

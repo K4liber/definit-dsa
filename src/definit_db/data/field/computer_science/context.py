@@ -37,7 +37,7 @@ and the next {TOKEN.key.get_reference(phrase="token")} is
 chosen based on this longer context.
 
 :::question
-What can influence a {LANGUAGE_MODEL.key.get_reference(phrase="language model")}'s {OUTPUT.key.get_reference(phrase="output")}?
+After `Translate to French: hello` and then `Bonjour`, what can influence what comes next?
 - A) Every {TOKEN.key.get_reference(phrase="token")} in the context; nothing outside the context can
 - B) Only the {PROMPT.key.get_reference(phrase="prompt")}
 - C) Only the last {TOKEN.key.get_reference(phrase="token")}

@@ -49,7 +49,7 @@ and `a` and `b` are adjusted a little to reduce the total error. After many such
 values of `a` and `b` settle on a choice that fits the examples well.
 
 :::question
-What happens during training of a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")}?
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="Model")} predictions are compared with real prices, and internal values are adjusted to reduce error over many examples. Which option describes this stage?
 - A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is shown many examples and changed step by step to reduce the error measured by a {LOSS_FUNCTION.key.get_reference(phrase="loss function")}
 - B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size is frozen
 - C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is deleted

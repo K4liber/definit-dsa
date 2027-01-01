@@ -37,12 +37,12 @@ Given the {SEQUENCE.key.get_reference()} ['a', 'b', 'c', 'd']:
 Using zero-based indexing, the {ITEM.key.get_reference(phrase="element")} at index 2 is 'c'.
 
 :::question
-An {INTEGER.key.get_reference(phrase="integer")} value can identify the position of an {ITEM.key.get_reference(phrase="element")} within a {SEQUENCE.key.get_reference(phrase="sequence")}. Using zero-based indexing (starting at 0) on ['a', 'b', 'c', 'd'], which {ITEM.key.get_reference(phrase="element")} is at position 2?
+Using one-based indexing, which {ITEM.key.get_reference(phrase="element")} is at position 5 in ['a', 'b', 'c', 'd', 'e']?
 - A) 'a'
 - B) 'b'
-- C) 'c'
-- D) 'd'
-Correct: C
+- C) 'd'
+- D) 'e'
+Correct: D
 :::
 """
 

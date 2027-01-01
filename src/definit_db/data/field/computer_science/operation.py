@@ -26,12 +26,12 @@ operation: it is an action carried out on that {OBJECT.key.get_reference(phrase=
 adding a value.
 
 :::question
-In this example, what is appending a new score an example of?
-- A) A {DATA_TYPE.key.get_reference(phrase="data type")}
-- B) An {OBJECT.key.get_reference(phrase="object")} itself
-- C) An operation: an action carried out on an {OBJECT.key.get_reference(phrase="object")} to accomplish a task
-- D) A value inside an {OBJECT.key.get_reference(phrase="object")}
-Correct: C
+Removing 85 from the {OBJECT.key.get_reference(phrase="object")} (72, 85, 90) to produce (72, 90) is which task?
+- A) Adding a value
+- B) Removing a value
+- C) Finding the highest value
+- D) Creating an {OBJECT.key.get_reference(phrase="object")}
+Correct: B
 :::
 """
 

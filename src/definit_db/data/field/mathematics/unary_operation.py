@@ -21,12 +21,12 @@ it takes exactly one {INPUT_DATA.key.get_reference(phrase="input")}, "7", and pr
 {OUTPUT.key.get_reference(phrase="output")}, "-7".
 
 :::question
-In this example, what kind of {OPERATION.key.get_reference(phrase="operation")} is negating 7?
-- A) An {OPERATION.key.get_reference(phrase="operation")} with no {INPUT_DATA.key.get_reference(phrase="inputs")}
-- B) An {OPERATION.key.get_reference(phrase="operation")} with two {OPERAND.key.get_reference(phrase="operands")}
-- C) A unary operation: it takes exactly one {OPERAND.key.get_reference(phrase="operand")}
-- D) An {OPERATION.key.get_reference(phrase="operation")} that takes three {INPUT_DATA.key.get_reference(phrase="inputs")}
-Correct: C
+Which {OPERATION.key.get_reference(phrase="operation")} takes exactly one {OPERAND.key.get_reference(phrase="operand")}?
+- A) Negating 4
+- B) 2 + 3
+- C) 2 × 3
+- D) 2 < 3
+Correct: A
 :::
 """
 

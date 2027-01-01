@@ -39,7 +39,7 @@ is what lets
 {DATA_STRUCTURE.key.get_reference(phrase="data structures")} without slowdown.
 
 :::question
-What makes random access memory suitable for {DATA.key.get_reference(phrase="data")} that needs quick access during {PROGRAM.key.get_reference(phrase="program")} execution?
+Reading location 900 takes about the same time as reading location 100. Which option explains what makes RAM suitable?
 - A) It is the slowest memory
 - B) {DATA.key.get_reference(phrase="Data")} can be read or written in almost the same time regardless of its physical location within the {COMPUTER_MEMORY.key.get_reference(phrase="memory")}
 - C) It retains {DATA.key.get_reference(phrase="data")} without electricity

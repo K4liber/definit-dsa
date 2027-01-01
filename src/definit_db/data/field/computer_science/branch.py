@@ -34,12 +34,12 @@ branch holds its own {SEQUENCE.key.get_reference("sequence")} of
 the {PROGRAM.key.get_reference(phrase="program")}'s behavior depend on its {INPUT_DATA.key.get_reference("input")}.
 
 :::question
-How many branches does an {IF_STATEMENT.key.get_reference(phrase="if-statement")} create, and how many run on a given execution?
-- A) One branch; it always runs
-- B) Two branches; both always run
-- C) Two branches; exactly one of the two {SEQUENCE.key.get_reference(phrase="sequences")} of {INSTRUCTION.key.get_reference(phrase="instructions")} runs
-- D) Four branches; one runs
-Correct: C
+An {IF_STATEMENT.key.get_reference(phrase="if-statement")} has a {CONDITION.key.get_reference(phrase="condition")} that is true, false, true across three runs. How many times does each branch run?
+- A) The true branch once and the false branch twice
+- B) The true branch twice and the false branch once
+- C) The true branch three times and the false branch never
+- D) Both branches three times
+Correct: B
 :::
 """
 

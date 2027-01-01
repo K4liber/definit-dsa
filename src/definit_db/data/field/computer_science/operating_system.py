@@ -37,11 +37,11 @@ directly; instead it asks the operating system, which mediates access so the
 {PROGRAM.key.get_reference(phrase="programs")} do not interfere with each other.
 
 :::question
-In this example, what does the operating system decide?
-- A) Which {PROGRAM.key.get_reference(phrase="program")} may use the {HARDWARE.key.get_reference(phrase="hardware")} and when
-- B) Which {PROGRAM.key.get_reference(phrase="program")} is the largest
-- C) How much {DATA.key.get_reference(phrase="data")} costs
-- D) Which language to use
+If the operating system did not check {HARDWARE.key.get_reference(phrase="hardware")} access between {PROGRAM.key.get_reference(phrase="programs")}, what could happen?
+- A) The {PROGRAM.key.get_reference(phrase="programs")} could interfere with each other
+- B) The {PROGRAM.key.get_reference(phrase="programs")} would become larger
+- C) {DATA.key.get_reference(phrase="Data")} would cost nothing
+- D) Every {PROGRAM.key.get_reference(phrase="program")} would use a new language
 Correct: A
 :::
 """

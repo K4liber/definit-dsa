@@ -24,12 +24,12 @@ reading its entry returns 9 directly
 instead of {COMPUTATION.key.get_reference("calculating")} 3 × 3 again.
 
 :::question
-In this example, why use the lookup {TABLE.key.get_reference(phrase="table")}?
-- A) Because it makes {COMPUTATION.key.get_reference(phrase="computation")} slower
-- B) Because it {STORAGE.key.get_reference(phrase="stores")} no {RESULT.key.get_reference(phrase="results")}
-- C) Given 3, reading its entry returns 9 directly instead of repeating the {COMPUTATION.key.get_reference(phrase="computation")} 3 × 3
-- D) Because {SQUARE.key.get_reference(phrase="squares")} cannot be {COMPUTATION.key.get_reference(phrase="computed")}
-Correct: C
+A lookup {TABLE.key.get_reference(phrase="table")} {STORAGE.key.get_reference(phrase="stores")} the {SQUARE.key.get_reference(phrase="square")} of each number from 0 through 3. What happens when it is given 5?
+- A) It returns 25 from a {STORAGE.key.get_reference(phrase="stored")} entry
+- B) No entry is {STORAGE.key.get_reference(phrase="stored")}, so 25 must be {COMPUTATION.key.get_reference(phrase="computed")}
+- C) It returns 9
+- D) The {TABLE.key.get_reference(phrase="table")} changes size
+Correct: B
 :::
 """
 

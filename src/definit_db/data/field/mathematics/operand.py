@@ -21,12 +21,12 @@ In the {EXPRESSION.key.get_reference()} 2 + 3, the {OBJECT.key.get_reference(phr
 operands of the addition.
 
 :::question
-In this example, what are 2 and 3?
-- A) The {RESULT.key.get_reference(phrase="results")} of the addition
-- B) The operands: the {OBJECT.key.get_reference(phrase="objects")} that the {OPERATION.key.get_reference(phrase="operation")} is applied to
-- C) The {EXPRESSION.key.get_reference(phrase="expression")} containing the {OPERATION.key.get_reference(phrase="operation")}
-- D) The values the addition produces
-Correct: B
+In the {EXPRESSION.key.get_reference(phrase="expression")} 4 + 5, what are the operands?
+- A) 4 and 5
+- B) 9
+- C) The addition
+- D) The answer
+Correct: A
 :::
 """
 

@@ -44,7 +44,7 @@ a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. The orchestration 
 {AGENT.key.get_reference(phrase="agent")} is {CALL.key.get_reference(phrase="called")}.
 
 :::question
-What does orchestration decide?
+A support system sends billing questions to a billing {AGENT.key.get_reference(phrase="agent")} and technical questions to a manual {AGENT.key.get_reference(phrase="agent")}. Which option describes what orchestration decides?
 - A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
 - B) The {SEQUENCE.key.get_reference(phrase="sequence")} of {MESSAGE.key.get_reference(phrase="messages")}
 - C) The {HARDWARE.key.get_reference(phrase="hardware")}

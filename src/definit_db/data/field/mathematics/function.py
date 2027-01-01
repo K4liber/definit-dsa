@@ -27,12 +27,12 @@ This is a function because each {ITEM.key.get_reference(phrase="element")} of X 
 {ITEM.key.get_reference(phrase="element")} of Y: 1 maps to 2, 2 maps to 3, and 3 maps to 4.
 
 :::question
-In this example, why is f a function from X to Y?
-- A) Because every {ITEM.key.get_reference(phrase="element")} of X is assigned two {ITEM.key.get_reference(phrase="elements")} of Y
-- B) Because X and Y are equal
-- C) Because f is a {RELATION.key.get_reference(phrase="relation")} that assigns to each {ITEM.key.get_reference(phrase="element")} of X exactly one {ITEM.key.get_reference(phrase="element")} of Y: 1 maps to 2, 2 maps to 3, and 3 maps to 4
-- D) Because f assigns no {ITEM.key.get_reference(phrase="element")} of Y to 3
-Correct: C
+A {RELATION.key.get_reference(phrase="relation")} from X = (1, 2) to Y = (3, 4) maps 1 → 3 and 2 → 3. Is it a function?
+- A) Yes, each {ITEM.key.get_reference(phrase="element")} of X is assigned exactly one {ITEM.key.get_reference(phrase="element")} of Y
+- B) No, two {ITEM.key.get_reference(phrase="elements")} of X share an {ITEM.key.get_reference(phrase="element")} of Y
+- C) No, X and Y have different sizes
+- D) No, 2 has no assigned {ITEM.key.get_reference(phrase="element")} of Y
+Correct: A
 :::
 """
 

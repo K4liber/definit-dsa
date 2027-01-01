@@ -39,7 +39,7 @@ request blocks and later release them. Good memory management keeps each region 
 {PROGRAM.key.get_reference(phrase="program")} neither runs out of memory nor holds on to memory it no longer needs.
 
 :::question
-What does memory management control?
+A {PROGRAM.key.get_reference(phrase="program")} requests a block when needed and later returns it for future use. Which option describes what memory management controls?
 - A) How {DATA.key.get_reference(phrase="data")} is {STORAGE.key.get_reference(phrase="stored")}
 - B) How a {PROGRAM.key.get_reference(phrase="program")} uses {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}: when and how memory is {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} and {DEALLOCATION.key.get_reference(phrase="freed")}
 - C) How {PROGRAM.key.get_reference(phrase="programs")} are written

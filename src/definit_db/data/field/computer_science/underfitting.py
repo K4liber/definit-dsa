@@ -21,7 +21,7 @@ A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts the same p
 prices in the {TRAINING_DATA.key.get_reference(phrase="training data")} grow with size.
 
 :::question
-In this example, what is the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s behavior?
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} ignores size and predicts nearly the same price for both previous and new houses. Which option best classifies this behavior?
 - A) A perfect score
 - B) A difficulty with the {TRAINING_DATA.key.get_reference(phrase="training data")} only
 - C) {BIAS.key.get_reference(phrase="Bias")}

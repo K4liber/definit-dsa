@@ -35,7 +35,7 @@ memory can be reused for
 a later allocation. Forgetting to deallocate blocks that are no longer needed gradually exhausts the available memory.
 
 :::question
-What is deallocation?
+A temporary block is no longer needed. Which option describes what deallocation should do?
 - A) Reserving new memory
 - B) Deleting a {PROGRAM.key.get_reference(phrase="program")}
 - C) Writing to {DISK.key.get_reference(phrase="disk")}

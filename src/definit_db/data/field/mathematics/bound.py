@@ -34,12 +34,12 @@ the
 {FUNCTION.key.get_reference(phrase="function")} never exceeds it.
 
 :::question
-In this example, what is the number 1?
-- A) A value that the {FUNCTION.key.get_reference(phrase="function")} always exceeds
-- B) The {INPUT_DATA.key.get_reference(phrase="input")} of the {FUNCTION.key.get_reference(phrase="function")}
-- C) An {EXPRESSION.key.get_reference(phrase="expression")}
-- D) A bound: the {FUNCTION.key.get_reference(phrase="function")} never exceeds it
-Correct: D
+For the {FUNCTION.key.get_reference(phrase="function")} f(x) = 2{SINE.key.get_reference(phrase="sin")}(x), what is the smallest value it never exceeds?
+- A) 1
+- B) 2
+- C) 3
+- D) 4
+Correct: B
 :::
 """
 

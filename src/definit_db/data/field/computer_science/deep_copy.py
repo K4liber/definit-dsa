@@ -37,7 +37,7 @@ Modifying a value inside B through A leaves B' untouched, because A' reaches B' 
 reuse the same B and C, so edits made through either copy would be visible through the other.
 
 :::question
-How does a deep copy differ from a {SHALLOW_COPY.key.get_reference(phrase="shallow copy")}?
+After a deep copy is made, a nested value in the original changes. Which option predicts the effect on the copy?
 - A) It keeps the same nested {OBJECT.key.get_reference(phrase="objects")}
 - B) It copies only the top level
 - C) It creates independent copies of nested {DATA_STRUCTURE.key.get_reference(phrase="data structures")} with separate {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocations")}, so changing nested {DATA.key.get_reference(phrase="data")} through one {OBJECT.key.get_reference(phrase="object")} does not affect the other

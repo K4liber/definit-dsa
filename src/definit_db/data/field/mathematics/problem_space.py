@@ -27,10 +27,10 @@ must be examined. Inspecting each one shows that "2" and "4" are the valid
 {SOLUTION.key.get_reference("solutions")}.
 
 :::question
-In this example, what is the problem space?
-- A) {{2, 4}}
-- B) {{2, 4, 5, 7}}
-- C) {{4}}
+For the {PROBLEM.key.get_reference(phrase="problem")} "choose an odd number from 3, 6, 9, and 10", what is the problem space?
+- A) {{3, 9}}
+- B) {{3, 6, 9, 10}}
+- C) {{3}}
 - D) The empty {SET.key.get_reference(phrase="set")}
 Correct: B
 :::

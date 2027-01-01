@@ -32,7 +32,7 @@ Step 2: {INTERVAL.key.get_reference(phrase="interval")} [9..13], mid = 11. 9 < 1
 Step 3: {INTERVAL.key.get_reference(phrase="interval")} [9..9],  mid = 9.  9 = 9 → found ✓
 
 :::question
-Binary search finds a target by repeatedly dividing the search {INTERVAL.key.get_reference(phrase="interval")} in half. What must be true of the {SEQUENCE.key.get_reference(phrase="sequence")}?
+Can binary search be used directly on the {SORTING.key.get_reference(phrase="unsorted")} {SEQUENCE.key.get_reference(phrase="sequence")} `[9, 1, 7, 3]`? Which option gives the requirement?
 - A) It must be reversed
 - B) It must be {SORTING.key.get_reference(phrase="sorted")}
 - C) It must contain duplicates

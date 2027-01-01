@@ -41,7 +41,7 @@ language provides its own {SYNTAX.key.get_reference(phrase="syntax")} for
 expressing the same underlying {INSTRUCTION.key.get_reference(phrase="instruction")}.
 
 :::question
-What does a programming language define?
+One language writes `ADD(a, b)` and another writes `a + b` for the same {OPERATION.key.get_reference(phrase="operation")}. Which option describes what each language defines?
 - A) The physical parts of a {COMPUTER.key.get_reference(phrase="computer")}
 - B) A formal system of {SYNTAX.key.get_reference(phrase="syntax")} and vocabulary used to write {PROGRAM.key.get_reference(phrase="programs")} as text: which {SEQUENCE.key.get_reference(phrase="sequences")} of {INSTRUCTION.key.get_reference(phrase="instructions")} are valid and what each means
 - C) A {DATA.key.get_reference(phrase="data")} {STORAGE.key.get_reference(phrase="storage")} format

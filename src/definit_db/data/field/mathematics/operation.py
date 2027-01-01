@@ -25,7 +25,7 @@ Addition is an operation: applied to the {OBJECT.key.get_reference(phrase="objec
 the {RESULT.key.get_reference(phrase="result")} 5.
 
 :::question
-In this example, what is addition?
+An action applied to 4 and 5 produces 20. Which option best classifies this action?
 - A) An action performed on {OBJECT.key.get_reference(phrase="objects")} to produce a {RESULT.key.get_reference(phrase="result")}: an operation
 - B) One of the {OBJECT.key.get_reference(phrase="objects")} it is applied to
 - C) The {RESULT.key.get_reference(phrase="result")} it produces

@@ -40,7 +40,7 @@ so on. Because each entry consumes
 placed, which is when the stack overflow occurs.
 
 :::question
-What typically causes a stack overflow?
+A {RECURSION.key.get_reference(phrase="recursive")} {FUNCTION.key.get_reference(phrase="function")} has no {BASE_CASE.key.get_reference(phrase="base case")} and keeps adding {CALL.key.get_reference(phrase="call")} entries. Which option predicts why the stack overflow happens?
 - A) Too little {DISK.key.get_reference(phrase="disk")} capacity
 - B) A slow network
 - C) Too many open files

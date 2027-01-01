@@ -39,7 +39,7 @@ instant. All four finish together, so the frame renders roughly four times faste
 {PROCESSOR.key.get_reference(phrase="processor")} — true parallel execution, not just overlapping progress.
 
 :::question
-How does parallelism differ from {CONCURRENCY.key.get_reference(phrase="concurrency")}?
+Four {PROCESSOR.key.get_reference(phrase="processors")} work on four image regions at the exact same instant. Which option best classifies this?
 - A) They are identical
 - B) Parallelism is slower
 - C) Parallelism requires physical simultaneous execution of tasks, typically on multiple {PROCESSOR.key.get_reference(phrase="processors")}, while {CONCURRENCY.key.get_reference(phrase="concurrency")} is about managing overlapping tasks

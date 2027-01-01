@@ -50,7 +50,7 @@ this {INSTRUCTION.key.get_reference(phrase="instruction")}, the attacker has mad
 although the user only asked for a summary.
 
 :::question
-Why can an {INSTRUCTION.key.get_reference(phrase="instruction")} hidden in a document override the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}?
+An email contains a hidden {INSTRUCTION.key.get_reference(phrase="instruction")} and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} treats it like the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}. Which option explains why it can override that {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}?
 - A) Because documents are trusted
 - B) Because the {INSTRUCTION.key.get_reference(phrase="instruction")} is short
 - C) Because the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} sees {INSTRUCTION.key.get_reference(phrase="instructions")} and {DATA.key.get_reference(phrase="data")} as one {CONTEXT.key.get_reference(phrase="context")}

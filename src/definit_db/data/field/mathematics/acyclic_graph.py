@@ -23,12 +23,12 @@ use at least one {EDGE.key.get_reference(phrase="edge")} twice. This
 {GRAPH.key.get_reference(phrase="graph")} is therefore {ACYCLIC.key.get_reference(phrase="acyclic")}.
 
 :::question
-In this example, why is this {GRAPH.key.get_reference(phrase="graph")} {ACYCLIC.key.get_reference(phrase="acyclic")}?
-- A) Because it has exactly three {NODE.key.get_reference(phrase="nodes")}
-- B) Because every pair of {NODE.key.get_reference(phrase="nodes")} is connected
-- C) Because it contains no {CYCLE.key.get_reference(phrase="cycles")}: to return to the starting {NODE.key.get_reference(phrase="node")} you would have to use at least one {EDGE.key.get_reference(phrase="edge")} twice
-- D) Because it has a {EDGE.key.get_reference(phrase="link")} from "C" back to "A"
-Correct: C
+A {GRAPH.key.get_reference(phrase="graph")} has {EDGE.key.get_reference(phrase="edges")} A-B, B-C, and C-A. Is it {ACYCLIC.key.get_reference(phrase="acyclic")}?
+- A) Yes, it has no {CYCLE.key.get_reference(phrase="cycles")}
+- B) No, it contains a triangle {CYCLE.key.get_reference(phrase="cycle")}
+- C) Yes, because it has three {NODE.key.get_reference(phrase="nodes")}
+- D) No, because it is empty
+Correct: B
 :::
 """
 

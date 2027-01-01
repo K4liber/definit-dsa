@@ -17,12 +17,12 @@ when raised to the {EXPONENT.key.get_reference()} n. That is, y^n = x.
 For n = 3, an nth root of 8 is 2 because 2^3 = 2 × 2 × 2 = 8.
 
 :::question
-For a positive {INTEGER.key.get_reference(phrase="integer")} n, an nth root of x is a number y that gives x when raised to the {EXPONENT.key.get_reference(phrase="exponent")} n. For n = 3, which number is an nth root of 8?
-- A) 3
+For n = 3, which number is an nth root of 64?
+- A) 2
 - B) 4
 - C) 8
-- D) 2
-Correct: D
+- D) 32
+Correct: B
 :::
 """
 
