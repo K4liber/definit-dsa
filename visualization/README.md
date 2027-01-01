@@ -98,7 +98,8 @@ recipient's persisted filters; an unknown id falls back to auto-selection.
 The first definitions in topological order (currently the first 100) ask one ABCD
 question instead of showing the "Mark as learned" button. Answering correctly
 marks the definition as learned; a wrong answer flashes a red glow around the
-definition content and learns nothing. A question references only predecessor
+whole bottom panel with an "Incorrect, try again" badge in the style of the
+green "Learned!" one, and learns nothing. A question references only predecessor
 definitions (the acyclic principle), so everything it mentions has already been
 learned; references in the question text are clickable, while options render
 them as plain text so the whole option stays one click target. A not-ready

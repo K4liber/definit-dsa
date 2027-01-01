@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import type { DefNode } from '../types';
 import { learnStateForNode, renderMdToHtml } from '../lib/graph';
 
@@ -7,6 +7,7 @@ type Props = {
   renderedNodes: DefNode[];
   learned: Set<string>;
   onMarkLearned: (id: string) => void;
+  onWrongAnswer: (id: string) => void;
   onDepClick: (id: string) => void;
 };
 
@@ -21,11 +22,10 @@ function referencedIds(md: string): string[] {
   return [...ids];
 }
 
-const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLearned, onDepClick }) => {
+const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLearned, onWrongAnswer, onDepClick }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const lastNodeIdRef = useRef<string | null>(null);
-  const [wrongAttempt, setWrongAttempt] = useState(0);
 
   // Bind dep click handlers after rendering HTML (definition content and question)
   useEffect(() => {
@@ -47,23 +47,13 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
   // without this reset it keeps the previous definition's scroll offset and
   // the new (usually shorter) content appears scrolled past its end with no
   // way to scroll back up. Plain assignment (not scrollTo) for jsdom
-  // compatibility in tests. A wrong-answer flash also belongs to the previous
-  // definition, so it is cleared here.
+  // compatibility in tests.
   useEffect(() => {
     if (node?.id === lastNodeIdRef.current) return;
     lastNodeIdRef.current = node?.id ?? null;
-    setWrongAttempt(0);
     const container = bodyRef.current?.closest('.bottomPanelContent');
     if (container) container.scrollTop = 0;
   }, [node?.id]);
-
-  // Clear the wrong-answer flash after its animation, so a later wrong answer
-  // can flash again. Also the fallback when animations are disabled.
-  useEffect(() => {
-    if (wrongAttempt === 0) return;
-    const timeout = setTimeout(() => setWrongAttempt(0), 700);
-    return () => clearTimeout(timeout);
-  }, [wrongAttempt]);
 
   if (!node) {
     return (
@@ -96,7 +86,7 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
     if (index === question.correct) {
       onMarkLearned(node.id);
     } else {
-      setWrongAttempt((attempt) => attempt + 1);
+      onWrongAnswer(node.id);
     }
   };
 
@@ -153,7 +143,6 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
           </button>
         )}
       </div>
-      {wrongAttempt > 0 && <div key={wrongAttempt} className="answerLoss" role="status" aria-label="Wrong answer" />}
     </section>
   );
 };

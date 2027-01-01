@@ -22,6 +22,7 @@ const App = () => {
   );
   const remainingOpen = showRemaining && focusProgress !== null;
   const [celebration, setCelebration] = useState<{ id: string; level: number | null } | null>(null);
+  const [wrongAnswer, setWrongAnswer] = useState<{ id: string; attempt: number } | null>(null);
 
   const toggleRemaining = useCallback(() => setShowRemaining((open) => !open), []);
 
@@ -39,6 +40,12 @@ const App = () => {
     },
     [state.markLearned, state.trackGraph, state.learned],
   );
+
+  const handleWrongAnswer = useCallback((id: string) => {
+    // The attempt counter keys the overlay, so repeated wrong answers on the
+    // same definition replay the animation instead of being swallowed.
+    setWrongAnswer((prev) => ({ id, attempt: (prev?.attempt ?? 0) + 1 }));
+  }, []);
 
   const handleNodeClick = useCallback(
     (id: string) => {
@@ -90,6 +97,7 @@ const App = () => {
 
   useEffect(() => {
     setShowRemaining(false);
+    setWrongAnswer(null);
     if (state.selectedLeafId) {
       requestAnimationFrame(() => {
         graphRef.current?.focusRingOfNode(state.selectedLeafId!);
@@ -155,6 +163,23 @@ const App = () => {
             </span>
           </div>
         )}
+        {wrongAnswer && !state.learned.has(wrongAnswer.id) && (
+          <div
+            key={wrongAnswer.attempt}
+            className="learnCelebration definitionLoss"
+            role="status"
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget) setWrongAnswer(null);
+            }}
+          >
+            <span className="winBadge">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+              Incorrect, try again
+            </span>
+          </div>
+        )}
         <button
           className="infoFab"
           type="button"
@@ -208,6 +233,7 @@ const App = () => {
             renderedNodes={state.rendered?.nodes ?? []}
             learned={state.learned}
             onMarkLearned={handleMarkLearned}
+            onWrongAnswer={handleWrongAnswer}
             onDepClick={handleDepClick}
             raw={state.raw}
             rendered={state.rendered}

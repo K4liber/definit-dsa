@@ -192,10 +192,12 @@ test('asks a question instead of "Mark as learned" and flashes red on a wrong an
   await expect(options).toHaveCount(4);
   await expect(options.first()).toBeEnabled();
 
-  // A wrong answer flashes red around the definition content and learns nothing.
+  // A wrong answer flashes red around the bottom panel with an
+  // "Incorrect, try again" badge, and learns nothing.
   const wrongIndex = ((node?.question?.correct ?? 0) + 1) % 4;
   await options.nth(wrongIndex).click();
-  await expect(page.getByRole('status', { name: 'Wrong answer' })).toBeVisible();
+  await expect(page.getByText('Incorrect, try again')).toBeVisible();
+  await expect(page.locator('.definitionLoss')).toBeVisible();
   await expect
     .poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]').length))
     .toBe(0);

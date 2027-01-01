@@ -346,7 +346,8 @@ describe('App integration scenarios', () => {
     expect(within(group).getAllByRole('button')).toHaveLength(4);
 
     await answerSelectedQuestion('wrong');
-    expect(screen.getByRole('status', { name: 'Wrong answer' })).toBeInTheDocument();
+    expect(screen.getByText('Incorrect, try again')).toBeInTheDocument();
+    expect(document.querySelector('.definitionLoss')).not.toBeNull();
     expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toHaveLength(0);
     expect(screen.getByRole('group', { name: 'Question' })).toBeInTheDocument();
 
