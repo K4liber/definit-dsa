@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.bias import BIAS
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.training_data import TRAINING_DATA
 
@@ -18,6 +19,15 @@ patterns even in its {TRAINING_DATA.key.get_reference(phrase="training data")}. 
 
 A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts the same price for every house even though
 prices in the {TRAINING_DATA.key.get_reference(phrase="training data")} grow with size.
+
+:::question
+In this example, what is the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s behavior?
+- A) A perfect score
+- B) A difficulty with the {TRAINING_DATA.key.get_reference(phrase="training data")} only
+- C) {BIAS.key.get_reference(phrase="Bias")}
+- D) Underfitting: the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} fails to learn important patterns even in its {TRAINING_DATA.key.get_reference(phrase="training data")}
+Correct: D
+:::
 """
 
 

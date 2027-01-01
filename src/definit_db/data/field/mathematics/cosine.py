@@ -28,6 +28,15 @@ For the {VECTOR.key.get_reference(phrase="vectors")} (1, 0) and (0, 1) the {ANGL
 is 90° and the cosine is 0. For (1, 0) and (2, 0) the {ANGLE.key.get_reference()} is 0° and the cosine is 1: the sum
 of {PRODUCT.key.get_reference(phrase="products")} is 1×2 + 0×0 = 2, the {PRODUCT.key.get_reference()} of the
 lengths is 1 × 2 = 2, and 2 / 2 = 1.
+
+:::question
+In this example, when is the cosine 0?
+- A) When the two sides point in the same direction
+- B) When they are {PERPENDICULAR.key.get_reference(phrase="perpendicular")}
+- C) When they point in opposite directions
+- D) When the {ANGLE.key.get_reference(phrase="angle")} is 0
+Correct: B
+:::
 """
 
 

@@ -58,6 +58,15 @@ adds the new {RESULT.key.get_reference(phrase="results")} to the {CONTEXT.key.ge
 
 4. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} writes the final answer. The
 {LOOP.key.get_reference(phrase="loop")} ends.
+
+:::question
+In the agent loop, what happens after the {PROGRAM.key.get_reference(phrase="program")} executes an action?
+- A) The {LOOP.key.get_reference(phrase="loop")} ends
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size changes
+- C) The {RESULT.key.get_reference(phrase="result")} is added to the {CONTEXT.key.get_reference(phrase="context")} and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} runs again with the longer {CONTEXT.key.get_reference(phrase="context")}
+- D) The {TOOL.key.get_reference(phrase="tools")} are deleted
+Correct: C
+:::
 """
 
 

@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.collection import COLLECTION
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.data_type import DATA_TYPE
+from definit_db.data.field.computer_science.hardware import HARDWARE
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.edge import EDGE
@@ -37,6 +38,15 @@ adding
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} or as a chain of {EDGE.key.get_reference(phrase="linked")} {NODE.key.get_reference(phrase="nodes")}.
 Any concrete realization that provides those {OPERATION.key.get_reference(phrase="operations")} with the agreed behavior
 is a valid implementation of that abstract data type.
+
+:::question
+What defines an abstract data type?
+- A) How it is implemented
+- B) Its memory layout
+- C) A mathematical model of a {DATA_TYPE.key.get_reference(phrase="data type")}, defined by its behavior for a user: possible values, possible {OPERATION.key.get_reference(phrase="operations")}, and their behavior
+- D) Its {HARDWARE.key.get_reference(phrase="hardware")}
+Correct: C
+:::
 """
 
 

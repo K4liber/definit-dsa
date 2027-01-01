@@ -35,6 +35,15 @@ place of "A", and "A" becomes the left {CHILD.key.get_reference(phrase="child")}
 {IN_ORDER_TRAVERSAL.key.get_reference(phrase="in-order traversal")} remains
 unchanged — any {SUBTREE.key.get_reference(phrase="subtree")} that was between "A" and "B" stays between them after the
 rotation.
+
+:::question
+In this example, what stays unchanged by the left rotation?
+- A) The position of every {NODE.key.get_reference(phrase="node")}
+- B) The in-{ORDER.key.get_reference(phrase="order")} {SEQUENCE.key.get_reference(phrase="sequence")} of {ITEM.key.get_reference(phrase="elements")}
+- C) The number of {NODE.key.get_reference(phrase="nodes")}
+- D) The {PARENT.key.get_reference(phrase="parent")} of every {NODE.key.get_reference(phrase="node")}
+Correct: B
+:::
 """
 
 

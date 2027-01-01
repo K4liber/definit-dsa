@@ -22,6 +22,15 @@ composed: every piece of text consists of characters.
 The {SYMBOL.key.get_reference(phrase="symbols")} `A`, `7`, and `?` are each a single character. A piece of text such
 as `Hello` is built from five 
 characters taken together, and each one can be inspected, compared, or replaced independently of the others.
+
+:::question
+In this example, how many characters is `Hello` built from?
+- A) One
+- B) Five
+- C) Ten
+- D) Two
+Correct: B
+:::
 """
 
 

@@ -38,6 +38,15 @@ is {STORAGE.key.get_reference(phrase="stored")} as a 16-{BIT.key.get_reference(p
 it needs about 3.5 GB, so it fits on a device with 4 GB of {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, while
 the quality
 of its answers changes only slightly.
+
+:::question
+What does quantization do to a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}?
+- A) Increases {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")}
+- B) Adds {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- C) Removes {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- D) Lowers the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of the numbers in which {MODEL_PARAMETER.key.get_reference(phrase="parameters")} are {STORAGE.key.get_reference(phrase="stored")}, so the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} needs less memory and runs faster with a small loss of quality
+Correct: D
+:::
 """
 
 

@@ -24,6 +24,15 @@ both A and B are true.
 Given the {BOOLEAN_EXPRESSION.key.get_reference("boolean expressions")} "it is raining" (true) and "it is windy" 
 (true), AND combines them as "it is raining AND it is windy", which evaluates to true 
 because both {EXPRESSION.key.get_reference(phrase="expressions")} are true.
+
+:::question
+When is A AND B true?
+- A) When at least one is true
+- B) When both are false
+- C) Always
+- D) Exactly when both A and B are true
+Correct: D
+:::
 """
 
 

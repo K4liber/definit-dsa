@@ -28,6 +28,15 @@ or {INTEGER.key.get_reference(phrase="whole numbers")} within a fixed {INTERVAL.
 Each value of such a
 {DATA_TYPE.key.get_reference(phrase="type")} is treated as an indivisible unit: unlike a composite
 {DATA_TYPE.key.get_reference(phrase="type")}, it cannot be broken down into smaller named components.
+
+:::question
+What is a primitive data type?
+- A) A {DATA_TYPE.key.get_reference(phrase="data type")} built from other {DATA_TYPE.key.get_reference(phrase="types")}
+- B) A class
+- C) A {DATA_TYPE.key.get_reference(phrase="data type")} that can be decomposed into simpler parts
+- D) A basic {DATA_TYPE.key.get_reference(phrase="data type")} whose values are atomic and cannot be decomposed into simpler parts
+Correct: D
+:::
 """
 
 

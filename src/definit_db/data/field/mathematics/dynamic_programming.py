@@ -38,6 +38,15 @@ To {COMPUTATION.key.get_reference(phrase="compute")} the number at position "5" 
 where each number is the sum of the previous two, dynamic programming {STORAGE.key.get_reference(phrase="stores")} the
 {SOLUTION.key.get_reference()} of each {SUBPROBLEM.key.get_reference()}, each earlier position, once and reuses 
 it, so position "3" is {COMPUTATION.key.get_reference(phrase="computed")} a single time instead of repeatedly.
+
+:::question
+How does dynamic programming {SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference(phrase="problem")}?
+- A) By checking every candidate
+- B) By guessing
+- C) By breaking it into simpler {SUBPROBLEM.key.get_reference(phrase="subproblems")} and {STORAGE.key.get_reference(phrase="storing")} their {SOLUTION.key.get_reference(phrase="solutions")} to avoid redundant {COMPUTATION.key.get_reference(phrase="computations")}
+- D) By {SOLUTION.key.get_reference(phrase="solving")} every {SUBPROBLEM.key.get_reference(phrase="subproblem")} from scratch
+Correct: C
+:::
 """
 
 

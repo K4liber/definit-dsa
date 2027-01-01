@@ -20,6 +20,15 @@ A domain is a {SET.key.get_reference(phrase="set")} of all values for which some
 
 For a six-sided die, the domain is the {SET.key.get_reference(phrase="set")} (1, 2, 3, 4, 5, 6): only those {OUTCOME.key.get_reference(phrase="outcomes")} are
 possible.
+
+:::question
+In this example, which {SET.key.get_reference(phrase="set")} is the domain?
+- A) (1, 6)
+- B) All {OUTCOME.key.get_reference(phrase="outcomes")}
+- C) (0, 1)
+- D) (1, 2, 3, 4, 5, 6)
+Correct: D
+:::
 """
 
 

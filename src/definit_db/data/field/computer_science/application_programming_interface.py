@@ -2,7 +2,10 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.computer import COMPUTER
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.program import PROGRAM
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.output import OUTPUT
 
@@ -20,6 +23,15 @@ and what {OUTPUT.key.get_reference(phrase="output")} it returns.
 An API provides `larger(a, b)`. It accepts two numbers as {INPUT_DATA.key.get_reference(phrase="inputs")}
 and returns the larger number. A {PROGRAM.key.get_reference(phrase="program")} can use `larger(3, 7)`
 and receive `7` as the {OUTPUT.key.get_reference(phrase="output")}.
+
+:::question
+In this example, what does the API specify?
+- A) The speed of a {COMPUTER.key.get_reference(phrase="computer")}
+- B) The {OUTPUT.key.get_reference(phrase="output")} of a screen
+- C) The {STORAGE.key.get_reference(phrase="storage")} of {DATA.key.get_reference(phrase="data")}
+- D) How one {PROGRAM.key.get_reference(phrase="program")} can interact with another: what it can request, which {INPUT_DATA.key.get_reference(phrase="inputs")} each request accepts, and what {OUTPUT.key.get_reference(phrase="output")} it returns
+Correct: D
+:::
 """
 
 

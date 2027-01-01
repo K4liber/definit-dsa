@@ -18,6 +18,15 @@ together to form a {PRODUCT.key.get_reference()}.
 
 In 3 × 4 = 12, the factors are 3 and 4, and the {PRODUCT.key.get_reference()} is 12.
 In 2 × (x + 1), the factors are 2 and the entire {EXPRESSION.key.get_reference()} (x + 1).
+
+:::question
+In 2 × (x + 1), what are the factors: the numbers or {EXPRESSION.key.get_reference(phrase="expressions")} multiplied together to form a {PRODUCT.key.get_reference(phrase="product")}?
+- A) 2 and the entire {EXPRESSION.key.get_reference(phrase="expression")} (x + 1)
+- B) Only 2
+- C) x and 1
+- D) The {PRODUCT.key.get_reference(phrase="product")} only
+Correct: A
+:::
 """
 
 

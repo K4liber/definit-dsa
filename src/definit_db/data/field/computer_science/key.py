@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.order import ORDER
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.uniqueness import UNIQUENESS
 
@@ -31,6 +32,15 @@ alphabetically by name, so
 looking up "Smith" quickly narrows the search to the relevant section. In a {DATA.key.get_reference(phrase="data")} 
 record {STORAGE.key.get_reference(phrase="storing")} student grades, the student ID number serves as the key that 
 {UNIQUENESS.key.get_reference(phrase="uniquely")} identifies each record.
+
+:::question
+In this example, what does a key enable?
+- A) Slower searches
+- B) {RANDOMNESS.key.get_reference(phrase="Random")} access only
+- C) {EFFICIENCY.key.get_reference(phrase="Efficient")} search, insertion, and deletion by determining where {DATA.key.get_reference(phrase="data")} is {STORAGE.key.get_reference(phrase="stored")} or how it is {ORDER.key.get_reference(phrase="ordered")}
+- D) {DATA.key.get_reference(phrase="Data")} deletion only
+Correct: C
+:::
 """
 
 

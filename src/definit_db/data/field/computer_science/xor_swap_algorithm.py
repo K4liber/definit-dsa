@@ -27,6 +27,15 @@ Swapping two values a = 5 (0101) and b = 3 (0011) takes three {XOR.key.get_refer
 becomes 0101, which is the original value of a. Third, a = a {XOR.key.get_reference(phrase="XOR")} b becomes 0011, which
 is the original value of b. The values are now exchanged using only {XOR.key.get_reference(phrase="XOR")}, with no
 temporary {VARIABLE.key.get_reference(phrase="variable")}.
+
+:::question
+How does the XOR swap algorithm exchange two {VARIABLE.key.get_reference(phrase="variables")}?
+- A) Using a temporary {VARIABLE.key.get_reference(phrase="variable")}
+- B) By applying three {XOR.key.get_reference(phrase="XOR")} {BITWISE_OPERATION.key.get_reference(phrase="bitwise operations")} without a temporary {VARIABLE.key.get_reference(phrase="variable")}
+- C) By using two temporary {VARIABLE.key.get_reference(phrase="variables")}
+- D) By using extra memory
+Correct: B
+:::
 """
 
 

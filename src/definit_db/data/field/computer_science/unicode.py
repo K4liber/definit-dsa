@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.character import CHARACTER
 from definit_db.data.field.computer_science.character_encoding import CHARACTER_ENCODING
 from definit_db.data.field.computer_science.hexadecimal_code import HEXADECIMAL_CODE
 from definit_db.data.field.computer_science.operating_system import OPERATING_SYSTEM
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.digit import DIGIT
 from definit_db.data.field.mathematics.symbol import SYMBOL
 from definit_db.data.field.mathematics.uniqueness import UNIQUENESS
@@ -27,6 +28,15 @@ Each {CHARACTER.key.get_reference(phrase="character")} is assigned a code point,
 is assigned U+0041, the {DIGIT.key.get_reference(phrase="digit")} `0` is U+0030, and the
 {SYMBOL.key.get_reference(phrase="symbol")} `€` is U+20AC. No two
 {CHARACTER.key.get_reference(phrase="characters")} share the same code point.
+
+:::question
+What is the goal of Unicode?
+- A) To compress text
+- B) To replace all languages with English
+- C) To {STORAGE.key.get_reference(phrase="store")} images
+- D) To provide a {UNIQUENESS.key.get_reference(phrase="unique")} number for every {CHARACTER.key.get_reference(phrase="character")}, regardless of the system
+Correct: D
+:::
 """
 
 

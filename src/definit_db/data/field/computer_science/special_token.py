@@ -42,6 +42,15 @@ When the
 the {COMPLETION.key.get_reference(phrase="completion")}. `[END]` works as a
 {STOP_SEQUENCE.key.get_reference(phrase="stop sequence")} that the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has learned to produce.
+
+:::question
+What is special about a special token like `[END]`?
+- A) It comes from the text itself
+- B) It is not in the {VOCABULARY.key.get_reference(phrase="vocabulary")}
+- C) It has a fixed meaning for the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}, marks things such as the end of a text, and the {TOKENIZER.key.get_reference(phrase="tokenizer")} never splits it into smaller pieces
+- D) It is a number
+Correct: C
+:::
 """
 
 

@@ -27,6 +27,15 @@ out differently or on different things.
 
 Adding 2 and 3 by hand is a process whose result is 5. Looking for a name in a phone book is a process whose result
 is the address that is found, or the finding that the name is not listed.
+
+:::question
+In this example, when is 5 the result of adding 2 and 3?
+- A) Before the process starts
+- B) Whenever the process is carried out differently
+- C) At the end of the process, when what was being worked on is finished
+- D) Only when the process gives a different {OBJECT.key.get_reference(phrase="object")} each time
+Correct: C
+:::
 """
 
 

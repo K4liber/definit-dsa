@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.call_stack import CALL_STACK
+from definit_db.data.field.computer_science.disk import DISK
 from definit_db.data.field.computer_science.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.stack_memory import STACK_MEMORY
@@ -37,6 +38,15 @@ so on. Because each entry consumes
 {STACK_MEMORY.key.get_reference(phrase="stack memory")}, the stack eventually fills up and the next
 {CALL.key.get_reference(phrase="call")} cannot be
 placed, which is when the stack overflow occurs.
+
+:::question
+What typically causes a stack overflow?
+- A) Too little {DISK.key.get_reference(phrase="disk")} capacity
+- B) A slow network
+- C) Too many open files
+- D) The {CALL_STACK.key.get_reference(phrase="call stack")} growing too large, often due to excessive {FUNCTION.key.get_reference(phrase="function")} {RECURSION.key.get_reference(phrase="recursion")}
+Correct: D
+:::
 """
 
 

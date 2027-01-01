@@ -25,6 +25,15 @@ In a {TREE.key.get_reference("tree")} where {NODE.key.get_reference("node")} "A"
 {PARENT.key.get_reference(phrase="parent")} of "B" and "C", and "B"
 is the {PARENT.key.get_reference(phrase="parent")} of "D", only "A" has no
 {PARENT.key.get_reference(phrase="parent")}. "A" is therefore the root of the {TREE.key.get_reference(phrase="tree")}.
+
+:::question
+In this example, which {NODE.key.get_reference(phrase="node")} is the root?
+- A) "D"
+- B) "B" and "C"
+- C) "A": the {UNIQUENESS.key.get_reference(phrase="unique")} {NODE.key.get_reference(phrase="node")} with no {PARENT.key.get_reference(phrase="parent")}
+- D) Every {NODE.key.get_reference(phrase="node")} is a root
+Correct: C
+:::
 """
 
 

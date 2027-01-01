@@ -20,6 +20,15 @@ never terminates and never falls into a repeating pattern.
 
 For a circle with a {DIAMETER.key.get_reference()} of 10 {UNIT.key.get_reference(phrase="units")} and a {CIRCUMFERENCE.key.get_reference()}
 of approximately 31.4159 {UNIT.key.get_reference(phrase="units")}, the ratio is approximately 31.4159 / 10 = 3.14159.
+
+:::question
+In this example, what is the value of π?
+- A) Exactly 3.14
+- B) Exactly 22/7
+- C) A ratio that depends on the size of the circle
+- D) Approximately 3.14159, with a {DECIMAL_EXPANSION.key.get_reference(phrase="decimal expansion")} that never terminates and never repeats
+Correct: D
+:::
 """
 
 

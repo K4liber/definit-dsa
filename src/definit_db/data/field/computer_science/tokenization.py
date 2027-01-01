@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.string import STRING
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.computer_science.tokenizer import TOKENIZER
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 
 
@@ -30,6 +31,15 @@ split differently, for example into `Do`, `n't`, ` stop` and `!`. How a text is 
 the {TOKENIZER.key.get_reference(phrase="tokenizer")}, not on the
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} that reads the
 {TOKEN.key.get_reference(phrase="tokens")}.
+
+:::question
+Why does tokenization always produce the same {TOKEN.key.get_reference(phrase="tokens")} for a given {TOKENIZER.key.get_reference(phrase="tokenizer")}?
+- A) It uses {RANDOMNESS.key.get_reference(phrase="randomness")}
+- B) It follows fixed rules, so the same text is always split into the same {TOKEN.key.get_reference(phrase="tokens")}
+- C) It depends on the weather
+- D) It changes every run
+Correct: B
+:::
 """
 
 

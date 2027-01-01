@@ -29,6 +29,15 @@ using only a fixed number of temporary values has
 that builds a full copy of its {INPUT_DATA.key.get_reference(phrase="input")} into a separate structure uses auxiliary
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} that grows in proportion to the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
+
+:::question
+In this example, what is the {ALGORITHM.key.get_reference(phrase="algorithm")}'s auxiliary space when it uses only a fixed number of temporary values?
+- A) `O(n)`
+- B) `O(log n)`
+- C) `O(1)`
+- D) `O(n^2)`
+Correct: C
+:::
 """
 
 

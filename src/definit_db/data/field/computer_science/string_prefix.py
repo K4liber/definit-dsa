@@ -20,6 +20,15 @@ A prefix of a {STRING.key.get_reference(phrase="string")} consists of its first 
 The prefixes of `cat` are the empty {STRING.key.get_reference(phrase="string")}, `c`, `ca` and `cat`. The
 {STRING.key.get_reference(phrase="string")} `at` is not a prefix because it skips the first
 {CHARACTER.key.get_reference(phrase="character")}.
+
+:::question
+In this example, which of the following is not a prefix of `cat`?
+- A) The empty {STRING.key.get_reference(phrase="string")}
+- B) `c`
+- C) `ca`
+- D) `at`
+Correct: D
+:::
 """
 
 

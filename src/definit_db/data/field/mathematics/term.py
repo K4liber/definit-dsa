@@ -22,6 +22,15 @@ another.
 
 In the {EXPRESSION.key.get_reference()} 4x - 2y + 9 the terms are 4x, -2y, and 9. In the
 {SEQUENCE.key.get_reference()} 2, 4, 6, 8 the third term is 6.
+
+:::question
+In this example, what are the terms in 4x - 2y + 9?
+- A) 4, 2, and 9
+- B) 4x, -2y, and 9
+- C) x and y only
+- D) 4x and 2y only
+Correct: B
+:::
 """
 
 

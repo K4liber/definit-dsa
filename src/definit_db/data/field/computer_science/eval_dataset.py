@@ -38,6 +38,15 @@ time the {PROMPT.key.get_reference(phrase="prompt")} or the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} changes, all 200 questions are answered again and
 compared with the
 expected answers.
+
+:::question
+Why is each {INPUT_DATA.key.get_reference(phrase="input")} of an eval dataset fixed?
+- A) To save memory
+- B) To make it shorter
+- C) So that every run of the {EVALUATION.key.get_reference(phrase="evaluation")} uses the same cases and {RESULT.key.get_reference(phrase="results")} of different runs can be compared
+- D) To hide it
+Correct: C
+:::
 """
 
 

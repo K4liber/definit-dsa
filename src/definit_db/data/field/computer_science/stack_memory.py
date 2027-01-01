@@ -13,6 +13,7 @@ from definit_db.data.field.mathematics.call import CALL
 from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.last_in_first_out import LAST_IN_FIRST_OUT
 from definit_db.data.field.mathematics.order import ORDER
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _StackMemory(Definition):
@@ -40,6 +41,15 @@ The local {DATA.key.get_reference(phrase="data")} of each {FUNCTION.key.get_refe
 soon as that {FUNCTION.key.get_reference(phrase="function")} returns, which is what makes the
 {ORDER.key.get_reference(phrase="ordering")}
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last-in-first-out")}.
+
+:::question
+How does stack memory {MEMORY_ALLOCATION.key.get_reference(phrase="allocate")} and {DEALLOCATION.key.get_reference(phrase="deallocate")} memory as {FUNCTION.key.get_reference(phrase="functions")} run and return?
+- A) In {RANDOMNESS.key.get_reference(phrase="random")} {ORDER.key.get_reference(phrase="order")}
+- B) Manually, in any {ORDER.key.get_reference(phrase="order")}
+- C) In {LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically
+- D) Never
+Correct: C
+:::
 """
 
 

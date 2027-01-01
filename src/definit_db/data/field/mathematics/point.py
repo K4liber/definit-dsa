@@ -14,6 +14,15 @@ A point is an exact position. It has no size or shape.
 ---
 
 The position where two sides of a sheet of paper meet at a corner is a point.
+
+:::question
+What is a point?
+- A) A flat shape
+- B) A line with a length
+- C) A round shape
+- D) An exact position: it has no size or shape
+Correct: D
+:::
 """
 
 

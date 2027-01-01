@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.context import CONTEXT
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.prompt import PROMPT
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.output import OUTPUT
@@ -39,6 +40,15 @@ before the {CONTEXT.key.get_reference(phrase="context")} is full. To process a b
 {TOKEN.key.get_reference(phrase="tokens")} with such a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")},
 the book has to be split into parts that each fit in the
 context window.
+
+:::question
+In this example, what happens to content that does not fit?
+- A) It is compressed
+- B) It is {STORAGE.key.get_reference(phrase="stored")} for later
+- C) It is not seen by the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} at all
+- D) It replaces the {PROMPT.key.get_reference(phrase="prompt")}
+Correct: C
+:::
 """
 
 

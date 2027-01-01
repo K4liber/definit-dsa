@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.data_structure import DATA_STRUCTURE
+from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.mathematics.child import CHILD
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.partitioning import PARTITIONING
@@ -34,6 +35,15 @@ parts — northwest, northeast, southwest, and southeast — each becoming a
 {CHILD.key.get_reference(phrase="child")} that still holds too many {POINT.key.get_reference(phrase="points")}. A search for {POINT.key.get_reference(phrase="points")} near a given location
 can then skip entire regions that do not overlap the search area, instead of
 checking every {POINT.key.get_reference(phrase="point")} individually.
+
+:::question
+How does a quadtree organize a two-dimensional {SPACE.key.get_reference(phrase="space")}?
+- A) By putting every {POINT.key.get_reference(phrase="point")} in one {NODE.key.get_reference(phrase="node")}
+- B) By giving every {NODE.key.get_reference(phrase="node")} two {CHILD.key.get_reference(phrase="children")}
+- C) By a single {LIST.key.get_reference(phrase="list")}
+- D) By {RECURSION.key.get_reference(phrase="recursive")} {PARTITIONING.key.get_reference(phrase="partitioning")}: each internal {NODE.key.get_reference(phrase="node")} represents a region and has four {CHILD.key.get_reference(phrase="children")} for four subregions
+Correct: D
+:::
 """
 
 

@@ -22,6 +22,15 @@ is 3 — an {INTEGER.key.get_reference("integer")}.
 
 8 is not a perfect square because the {SQUARE_ROOT.key.get_reference(phrase="square root")} of 8 ≈ 2.83,
 which is not an {INTEGER.key.get_reference("integer")}.
+
+:::question
+In this example, which number is a perfect square?
+- A) 8
+- B) 9
+- C) 2
+- D) 10
+Correct: B
+:::
 """
 
 

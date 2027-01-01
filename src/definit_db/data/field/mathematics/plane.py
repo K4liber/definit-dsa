@@ -22,6 +22,15 @@ that lies entirely within it.
 A sheet of paper is a finite region of a plane; idealized, the plane extends without end in every direction. 
 A straight line drawn between any two {POINT.key.get_reference(phrase="points")} on the sheet stays on the same flat surface, illustrating that the
 line lies within the plane.
+
+:::question
+What is a plane?
+- A) An exact position with no size or shape
+- B) A {POINT.key.get_reference(phrase="point")} where two lines meet
+- C) A flat, two-dimensional surface that extends indefinitely, on which {POINT.key.get_reference(phrase="points")}, lines, and figures are studied
+- D) A finite sheet of paper and nothing more
+Correct: C
+:::
 """
 
 

@@ -45,6 +45,15 @@ The provider runs a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} 
 {TOKEN.key.get_reference(phrase="tokens")} of the {PROMPT.key.get_reference(phrase="prompt")} and of the
 {COMPLETION.key.get_reference(phrase="completion")}. It does not know on which
 {HARDWARE.key.get_reference(phrase="hardware")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} runs.
+
+:::question
+In this example, who runs the {INFERENCE.key.get_reference(phrase="inference")}?
+- A) The {APPLICATION.key.get_reference(phrase="application")} itself
+- B) The user
+- C) The provider, on its own {HARDWARE.key.get_reference(phrase="hardware")}; the {APPLICATION.key.get_reference(phrase="application")} sends a {PROMPT.key.get_reference(phrase="prompt")} to the {APPLICATION_PROGRAMMING_INTERFACE.key.get_reference(phrase="API")} and receives the {COMPLETION.key.get_reference(phrase="completion")}
+- D) No one
+Correct: C
+:::
 """
 
 

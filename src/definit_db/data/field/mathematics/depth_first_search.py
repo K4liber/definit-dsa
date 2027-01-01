@@ -34,6 +34,15 @@ Visit A → go deep to B → go deep to D (dead end) → {BACKTRACKING.key.get_r
 
 
 Visit {ORDER.key.get_reference(phrase="order")}: A, B, D, E, C
+
+:::question
+In this example, how does depth-first search explore the {GRAPH.key.get_reference(phrase="graph")}?
+- A) It visits all {NODE.key.get_reference(phrase="nodes")} at the current level first
+- B) It visits {NODE.key.get_reference(phrase="nodes")} alphabetically
+- C) It explores as far as possible along each {PATH.key.get_reference(phrase="path")} before {BACKTRACKING.key.get_reference(phrase="backtracking")}
+- D) It searches from both ends
+Correct: C
+:::
 """
 
 

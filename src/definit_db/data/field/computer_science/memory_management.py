@@ -3,12 +3,14 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.deallocation import DEALLOCATION
 from definit_db.data.field.computer_science.heap_memory import HEAP_MEMORY
 from definit_db.data.field.computer_science.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.stack_memory import STACK_MEMORY
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.call import CALL
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.function import FUNCTION
@@ -35,6 +37,15 @@ For example, a {PROGRAM.key.get_reference(phrase="program")} typically relies on
 {HEAP_MEMORY.key.get_reference(phrase="heap memory")} is managed explicitly by the {PROGRAM.key.get_reference(phrase="program")}, which must
 request blocks and later release them. Good memory management keeps each region balanced so the
 {PROGRAM.key.get_reference(phrase="program")} neither runs out of memory nor holds on to memory it no longer needs.
+
+:::question
+What does memory management control?
+- A) How {DATA.key.get_reference(phrase="data")} is {STORAGE.key.get_reference(phrase="stored")}
+- B) How a {PROGRAM.key.get_reference(phrase="program")} uses {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}: when and how memory is {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} and {DEALLOCATION.key.get_reference(phrase="freed")}
+- C) How {PROGRAM.key.get_reference(phrase="programs")} are written
+- D) How {STACK_MEMORY.key.get_reference(phrase="stack memory")} and {HEAP_MEMORY.key.get_reference(phrase="heap memory")} differ
+Correct: B
+:::
 """
 
 

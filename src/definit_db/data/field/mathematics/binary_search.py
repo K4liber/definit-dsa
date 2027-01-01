@@ -30,6 +30,15 @@ Step 1: {INTERVAL.key.get_reference(phrase="interval")} [1..13], mid = 7.  9 > 7
 Step 2: {INTERVAL.key.get_reference(phrase="interval")} [9..13], mid = 11. 9 < 11 → search left half [9]
 
 Step 3: {INTERVAL.key.get_reference(phrase="interval")} [9..9],  mid = 9.  9 = 9 → found ✓
+
+:::question
+Binary search finds a target by repeatedly dividing the search {INTERVAL.key.get_reference(phrase="interval")} in half. What must be true of the {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) It must be reversed
+- B) It must be {SORTING.key.get_reference(phrase="sorted")}
+- C) It must contain duplicates
+- D) It must be empty
+Correct: B
+:::
 """
 
 

@@ -30,6 +30,15 @@ With the {PROBABILITY.key.get_reference(phrase="probabilities")} ` Paris` = 0.6,
 and ` banana` = 0.001, top-k sampling with k = 2 keeps only ` Paris` and ` a`. Their
 {PROBABILITY.key.get_reference(phrase="probabilities")} are scaled to 0.6 / 0.7, which is about 0.86, and 0.1 / 0.7,
 which is about 0.14. ` Paris` is still the most likely choice, and ` banana` can never be selected.
+
+:::question
+In this example, what does top-k sampling with k=2 allow?
+- A) Only ` Paris` and ` a`
+- B) All four {TOKEN.key.get_reference(phrase="tokens")}
+- C) Only ` banana`
+- D) No {TOKEN.key.get_reference(phrase="tokens")}
+Correct: A
+:::
 """
 
 

@@ -35,6 +35,15 @@ the logits 9.2 for ` Paris`, 6.1 for ` France` and -3.4
 for ` banana`. The scores only tell which {TOKEN.key.get_reference(phrase="token")} is more likely than which other
 {TOKEN.key.get_reference(phrase="token")}; they are turned into
 {PROBABILITY.key.get_reference(phrase="probabilities")} that add up to 1 afterwards.
+
+:::question
+What is a logit?
+- A) A {PROBABILITY.key.get_reference(phrase="probability")} between 0 and 1
+- B) A {TOKEN.key.get_reference(phrase="token")} id
+- C) A printed score
+- D) A raw score a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gives to one possible {OUTPUT.key.get_reference(phrase="output")} before scores are turned into {PROBABILITY.key.get_reference(phrase="probabilities")}
+Correct: D
+:::
 """
 
 

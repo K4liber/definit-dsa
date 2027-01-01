@@ -16,6 +16,15 @@ A standard or principle by which something is judged or decided.
 
 To decide whether a number is even, the criterion is whether it is
 {DIVISOR.key.get_reference(phrase="divisible")} by 2: 4 satisfies this criterion, while 7 does not.
+
+:::question
+In this example, what is the standard by which evenness is judged?
+- A) A number that divides another
+- B) A proof of a statement
+- C) A criterion
+- D) A guess
+Correct: C
+:::
 """
 
 

@@ -27,6 +27,15 @@ first, which comes next, and which comes last. Two groups that contain the same
 The letters "b", "a", "c" and "a", "c", "b" are the same three {OBJECT.key.get_reference(phrase="objects")}, but
 their orders differ: in the first group "b" comes first, while in the second group "a" comes first and "b" comes
 last.
+
+:::question
+In this example, when do the two groups of {OBJECT.key.get_reference(phrase="objects")} have a different order?
+- A) Only when they contain different {OBJECT.key.get_reference(phrase="objects")}
+- B) When at least two of the {OBJECT.key.get_reference(phrase="objects")} have exchanged places
+- C) When one group has more {OBJECT.key.get_reference(phrase="objects")} than the other
+- D) Never: the same {OBJECT.key.get_reference(phrase="objects")} always have the same order
+Correct: B
+:::
 """
 
 

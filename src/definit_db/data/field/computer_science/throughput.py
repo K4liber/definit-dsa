@@ -29,6 +29,15 @@ handles 20 requests at once, it produces 2,000 {TOKEN.key.get_reference(phrase="
 throughput is four times higher. Each single request then receives about 100 {TOKEN.key.get_reference(phrase="tokens")}
 per second, so the {LATENCY.key.get_reference(phrase="latency")} of each request is higher than
 before.
+
+:::question
+In this example, what {TRADE_OFF.key.get_reference(phrase="trade-off")} does the server illustrate?
+- A) Higher throughput comes with higher {LATENCY.key.get_reference(phrase="latency")} for each single request
+- B) Higher throughput lowers {LATENCY.key.get_reference(phrase="latency")}
+- C) There is no {TRADE_OFF.key.get_reference(phrase="trade-off")}
+- D) {LATENCY.key.get_reference(phrase="Latency")} is unrelated
+Correct: A
+:::
 """
 
 

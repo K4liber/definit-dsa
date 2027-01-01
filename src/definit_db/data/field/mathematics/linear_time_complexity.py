@@ -23,6 +23,15 @@ proportion to the size of its {INPUT_DATA.key.get_reference(phrase="input")} for
 An {ALGORITHM.key.get_reference(phrase="algorithm")} that checks each {ITEM.key.get_reference(phrase="item")}
 once, with a fixed amount of work per {ITEM.key.get_reference(phrase="item")}, makes 100 checks for 100
 {ITEM.key.get_reference(phrase="items")} and 200 for 200.
+
+:::question
+When is the {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of an {ALGORITHM.key.get_reference(phrase="algorithm")} linear?
+- A) When it always takes exactly one step
+- B) When the time becomes twice as large with each additional {ITEM.key.get_reference(phrase="item")}
+- C) When its running time grows in proportion to the {INPUT_DATA.key.get_reference(phrase="input")} size: twice the size needs roughly twice the work
+- D) When the {INPUT_DATA.key.get_reference(phrase="input")} size does not matter
+Correct: C
+:::
 """
 
 

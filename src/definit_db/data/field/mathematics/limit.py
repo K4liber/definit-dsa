@@ -31,6 +31,15 @@ approaches the number
 1, even though f(0) itself is undefined. We write lim(x → 0) ({SINE.key.get_reference(phrase="sin")} x) / x = 1: 1
 is the limit, the value being
 approached, regardless of whether the {FUNCTION.key.get_reference(phrase="function")} ever takes that value.
+
+:::question
+What is the name for the value that a {FUNCTION.key.get_reference(phrase="function")} or {SEQUENCE.key.get_reference(phrase="sequence")} approaches as the {INPUT_DATA.key.get_reference(phrase="input")} gets arbitrarily close to a {POINT.key.get_reference(phrase="point")}, whether or not it is ever reached?
+- A) A maximum
+- B) A {POINT.key.get_reference(phrase="point")}
+- C) A limit
+- D) An endpoint
+Correct: C
+:::
 """
 
 

@@ -101,6 +101,14 @@ C: (A: 3, B: 6, C: 0, D: 1)
 
 D: (A: 2, B: 5, C: 7, D: 0)
 
+:::question
+What does the Floyd-Warshall {ALGORITHM.key.get_reference(phrase="algorithm")} find?
+- A) A {PATH.key.get_reference(phrase="path")} through every {NODE.key.get_reference(phrase="node")}
+- B) The shortest {PATH.key.get_reference(phrase="paths")} between all pairs of {NODE.key.get_reference(phrase="nodes")} in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}
+- C) A single shortest {PATH.key.get_reference(phrase="path")}
+- D) All {CYCLE.key.get_reference(phrase="cycles")}
+Correct: B
+:::
 """
 
 

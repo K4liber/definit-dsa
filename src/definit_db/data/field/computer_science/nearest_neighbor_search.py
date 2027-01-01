@@ -35,6 +35,15 @@ A {COLLECTION.key.get_reference(phrase="collection")} contains the
 million {VECTOR.key.get_reference(phrase="vectors")} takes long. An approximate method finds the same 5 articles, or
 nearly the
 same, in a fraction of the time.
+
+:::question
+Why are approximate variants of nearest neighbor search used?
+- A) Exact search is slow for large {COLLECTION.key.get_reference(phrase="collections")} because it compares the query with every {VECTOR.key.get_reference(phrase="vector")}
+- B) Exact search is impossible
+- C) Approximate search is always exact
+- D) {VECTOR.key.get_reference(phrase="Vectors")} cannot be compared
+Correct: A
+:::
 """
 
 

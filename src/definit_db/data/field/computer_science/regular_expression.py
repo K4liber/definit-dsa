@@ -35,6 +35,15 @@ The pattern `[0-9]+` matches one or more {DIGIT.key.get_reference(phrase="digits
 as `42` or `7` inside a longer {STRING.key.get_reference(phrase="string")}. The pattern `^[a-z]+$` matches only
 {STRING.key.get_reference(phrase="strings")} that consist entirely of lowercase letters from start to end, such
 as `hello` but not `Hello123`.
+
+:::question
+What does the regular expression `[0-9]+` match?
+- A) Exactly one {DIGIT.key.get_reference(phrase="digit")}
+- B) One or more {DIGIT.key.get_reference(phrase="digits")}
+- C) Zero or more {DIGIT.key.get_reference(phrase="digits")}
+- D) Any letter
+Correct: B
+:::
 """
 
 

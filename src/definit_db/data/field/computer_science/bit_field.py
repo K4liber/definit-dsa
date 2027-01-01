@@ -31,6 +31,15 @@ For example, a 3-bit field can {STORAGE.key.get_reference(phrase="store")} three
 clearing it to 0 revokes read access, and the same idea applies independently to the write and execute
 {BIT.key.get_reference(phrase="bits")}. Because each flag occupies its own {BIT.key.get_reference(phrase="bit")}, all
 three can be inspected or changed in a single {OPERATION.key.get_reference()} without disturbing the others.
+
+:::question
+In this example, how can the 3-{BIT.key.get_reference(phrase="bit")} field {STORAGE.key.get_reference(phrase="store")} three independent permission flags?
+- A) One flag for all {BIT.key.get_reference(phrase="bits")} together
+- B) Flags cannot be {STORAGE.key.get_reference(phrase="stored")} in {BIT.key.get_reference(phrase="bits")}
+- C) One flag per {BIT.key.get_reference(phrase="bit")}: setting the read {BIT.key.get_reference(phrase="bit")} to 1 grants read access, clearing it to 0 revokes it
+- D) Only two flags fit
+Correct: C
+:::
 """
 
 

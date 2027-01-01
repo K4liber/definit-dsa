@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.edge import EDGE
+from definit_db.data.field.mathematics.graph import GRAPH
 from definit_db.data.field.mathematics.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.iteration import ITERATION
@@ -82,6 +83,14 @@ At this point all {NODE.key.get_reference(phrase="nodes")} have been visited and
 
 - A to E: 7
 
+:::question
+What does Dijkstra's {GREEDY_ALGORITHM.key.get_reference(phrase="greedy algorithm")} find in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with non-negative {EDGE.key.get_reference(phrase="edge")} {WEIGHT.key.get_reference(phrase="weights")}?
+- A) The longest {PATH.key.get_reference(phrase="path")} between two {NODE.key.get_reference(phrase="nodes")}
+- B) A {PATH.key.get_reference(phrase="path")} through every {NODE.key.get_reference(phrase="node")}
+- C) The shortest {PATH.key.get_reference(phrase="paths")} from a single source {NODE.key.get_reference(phrase="node")} to all other {NODE.key.get_reference(phrase="node")}s
+- D) All {PATH.key.get_reference(phrase="paths")} in the {GRAPH.key.get_reference(phrase="graph")}
+Correct: C
+:::
 """
 
 

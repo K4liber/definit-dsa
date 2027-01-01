@@ -85,6 +85,15 @@ which count as black, so no red {NODE.key.get_reference(phrase="node")} has a re
 exactly one black {NODE.key.get_reference(phrase="node")} — the {ROOT.key.get_reference(phrase="root")} itself — so the
 black-{NODE.key.get_reference(phrase="node")} count is the same on every {PATH.key.get_reference(phrase="path")}, and
 the {TREE.key.get_reference(phrase="tree")} satisfies all five properties.
+
+:::question
+In this example, what color is the {ROOT.key.get_reference(phrase="root")} {NODE.key.get_reference(phrase="node")}?
+- A) Red
+- B) Black
+- C) Either
+- D) Colorless
+Correct: B
+:::
 """
 
 

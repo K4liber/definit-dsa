@@ -17,6 +17,15 @@ not defined.
 ---
 
 The reciprocal of 4 is 1/4 = 0.25, and 4 × 0.25 = 1. The reciprocal of 1/2 is 2, and the reciprocal of -5 is -0.2.
+
+:::question
+What is the {PRODUCT.key.get_reference(phrase="product")} of a number and its reciprocal?
+- A) 0
+- B) The number itself
+- C) 1
+- D) It is always undefined
+Correct: C
+:::
 """
 
 

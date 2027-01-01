@@ -21,6 +21,15 @@ is the {PRODUCT.key.get_reference(phrase="product")} of n copies of b.
 
 `3^4 = 3 × 3 × 3 × 3 = 81`. For a nonzero base, an {EXPONENT.key.get_reference(phrase="exponent")} of zero gives
 1, so `3^0 = 1`.
+
+:::question
+Exponentiation raises a base to an {EXPONENT.key.get_reference(phrase="exponent")}. For a positive {INTEGER.key.get_reference(phrase="integer")} {EXPONENT.key.get_reference(phrase="exponent")} n, what is b^n?
+- A) b multiplied by n
+- B) b plus n
+- C) The {PRODUCT.key.get_reference(phrase="product")} of n copies of b
+- D) b divided by n
+Correct: C
+:::
 """
 
 

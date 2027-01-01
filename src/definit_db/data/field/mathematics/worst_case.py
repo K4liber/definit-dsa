@@ -26,6 +26,15 @@ For an {ALGORITHM.key.get_reference()} that searches a {SEQUENCE.key.get_referen
 {ITEM.key.get_reference(phrase="items")} one by one for a target value, the worst case occurs when the target is the last
 {ITEM.key.get_reference(phrase="item")} checked or absent from the
 {SEQUENCE.key.get_reference(phrase="sequence")}, giving a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of "100" comparisons.
+
+:::question
+In this example, when does the worst case occur?
+- A) When the target is the first {ITEM.key.get_reference(phrase="item")}
+- B) When the {SEQUENCE.key.get_reference(phrase="sequence")} is empty
+- C) When the target is in the middle
+- D) When the target is the last {ITEM.key.get_reference(phrase="item")} checked or absent, giving 100 comparisons
+Correct: D
+:::
 """
 
 

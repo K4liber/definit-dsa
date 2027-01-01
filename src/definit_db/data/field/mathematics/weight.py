@@ -23,6 +23,15 @@ for more, and an {OBJECT.key.get_reference()} with weight 0 does not count at al
 In a student's final grade, the exam counts with weight 3 and the homework with weight 1, so the exam counts three
 times as much as the homework. When three judges score a gymnast, their scores can be given weights 2, 1, and 1, so
 that the first judge counts twice as much as each of the others.
+
+:::question
+In this example, how much more does the exam count than the homework?
+- A) The homework counts three times as much as the exam
+- B) Both count equally
+- C) The exam counts three times as much as the homework
+- D) The exam does not count at all
+Correct: C
+:::
 """
 
 

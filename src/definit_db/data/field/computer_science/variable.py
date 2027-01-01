@@ -25,6 +25,15 @@ A variable associates a name with a value that can change over time.
 For example, a variable named `count` might initially hold the number 0. Each time a relevant
 event occurs, the {STORAGE.key.get_reference(phrase="stored")} value is updated — to 1, then 2, and so on. The name `count` stays the same throughout, but 
 the {DATA.key.get_reference(phrase="data")} at that location changes over time.
+
+:::question
+In this example, what stays the same throughout?
+- A) The value
+- B) The memory location's contents
+- C) Nothing
+- D) The name count, while the {DATA.key.get_reference(phrase="data")} at that {COMPUTER_MEMORY.key.get_reference(phrase="memory")} location changes
+Correct: D
+:::
 """
 
 

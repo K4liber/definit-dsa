@@ -9,6 +9,7 @@ from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.infinity import INFINITY
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 from definit_db.data.field.mathematics.symbol import SYMBOL
 from definit_db.data.field.mathematics.table import TABLE
@@ -45,6 +46,15 @@ Imagine a Turing machine whose tape holds the single {SYMBOL.key.get_reference(p
 Running the machine performs a {SEQUENCE.key.get_reference()} of one step that reads the
 {SYMBOL.key.get_reference(phrase="symbol")}, follows the
 {INSTRUCTION.key.get_reference(phrase="instruction")}, and changes the tape from "0" to "1".
+
+:::question
+What does a Turing machine, a mathematical model of {COMPUTATION.key.get_reference(phrase="computation")}, consist of?
+- A) A single {INSTRUCTION.key.get_reference(phrase="instruction")} only
+- B) An {INFINITY.key.get_reference(phrase="infinite")} tape divided into cells, a head that reads and writes {SYMBOL.key.get_reference(phrase="symbols")}, a {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} register, and a finite {TABLE.key.get_reference(phrase="table")} of {INSTRUCTION.key.get_reference(phrase="instructions")}
+- C) A finite tape and no head
+- D) A {RANDOMNESS.key.get_reference(phrase="random")} number only
+Correct: B
+:::
 """
 
 

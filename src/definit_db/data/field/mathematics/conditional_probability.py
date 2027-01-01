@@ -29,6 +29,15 @@ Rolling a fair six-sided die, let A be "the roll is 4" and B be "the roll is eve
 The unconditional {PROBABILITY.key.get_reference()} of A is 1/6, since only one of the six faces is a 4.
 Once it is known that B has occurred, only 3 {OUTCOME.key.get_reference(phrase="outcomes")} remain possible (2, 4, 6), and 1 of them is a 4, so
 P(A | B) = 1/3 — higher than the unconditional 1/6, because knowing B narrowed down the possible {OUTCOME.key.get_reference(phrase="outcomes")}.
+
+:::question
+In this example, what is P(A | B)?
+- A) 1/6
+- B) 1/2
+- C) 1/3
+- D) 1
+Correct: C
+:::
 """
 
 

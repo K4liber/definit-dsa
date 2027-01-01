@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.context import CONTEXT
 from definit_db.data.field.computer_science.context_retrieval import CONTEXT_RETRIEVAL
 from definit_db.data.field.computer_science.hallucination import HALLUCINATION
 from definit_db.data.field.computer_science.knowledge_base import KNOWLEDGE_BASE
@@ -45,6 +46,15 @@ employee. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers
 number from the handbook, although this
 number is not in its
 {TRAINING_DATA.key.get_reference(phrase="training data")}.
+
+:::question
+How does RAG change what a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers based on?
+- A) It answers only from {TRAINING_DATA.key.get_reference(phrase="training data")}
+- B) It removes the {PROMPT.key.get_reference(phrase="prompt")}
+- C) It uses no {CONTEXT.key.get_reference(phrase="context")}
+- D) Relevant {INFORMATION.key.get_reference(phrase="information")} is first found with {CONTEXT_RETRIEVAL.key.get_reference(phrase="context retrieval")} and given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} in the {PROMPT.key.get_reference(phrase="prompt")}, so it answers based on retrieved {INFORMATION.key.get_reference(phrase="information")} and not only on what it learned during {TRAINING.key.get_reference(phrase="training")}
+Correct: D
+:::
 """
 
 

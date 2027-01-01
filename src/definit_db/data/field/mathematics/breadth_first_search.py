@@ -45,6 +45,15 @@ Level 2: [D, E] (unvisited {ADJACENT.key.get_reference(phrase="neighbors")} of B
 
 
 Visit {ORDER.key.get_reference(phrase="order")}: A, B, C, D, E
+
+:::question
+In this example, how does breadth-first search explore the {GRAPH.key.get_reference(phrase="graph")} from A?
+- A) It goes as deep as possible along one {PATH.key.get_reference(phrase="path")} first
+- B) It visits all {NODE.key.get_reference(phrase="nodes")} at the current {NODE_DEPTH.key.get_reference(phrase="depth")} before moving to the next level, {ADJACENT.key.get_reference(phrase="neighboring")} {NODE.key.get_reference(phrase="nodes")} first
+- C) It visits {NODE.key.get_reference(phrase="nodes")} in alphabetical {ORDER.key.get_reference(phrase="order")}
+- D) It visits only red {NODE.key.get_reference(phrase="nodes")}
+Correct: B
+:::
 """
 
 

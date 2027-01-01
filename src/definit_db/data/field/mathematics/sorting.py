@@ -41,6 +41,15 @@ The {RELATION.key.get_reference(phrase="relation")} defines the {ORDER.key.get_r
 gives:
 
 [4, 1, 7, 2, 9, 3]  →  [9, 7, 4, 3, 2, 1]
+
+:::question
+What does sorting do to the {ITEM.key.get_reference(phrase="elements")} of a {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) Arranges them in a certain {ORDER.key.get_reference(phrase="order")} according to a specified {RELATION.key.get_reference(phrase="relation")}, such as ascending
+- B) Removes duplicates
+- C) Reverses them
+- D) Shuffles them randomly
+Correct: A
+:::
 """
 
 

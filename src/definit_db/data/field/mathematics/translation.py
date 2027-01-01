@@ -26,6 +26,15 @@ without changing its orientation, size, or shape.
 Translating the {POINT.key.get_reference(phrase="point")} (2, 3) by the {VECTOR.key.get_reference(phrase="vector")} (5, 0) produces the {POINT.key.get_reference(phrase="point")} (7, 3): every
 {POINT.key.get_reference(phrase="point")} shifts the same amount in the same direction, so the {OBJECT.key.get_reference(phrase="object")} keeps its shape
 and orientation.
+
+:::question
+In this example, which {POINT.key.get_reference(phrase="point")} does translating (2, 3) by the {VECTOR.key.get_reference(phrase="vector")} (5, 0) produce?
+- A) (2, 8)
+- B) (-3, 3)
+- C) (5, 0)
+- D) (7, 3)
+Correct: D
+:::
 """
 
 

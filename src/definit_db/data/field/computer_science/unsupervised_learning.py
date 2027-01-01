@@ -34,6 +34,15 @@ is given. An unsupervised learning {ALGORITHM.key.get_reference(phrase="algorith
 those who spend little, a medium amount, and a lot. The groups were not defined in advance. They come from the
 {DATA.key.get_reference(phrase="data")}, and the shop can
 give each group a name.
+
+:::question
+What does an unsupervised learning {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} look for?
+- A) {LABEL.key.get_reference(phrase="Labels")} in the {DATA.key.get_reference(phrase="data")}
+- B) The {ALGORITHM.key.get_reference(phrase="algorithm")}'s {OUTPUT.key.get_reference(phrase="output")}
+- C) Structure in the {DATA.key.get_reference(phrase="data")} on its own, for example groups of similar examples as in {CLUSTERING.key.get_reference(phrase="clustering")}
+- D) A teacher
+Correct: C
+:::
 """
 
 

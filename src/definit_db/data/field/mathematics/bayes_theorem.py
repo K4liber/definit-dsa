@@ -2,8 +2,10 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.computing import COMPUTING
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.conditional_probability import CONDITIONAL_PROBABILITY
+from definit_db.data.field.mathematics.information import INFORMATION
 from definit_db.data.field.mathematics.probability import PROBABILITY
 from definit_db.data.field.mathematics.probability_event import PROBABILITY_EVENT
 
@@ -40,6 +42,15 @@ P(positive) = P(positive | disease) * P(disease) + P(positive | no disease) * P(
 P(disease | positive) = P(positive | disease) * P(disease) / P(positive) = 0.009 / 0.0585 ≈ 0.154
 
 So even after a positive test, there is only about a 15.4% chance of actually having the disease.
+
+:::question
+What does Bayes' theorem allow?
+- A) {COMPUTING.key.get_reference(phrase="Computing")} P(A) without any {INFORMATION.key.get_reference(phrase="information")}
+- B) Proving that the {PROBABILITY.key.get_reference(phrase="probabilities")} are equal
+- C) {COMPUTING.key.get_reference(phrase="Computing")} P(A | B) from the reverse {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probability")} P(B | A) together with the individual {PROBABILITY.key.get_reference(phrase="probabilities")} of A and B
+- D) Ignoring {CONDITIONAL_PROBABILITY.key.get_reference(phrase="conditional probabilities")}
+Correct: C
+:::
 """
 
 

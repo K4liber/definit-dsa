@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.artificial_intelligence import ARTIF
 from definit_db.data.field.computer_science.code import CODE
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.text_generation import TEXT_GENERATION
 from definit_db.data.field.computer_science.training_data import TRAINING_DATA
 
@@ -33,6 +34,15 @@ produces new lines that no one has written
 before. Asked for `a red bicycle on a beach`, a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} for
 images produces a new picture that shows exactly
 this, although no such picture is in its {TRAINING_DATA.key.get_reference(phrase="training data")}.
+
+:::question
+How does a generative {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produce an answer?
+- A) It looks the answer up in a database
+- B) It retrieves a {STORAGE.key.get_reference(phrase="stored")} document
+- C) It creates the content step by step, based on patterns learned from its {TRAINING_DATA.key.get_reference(phrase="training data")}
+- D) It repeats existing texts
+Correct: C
+:::
 """
 
 

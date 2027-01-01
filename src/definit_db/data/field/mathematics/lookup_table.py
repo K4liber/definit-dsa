@@ -22,6 +22,15 @@ A lookup table for {SQUARE.key.get_reference(phrase="squares")} can {STORAGE.key
 Given 3,
 reading its entry returns 9 directly
 instead of {COMPUTATION.key.get_reference("calculating")} 3 × 3 again.
+
+:::question
+In this example, why use the lookup {TABLE.key.get_reference(phrase="table")}?
+- A) Because it makes {COMPUTATION.key.get_reference(phrase="computation")} slower
+- B) Because it {STORAGE.key.get_reference(phrase="stores")} no {RESULT.key.get_reference(phrase="results")}
+- C) Given 3, reading its entry returns 9 directly instead of repeating the {COMPUTATION.key.get_reference(phrase="computation")} 3 × 3
+- D) Because {SQUARE.key.get_reference(phrase="squares")} cannot be {COMPUTATION.key.get_reference(phrase="computed")}
+Correct: C
+:::
 """
 
 

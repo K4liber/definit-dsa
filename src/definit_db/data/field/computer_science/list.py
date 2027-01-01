@@ -35,6 +35,15 @@ produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last
 {ITEM.key.get_reference(phrase="element")} returns 91 and leaves [72, 90]. Because
 {ORDER.key.get_reference(phrase="order")} matters, [72, 85, 90] is a
 different list from [90, 85, 72].
+
+:::question
+In this example, what does popping the last {ITEM.key.get_reference(phrase="element")} return?
+- A) 72
+- B) 90
+- C) 85
+- D) 91
+Correct: D
+:::
 """
 
 

@@ -30,6 +30,15 @@ Starting empty, enqueueing A, then B, then C places them in the queue in that
 {ORDER.key.get_reference(phrase="order")}. The first dequeue removes A, 
 the {ITEM.key.get_reference(phrase="element")} added earliest; the next removes B; the last removes C. The 
 {ITEM.key.get_reference(phrase="element")} that has waited longest is always the one removed next.
+
+:::question
+A queue is a {DATA_STRUCTURE.key.get_reference(phrase="data structure")} providing {FIRST_IN_FIRST_OUT.key.get_reference(phrase="first in first out")} semantics, with enqueue, dequeue, and peek {OPERATION.key.get_reference(phrase="operations")}. Which {OPERATION.key.get_reference(phrase="operation")} adds an {ITEM.key.get_reference(phrase="element")} to the rear of the queue?
+- A) Dequeue
+- B) Peek
+- C) Pop
+- D) Enqueue
+Correct: D
+:::
 """
 
 

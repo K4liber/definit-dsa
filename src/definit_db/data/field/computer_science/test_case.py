@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.list import LIST
+from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.set import SET
 from definit_db.data.field.computer_science.test import TEST
 from definit_db.data.field.mathematics.criterion import CRITERION
@@ -10,6 +11,7 @@ from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.output import OUTPUT
 from definit_db.data.field.mathematics.result import RESULT
+from definit_db.data.field.mathematics.set import SET as MATHEMATICS_SET
 from definit_db.data.field.mathematics.sorting import SORTING
 
 
@@ -37,6 +39,15 @@ One test case for a {FUNCTION.key.get_reference()} that performs {SORTING.key.ge
 {OUTPUT.key.get_reference(phrase="output")} [5, 5, 5]. Each
 test case checks the {FUNCTION.key.get_reference(phrase="function")} against one specific situation; together, many test
 cases build confidence that the {FUNCTION.key.get_reference(phrase="function")} works in general.
+
+:::question
+What defines a single test case?
+- A) Many {TEST.key.get_reference(phrase="tests")} together
+- B) A specific {MATHEMATICS_SET.key.get_reference(phrase="set")} of {INPUT_DATA.key.get_reference(phrase="inputs")}, evaluation {CRITERION.key.get_reference(phrase="criteria")}, and expected {RESULT.key.get_reference(phrase="results")}
+- C) A {TEST.key.get_reference(phrase="test")} {RESULT.key.get_reference(phrase="result")}
+- D) A {PROGRAM.key.get_reference(phrase="program")}
+Correct: B
+:::
 """
 
 

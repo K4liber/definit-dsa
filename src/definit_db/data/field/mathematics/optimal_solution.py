@@ -23,6 +23,15 @@ Consider the {PROBLEM.key.get_reference(phrase="problem")} "choose an even numbe
 from "2", "4", "5", and "7"". Both "2" and "4" are valid {SOLUTION.key.get_reference(phrase="solutions")}, since each
 satisfies the {PROBLEM.key.get_reference(phrase="problem")}. Under the {CRITERION.key.get_reference(phrase="criterion")}
 of picking the largest such number, "4" is the optimal solution.
+
+:::question
+In this example, which number is the optimal {SOLUTION.key.get_reference(phrase="solution")}?
+- A) 2
+- B) 5
+- C) 7
+- D) 4
+Correct: D
+:::
 """
 
 

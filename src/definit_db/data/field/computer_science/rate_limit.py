@@ -33,6 +33,15 @@ are processed. The other 400 receive an error. The
 {APPLICATION.key.get_reference(phrase="application")} waits for the next minute and repeats them, with a longer
 delay after each new error,
 until all of them are processed.
+
+:::question
+What happens when an {APPLICATION.key.get_reference(phrase="application")} goes over a rate limit?
+- A) It receives an error for the requests above the limit and has to wait and repeat them later
+- B) Nothing
+- C) The provider adds capacity instantly
+- D) The account is deleted
+Correct: A
+:::
 """
 
 

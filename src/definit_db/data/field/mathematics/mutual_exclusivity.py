@@ -27,6 +27,15 @@ roll cannot be both 1 and 2 at once.
 
 By contrast, let C be "the roll is even" (2, 4, 6). B and C are not mutually exclusive, since a roll of 2 belongs
 to both.
+
+:::question
+In this example, why are A and B mutually exclusive?
+- A) Because A and B are the same {PROBABILITY_EVENT.key.get_reference(phrase="event")}
+- B) Because their {INTERSECTION.key.get_reference(phrase="intersection")} is empty: a single roll cannot be both 1 and 2
+- C) Because they are independent
+- D) Because their {INTERSECTION.key.get_reference(phrase="intersection")} contains every {PROBABILITY_EVENT.key.get_reference(phrase="event")}
+Correct: B
+:::
 """
 
 

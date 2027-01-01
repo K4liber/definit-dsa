@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.hash_table import HASH_TABLE
 from definit_db.data.field.computer_science.linked_list import LINKED_LIST
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.mathematics.order import ORDER
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _LruCache(Definition):
@@ -28,6 +29,15 @@ For example, an LRU cache with capacity 3 receives the accesses A, B, C, A, D in
 {CACHE.key.get_reference(phrase="cache")} holds {{A, B, C}} with C most recent. Accessing A again moves it to most
 recent, giving {{B, C, A}}. Adding D now needs space, so the least recently used entry B is evicted and the
 {CACHE.key.get_reference(phrase="cache")} becomes {{C, A, D}}.
+
+:::question
+In this example, which entry does the {CACHE.key.get_reference(phrase="cache")} remove when D is added?
+- A) The most recently used entry
+- B) A {RANDOMNESS.key.get_reference(phrase="random")} entry
+- C) The least recently used entry
+- D) The largest entry
+Correct: C
+:::
 """
 
 

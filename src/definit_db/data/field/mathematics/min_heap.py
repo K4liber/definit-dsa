@@ -30,6 +30,15 @@ equal to its
 {CHILD.key.get_reference(phrase="children")}'s ("1" ≤ "3" and "2"; "3" ≤ "5" and "4"), so the smallest
 {ITEM.key.get_reference(phrase="element")} "1" sits at the {ROOT.key.get_reference(phrase="root")} and can be read in a
 single step.
+
+:::question
+In this example, where is the minimum {ITEM.key.get_reference(phrase="element")} {STORAGE.key.get_reference(phrase="stored")}?
+- A) At a {CHILD.key.get_reference(phrase="child")} of the {ROOT.key.get_reference(phrase="root")}
+- B) At the {ROOT.key.get_reference(phrase="root")}
+- C) In the middle
+- D) At the last position
+Correct: B
+:::
 """
 
 

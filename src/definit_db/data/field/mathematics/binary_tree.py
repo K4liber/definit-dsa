@@ -29,6 +29,15 @@ Arrange {NODE.key.get_reference(phrase="nodes")} as a {TREE.key.get_reference(ph
 left {CHILD.key.get_reference(phrase="child")} "D" but no right {CHILD.key.get_reference(phrase="child")}. Since no
 {NODE.key.get_reference(phrase="node")} holds more than two {CHILD.key.get_reference(phrase="children")}, this is a
 binary tree.
+
+:::question
+A binary {TREE.key.get_reference(phrase="tree")} is a special case of an {N_ARY_TREE.key.get_reference(phrase="n-ary tree")} with which n?
+- A) n = 1
+- B) n = 2: each {NODE.key.get_reference(phrase="node")} has at most two {CHILD.key.get_reference(phrase="children")}, referred to as the left {CHILD.key.get_reference(phrase="child")} and the right {CHILD.key.get_reference(phrase="child")}
+- C) n = 3
+- D) Any n
+Correct: B
+:::
 """
 
 

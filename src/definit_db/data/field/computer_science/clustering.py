@@ -37,6 +37,15 @@ clustering {ALGORITHM.key.get_reference(phrase="algorithm")} might form three gr
 high spenders. Customers within a single group have similar spending amounts, while customers in different groups differ
 noticeably. Each group can then be assigned a {LABEL.key.get_reference(phrase="label")} such as "low", "medium", or
 "high" for later use.
+
+:::question
+What is the goal of clustering?
+- A) A numerical summary
+- B) {PARTITIONING.key.get_reference(phrase="Partitioning")} a {DATASET.key.get_reference(phrase="dataset")} into groups such that {ITEM.key.get_reference(phrase="items")} in the same cluster are more similar to each other than to {ITEM.key.get_reference(phrase="items")} in other clusters
+- C) {LABEL.key.get_reference(phrase="Labeling")} every {ITEM.key.get_reference(phrase="item")} by hand
+- D) Removing duplicates
+Correct: B
+:::
 """
 
 

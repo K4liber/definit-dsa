@@ -32,6 +32,15 @@ A: [B]
 B: [A, C]
 
 C: [B]
+
+:::question
+How does an adjacency list represent a {GRAPH.key.get_reference(phrase="graph")}?
+- A) As a single {COLLECTION.key.get_reference(phrase="collection")} of {NODE.key.get_reference(phrase="nodes")}
+- B) As a single {LIST.key.get_reference(phrase="list")} of {EDGE.key.get_reference(phrase="edges")}
+- C) As a {COLLECTION.key.get_reference(phrase="collection")} of {LIST.key.get_reference(phrase="lists")}: each {LIST.key.get_reference(phrase="list")} corresponds to a {NODE.key.get_reference(phrase="node")} and contains its {ADJACENT.key.get_reference(phrase="adjacent")} {NODE.key.get_reference(phrase="nodes")}
+- D) As a single {LIST.key.get_reference(phrase="list")} of {NODE.key.get_reference(phrase="nodes")}
+Correct: C
+:::
 """
 
 

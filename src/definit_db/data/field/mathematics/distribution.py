@@ -36,6 +36,15 @@ Each {OUTCOME.key.get_reference()} is equally likely. A loaded die might have a 
 
 Here the value 6 is five times more likely than any other {OUTCOME.key.get_reference()}. Both are valid distributions
 because all {PROBABILITY.key.get_reference(phrase="probabilities")} are in [0, 1] and sum to 1.
+
+:::question
+In this example, what differs between the fair and loaded dice?
+- A) The {PROBABILITY.key.get_reference(phrase="probabilities")} assigned to the {OUTCOME.key.get_reference(phrase="outcomes")}: how values are spread over the {DOMAIN.key.get_reference(phrase="domain")}
+- B) Their {DOMAIN.key.get_reference(phrase="domain")}
+- C) The number of sides
+- D) Nothing
+Correct: A
+:::
 """
 
 

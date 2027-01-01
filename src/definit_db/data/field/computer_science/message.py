@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.machine_learning_model import MACHIN
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.role import ROLE
 from definit_db.data.field.computer_science.string import STRING
+from definit_db.data.field.computer_science.token import TOKEN
 
 
 class _Message(Definition):
@@ -33,6 +34,15 @@ A chat starts with the message `Name a color.` from the user, and the
 user then sends `Another one.`, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} receives all three
 messages, so it knows that it should name a
 different color.
+
+:::question
+What does a message in a conversation with a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} consist of?
+- A) A piece of content together with the {ROLE.key.get_reference(phrase="role")} of its author
+- B) Only text
+- C) Only a {ROLE.key.get_reference(phrase="role")}
+- D) A {TOKEN.key.get_reference(phrase="token")} id
+Correct: A
+:::
 """
 
 

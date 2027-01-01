@@ -28,6 +28,34 @@ Register each new definition in the central index. It must be reachable from
 at least one [learning group](src/definit_db/data/group.py), either as an
 explicit objective or as a prerequisite. Groups may overlap.
 
+## Embed questions in examples
+
+Every definition has exactly one ABCD question at the end of its example, after
+the standalone `---` separator:
+
+```md
+:::question
+In this example, what is the circumference?
+- A) 5 units
+- B) 10 units
+- C) 20 units
+- D) 40 units
+Correct: C
+:::
+```
+
+Options A-D must be present in order, nonempty and distinct. One `Correct: A`
+through `Correct: D` line follows all four options, and no prose follows the
+block. Missing or malformed blocks fail Python serialization and
+`npm run gen:data`.
+
+Question references must be transitive predecessors computed from the
+explanation and example **with the question block stripped**. This keeps the
+question acyclic without letting its own references introduce a dependency.
+Question text and options follow the same reference, form, plain-mention and
+everyday-word rules as explanations and examples. Do not use inline code or a
+plain mention to hide a concept that the question genuinely references.
+
 ## How to classify a phrase
 
 The checker classifies **phrases before individual words**. A name, alias or form says
@@ -62,7 +90,7 @@ is used in a particular definition. These are not mutually exclusive lists of to
 ## What counts as use
 
 Every everyday entry must occur in at least one indexed definition's explanation,
-example or visible link label. An occurrence within a longer phrase counts as use,
+example, question text, answer option or visible link label. An occurrence within a longer phrase counts as use,
 but does not by itself require adding the individual words. Names, aliases and forms
 alone do not count. Neither do link destinations or backtick-delimited inline code.
 For example, `postfix notation` remains an alias even if `postfix` never occurs in prose.

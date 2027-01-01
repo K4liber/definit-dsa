@@ -48,6 +48,15 @@ two {KEY.key.get_reference(phrase="keys")} "10" and "20" and has three
 "25"). All three
 {CHILD.key.get_reference(phrase="child")} {LEAF.key.get_reference(phrase="leaves")} sit at the same
 {NODE_DEPTH.key.get_reference(phrase="depth")}.
+
+:::question
+In this example, what do the {KEY.key.get_reference(phrase="keys")} of the {ROOT.key.get_reference(phrase="root node")} do?
+- A) They are always single values
+- B) They {PARTITIONING.key.get_reference(phrase="partition")} the values {STORAGE.key.get_reference(phrase="stored")} in its {CHILD.key.get_reference(phrase="child")} {SUBTREE.key.get_reference(phrase="subtrees")}, kept in {SORTING.key.get_reference(phrase="sorted")} {ORDER.key.get_reference(phrase="order")}
+- C) They are {SORTING.key.get_reference(phrase="unsorted")}
+- D) They have no {CHILD.key.get_reference(phrase="children")}
+Correct: B
+:::
 """
 
 

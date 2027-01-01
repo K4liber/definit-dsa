@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.machine import MACHINE
+from definit_db.data.field.computer_science.operating_system import OPERATING_SYSTEM
 from definit_db.data.field.computer_science.parallelism import PARALLELISM
 from definit_db.data.field.computer_science.process import PROCESS
 from definit_db.data.field.computer_science.program import PROGRAM
@@ -36,6 +37,15 @@ When a {PROGRAM.key.get_reference(phrase="program")} must process one thousand i
 four {THREAD.key.get_reference(phrase="threads")}, each acting as a worker that handles two hundred fifty images.
 The workers run at the same time, so the {PARALLELISM.key.get_reference(phrase="parallelism")} lets the whole batch
 finish roughly four times faster than a single worker would.
+
+:::question
+In this example, what is each {THREAD.key.get_reference(phrase="thread")} acting as?
+- A) A coordinator
+- B) An {OPERATING_SYSTEM.key.get_reference(phrase="operating system")}
+- C) A monitor
+- D) A worker
+Correct: D
+:::
 """
 
 

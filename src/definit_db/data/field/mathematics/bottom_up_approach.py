@@ -33,6 +33,15 @@ To {COMPUTATION.key.get_reference(phrase="compute")} the 5th {TERM.key.get_refer
 {ITERATION.key.get_reference(phrase="iteratively")} {COMPUTATION.key.get_reference(phrase="computes")} "F2 = 1", "F3 = 2", "F4 = 3", and "F5 = 5", reusing each
 previously {COMPUTATION.key.get_reference(phrase="computed")} {SOLUTION.key.get_reference("solution")} instead of {RECURSION.key.get_reference("recursing")} back
 into smaller {SUBPROBLEM.key.get_reference("subproblems")}.
+
+:::question
+How does the bottom-up approach construct {SOLUTION.key.get_reference(phrase="solutions")} to a {PROBLEM.key.get_reference(phrase="problem")}?
+- A) By {SOLUTION.key.get_reference(phrase="solving")} the largest {SUBPROBLEM.key.get_reference(phrase="subproblem")} first
+- B) By using {RECURSION.key.get_reference(phrase="recursion")} only
+- C) By first {SOLUTION.key.get_reference(phrase="solving")} smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")} and then combining those {SOLUTION.key.get_reference(phrase="solutions")}, often {ITERATION.key.get_reference(phrase="iteratively")} from the {BASE_CASE.key.get_reference(phrase="base cases")}
+- D) By guessing
+Correct: C
+:::
 """
 
 

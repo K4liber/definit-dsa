@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.integer import INTEGER
 from definit_db.data.field.mathematics.adjacent import ADJACENT
 from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.graph import GRAPH
+from definit_db.data.field.mathematics.integer import INTEGER as MATHEMATICS_INTEGER
 from definit_db.data.field.mathematics.label import LABEL
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.problem import PROBLEM
@@ -27,6 +28,15 @@ assignment is a valid {LABEL.key.get_reference(phrase="labeling")}; whether it s
 {PROBLEM.key.get_reference(phrase="problem")}, such as requiring {ADJACENT.key.get_reference(phrase="adjacent")}
 {NODE.key.get_reference(phrase="nodes")} to
 receive different {LABEL.key.get_reference(phrase="labels")}.
+
+:::question
+What is graph labeling?
+- A) Assigning {LABEL.key.get_reference(phrase="labels")}, traditionally {MATHEMATICS_INTEGER.key.get_reference(phrase="integers")}, to {EDGE.key.get_reference(phrase="edges")} and/or {NODE.key.get_reference(phrase="nodes")} of a {GRAPH.key.get_reference(phrase="graph")}
+- B) Coloring a {GRAPH.key.get_reference(phrase="graph")}
+- C) Counting a {GRAPH.key.get_reference(phrase="graph")}
+- D) Drawing a {GRAPH.key.get_reference(phrase="graph")}
+Correct: A
+:::
 """
 
 

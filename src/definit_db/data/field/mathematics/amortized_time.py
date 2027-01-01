@@ -29,6 +29,15 @@ Over a {SEQUENCE.key.get_reference()} of "4" {OPERATION.key.get_reference("opera
 numbers "1", "1", "1", and "5", the total cost "8" averages to an amortized cost of
 "2" per {OPERATION.key.get_reference(phrase="operation")}, even though one
 {OPERATION.key.get_reference(phrase="operation")} was much more expensive than the rest.
+
+:::question
+What does amortized analysis of {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} {COMPUTATION.key.get_reference(phrase="calculate")}?
+- A) The highest cost of a single {OPERATION.key.get_reference(phrase="operation")}
+- B) The cost of the first {OPERATION.key.get_reference(phrase="operation")} only
+- C) The number of {OPERATION.key.get_reference(phrase="operations")} in the {SEQUENCE.key.get_reference(phrase="sequence")}
+- D) The average cost per {OPERATION.key.get_reference(phrase="operation")} over an entire {SEQUENCE.key.get_reference(phrase="sequence")}, rather than individual {OPERATION.key.get_reference(phrase="operation")}s in isolation
+Correct: D
+:::
 """
 
 

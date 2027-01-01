@@ -30,6 +30,15 @@ is greater than or equal to its
 {CHILD.key.get_reference(phrase="children")}'s ("9" ≥ "7" and "6"; "7" ≥ "3" and "5"), so the largest
 {ITEM.key.get_reference(phrase="element")} "9" sits at the {ROOT.key.get_reference(phrase="root")} and can be read in a
 single step.
+
+:::question
+In this example, how does each {PARENT.key.get_reference(phrase="parent")}'s {KEY.key.get_reference(phrase="key")} compare to its {CHILD.key.get_reference(phrase="children")}'s {KEY.key.get_reference(phrase="keys")}?
+- A) Less than or equal to them
+- B) Equal to their sum
+- C) Unrelated
+- D) Greater than or equal to them
+Correct: D
+:::
 """
 
 

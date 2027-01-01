@@ -32,6 +32,15 @@ The {STRING.key.get_reference(phrase="strings")} `egg` and `add` are {ISOMORPHIS
 replacing each {CHARACTER.key.get_reference(phrase="character")} in `egg` by its partner yields `add`. The
 {STRING.key.get_reference(phrase="strings")} `foo` and `bar` are not {ISOMORPHISM.key.get_reference(phrase="isomorphic")}: `f` maps to `b` and `o` maps to `a`,
 but the second `o` would need to map to `r`, contradicting the one-to-one rule since `o` already maps to `a`.
+
+:::question
+What makes two {STRING.key.get_reference(phrase="strings")} {ISOMORPHISM.key.get_reference(phrase="isomorphic")}?
+- A) They have the same length
+- B) A consistent one-to-one mapping between their {CHARACTER.key.get_reference(phrase="characters")} changes one into the other
+- C) They rhyme
+- D) They are equal
+Correct: B
+:::
 """
 
 

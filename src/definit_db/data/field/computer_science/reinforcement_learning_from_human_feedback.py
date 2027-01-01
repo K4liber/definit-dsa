@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.reinforcement_learning import REINFORCEMENT_LEARNING
 from definit_db.data.field.computer_science.reward import REWARD
 from definit_db.data.field.computer_science.training import TRAINING
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _ReinforcementLearningFromHumanFeedback(Definition):
@@ -40,6 +41,15 @@ than B. Many thousands of such comparisons are collected, and a {REWARD.key.get_
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} rates them, and the
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} of the
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} are changed in the direction of higher ratings.
+
+:::question
+Where does the {REWARD.key.get_reference(phrase="reward")} come from in RLHF?
+- A) A game engine
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself
+- C) {RANDOMNESS.key.get_reference(phrase="Random")} numbers
+- D) Human judgments: people compare pairs of {COMPLETION.key.get_reference(phrase="completions")} and say which is better, {TRAINING.key.get_reference(phrase="training")} a {REWARD.key.get_reference(phrase="reward")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+Correct: D
+:::
 """
 
 

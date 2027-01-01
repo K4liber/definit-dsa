@@ -35,6 +35,15 @@ tokens is set to 20. The
 {TEXT_GENERATION.key.get_reference(phrase="generation")} stops after 20 {TOKEN.key.get_reference(phrase="tokens")}, and
 the {COMPLETION.key.get_reference(phrase="completion")} ends with an unfinished sentence, such
 as `The dragon opened its`. With a higher limit, the story can be completed.
+
+:::question
+In this example, what happens when the story reaches the {TOKEN.key.get_reference(phrase="token")} limit?
+- A) {TEXT_GENERATION.key.get_reference(phrase="Generation")} continues
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} restarts
+- C) The limit is ignored
+- D) {TEXT_GENERATION.key.get_reference(phrase="Generation")} stops when the limit is reached, even mid-sentence
+Correct: D
+:::
 """
 
 

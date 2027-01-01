@@ -31,6 +31,15 @@ A {PROGRAM.key.get_reference(phrase="program")} that divides 100 by a
 {PROGRAM.key.get_reference(phrase="program")} crashes at that line; with a guard such as an
 {ASSERTION.key.get_reference(phrase="assertion")} or a {CONDITION.key.get_reference(phrase="conditional")}
 check, the {BUG.key.get_reference(phrase="error")} can be caught and handled gracefully instead.
+
+:::question
+In this example, why does dividing 100 by `count` trigger an error when `count` is 0?
+- A) Because 100 is too large
+- B) Because division by zero is undefined: the {RESULT.key.get_reference(phrase="result")} cannot be {COMPUTATION.key.get_reference(phrase="computed")}
+- C) Because count is negative
+- D) Because the {PROGRAM.key.get_reference(phrase="program")} is too long
+Correct: B
+:::
 """
 
 

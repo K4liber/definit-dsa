@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.problem import PROBLEM
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 
 
@@ -28,6 +29,15 @@ A single execution of a {SEQUENCE.key.get_reference()} of
 
 Counting from 1 to 3 takes three iterations: one
 {INSTRUCTION.key.get_reference("instruction")} carried out for each number.
+
+:::question
+In this example, what are the three single executions?
+- A) Additions
+- B) {PROBLEM.key.get_reference(phrase="Problems")}
+- C) Iterations
+- D) {INSTRUCTION.key.get_reference(phrase="Instructions")}
+Correct: C
+:::
 """
 
 

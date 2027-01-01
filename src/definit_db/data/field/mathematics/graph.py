@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.collection import COLLECTION
 from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.object import OBJECT
@@ -29,6 +30,15 @@ Consider three cities "A", "B", and "C", each a {NODE.key.get_reference(phrase="
 {EDGE.key.get_reference(phrase="edges")} form a graph that captures the {RELATION.key.get_reference(phrase="relation")}
 "is connected by road to"
 across all three cities.
+
+:::question
+In this example, what do the {NODE.key.get_reference(phrase="nodes")} and {EDGE.key.get_reference(phrase="edges")} together form?
+- A) A single {NODE.key.get_reference(phrase="node")}
+- B) A {COLLECTION.key.get_reference(phrase="collection")} of roads without cities
+- C) A graph that captures the {RELATION.key.get_reference(phrase="relation")} "is connected by road to" across all three cities
+- D) An {OBJECT.key.get_reference(phrase="object")} without any connections
+Correct: C
+:::
 """
 
 

@@ -24,6 +24,15 @@ With subword tokenization, the frequent word `playing` stays one {TOKEN.key.get_
 word `unplayable` is split into `un`, `play`, and `able`. All three parts are frequent and already in the
 {VOCABULARY.key.get_reference(phrase="vocabulary")}, so the word can be {TOKENIZER.key.get_reference(phrase="tokenized")} although the
 {TOKENIZER.key.get_reference()} has never seen it.
+
+:::question
+In this example, what is the benefit of splitting `unplayable` into smaller {TOKEN.key.get_reference(phrase="tokens")}?
+- A) A {VOCABULARY.key.get_reference(phrase="vocabulary")} of a fixed size covers every text, also words never seen before
+- B) It uses no {VOCABULARY.key.get_reference(phrase="vocabulary")}
+- C) It makes texts shorter
+- D) It removes rare words
+Correct: A
+:::
 """
 
 

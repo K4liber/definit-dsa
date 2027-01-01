@@ -37,6 +37,15 @@ and then combining the {SOLUTION.key.get_reference("solutions")} from both halve
 {ITEM.key.get_reference("element")} "7", 
 discards the half that cannot contain the target, and repeats the same halving step on the remaining 
 "9, 11, 13" until the {SOLUTION.key.get_reference("solution")} is found.
+
+:::question
+How does the half-and-half approach {SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference(phrase="problem")}?
+- A) By dividing it into four parts
+- B) By dividing it into two equal or nearly equal halves, {SOLUTION.key.get_reference(phrase="solving")} each half independently, and combining the {SOLUTION.key.get_reference(phrase="solutions")}
+- C) By {SOLUTION.key.get_reference(phrase="solving")} it whole
+- D) By guessing
+Correct: B
+:::
 """
 
 

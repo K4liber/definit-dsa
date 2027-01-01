@@ -1,15 +1,35 @@
 import re
+from types import SimpleNamespace
+
+import pytest
 
 from definit_db.data.field.index import get_index
-from definit_db.data.questions import QUESTIONS
+from definit_db.questions import QuestionParseError
+from definit_db.questions import parse_question
+from definit_db.questions import validate_questions
 from definit_db.serialize import _REFERENCE_PATTERN
-from definit_db.serialize import topological_sort
 
-_REFERENCE_RE = re.compile(r"\[(?:.*?)\]\((.*?)\)")
+_UID = "mathematics/object"
+_PREFIX = """# object
+
+An object.
+
+---
+
+For example, one object.
+"""
+_QUESTION = """:::question
+What is an object?
+- A) One
+- B) Two
+- C) Three
+- D) Four
+Correct: A
+:::"""
+_VALID_CONTENT = f"{_PREFIX}\n{_QUESTION}\n"
 
 
 def _transitive_predecessors(uid: str, contents: dict[str, str]) -> set[str]:
-    """All definitions that `uid` transitively references (its prerequisites)."""
     seen: set[str] = set()
     stack = [uid]
     while stack:
@@ -21,45 +41,87 @@ def _transitive_predecessors(uid: str, contents: dict[str, str]) -> set[str]:
     return seen
 
 
-def test_questions_cover_all_definitions_in_topological_order() -> None:
-    """Every definition has exactly one question, in topological order.
+def test_parse_question_strips_the_embedded_block_from_display_content() -> None:
+    parsed = parse_question(_VALID_CONTENT, _UID)
 
-    A new definition fails this test until its question is added to
-    `src/definit_db/data/questions.py` in the right position.
-    """
-    ordered_keys = [definition.key for definition in topological_sort(list(get_index().values()))]
-
-    assert list(QUESTIONS.keys()) == ordered_keys
+    assert parsed.content == _PREFIX.rstrip()
+    assert parsed.question.text == "What is an object?"
+    assert parsed.question.options == ("One", "Two", "Three", "Four")
+    assert parsed.question.correct == 0
 
 
-def test_every_question_is_a_well_formed_abcd_question() -> None:
-    for key, question in QUESTIONS.items():
-        assert question.text.strip(), f"{key.uid}: question text is empty"
-        assert len(question.options) == 4, f"{key.uid}: expected exactly 4 options (A-D)"
-        assert 0 <= question.correct <= 3, f"{key.uid}: correct index {question.correct} is out of range"
-        for letter, option in zip("ABCD", question.options):
-            assert option.strip(), f"{key.uid}: option {letter} is empty"
-        assert len(set(question.options)) == 4, f"{key.uid}: options must be distinct"
-
-
-def test_question_references_are_predecessors_of_the_definition() -> None:
-    """The acyclic principle: a question may reference only predecessors.
-
-    Every definition a question mentions (in its text or options) must be a
-    transitive prerequisite of the definition the question belongs to, so the
-    learner has already learned everything needed to answer. A reference to
-    the definition itself or to any later definition fails here.
-    """
+def test_every_definition_has_exactly_one_well_formed_embedded_question() -> None:
     definitions = list(get_index().values())
-    contents = {definition.key.uid: definition.content for definition in definitions}
 
-    for key, question in QUESTIONS.items():
-        uid = key.uid
-        assert uid in contents, f"{uid}: no such definition"
+    assert definitions
+    for definition in definitions:
+        parsed = parse_question(definition.content, definition.key.uid)
+        question = parsed.question
+        assert question.text.strip(), definition.key.uid
+        assert len(question.options) == 4, definition.key.uid
+        assert len(set(question.options)) == 4, definition.key.uid
+        assert all(option.strip() for option in question.options), definition.key.uid
+        assert 0 <= question.correct <= 3, definition.key.uid
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        _PREFIX,
+        f"{_VALID_CONTENT}\n{_QUESTION}",
+        _VALID_CONTENT.replace("\n---\n", "\n"),
+        f"{_VALID_CONTENT}Trailing prose\n",
+        _VALID_CONTENT.removesuffix(":::\n"),
+        _VALID_CONTENT.replace("What is an object?", ""),
+        _VALID_CONTENT.replace("- A) One\n- B) Two", "- B) Two\n- A) One"),
+        _VALID_CONTENT.replace("- B) Two", "- B) One"),
+        _VALID_CONTENT.replace("- B) Two", "- B) "),
+        _VALID_CONTENT.replace("- D) Four", "- E) Four"),
+        _VALID_CONTENT.replace("Correct: A\n", ""),
+        _VALID_CONTENT.replace("Correct: A", "Correct: A\nCorrect: B"),
+        _VALID_CONTENT.replace("Correct: A", "Extra text\nCorrect: A"),
+        _VALID_CONTENT.replace("- A) One", "Correct: A\n- A) One"),
+    ],
+    ids=[
+        "missing-block",
+        "multiple-blocks",
+        "missing-example-separator",
+        "trailing-prose",
+        "missing-closing-fence",
+        "empty-text",
+        "option-order",
+        "duplicate-options",
+        "empty-option",
+        "unknown-option",
+        "missing-correct",
+        "multiple-correct",
+        "text-after-options",
+        "correct-before-options",
+    ],
+)
+def test_parse_question_rejects_missing_or_malformed_blocks(content: str) -> None:
+    with pytest.raises(QuestionParseError, match=_UID):
+        parse_question(content, _UID)
+
+
+def test_validate_questions_fails_before_serialization() -> None:
+    definition = SimpleNamespace(key=SimpleNamespace(uid=_UID), content=_PREFIX)
+
+    with pytest.raises(QuestionParseError, match="missing :::question"):
+        validate_questions([definition])
+
+
+def test_question_references_are_predecessors_of_the_stripped_definition() -> None:
+    definitions = list(get_index().values())
+    parsed = {definition.key.uid: parse_question(definition.content, definition.key.uid) for definition in definitions}
+    contents = {uid: item.content for uid, item in parsed.items()}
+
+    for uid, item in parsed.items():
         predecessors = _transitive_predecessors(uid, contents)
+        question = item.question
         mentioned = set()
         for text in (question.text, *question.options):
-            mentioned.update(_REFERENCE_RE.findall(text))
+            mentioned.update(_REFERENCE_PATTERN.findall(text))
 
         for referenced in mentioned:
             assert referenced in contents, f"{uid}: question references unknown definition {referenced}"
@@ -68,3 +130,9 @@ def test_question_references_are_predecessors_of_the_definition() -> None:
                 f"{uid}: question references {referenced}, which is not a predecessor of {uid}; "
                 "a question may reference only definitions the learner has already learned"
             )
+
+
+def test_reference_pattern_finds_embedded_question_references() -> None:
+    content = _VALID_CONTENT.replace("What is an object?", "What is an [object](mathematics/object)?")
+
+    assert re.findall(_REFERENCE_PATTERN, content) == ["mathematics/object"]

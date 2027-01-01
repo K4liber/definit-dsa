@@ -22,6 +22,15 @@ combinations: {{apple, banana}}, {{apple, cherry}}, and {{banana, cherry}}. Pick
 banana then apple is the same combination as picking apple then banana, since
 {ORDER.key.get_reference(phrase="order")} 
 does not matter.
+
+:::question
+In this example, why is picking banana then apple the same selection as picking apple then banana?
+- A) Because the {ORDER.key.get_reference(phrase="order")} of selection does not matter for a combination
+- B) Because the fruits are equal
+- C) Because the {SET.key.get_reference(phrase="set")} is empty
+- D) Because {ORDER.key.get_reference(phrase="order")} always matters
+Correct: A
+:::
 """
 
 

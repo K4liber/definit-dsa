@@ -24,6 +24,15 @@ Picture a small {TREE.key.get_reference(phrase="tree")} where {NODE.key.get_refe
 "B" and "C". Since "B" and "C" have no {CHILD.key.get_reference(phrase="children")} of their own, each of them is a
 leaf, while "A"
 is not.
+
+:::question
+In this example, which {NODE.key.get_reference(phrase="nodes")} are leaves?
+- A) "A" only
+- B) "B" and "C": the {NODE.key.get_reference(phrase="nodes")} that do not have any {CHILD.key.get_reference(phrase="children")}
+- C) All three {NODE.key.get_reference(phrase="nodes")}
+- D) No {NODE.key.get_reference(phrase="node")}
+Correct: B
+:::
 """
 
 

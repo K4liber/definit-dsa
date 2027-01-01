@@ -22,6 +22,15 @@ For the {SEQUENCE.key.get_reference(phrase="sequence")} (2, 2, 1, 1, 1, 2, 1), w
 more than 7/2 = 3.5, 1 is the majority element of the {SEQUENCE.key.get_reference(phrase="sequence")}. The
 {ITEM.key.get_reference(phrase="item")} 2 occurs only 3 times, which is not more than
 3.5, so it is not a majority element.
+
+:::question
+In this example, which {ITEM.key.get_reference(phrase="item")} is the majority element?
+- A) 2
+- B) 1
+- C) Both
+- D) Neither
+Correct: B
+:::
 """
 
 

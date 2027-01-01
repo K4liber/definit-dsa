@@ -25,6 +25,15 @@ combined.
 
 `4x^3 + 2x - 8` has degree 3. A nonzero {CONSTANT.key.get_reference(phrase="constant")} such as 7 has degree 0
 because `7 = 7x^0`.
+
+:::question
+The degree of a {POLYNOMIAL.key.get_reference(phrase="polynomial")} is the largest {EXPONENT.key.get_reference(phrase="exponent")} with a nonzero {COEFFICIENT.key.get_reference(phrase="coefficient")} after like {TERM.key.get_reference(phrase="terms")} are combined. What is the degree of 4x^3 + 2x - 8?
+- A) 1
+- B) 2
+- C) 3
+- D) 8
+Correct: C
+:::
 """
 
 

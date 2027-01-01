@@ -22,6 +22,15 @@ Two {LIST.key.get_reference(phrase="lists")} share a nested {LIST.key.get_refere
 shallow copy. Adding an {ITEM.key.get_reference(phrase="item")} to the nested
 {LIST.key.get_reference(phrase="list")} is visible through both copies. Adding one to the top-level copy does not
 change the original.
+
+:::question
+In this example, what happens when an {ITEM.key.get_reference(phrase="item")} is added to the nested {LIST.key.get_reference(phrase="list")}?
+- A) Only the copy changes
+- B) Only the original changes
+- C) Nothing changes
+- D) The change is visible through both copies, because a shallow copy creates a new top-level {COLLECTION.key.get_reference(phrase="collection")} but keeps the same {OBJECT.key.get_reference(phrase="objects")} inside
+Correct: D
+:::
 """
 
 

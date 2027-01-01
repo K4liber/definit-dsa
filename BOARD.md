@@ -10,16 +10,6 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## IN PROGRESS
 
-### 7. [FEATURE] Asking question instead of "Mark as learned"
-
-- [x] Instead of "Mark as learned", a ready definition that has a question shows one ABCD question (four options A-D). Answering correctly marks the definition as learned (the usual green celebration); a wrong answer flashes a red glow around the whole bottom panel with an "Incorrect, try again" badge in the style of the green "Learned!" one, and learns nothing.
-- [x] A question follows the acyclic principle: it may reference only definitions that are predecessors (transitive prerequisites) of its own definition, so the learner has already learned everything the question mentions. Enforced by `test/test_questions.py`, which also checks the ABCD shape (four distinct options, a valid correct index) and full coverage of all definitions.
-- [x] Questions live in `src/definit_db/data/questions.py` (`QUESTIONS`), are serialized to `data_md/questions.md` by `serialize_questions` in `src/definit_db/serialize.py`, and are attached to the nodes of `defs.json` by `parseQuestions` in `visualization/scripts/gen-data.mjs`.
-- [x] Every definition has a question, in topological order; a not-ready definition shows its question with disabled options.
-- [x] Option buttons render references as plain text: a link inside a button would be a nested interactive element and would navigate away instead of answering when clicked. References in the question text stay clickable.
-- [x] Tests: `test/test_questions.py` (3), unit tests of `parseQuestions` and of question attachment (`visualization/tests/unit/gen-data.test.ts`), integration tests of the question flow (`visualization/tests/integration/app.test.tsx`), an e2e test and a manual test scenario.
-- [x] Review the experience and extend the questions to all definitions.
-
 ### 24. [FEATURE] Flatten definition module directories
 
 Move every definition module directly into its field package, for example `src/definit_db/data/field/mathematics/avl_tree.py`. Remove the `definitions/` directory and all category/group subdirectories without changing definition IDs, content, references, groups, or serialized output.
@@ -48,6 +38,17 @@ Figure out conditions for limiting the number of nodes displayed.
 We could go for 200 most low-level (according to topological sorting) definitions after filters are applied. Then we could "cut-off" the already-learned definitions.
 
 ## DONE
+
+### 7. [FEATURE] Asking question instead of "Mark as learned"
+
+- [x] Instead of "Mark as learned", a ready definition that has a question shows one ABCD question (four options A-D). Answering correctly marks the definition as learned (the usual green celebration); a wrong answer flashes a red glow around the whole bottom panel with an "Incorrect, try again" badge in the style of the green "Learned!" one, and learns nothing.
+- [x] A question follows the acyclic principle: it may reference only definitions that are predecessors (transitive prerequisites) of its own definition, computed from the explanation and example with the question block removed, so the learner has already learned everything the question mentions. Enforced by `test/test_questions.py`, which also checks the ABCD shape (four distinct options, a valid correct index) and full coverage of all definitions.
+- [x] Each question lives in a strict `:::question` block at the end of its own definition's example. Serialization and `parseQuestion` in `visualization/scripts/gen-data.mjs` reject missing or malformed blocks; the generator strips the block from displayed content, attaches it as `node.question`, and includes its references in dependency extraction.
+- [x] Every definition has exactly one embedded question; a not-ready definition shows its question with disabled options.
+- [x] Option buttons render references as plain text: a link inside a button would be a nested interactive element and would navigate away instead of answering when clicked. References in the question text stay clickable.
+- [x] Tests: parser, malformed-block, coverage and predecessor tests in `test/test_questions.py`, unit tests of `parseQuestion` and of question attachment (`visualization/tests/unit/gen-data.test.ts`), integration tests of the question flow (`visualization/tests/integration/app.test.tsx`), an e2e test and a manual test scenario.
+- [x] Review the experience and extend the questions to all definitions.
+
 
 ### 20. [CONTENT] Create a "LLM-based systems" definition group
 

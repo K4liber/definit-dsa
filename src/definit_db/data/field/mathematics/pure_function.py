@@ -27,6 +27,15 @@ number 3 always returns 4. A
 {FUNCTION.key.get_reference(phrase="function")} that returns the current time is not pure, because its
 {OUTPUT.key.get_reference(phrase="output")} changes
 between {CALL.key.get_reference(phrase="calls")}.
+
+:::question
+In this example, why is the {FUNCTION.key.get_reference(phrase="function")} that returns the current time not pure?
+- A) Because it has no {INPUT_DATA.key.get_reference(phrase="input")}
+- B) Because it is too slow
+- C) Because its {OUTPUT.key.get_reference(phrase="output")} changes between {CALL.key.get_reference(phrase="calls")} with the same {INPUT_DATA.key.get_reference(phrase="input")}
+- D) Because it returns a number
+Correct: C
+:::
 """
 
 

@@ -37,6 +37,15 @@ the left {SUBTREE.key.get_reference(phrase="subtree")} ("3") is smaller than "8"
 {KEY.key.get_reference(phrase="key")} in the right
 {SUBTREE.key.get_reference(phrase="subtree")} ("10") is larger, satisfying
 the {ORDER.key.get_reference(phrase="ordering")} property.
+
+:::question
+In a {BINARY_TREE.key.get_reference(phrase="binary tree")} kept in {SORTING.key.get_reference(phrase="sorted")} {ORDER.key.get_reference(phrase="order")}, where does every {KEY.key.get_reference(phrase="key")} in a {NODE.key.get_reference(phrase="node")}'s left {SUBTREE.key.get_reference(phrase="subtree")} fall relative to the {NODE.key.get_reference(phrase="node")}'s {KEY.key.get_reference(phrase="key")}?
+- A) Larger than the {NODE.key.get_reference(phrase="node")}'s {KEY.key.get_reference(phrase="key")}
+- B) Equal to the {NODE.key.get_reference(phrase="node")}'s {KEY.key.get_reference(phrase="key")}
+- C) Smaller than the {NODE.key.get_reference(phrase="node")}'s {KEY.key.get_reference(phrase="key")}
+- D) Unrelated
+Correct: C
+:::
 """
 
 

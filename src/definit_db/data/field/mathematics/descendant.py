@@ -26,6 +26,15 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 "C", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D" and "E", the descendants of
 {NODE.key.get_reference(phrase="node")} "A" are "B", "C", "D", and "E", while the
 descendants of "B" are "D" and "E".
+
+:::question
+In this example, what are the descendants of "B"?
+- A) "A"
+- B) "B", "D", and "E"
+- C) "D" and "E": the {NODE.key.get_reference(phrase="nodes")} that can be reached by repeatedly moving from "B" to one of its {CHILD.key.get_reference(phrase="children")}
+- D) "C"
+Correct: C
+:::
 """
 
 

@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.pretraining import PRETRAINING
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.label import LABEL
 
 
 class _InstructionTuning(Definition):
@@ -31,6 +32,15 @@ A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} after
 When it is asked `What is the capital of France?`, it may continue with `What is the capital of Germany?`. After
 instruction tuning on many pairs of questions and answers, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers the same question with `Paris.`
+
+:::question
+What {DATASET.key.get_reference(phrase="dataset")} is used in instruction tuning?
+- A) {LABEL.key.get_reference(phrase="Unlabeled")} text
+- B) Images only
+- C) Game replays
+- D) Pairs of an {INSTRUCTION.key.get_reference(phrase="instruction")} and a good answer to it
+Correct: D
+:::
 """
 
 

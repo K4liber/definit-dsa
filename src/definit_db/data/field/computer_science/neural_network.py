@@ -49,6 +49,15 @@ of the house), two units in a hidden {NEURAL_NETWORK_LAYER.key.get_reference(phr
 {OUTPUT.key.get_reference(phrase="output")} unit
 combines them into the predicted price.
 Changing any {MODEL_PARAMETER.key.get_reference(phrase="weight")} changes the prediction.
+
+:::question
+In a neural network, what does each connection between two units have?
+- A) A {MODEL_PARAMETER.key.get_reference(phrase="parameter")} ({MODEL_PARAMETER.key.get_reference(phrase="weight")}) that scales the value passing through it
+- B) A fixed value of 1
+- C) No effect on the value
+- D) A fixed {INPUT_DATA.key.get_reference(phrase="input")}
+Correct: A
+:::
 """
 
 

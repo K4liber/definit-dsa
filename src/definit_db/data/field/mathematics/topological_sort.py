@@ -32,6 +32,15 @@ One valid topological ordering is [A, B, C, D].
 Another valid topological ordering is [A, C, B, D].
 
 Both place A first (it has no incoming {EDGE.key.get_reference(phrase="edge")}) and D last (it depends on both B and C).
+
+:::question
+In this example, which {SORTING.key.get_reference(phrase="ordering")} of the {NODE.key.get_reference(phrase="nodes")} is a valid topological ordering?
+- A) A, B, C, D
+- B) D, C, B, A
+- C) B, A, D, C
+- D) C, D, A, B
+Correct: A
+:::
 """
 
 

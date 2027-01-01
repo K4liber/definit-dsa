@@ -9,6 +9,7 @@ from definit_db.data.field.mathematics.dynamic_programming import DYNAMIC_PROGRA
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.linear_time_complexity import LINEAR_TIME_COMPLEXITY
 from definit_db.data.field.mathematics.optimization import OPTIMIZATION
+from definit_db.data.field.mathematics.path import PATH
 from definit_db.data.field.mathematics.problem import PROBLEM
 from definit_db.data.field.mathematics.recurrence import RECURRENCE
 from definit_db.data.field.mathematics.sequence import SEQUENCE
@@ -72,6 +73,15 @@ The best {SUBARRAY.key.get_reference(phrase="subarray")} ends where `best` reach
 {ITEM.key.get_reference(phrase="element")} `1`, tracing back
 to `[4, -1, 2, 1]` — whose sum is 6, larger than any other contiguous {SUBARRAY.key.get_reference(phrase="subarray")} in
 the {SEQUENCE.key.get_reference(phrase="sequence")}.
+
+:::question
+What {PROBLEM.key.get_reference(phrase="problem")} does Kadane's algorithm {SOLUTION.key.get_reference(phrase="solve")}?
+- A) Summing a {SEQUENCE.key.get_reference(phrase="sequence")}
+- B) Finding a contiguous {SUBARRAY.key.get_reference(phrase="subarray")} with maximum sum in {LINEAR_TIME_COMPLEXITY.key.get_reference(phrase="linear time")}
+- C) Finding the shortest {PATH.key.get_reference(phrase="path")}
+- D) Searching a text
+Correct: B
+:::
 """
 
 

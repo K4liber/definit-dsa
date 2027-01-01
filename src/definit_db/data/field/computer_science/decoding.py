@@ -44,6 +44,15 @@ another rule may occasionally select a different {TOKEN.key.get_reference(phrase
 selection, ` Paris` is part of the {CONTEXT.key.get_reference(phrase="context")}, and the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts the
 {TOKEN.key.get_reference(phrase="token")} that follows it.
+
+:::question
+In this example, what happens after a decoding rule selects a {TOKEN.key.get_reference(phrase="token")}?
+- A) The process stops
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size changes
+- C) The selected {TOKEN.key.get_reference(phrase="token")} is added to the {CONTEXT.key.get_reference(phrase="context")} and the step is repeated
+- D) The {VOCABULARY.key.get_reference(phrase="vocabulary")} changes
+Correct: C
+:::
 """
 
 

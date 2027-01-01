@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.metric import METRIC
 from definit_db.data.field.mathematics.operation import OPERATION
 from definit_db.data.field.mathematics.performance import PERFORMANCE
 from definit_db.data.field.mathematics.problem import PROBLEM
@@ -64,6 +65,15 @@ n = 200: A = 20 000 ops, B = 40 000 ops → A wins
 
 For real-world workloads where n is usually small, the {ALGORITHM.key.get_reference()} with the
 worse theoretical {COMPLEXITY.key.get_reference()} can be the better practical choice.
+
+:::question
+How does real-world performance differ from theoretical {COMPLEXITY.key.get_reference(phrase="complexity")} analysis?
+- A) It ignores actual {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} behavior
+- B) They are identical
+- C) It only {METRIC.key.get_reference(phrase="measures")} memory
+- D) It considers actual {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} behavior with typical {INPUT_DATA.key.get_reference(phrase="input data")} and implementation-specific factors, not just {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic")} {BOUND.key.get_reference(phrase="bounds")}
+Correct: D
+:::
 """
 
 

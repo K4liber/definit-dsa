@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMO
 from definit_db.data.field.computer_science.context import CONTEXT
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.computation import COMPUTATION
@@ -49,6 +50,15 @@ are read from the {CACHE.key.get_reference(phrase="cache")}, and only the last {
 has to be processed. Without the {CACHE.key.get_reference(phrase="cache")}, all 501
 {TOKEN.key.get_reference(phrase="tokens")} would have to be processed again for every new
 {TOKEN.key.get_reference(phrase="token")}.
+
+:::question
+What does the KV cache {STORAGE.key.get_reference(phrase="store")}?
+- A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- B) The letters
+- C) The key and value intermediate {RESULT.key.get_reference(phrase="results")} of {ATTENTION.key.get_reference(phrase="attention")} for every {TOKEN.key.get_reference(phrase="token")} of the {CONTEXT.key.get_reference(phrase="context")}, so they are not {COMPUTATION.key.get_reference(phrase="recomputed")} for each new {TOKEN.key.get_reference(phrase="token")}
+- D) The {PROMPT.key.get_reference(phrase="prompts")}
+Correct: C
+:::
 """
 
 

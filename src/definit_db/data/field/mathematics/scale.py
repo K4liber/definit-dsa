@@ -34,6 +34,15 @@ compared directly only when they are expressed on the same scale.
 Temperature is measured on the Celsius scale, where 0 is the freezing point of water and 100 is its boiling point.
 Because 20 °C and 30 °C are numbers on the same scale, they can be compared
 directly: 30 is warmer.
+
+:::question
+In this example, why can 20 °C and 30 °C be compared directly?
+- A) Because Celsius is the only possible {UNIT.key.get_reference(phrase="unit")}
+- B) Because they are numbers on the same scale, which fixes the zero point and the {UNIT.key.get_reference(phrase="unit")}
+- C) Because they are {ORDER.key.get_reference(phrase="ordered")} differently
+- D) Because temperature has no zero point
+Correct: B
+:::
 """
 
 

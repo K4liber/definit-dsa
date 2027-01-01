@@ -9,6 +9,8 @@ from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.metric import METRIC
 from definit_db.data.field.mathematics.operation import OPERATION
+from definit_db.data.field.mathematics.probability import PROBABILITY
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 
 
@@ -34,6 +36,15 @@ An {ALGORITHM.key.get_reference()} that adds up every number in a
 numbers takes "4" {OPERATION.key.get_reference(phrase="operations")} and "8"
 numbers takes "8"; its time complexity grows in direct proportion to the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
+
+:::question
+In this example, which {METRIC.key.get_reference(phrase="measure")} of {COMPLEXITY.key.get_reference(phrase="complexity")} does summing the numbers describe?
+- A) The number of {OPERATION.key.get_reference(phrase="operations")}
+- B) Time complexity
+- C) {PROBABILITY.key.get_reference(phrase="Probability")}
+- D) {RANDOMNESS.key.get_reference(phrase="Randomness")}
+Correct: B
+:::
 """
 
 

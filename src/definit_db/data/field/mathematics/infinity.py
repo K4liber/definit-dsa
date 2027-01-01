@@ -37,6 +37,15 @@ The {SET.key.get_reference(phrase="set")} of {NATURAL_NUMBER.key.get_reference(p
 number n you name, n+1 is also in the {SET.key.get_reference(phrase="set")}, so the
 {SET.key.get_reference(phrase="set")} has no largest {ITEM.key.get_reference(phrase="element")} and no
 {FINITE_SET.key.get_reference(phrase="finite")} {BOUND.key.get_reference(phrase="bound")}.
+
+:::question
+In this example, why is the {SET.key.get_reference(phrase="set")} of {NATURAL_NUMBER.key.get_reference(phrase="natural numbers")} infinite?
+- A) Because it contains negative numbers
+- B) Because it is {FINITE_SET.key.get_reference(phrase="finite")}
+- C) Because for any number n you name, n+1 is also in the {SET.key.get_reference(phrase="set")}: it is not limited by any {FINITE_SET.key.get_reference(phrase="finite")} {BOUND.key.get_reference(phrase="bound")}
+- D) Because it has a largest {ITEM.key.get_reference(phrase="element")}
+Correct: C
+:::
 """
 
 

@@ -21,6 +21,15 @@ estimate for v with the cost to reach u plus the {EDGE.key.get_reference(phrase=
 If the estimate for u is 4 and the {EDGE.key.get_reference(phrase="edge")} has
 {WEIGHT.key.get_reference(phrase="weight")} 3, relaxation lowers an estimate of 9 for v to 7. An estimate of 6
 stays unchanged.
+
+:::question
+In this example, what does relaxing the {EDGE.key.get_reference(phrase="edge")} do?
+- A) It lowers the estimate for v to 4 + 3 = 7, because reaching u and then following the {EDGE.key.get_reference(phrase="edge")} gives a lower cost
+- B) It raises the estimate for v to 12
+- C) It keeps the estimate for v at 9
+- D) It changes the estimate for v to 3
+Correct: A
+:::
 """
 
 

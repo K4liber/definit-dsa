@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.object import OBJECT
+from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.vector import VECTOR
 
 
@@ -32,6 +33,15 @@ The words `cat` and `kitten` can be represented by the {VECTOR.key.get_reference
 (0.85, 0.75, 0.2), which are close to each other, while `car` may be represented by (0.1, 0.2, 0.9), far away from both.
 Comparing the {VECTOR.key.get_reference(phrase="vectors")} shows that `kitten` is more similar to `cat` than to `car`,
 although the {VECTOR.key.get_reference(phrase="vectors")} are only numbers.
+
+:::question
+In this example, what does the distance between the {VECTOR.key.get_reference(phrase="vectors")} reflect?
+- A) Alphabetical {ORDER.key.get_reference(phrase="order")}
+- B) Word length
+- C) Similarity of meaning, measured by comparing numbers
+- D) {TOKEN.key.get_reference(phrase="Token")} ids
+Correct: C
+:::
 """
 
 

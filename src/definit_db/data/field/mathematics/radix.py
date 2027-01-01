@@ -32,6 +32,15 @@ Radix 2  ({BINARY_REPRESENTATION.key.get_reference(phrase="binary")}):  {DIGIT.k
 Radix 16 ({HEXADECIMAL_CODE.key.get_reference(phrase="hexadecimal")}): {DIGIT.key.get_reference(phrase="digits")} 0–9 and
 A–F. The
 number 1F means 1×16 + 15 = 31.
+
+:::question
+What is the radix of a positional notation?
+- A) The largest number representable
+- B) The number of positions
+- C) The count of {DISTINCTNESS.key.get_reference(phrase="distinct")} {DIGIT.key.get_reference(phrase="digits")}, including zero, used to represent numbers in that notation
+- D) The value of the leftmost {DIGIT.key.get_reference(phrase="digit")}
+Correct: C
+:::
 """
 
 

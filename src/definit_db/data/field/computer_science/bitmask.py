@@ -26,6 +26,15 @@ whose {BIT.key.get_reference(phrase="bits")} are used with
 The bitmask 0010 can be combined with a {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {AND_OPERATOR.key.get_reference(phrase="AND operation")} on 0110 to test
 whether {BIT.key.get_reference(phrase="bit")} 1 is set: 0010 {AND_OPERATOR.key.get_reference(phrase="AND")} 0110 = 0010,
 which is nonzero, so {BIT.key.get_reference(phrase="bit")} 1 of 0110 is set.
+
+:::question
+What does the bitmask 0010 {AND_OPERATOR.key.get_reference(phrase="AND")} 0110 equal, and what does it tell you?
+- A) 0000, so {BIT.key.get_reference(phrase="bit")} 1 is not set
+- B) 0110
+- C) 0010, nonzero, so {BIT.key.get_reference(phrase="bit")} 1 of 0110 is set
+- D) 1010
+Correct: C
+:::
 """
 
 

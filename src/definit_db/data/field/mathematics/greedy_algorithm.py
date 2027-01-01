@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.optimal_solution import OPTIMAL_SOLUTION
 from definit_db.data.field.mathematics.path import PATH
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.solution import SOLUTION
 
 
@@ -34,6 +35,14 @@ could not be an {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")} 
 could find a shorter {PATH.key.get_reference()} with a more {EFFICIENCY.key.get_reference(phrase="efficient")} plan of
 how to omit obstacles.
 
+:::question
+How does a greedy {ALGORITHM.key.get_reference(phrase="algorithm")} build a {SOLUTION.key.get_reference(phrase="solution")}?
+- A) By trying every possibility
+- B) Piece by piece, always choosing the next piece with the most immediate benefit
+- C) By working backwards from the goal
+- D) By {RANDOMNESS.key.get_reference(phrase="random")} choices
+Correct: B
+:::
 """
 
 

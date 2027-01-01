@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.exponential import EXPONENTIAL
 from definit_db.data.field.mathematics.function import FUNCTION
+from definit_db.data.field.mathematics.integer import INTEGER
 from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.probability import PROBABILITY
 from definit_db.data.field.mathematics.result import RESULT
@@ -37,6 +38,15 @@ The softmax is therefore approximately (0.67, 0.24, 0.09).
 
 The highest score gets the largest {PROBABILITY.key.get_reference(phrase="probability")}, and the three
 {PROBABILITY.key.get_reference(phrase="probabilities")} add up to 1.
+
+:::question
+What does the softmax function produce from a {VECTOR.key.get_reference(phrase="vector")} of scores?
+- A) Positive values between 0 and 1 that add up to 1, in the same {ORDER.key.get_reference(phrase="order")} as the scores
+- B) Negative values
+- C) {INTEGER.key.get_reference(phrase="Integers")}
+- D) A {VECTOR.key.get_reference(phrase="vector")} in reverse {ORDER.key.get_reference(phrase="order")}
+Correct: A
+:::
 """
 
 

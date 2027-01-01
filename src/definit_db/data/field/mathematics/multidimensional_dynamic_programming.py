@@ -60,6 +60,15 @@ There are 6 {PATH.key.get_reference(phrase="paths")} from (0,0) to (2,2). The
 column),
 which is why a single {INDEX.key.get_reference()}, as in 
 {ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, is not sufficient.
+
+:::question
+How does multidimensional dynamic programming differ from {ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}?
+- A) It uses a single {INDEX.key.get_reference(phrase="index")}
+- B) It does not {STORAGE.key.get_reference(phrase="store")} {COMPUTATIONAL_STATE.key.get_reference(phrase="states")}
+- C) Each {SUBPROBLEM.key.get_reference(phrase="subproblem")} {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} is identified by multiple {INDEX.key.get_reference(phrase="indices")}, {STORAGE.key.get_reference(phrase="stored")} across a multi-{AXIS.key.get_reference(phrase="axis")} structure such as a {MATRIX.key.get_reference(phrase="matrix")}
+- D) It avoids {SUBPROBLEM.key.get_reference(phrase="subproblems")}
+Correct: C
+:::
 """
 
 

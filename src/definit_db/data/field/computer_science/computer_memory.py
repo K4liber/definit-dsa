@@ -34,6 +34,15 @@ When you open a photo, the {INFORMATION.key.get_reference()} describing its
 that each edit appears instantly while you work. If power is lost before saving, the in-memory contents disappear —
 they are held only temporarily while you work, unlike files {STORAGE.key.get_reference(phrase="stored")} on {DISK.key.get_reference(phrase="disk")} which
 persist.
+
+:::question
+In this example, where is the {INFORMATION.key.get_reference(phrase="information")} loaded for immediate use?
+- A) The {DISK.key.get_reference(phrase="disk")}
+- B) A file
+- C) Computer memory
+- D) The user's screen
+Correct: C
+:::
 """
 
 

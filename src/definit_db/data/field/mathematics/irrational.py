@@ -23,6 +23,15 @@ continues forever with no repeating block, and no fraction of
 two {INTEGER.key.get_reference(phrase="integers")} exactly equals it. By contrast, 0.5 = 1/2 and 0.333... = 1/3 are not
 irrational, since each can be written as a ratio of {INTEGER.key.get_reference(phrase="integers")}.
 The number {PI.key.get_reference(phrase="π")} ≈ 3.14159... is irrational as well.
+
+:::question
+In this example, why is √2 irrational?
+- A) Because it is negative
+- B) Because its {DECIMAL_EXPANSION.key.get_reference(phrase="decimal expansion")} never terminates and never repeats
+- C) Because it is an {INTEGER.key.get_reference(phrase="integer")}
+- D) Because its {DECIMAL_EXPANSION.key.get_reference(phrase="decimal expansion")} terminates
+Correct: B
+:::
 """
 
 

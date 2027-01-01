@@ -35,6 +35,15 @@ with this tokenizer expects exactly these numbers for this text. Using the
 of a different tokenizer would give the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 numbers that do not match the
 text.
+
+:::question
+In this example, what may the tokenizer return for `cat nap`?
+- A) The {TOKEN.key.get_reference(phrase="token")} ids `6849` and `5528`, the numbers of `cat` and ` nap` in its {VOCABULARY.key.get_reference(phrase="vocabulary")}
+- B) The letters `c`, `a`, `t`
+- C) A single number
+- D) The translated text
+Correct: A
+:::
 """
 
 

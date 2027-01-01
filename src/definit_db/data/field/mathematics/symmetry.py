@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
 from definit_db.data.field.mathematics.operation import OPERATION
 from definit_db.data.field.mathematics.palindrome import PALINDROME
@@ -35,6 +36,15 @@ unchanged. In contrast, reversing the {SEQUENCE.key.get_reference(phrase="sequen
 which is different from the original, so this
 {SEQUENCE.key.get_reference(phrase="sequence")} does not exhibit symmetry under
 reversal.
+
+:::question
+In this example, why does the {PALINDROME.key.get_reference(phrase="palindrome")} exhibit symmetry?
+- A) Because every {OPERATION.key.get_reference(phrase="operation")} changes it
+- B) Because reversing the {SEQUENCE.key.get_reference(phrase="sequence")} — an {OPERATION.key.get_reference(phrase="operation")} — leaves it unchanged
+- C) Because it has five {ITEM.key.get_reference(phrase="elements")}
+- D) Because it contains 3
+Correct: B
+:::
 """
 
 

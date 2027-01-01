@@ -18,6 +18,15 @@ indicates a better prediction according to that {FUNCTION.key.get_reference(phra
 
 A loss function can use the {SQUARE.key.get_reference(phrase="square")} of the difference. For a target of 5,
 predicting 3 gives `4`, while predicting 6 gives `1`.
+
+:::question
+In this example, which prediction gives the lower loss: 3 or 6?
+- A) 3, with loss 4
+- B) 6, with loss 1
+- C) Both equal
+- D) Neither
+Correct: B
+:::
 """
 
 

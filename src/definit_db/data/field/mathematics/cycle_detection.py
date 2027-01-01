@@ -37,6 +37,15 @@ approaches are used for {DIRECTED_GRAPH.key.get_reference("directed")} versus {D
 Removing {EDGE.key.get_reference(phrase="edge")} C→A ({EDGE.key.get_reference(phrase="edges")}: A→B, B→C):
 {DEPTH_FIRST_SEARCH.key.get_reference(phrase="DFS")} completes without revisiting any {NODE.key.get_reference("node")} 
   → no {CYCLE.key.get_reference()} ✓
+
+:::question
+How does cycle detection typically find a {CYCLE.key.get_reference(phrase="cycle")} in a {GRAPH.key.get_reference(phrase="graph")}?
+- A) By counting the {NODE.key.get_reference(phrase="nodes")}
+- B) By using {DEPTH_FIRST_SEARCH.key.get_reference(phrase="depth-first search")} and detecting a {NODE.key.get_reference(phrase="node")} already in the current {PATH.key.get_reference(phrase="path")}
+- C) By counting {EDGE.key.get_reference(phrase="edges")}
+- D) By removing all {NODE.key.get_reference(phrase="nodes")}
+Correct: B
+:::
 """
 
 

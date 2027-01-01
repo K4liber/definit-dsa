@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.hash import HASH
 from definit_db.data.field.mathematics.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.index import INDEX
+from definit_db.data.field.mathematics.sorting import SORTING
 
 
 class _HashTable(Definition):
@@ -37,6 +38,15 @@ The pair ("Alice", "555-0100") is then {STORAGE.key.get_reference(phrase="stored
 {KEY.key.get_reference(phrase="key")} is {HASH.key.get_reference(phrase="hashed")} again to obtain
 {INDEX.key.get_reference(phrase="index")} 42, and the value is read directly from that position, making lookup very fast
 on average.
+
+:::question
+How does a hash table implement an {ASSOCIATIVE_ARRAY.key.get_reference(phrase="associative array")}?
+- A) By {SORTING.key.get_reference(phrase="sorting")} all {KEY.key.get_reference(phrase="keys")}
+- B) By scanning every entry on each lookup
+- C) By using only a single {ARRAY.key.get_reference(phrase="array")}
+- D) Using a {HASH_FUNCTION.key.get_reference(phrase="hash function")} to {COMPUTATION.key.get_reference(phrase="compute")} an {INDEX.key.get_reference(phrase="index")} into an {ARRAY.key.get_reference(phrase="array")} of buckets where the value is {STORAGE.key.get_reference(phrase="stored")}
+Correct: D
+:::
 """
 
 

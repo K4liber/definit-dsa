@@ -30,6 +30,15 @@ In a {LINKED_LIST.key.get_reference(phrase="linked list")}, each {NODE.key.get_r
 null to mark the end of the {LIST.key.get_reference(phrase="list")}. {CODE.key.get_reference(phrase="Code")} that
 walks the
 {LIST.key.get_reference(phrase="list")} checks for null to know when to stop.
+
+:::question
+In this example, why is the last {NODE.key.get_reference(phrase="node")}'s {POINTER.key.get_reference(phrase="pointer")} set to null?
+- A) To mark the end of the {LIST.key.get_reference(phrase="list")}, since it has no successor
+- B) To delete the {NODE.key.get_reference(phrase="node")}
+- C) To start over
+- D) To remove every {NODE.key.get_reference(phrase="node")}
+Correct: A
+:::
 """
 
 

@@ -24,8 +24,9 @@ export type DefNode = {
   deps: string[];
 
   /**
-   * ABCD question asked instead of "Mark as learned". Every definition has
-   * one; the button remains as a fallback for data without a question.
+   * ABCD question parsed from the definition's embedded :::question block.
+   * Generated data has one for every definition; the button remains as a
+   * fallback for older or hand-written data without a question.
    */
   question?: Question;
 
@@ -44,7 +45,7 @@ export type DefNode = {
    */
   absLevel?: number;
 
-  /** Preloaded markdown content for viewer */
+  /** Preloaded markdown content for the viewer, with the question block removed. */
   content: string;
 };
 

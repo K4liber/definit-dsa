@@ -3,9 +3,11 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.application import APPLICATION
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.processor import PROCESSOR
 from definit_db.data.field.computer_science.program import PROGRAM
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
@@ -35,6 +37,15 @@ A web browser that downloads images while the user scrolls a page is not running
 a single {PROCESSOR.key.get_reference()}. Instead, the {PROCESSOR.key.get_reference(phrase="processor")} rapidly
 switches between the two {INSTRUCTION.key.get_reference(phrase="instruction")} streams, so each makes progress and the
 {APPLICATION.key.get_reference(phrase="application")} stays responsive.
+
+:::question
+What does concurrency allow a {PROGRAM.key.get_reference(phrase="program")} to do?
+- A) Execute only one task at a time
+- B) Execute multiple tasks or {OPERATION.key.get_reference(phrase="operations")} simultaneously or in overlapping time periods
+- C) {STORAGE.key.get_reference(phrase="Store")} more {DATA.key.get_reference(phrase="data")}
+- D) Run without {INSTRUCTION.key.get_reference(phrase="instructions")}
+Correct: B
+:::
 """
 
 

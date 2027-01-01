@@ -18,6 +18,15 @@ number of {BIT.key.get_reference(phrase="bits")} whose value is 1.
 The {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")} 1011 has a Hamming weight of 3, since
 three of its four {BIT.key.get_reference(phrase="bits")} (the two rightmost {BIT.key.get_reference(phrase="bits")} and
 the leftmost {BIT.key.get_reference(phrase="bit")}) are {SET.key.get_reference(phrase="set")} to 1.
+
+:::question
+In this example, what is the Hamming weight of 1011?
+- A) 4
+- B) 1
+- C) 3
+- D) 0
+Correct: C
+:::
 """
 
 

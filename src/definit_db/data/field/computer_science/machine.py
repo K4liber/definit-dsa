@@ -28,6 +28,15 @@ work together to run {PROGRAM.key.get_reference(phrase="programs")}. A virtual m
 implemented in {PROGRAM.key.get_reference(phrase="software")} that emulates physical {HARDWARE.key.get_reference(phrase="hardware")}, so
 {PROGRAM.key.get_reference(phrase="programs")} run on it as if it were real
 {HARDWARE.key.get_reference(phrase="hardware")}.
+
+:::question
+What distinguishes a virtual machine from a physical machine?
+- A) It cannot run {PROGRAM.key.get_reference(phrase="programs")}
+- B) It has no {PROCESSOR.key.get_reference(phrase="processor")}
+- C) It is implemented in {PROGRAM.key.get_reference(phrase="software")} that emulates physical {HARDWARE.key.get_reference(phrase="hardware")}
+- D) It is always faster
+Correct: C
+:::
 """
 
 

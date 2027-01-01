@@ -17,6 +17,15 @@ The logarithm of a positive number x to a positive base b other than 1 is the
 ---
 
 The logarithm of 8 to base 2 is 3 because `2^3 = 8`. We write `log_2(8) = 3`.
+
+:::question
+The logarithm of a positive number x to a positive base b other than 1 is the {EXPONENT.key.get_reference(phrase="exponent")} y that makes b^y = x. What is the logarithm of 8 to base 2?
+- A) 2
+- B) 8
+- C) 3, because 2^3 = 8
+- D) 4
+Correct: C
+:::
 """
 
 

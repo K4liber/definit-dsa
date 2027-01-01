@@ -17,6 +17,15 @@ The number m is the modulus. The remainder is at least 0 and less than m.
 ---
 
 `17 mod 5 = 2` because `17 = 3 × 5 + 2`. With the same modulus, `22 mod 5` also gives 2.
+
+:::question
+For an {INTEGER.key.get_reference(phrase="integer")} a and a positive {INTEGER.key.get_reference(phrase="integer")} m, the modulo operation gives the remainder when a is divided by m. What is 17 mod 5?
+- A) 3
+- B) 5
+- C) 1
+- D) 2
+Correct: D
+:::
 """
 
 

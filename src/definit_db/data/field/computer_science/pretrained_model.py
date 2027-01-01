@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.inference import INFERENCE
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.large_language_model import LARGE_LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.model_parameter import MODEL_PARAMETER
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.computation import COMPUTATION
 
@@ -30,6 +31,15 @@ It does not {TRAINING.key.get_reference(phrase="train")} a {LANGUAGE_MODEL.key.g
 and a large amount of {COMPUTATION.key.get_reference(phrase="computation")}. It takes a pretrained
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")},
 runs it on a few legal questions, and decides whether to fine-tune it on legal documents or to use it as it is.
+
+:::question
+What is the main benefit of using a pretrained model?
+- A) It needs no {INFERENCE.key.get_reference(phrase="inference")}
+- B) It has no {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- C) It saves the cost of {TRAINING.key.get_reference(phrase="training")}, which is very high for {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="large language models")}
+- D) It cannot be adapted
+Correct: C
+:::
 """
 
 

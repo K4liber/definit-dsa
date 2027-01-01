@@ -41,6 +41,15 @@ manual would describe it only in general
 {TOKEN.key.get_reference(phrase="tokens")}, one for each paragraph
 or section. When a user asks about a specific setting, only the chunk that describes this setting is
 found and given to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
+
+:::question
+Why is chunking needed before {STORAGE.key.get_reference(phrase="storing")} {TEXT_EMBEDDING.key.get_reference(phrase="text embeddings")}?
+- A) Because a {TEXT_EMBEDDING.key.get_reference(phrase="text embedding")} represents a short text better than a long one, and a text has to fit in the {CONTEXT_WINDOW.key.get_reference(phrase="context window")}
+- B) Because long texts are illegal
+- C) Because {EMBEDDING.key.get_reference(phrase="embeddings")} cost nothing
+- D) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} dislike documents
+Correct: A
+:::
 """
 
 

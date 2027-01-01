@@ -154,6 +154,15 @@ dist[B] = 3 can improvements propagate in {ITERATION.key.get_reference(phrase="i
 hops may need up to k {ITERATION.key.get_reference(phrase="iterations")} to fully propagate, which is why the V-1
 {BOUND.key.get_reference(phrase="bound")}
 appears.
+
+:::question
+How does the Bellman-Ford {ALGORITHM.key.get_reference(phrase="algorithm")} {COMPUTATION.key.get_reference(phrase="compute")} shortest {PATH.key.get_reference(phrase="paths")} in a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}?
+- A) By using a {CYCLE.key.get_reference(phrase="cycle")}
+- B) By {ITERATION.key.get_reference(phrase="iteratively")} applying {EDGE_RELAXATION.key.get_reference(phrase="edge relaxation")}, updating {GRAPH_DISTANCE.key.get_reference(phrase="distances")} when a shorter {PATH.key.get_reference(phrase="path")} is found
+- C) By marking every {EDGE.key.get_reference(phrase="edge")} once
+- D) By removing every {CYCLE.key.get_reference(phrase="cycle")}
+Correct: B
+:::
 """
 
 

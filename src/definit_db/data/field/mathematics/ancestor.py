@@ -25,6 +25,15 @@ In a {TREE.key.get_reference(phrase="tree")} where {ROOT.key.get_reference(phras
 {PARENT.key.get_reference(phrase="parent")} of "B", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D",
 the ancestors of {NODE.key.get_reference(phrase="node")} "D" are "B" and "A", since both lie on the
 {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to "D".
+
+:::question
+In this example, which {NODE.key.get_reference(phrase="nodes")} are ancestors of "D"?
+- A) "B" and "A": any {NODE.key.get_reference(phrase="node")} on the {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to "D"
+- B) Only "D" itself
+- C) "A" only
+- D) No {NODE.key.get_reference(phrase="node")} is an ancestor of "D"
+Correct: A
+:::
 """
 
 

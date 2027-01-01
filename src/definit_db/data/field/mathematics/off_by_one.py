@@ -40,6 +40,15 @@ a 5-{ITEM.key.get_reference(phrase="element")} {SEQUENCE.key.get_reference(phras
 "i <= 5" instead of "i < 5". On its last {ITERATION.key.get_reference(phrase="pass")} the {INDEX.key.get_reference()}
 "i" equals "5", which lies outside the valid {INTERVAL.key.get_reference(phrase="range")} of "0" to "4", causing an
 off-by-one error.
+
+:::question
+In this example, what kind of error does the {CONDITION.key.get_reference(phrase="condition")} `i <= 5` cause?
+- A) A {CONDITION.key.get_reference(phrase="condition")} that is never evaluated
+- B) An off-by-one error: the {LOOP.key.get_reference(phrase="loop")} {ITERATION.key.get_reference(phrase="iterates")} one time too many
+- C) A size error
+- D) No error
+Correct: B
+:::
 """
 
 

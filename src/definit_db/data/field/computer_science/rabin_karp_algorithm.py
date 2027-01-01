@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.substring import SUBSTRING
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.hash import HASH
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.window import WINDOW
 
 
@@ -39,6 +40,15 @@ equals the pattern's {HASH.key.get_reference(phrase="hash")} does the
 {ALGORITHM.key.get_reference(phrase="algorithm")} compare the {CHARACTER.key.get_reference(phrase="characters")} to
 confirm the
 match.
+
+:::question
+Why does the Rabin-Karp algorithm check {CHARACTER.key.get_reference(phrase="characters")} directly whenever a {HASH.key.get_reference(phrase="hash")} match occurs?
+- A) Because a {HASH.key.get_reference(phrase="hash")} is slow
+- B) Because two different {SUBSTRING.key.get_reference(phrase="substrings")} may share the same {HASH.key.get_reference(phrase="hash value")}
+- C) Because the pattern is empty
+- D) Because the text is {SORTING.key.get_reference(phrase="sorted")}
+Correct: B
+:::
 """
 
 

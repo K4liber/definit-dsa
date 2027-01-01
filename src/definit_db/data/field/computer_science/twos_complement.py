@@ -30,6 +30,15 @@ In a 4-{BIT.key.get_reference(phrase="bit")} system, +5 is written as `0101`. To
 complement gives back -5, while the leftmost {BIT.key.get_reference(phrase="bit")} being 1 signals that the value is
 negative. The same addition circuit works for both signs: adding `0101` (+5) and `1011` (-5) yields `0000` with a
 discarded carry, confirming the {RESULT.key.get_reference(phrase="result")} is 0.
+
+:::question
+In this example, how is -5 represented?
+- A) By adding a minus sign
+- B) By inverting all {BIT.key.get_reference(phrase="bits")} of its positive counterpart and adding 1
+- C) By inverting only the last {BIT.key.get_reference(phrase="bit")}
+- D) By adding 5
+Correct: B
+:::
 """
 
 

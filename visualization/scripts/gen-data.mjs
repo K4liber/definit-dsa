@@ -7,7 +7,6 @@ const repoRoot = path.resolve(__dirname, '..');
 const indexPath = path.resolve(repoRoot, '../src/definit_db/data_md/index.md');
 const defsRoot = path.resolve(repoRoot, '../src/definit_db/data_md/definitions');
 const groupsPath = path.resolve(repoRoot, '../src/definit_db/data_md/groups.md');
-const questionsPath = path.resolve(repoRoot, '../src/definit_db/data_md/questions.md');
 const outPath = path.resolve(repoRoot, './public/defs.json');
 
 export function normalizeGroupName(name) {
@@ -78,60 +77,77 @@ export async function parseIndex(md, defsRootPath = defsRoot) {
   return items;
 }
 
-export function parseQuestions(md, knownIds) {
-  // questions.md format written by definit_db.serialize.serialize_questions:
-  //   # Questions
-  //   ## <definition uid>
-  //   <question text, markdown>
-  //   - A) <option>
-  //   - B) <option>
-  //   - C) <option>
-  //   - D) <option>
-  //   Correct: <letter>
-  const questions = {};
-  let current = null;
-  let textLines = [];
-
-  const flush = () => {
-    if (!current) return;
-    if (current.options.length === 4 && current.correct !== null) {
-      questions[current.uid] = {
-        text: textLines.join('\n').trim(),
-        options: current.options,
-        correct: current.correct,
-      };
-    }
-    current = null;
-    textLines = [];
+export function parseQuestion(content, uid) {
+  const fail = (message) => {
+    throw new Error(`${uid}: ${message}`);
   };
+  const lines = String(content).split(/\r?\n/);
+  const starts = lines.flatMap((line, index) => (line.trim() === ':::question' ? [index] : []));
+  if (starts.length === 0) fail('missing :::question block in the example');
+  if (starts.length !== 1) fail(`expected exactly one :::question block, found ${starts.length}`);
 
-  for (const line of md.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    const header = /^##\s+(.+?)\s*$/.exec(trimmed);
-    if (header) {
-      flush();
-      const uid = header[1];
-      if (knownIds && !knownIds.has(uid)) continue;
-      current = { uid, options: [], correct: null };
-      continue;
-    }
-    if (!current) continue;
-
-    const option = /^-\s+([A-D])\)\s+(.+?)\s*$/.exec(trimmed);
-    if (option) {
-      current.options.push(option[2]);
-      continue;
-    }
-    const correct = /^Correct:\s+([A-D])\s*$/.exec(trimmed);
-    if (correct) {
-      current.correct = 'ABCD'.indexOf(correct[1]);
-      continue;
-    }
-    if (trimmed && current.options.length === 0) textLines.push(trimmed);
+  const start = starts[0];
+  const fences = lines.flatMap((line, index) => (line.trim().startsWith(':::') ? [index] : []));
+  const ends = fences.filter((index) => index > start && lines[index].trim() === ':::');
+  if (ends.length !== 1 || fences.length !== 2 || fences[0] !== start || fences[1] !== ends[0]) {
+    fail('expected one closing ::: line and no other question fences');
   }
-  flush();
+  const end = ends[0];
 
-  return questions;
+  if (lines.slice(end + 1).some((line) => line.trim())) {
+    fail('the question block must be the last part of the example');
+  }
+  if (!lines.slice(0, start).some((line) => line.trim() === '---')) {
+    fail('the question block must follow a standalone --- example separator');
+  }
+
+  const textLines = [];
+  const options = [];
+  const letters = [];
+  let correct = null;
+  let seenCorrect = false;
+
+  for (let index = start + 1; index < end; index++) {
+    const line = lines[index];
+    const trimmed = line.trim();
+    const option = /^\s*-\s+([A-D])\)\s+(.*?)\s*$/.exec(line);
+    const correctLine = /^\s*Correct:\s*([A-D])\s*$/.exec(line);
+
+    if (seenCorrect && trimmed) fail(`unexpected content after Correct on line ${index + 1}`);
+    if (option) {
+      if (!option[2]) fail(`empty option ${option[1]} on line ${index + 1}`);
+      letters.push(option[1]);
+      options.push(option[2]);
+      continue;
+    }
+    if (correctLine) {
+      if (correct !== null) fail('multiple Correct lines');
+      if (options.length !== 4) fail('Correct must follow all four options');
+      correct = 'ABCD'.indexOf(correctLine[1]);
+      seenCorrect = true;
+      continue;
+    }
+    if (trimmed.startsWith('-') || trimmed.startsWith('Correct:')) {
+      fail(`malformed question syntax on line ${index + 1}`);
+    }
+    if (options.length > 0 && trimmed) {
+      fail(`unexpected question text after the options on line ${index + 1}`);
+    }
+    textLines.push(line);
+  }
+
+  const text = textLines.join('\n').trim();
+  if (!text) fail('question text is empty');
+  if (letters.join('') !== 'ABCD') {
+    fail(`expected options A, B, C and D in order, found ${letters.join(', ') || 'none'}`);
+  }
+  if (new Set(options).size !== 4) fail('question options must be distinct');
+  if (correct === null) fail('missing Correct line');
+
+  return {
+    content: lines.slice(0, start).join('\n').trimEnd(),
+    question: { text, options, correct },
+  };
 }
 
 export async function readIfExists(p) {
@@ -273,7 +289,6 @@ export async function generateData({
   indexPath: customIndexPath = indexPath,
   defsRoot: customDefsRoot = defsRoot,
   groupsPath: customGroupsPath = groupsPath,
-  questionsPath: customQuestionsPath = questionsPath,
   outPath: customOutPath = outPath,
 } = {}) {
   const indexMd = await fs.readFile(customIndexPath, 'utf8');
@@ -286,9 +301,10 @@ export async function generateData({
   const knownIds = new Set(items.map((it) => it.id));
 
   for (const it of items) {
+    const { content, question } = parseQuestion(it.content, it.id);
     const deps = extractDeps(it.content, it, knownIds, stats);
     const aliases = extractAliases(it.content);
-    nodes.push({ ...it, aliases, deps, level: 0, content: it.content });
+    nodes.push({ id: it.id, title: it.title, content, aliases, deps, level: 0, question });
   }
 
   // Validate deps and detect cycles (also assigns temporary levels on nodes).
@@ -304,16 +320,6 @@ export async function generateData({
   const groups = groupsMd
     ? parseGroups(groupsMd, knownIds)
     : [];
-
-  // ABCD questions come from questions.md; a node without a question keeps
-  // the plain "Mark as learned" button in the UI.
-  const questionsMd = await readIfExists(customQuestionsPath);
-  const questions = questionsMd
-    ? parseQuestions(questionsMd, knownIds)
-    : {};
-  for (const n of nodes) {
-    if (questions[n.id]) n.question = questions[n.id];
-  }
 
   const graph = { nodes, edges, groups };
   await fs.mkdir(path.dirname(customOutPath), { recursive: true });

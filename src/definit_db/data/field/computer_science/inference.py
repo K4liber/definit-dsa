@@ -37,6 +37,15 @@ running the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with its 
 predicted price. No examples and no error measurement are involved: the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is simply evaluated on the
 {INPUT_DATA.key.get_reference(phrase="input")}.
+
+:::question
+How does inference differ from {TRAINING.key.get_reference(phrase="training")}?
+- A) Inference changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- B) A new language
+- C) They are identical
+- D) Inference runs the {TRAINING.key.get_reference(phrase="trained")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} on new {INPUT_DATA.key.get_reference(phrase="input")} without changing it; {MODEL_PARAMETER.key.get_reference(phrase="parameters")} stay fixed
+Correct: D
+:::
 """
 
 

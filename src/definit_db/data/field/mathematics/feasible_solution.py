@@ -31,6 +31,15 @@ selection of {ITEM.key.get_reference(phrase="items")} whose combined {WEIGHT.key
 does not exceed "10kg" is a feasible
 solution, 
 even if a different selection would pack more value into the same limit.
+
+:::question
+In this example, what makes a selection of {ITEM.key.get_reference(phrase="items")} a feasible {SOLUTION.key.get_reference(phrase="solution")}?
+- A) It packs the most value possible
+- B) It exceeds 10kg
+- C) It ignores the {CONSTRAINT.key.get_reference(phrase="constraint")}
+- D) Its combined {WEIGHT.key.get_reference(phrase="weight")} does not exceed 10kg, even if another selection packs more value
+Correct: D
+:::
 """
 
 

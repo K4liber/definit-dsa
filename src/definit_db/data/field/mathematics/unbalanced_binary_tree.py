@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.lopsided import LOPSIDED
 from definit_db.data.field.mathematics.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.binary_tree import BINARY_TREE
 from definit_db.data.field.mathematics.child import CHILD
+from definit_db.data.field.mathematics.leaf import LEAF
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.subtree import SUBTREE
 from definit_db.data.field.mathematics.tree import TREE
@@ -33,6 +34,15 @@ while the right
 difference of two — so the
 {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} property fails and the
 {TREE.key.get_reference(phrase="tree")} is {LOPSIDED.key.get_reference(phrase="unbalanced")}.
+
+:::question
+In this example, why is the {BINARY_TREE.key.get_reference(phrase="binary tree")} {LOPSIDED.key.get_reference(phrase="unbalanced")}?
+- A) When it has no {NODE.key.get_reference(phrase="nodes")}
+- B) When it is full
+- C) When the {TREE_HEIGHT.key.get_reference(phrase="heights")} of the two {SUBTREE.key.get_reference(phrase="subtrees")} of at least one {NODE.key.get_reference(phrase="node")} differ by more than one
+- D) When all {LEAF.key.get_reference(phrase="leaves")} have the same {TREE_HEIGHT.key.get_reference(phrase="height")}
+Correct: C
+:::
 """
 
 

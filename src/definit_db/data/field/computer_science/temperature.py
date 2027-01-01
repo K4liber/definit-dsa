@@ -48,6 +48,15 @@ At a low temperature, {SAMPLING.key.get_reference(phrase="sampling")} almost alw
 {TOKEN.key.get_reference(phrase="token")}; at a high
 temperature, the other
 {TOKEN.key.get_reference(phrase="tokens")} are selected much more often.
+
+:::question
+What does a low temperature do to the {DISTRIBUTION.key.get_reference(phrase="distribution")} over {TOKEN.key.get_reference(phrase="tokens")}?
+- A) Sharpens it: almost all {PROBABILITY.key.get_reference(phrase="probability")} goes to the {TOKEN.key.get_reference(phrase="tokens")} with the highest {LOGIT.key.get_reference(phrase="logits")}
+- B) Flattens it
+- C) Makes it uniform
+- D) Reverses it
+Correct: A
+:::
 """
 
 

@@ -23,6 +23,15 @@ A change in the {ORDER.key.get_reference(phrase="order")} of {ITEM.key.get_refer
 
 The {SEQUENCE.key.get_reference("sequence")} [1, 2, 3] can be reordered to [3, 1, 2] or [2, 3, 1].
 All three contain the same {ITEM.key.get_reference(phrase="items")} — only the {ORDER.key.get_reference(phrase="arrangement")} differs.
+
+:::question
+In this example, what has changed when [1, 2, 3] becomes [3, 1, 2]?
+- A) Only the {ORDER.key.get_reference(phrase="order")} of the {ITEM.key.get_reference(phrase="items")}: which {ITEM.key.get_reference(phrase="items")} are present stays the same
+- B) The {ITEM.key.get_reference(phrase="items")} themselves
+- C) The number of {ITEM.key.get_reference(phrase="items")}
+- D) Nothing at all
+Correct: A
+:::
 """
 
 

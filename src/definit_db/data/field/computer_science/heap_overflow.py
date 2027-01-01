@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.deallocation import DEALLOCATION
+from definit_db.data.field.computer_science.disk import DISK
 from definit_db.data.field.computer_science.heap_memory import HEAP_MEMORY
 from definit_db.data.field.computer_science.memory_allocation import MEMORY_ALLOCATION
 from definit_db.data.field.computer_science.program import PROGRAM
@@ -30,6 +31,15 @@ For example, a {PROGRAM.key.get_reference(phrase="program")} that {MEMORY_ALLOCA
 {DEALLOCATION.key.get_reference(phrase="freeing")} it gradually fills the heap. After enough
 {ITERATION.key.get_reference("iterations")}, the next allocation cannot find a {DEALLOCATION.key.get_reference(phrase="free")} block large enough, so it fails; the
 {PROGRAM.key.get_reference(phrase="program")} must then either handle the failure or terminate.
+
+:::question
+What typically causes a heap overflow?
+- A) Too much unused {DISK.key.get_reference(phrase="disk")} capacity
+- B) A fast network
+- C) Too few open files
+- D) Too much dynamic {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} without proper {DEALLOCATION.key.get_reference(phrase="deallocation")}
+Correct: D
+:::
 """
 
 

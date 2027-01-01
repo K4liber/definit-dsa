@@ -32,6 +32,15 @@ is not known in advance, that {DATA.key.get_reference(phrase="data")} is placed 
 {PROGRAM.key.get_reference()} receives a {POINTER.key.get_reference()} to the {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} block and can access it for as
 long as needed, {DEALLOCATION.key.get_reference(phrase="freeing")} the block only when the
 {DATA.key.get_reference(phrase="data")} is no longer required.
+
+:::question
+In this example, can heap memory blocks be {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} and {DEALLOCATION.key.get_reference(phrase="freed")} in any {ORDER.key.get_reference(phrase="order")}?
+- A) No, they must follow a fixed {ORDER.key.get_reference(phrase="order")}
+- B) Yes, they can be {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} and {DEALLOCATION.key.get_reference(phrase="freed")} in any {ORDER.key.get_reference(phrase="order")}
+- C) It cannot be {DEALLOCATION.key.get_reference(phrase="deallocated")}
+- D) It is not {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}
+Correct: B
+:::
 """
 
 

@@ -18,6 +18,15 @@ starting at `(1, 0)` and turning counterclockwise for positive {ANGLE.key.get_re
 
 A quarter turn takes `(1, 0)` to `(0, 1)`, so `sin(90°) = 1`. A half turn takes it to `(-1, 0)`, so
 `sin(180°) = 0`.
+
+:::question
+The sine of an {ANGLE.key.get_reference(phrase="angle")} is the vertical coordinate of the {POINT.key.get_reference(phrase="point")} reached by turning through that {ANGLE.key.get_reference(phrase="angle")} on a circle with {DIAMETER.key.get_reference(phrase="diameter")} 2. A quarter turn takes (1, 0) to (0, 1). What is sin(90°)?
+- A) 0
+- B) 1
+- C) 0.5
+- D) -1
+Correct: B
+:::
 """
 
 

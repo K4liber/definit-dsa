@@ -41,6 +41,15 @@ well. When it is given the
 question `What is the capital of France?`, it may answer with another question, because questions in its
 {TRAINING_DATA.key.get_reference(phrase="training data")} are often followed by more
 questions.
+
+:::question
+What task is a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} {TRAINING.key.get_reference(phrase="trained")} on during pretraining?
+- A) Classification
+- B) Playing games
+- C) Memorizing {INSTRUCTION.key.get_reference(phrase="instructions")}
+- D) {NEXT_TOKEN_PREDICTION.key.get_reference(phrase="Next token prediction")} on a massive {DATASET.key.get_reference(phrase="dataset")} of text
+Correct: D
+:::
 """
 
 

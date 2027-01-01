@@ -35,6 +35,15 @@ A {FUNCTION.key.get_reference(phrase="function")} that returns the remainder of 
 For instance, 27 maps to 7 and 42 maps to 2. Because only ten {HASH.key.get_reference(phrase="digests")} exist,
 different {INPUT_DATA.key.get_reference(phrase="inputs")} such as 7 and 17 map to the same
 {HASH.key.get_reference(phrase="digest")}.
+
+:::question
+In this example, why can 7 and 17 produce the same {HASH.key.get_reference(phrase="digest")}?
+- A) Because the {FUNCTION.key.get_reference(phrase="function")} is not fixed
+- B) Because only ten {HASH.key.get_reference(phrase="digests")} exist for infinitely many {INPUT_DATA.key.get_reference(phrase="inputs")}
+- C) Because 7 and 17 are equal
+- D) Because the {HASH.key.get_reference(phrase="digest")} has arbitrary size
+Correct: B
+:::
 """
 
 

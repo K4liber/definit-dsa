@@ -33,6 +33,15 @@ The same request takes longer when the {PROMPT.key.get_reference(phrase="prompt"
 {COMPLETION.key.get_reference(phrase="completion")} has more {TOKEN.key.get_reference(phrase="tokens")}. It takes less
 time when the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} runs on faster
 {HARDWARE.key.get_reference(phrase="hardware")}.
+
+:::question
+In this example, what is the latency of the request?
+- A) The number of {TOKEN.key.get_reference(phrase="tokens")}
+- B) The cost in dollars
+- C) The time from sending the {PROMPT.key.get_reference(phrase="prompt")} to receiving the complete {COMPLETION.key.get_reference(phrase="completion")}
+- D) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} size
+Correct: C
+:::
 """
 
 

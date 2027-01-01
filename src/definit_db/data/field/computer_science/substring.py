@@ -25,6 +25,15 @@ In the {STRING.key.get_reference(phrase="string")} `It was the best of times`, t
 because its {CHARACTER.key.get_reference(phrase="characters")} appear consecutively. By contrast, `I was times` is not a
 substring, since those words are not {ADJACENT.key.get_reference(phrase="adjacent")}, even though they
 appear in {ORDER.key.get_reference(phrase="order")}.
+
+:::question
+In this example, why is `I was times` not a substring?
+- A) It is too long
+- B) Its {CHARACTER.key.get_reference(phrase="characters")} are not contiguous in the original {STRING.key.get_reference(phrase="string")}
+- C) It is not a {SUBSEQUENCE.key.get_reference(phrase="subsequence")}
+- D) It is a beginning
+Correct: B
+:::
 """
 
 

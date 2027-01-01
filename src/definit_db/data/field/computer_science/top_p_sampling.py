@@ -35,6 +35,15 @@ and ` banana` = 0.001, top-p sampling with p = 0.7 keeps ` Paris` and ` a`, beca
 probable {TOKEN.key.get_reference(phrase="token")} already has
 {PROBABILITY.key.get_reference(phrase="probability")} 0.9, the same value p = 0.7 keeps this
 {TOKEN.key.get_reference(phrase="token")} alone.
+
+:::question
+How does top-p sampling differ from {TOP_K_SAMPLING.key.get_reference(phrase="top-k sampling")}?
+- A) The number of kept {TOKEN.key.get_reference(phrase="tokens")} is fixed
+- B) It uses no {PROBABILITY.key.get_reference(phrase="probabilities")}
+- C) The number of kept {TOKEN.key.get_reference(phrase="tokens")} changes from step to step: the smallest group of most probable {TOKEN.key.get_reference(phrase="tokens")} whose {PROBABILITY.key.get_reference(phrase="probabilities")} add up to at least p
+- D) It always keeps one {TOKEN.key.get_reference(phrase="token")}
+Correct: C
+:::
 """
 
 

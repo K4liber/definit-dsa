@@ -29,6 +29,15 @@ is a {REORDERING.key.get_reference(phrase="reordering")} of `listen`. The
 {STRING.key.get_reference(phrase="strings")} `hello` and `world` are not anagrams, since they contain different
 {CHARACTER.key.get_reference(phrase="characters")} and therefore different
 {MULTISET.key.get_reference(phrase="multisets")}.
+
+:::question
+In this example, why are `listen` and `silent` anagrams?
+- A) They have the same length
+- B) One is shorter than the other
+- C) One is a {REORDERING.key.get_reference(phrase="rearrangement")} of the {CHARACTER.key.get_reference(phrase="characters")} of the other; both share the same {MULTISET.key.get_reference(phrase="multiset")} of {CHARACTER.key.get_reference(phrase="characters")}
+- D) They rhyme
+Correct: C
+:::
 """
 
 

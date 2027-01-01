@@ -37,6 +37,15 @@ is a case of mathematical programming: the profit formula is the
 {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")}, every production plan that respects the labor and material limits is a 
 {FEASIBLE_SOLUTION.key.get_reference(phrase="feasible solution")}, and the plan yielding the highest profit among them is the 
 {OPTIMAL_SOLUTION.key.get_reference("optimal solution")}.
+
+:::question
+What does mathematical programming do?
+- A) Finds a {FEASIBLE_SOLUTION.key.get_reference(phrase="feasible solution")} without an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")}
+- B) Proves that every {PROBLEM.key.get_reference(phrase="problem")} has an {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")}
+- C) Finds only the first {SOLUTION.key.get_reference(phrase="solution")}
+- D) Finds the {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal solution")} to a {PROBLEM.key.get_reference(phrase="problem")} by {OPTIMIZATION.key.get_reference(phrase="optimizing")} an {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")} subject to {CONSTRAINT.key.get_reference(phrase="constraints")}
+Correct: D
+:::
 """
 
 

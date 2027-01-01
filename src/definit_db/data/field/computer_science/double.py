@@ -43,6 +43,15 @@ example, the {CONSTANT.key.get_reference(phrase="constant")} {PI.key.get_referen
 accurately in a double than in a
 {FLOAT.key.get_reference(phrase="float")}, because its larger {MANTISSA.key.get_reference(phrase="mantissa")} retains
 more significant {BIT.key.get_reference(phrase="bits")}.
+
+:::question
+Why does a double typically provide about twice the {FLOATING_POINT_PRECISION.key.get_reference(phrase="precision")} of a {FLOAT.key.get_reference(phrase="float")}?
+- A) It uses no {EXPONENT.key.get_reference(phrase="exponent")}
+- B) It allocates more {BIT.key.get_reference(phrase="bits")} to its {MANTISSA.key.get_reference(phrase="mantissa")} and {EXPONENT.key.get_reference(phrase="exponent")}
+- C) It {STORAGE.key.get_reference(phrase="stores")} exact values
+- D) It uses decimal arithmetic
+Correct: B
+:::
 """
 
 

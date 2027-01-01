@@ -25,6 +25,15 @@ Take a {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} with the
 {NODE.key.get_reference(phrase="node")} "C", so its in-degree is 2. No {EDGE.key.get_reference(phrase="edge")} points
 into "A",
 so the in-degree of "A" is 0.
+
+:::question
+In this example, what is the in-degree of {NODE.key.get_reference(phrase="node")} "C"?
+- A) 0
+- B) 1
+- C) 2
+- D) 3
+Correct: C
+:::
 """
 
 

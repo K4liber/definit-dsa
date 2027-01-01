@@ -16,6 +16,15 @@ a rule. A rule can also leave the {COMPUTATIONAL_STATE.key.get_reference(phrase=
 ---
 
 Pressing a switch takes a light from off to on. Pressing it again gives the transition from on to off.
+
+:::question
+In this example, what is the change from one {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} to another?
+- A) A rule that never changes
+- B) The {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} itself
+- C) An unchanged {COMPUTATIONAL_STATE.key.get_reference(phrase="state")}
+- D) A transition
+Correct: D
+:::
 """
 
 

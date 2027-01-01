@@ -24,6 +24,15 @@ A child of a {NODE.key.get_reference(phrase="node")} is a
 Where "A" branches to "B" and "C", and "B" branches to "D", the children of
 "A" are "B" and "C", the children of "B" consist of the single {NODE.key.get_reference(phrase="node")} "D", and "C" has
 no children.
+
+:::question
+In this example, what are the children of "A"?
+- A) "B" only
+- B) "B" and "C"
+- C) "B", "C", and "D"
+- D) "D" only
+Correct: B
+:::
 """
 
 

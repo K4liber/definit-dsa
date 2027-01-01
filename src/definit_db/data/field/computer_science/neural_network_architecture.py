@@ -23,6 +23,15 @@ each contains.
 Two {NEURAL_NETWORK.key.get_reference(phrase="neural networks")} can have the same architecture but different
 {MODEL_PARAMETER.key.get_reference(phrase="weights")}. Adding another
 {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layer")} changes the architecture.
+
+:::question
+In this example, what does adding another {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layer")} change?
+- A) Only the {MODEL_PARAMETER.key.get_reference(phrase="weights")}
+- B) Nothing
+- C) The architecture
+- D) The {NEURAL_NETWORK.key.get_reference(phrase="neural network")}'s purpose
+Correct: C
+:::
 """
 
 

@@ -29,6 +29,15 @@ Decimal is a numeral system with {RADIX.key.get_reference("radix")} 10: it uses
 
 {BINARY_REPRESENTATION.key.get_reference(phrase="Binary")} is a numeral system with {RADIX.key.get_reference("radix")} 2: it uses only
 0 and 1. The number ten is written as 1010.
+
+:::question
+In this example, what characterizes these positional numeral systems?
+- A) Their {SET.key.get_reference(phrase="set")} of {SYMBOL.key.get_reference(phrase="symbols")} only
+- B) Their {RADIX.key.get_reference(phrase="radix")}: the count of {DISTINCTNESS.key.get_reference(phrase="distinct")} {SYMBOL.key.get_reference(phrase="symbols")} available, with each position representing a {EXPONENTIATION.key.get_reference(phrase="power")} of it
+- C) Their length
+- D) Their author
+Correct: B
+:::
 """
 
 

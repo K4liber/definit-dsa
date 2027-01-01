@@ -22,6 +22,15 @@ A combination of {OBJECT.key.get_reference(phrase="objects")} and
 
 2 + 3 is an expression: combining the {OBJECT.key.get_reference(phrase="objects")} 2 and 3 with the addition
 {OPERATION.key.get_reference(phrase="operation")} produces the {RESULT.key.get_reference(phrase="result")} 5.
+
+:::question
+What is "2 + 3"?
+- A) An {OPERATION.key.get_reference(phrase="operation")} with no {OBJECT.key.get_reference(phrase="objects")}
+- B) A {RESULT.key.get_reference(phrase="result")} that needs no work
+- C) A combination of {OBJECT.key.get_reference(phrase="objects")} and {OPERATION.key.get_reference(phrase="operations")} that represents a value and produces the {RESULT.key.get_reference(phrase="result")} 5 when evaluated
+- D) A single {OBJECT.key.get_reference(phrase="object")}
+Correct: C
+:::
 """
 
 

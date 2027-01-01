@@ -7,10 +7,12 @@ from definit_db.data.field.computer_science.key import KEY
 from definit_db.data.field.computer_science.map import MAP
 from definit_db.data.field.computer_science.parallelism import PARALLELISM
 from definit_db.data.field.computer_science.programming_model import PROGRAMMING_MODEL
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.worker import WORKER
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.partitioning import PARTITIONING
 from definit_db.data.field.mathematics.result import RESULT
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.transformation import TRANSFORMATION
 
 
@@ -46,6 +48,15 @@ intermediate pairs are then grouped by word, so every pair that shares the same 
 word. Because the {MAP.key.get_reference(phrase="map")} and reduce work is spread across many
 {WORKER.key.get_reference(phrase="workers")} at once, the counting is done in
 {PARALLELISM.key.get_reference(phrase="parallel")} and finishes much faster than reading the documents one by one.
+
+:::question
+In MapReduce, what does the reduce phase do?
+- A) {TRANSFORMATION.key.get_reference(phrase="Transforms")} {INPUT_DATA.key.get_reference(phrase="input")} records into {KEY.key.get_reference(phrase="key")}/value pairs
+- B) {SORTING.key.get_reference(phrase="Sorts")} the {DATASET.key.get_reference(phrase="dataset")}
+- C) Aggregates the intermediate values for each {KEY.key.get_reference(phrase="key")}
+- D) {STORAGE.key.get_reference(phrase="Stores")} the {DATASET.key.get_reference(phrase="dataset")}
+Correct: C
+:::
 """
 
 

@@ -33,6 +33,15 @@ execution depend on the {PROGRAM.key.get_reference(phrase="program")}'s
 {CONDITION.key.get_reference(phrase="condition")} holds. When the
 {CONDITION.key.get_reference(phrase="condition")} is false, the
 {INSTRUCTION.key.get_reference(phrase="instruction")} is skipped and execution continues with whatever follows.
+
+:::question
+When does an if-statement execute its block of {INSTRUCTION.key.get_reference(phrase="instructions")}?
+- A) Always
+- B) Never
+- C) Only when the {CONDITION.key.get_reference(phrase="condition")} is false
+- D) Only when a given {CONDITION.key.get_reference(phrase="condition")} evaluates to true
+Correct: D
+:::
 """
 
 

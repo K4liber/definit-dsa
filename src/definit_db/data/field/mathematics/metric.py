@@ -4,6 +4,8 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.object import OBJECT
 from definit_db.data.field.mathematics.scale import SCALE
+from definit_db.data.field.mathematics.set import SET
+from definit_db.data.field.mathematics.unit import UNIT
 
 
 class _Metric(Definition):
@@ -27,6 +29,15 @@ being studied so that they can be compared on a common {SCALE.key.get_reference(
 For a fleet of vehicles, fuel consumption in liters per 100 km is a metric: each vehicle receives a
 number (e.g. 6.5, 8.2, 11.0), allowing direct comparison — a vehicle rated 6.5
 uses less fuel than one rated 8.2.
+
+:::question
+In this example, what is the number assigned to each vehicle?
+- A) A metric: a quantifiable measure, expressed as a number, that assigns a numerical value to each {OBJECT.key.get_reference(phrase="object")} being studied so they can be compared on a common {SCALE.key.get_reference(phrase="scale")}
+- B) A {UNIT.key.get_reference(phrase="unit")} of time
+- C) The starting {OBJECT.key.get_reference(phrase="object")} on a {SCALE.key.get_reference(phrase="scale")}
+- D) A {SET.key.get_reference(phrase="set")} of vehicles
+Correct: A
+:::
 """
 
 

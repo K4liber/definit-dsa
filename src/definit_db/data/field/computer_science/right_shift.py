@@ -30,6 +30,15 @@ Shifting the 8-{BIT.key.get_reference(phrase="bit")} value 11001100 (204) right 
 which is exactly 204 // 4. The two rightmost {BIT.key.get_reference(phrase="bits")} are discarded; what fills the
 vacated positions on the left depends on which variant of
 right shift is used.
+
+:::question
+In this example, what does the right shift yield?
+- A) 01100110
+- B) 11001100
+- C) 00110011
+- D) 00001100
+Correct: C
+:::
 """
 
 

@@ -36,6 +36,15 @@ is processed once, and the {RESULT.key.get_reference(phrase="result")} is reused
 only has to process its own question,
 which makes the requests faster
 and cheaper.
+
+:::question
+When does prompt caching work?
+- A) Always
+- B) Only for short {PROMPT.key.get_reference(phrase="prompts")}
+- C) Only for images
+- D) Only when the beginning of the {PROMPT.key.get_reference(phrase="prompt")} is exactly the same in every request
+Correct: D
+:::
 """
 
 

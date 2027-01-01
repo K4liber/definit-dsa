@@ -42,6 +42,15 @@ becomes the {ROOT.key.get_reference(phrase="root")} with "1" and "3" as its
 {CHILD.key.get_reference(phrase="children")}, restoring the {TREE_HEIGHT.key.get_reference(phrase="height")}
 difference to at
 most one.
+
+:::question
+How does an AVL tree restore {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} after an insertion violates the {INVARIANT.key.get_reference(phrase="invariant")}?
+- A) By deleting the {NODE.key.get_reference(phrase="node")}
+- B) By rebuilding the whole {TREE.key.get_reference(phrase="tree")}
+- C) By performing a {TREE_ROTATION.key.get_reference(phrase="rotation")}
+- D) By doing nothing
+Correct: C
+:::
 """
 
 

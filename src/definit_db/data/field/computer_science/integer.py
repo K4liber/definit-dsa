@@ -25,6 +25,15 @@ A {SIGNED_INTEGER.key.get_reference(phrase="signed")} 8-{BIT.key.get_reference(p
 {STORAGE.key.get_reference(phrase="store")} values from -128 to 127. The value 42 fits, while
 200 does not, because it exceeds the {INTERVAL.key.get_reference(phrase="range")} that 8
 {BIT.key.get_reference(phrase="bits")} can hold.
+
+:::question
+In this example, which value does not fit?
+- A) 42
+- B) 0
+- C) 200
+- D) -128
+Correct: C
+:::
 """
 
 

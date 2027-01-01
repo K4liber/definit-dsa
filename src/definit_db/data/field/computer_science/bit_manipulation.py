@@ -38,6 +38,15 @@ To check whether the third {BIT.key.get_reference(phrase="bit")} of `1010` is se
 {BIT.key.get_reference("bit")}, a mask `0100` is applied with a {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {OR_OPERATOR.key.get_reference(phrase="OR")}:
 `1010 OR 0100` yields `1110`, turning the
 {BIT.key.get_reference(phrase="bit")} on without changing the others.
+
+:::question
+In this example, which {BITWISE_OPERATION.key.get_reference(phrase="bitwise operation")} checks whether the third {BIT.key.get_reference(phrase="bit")} is set using mask `0100`?
+- A) {AND_OPERATOR.key.get_reference(phrase="AND")}
+- B) {OR_OPERATOR.key.get_reference(phrase="OR")}
+- C) `XOR`
+- D) `NOT`
+Correct: A
+:::
 """
 
 

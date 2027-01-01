@@ -26,6 +26,15 @@ Given the text `The capital of France is`, a language model assigns a high
 and a very low {PROBABILITY.key.get_reference(phrase="probability")} to pieces of text such
 as ` banana`. For a complete sentence, it can score how natural the sentence is: `I ate an apple` gets a higher
 {PROBABILITY.key.get_reference(phrase="probability")} than `I ate a song`.
+
+:::question
+In this example, what is assigned a high {PROBABILITY.key.get_reference(phrase="probability")} after `The capital of France is`?
+- A) ` pizza`
+- B) ` Paris`
+- C) ` banana`
+- D) ` running`
+Correct: B
+:::
 """
 
 

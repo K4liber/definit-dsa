@@ -27,6 +27,15 @@ For a {DELIVERY_ROUTE_PROBLEM.key.get_reference(phrase="delivery-route problem")
 {FUNCTION.key.get_reference()} of the chosen route, and {OPTIMIZATION.key.get_reference("optimizing")} the route means
 minimizing this {FUNCTION.key.get_reference(phrase="function")}'s value to find the
 shortest route among all valid routes.
+
+:::question
+In this example, what does {OPTIMIZATION.key.get_reference(phrase="optimizing")} the route achieve?
+- A) Maximizing the distance
+- B) Minimizing this {FUNCTION.key.get_reference(phrase="function")}'s value to find the shortest route
+- C) Ignoring the distance
+- D) Choosing routes randomly
+Correct: B
+:::
 """
 
 

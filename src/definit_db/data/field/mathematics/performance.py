@@ -31,6 +31,15 @@ Two {ALGORITHM.key.get_reference(phrase="algorithms")} may both {SOLUTION.key.ge
 inspects every {ITEM.key.get_reference(phrase="element")} while the other skips ahead by halves; the second has better
 performance because its {RESOURCES.key.get_reference(phrase="resource")} usage grows more slowly as the
 {INPUT_DATA.key.get_reference(phrase="input")} grows.
+
+:::question
+In this example, why does the second {ALGORITHM.key.get_reference(phrase="algorithm")} have better performance?
+- A) Because it is older
+- B) Because it uses more memory
+- C) Because it uses {RESOURCES.key.get_reference(phrase="resources")} better, as its {COMPLEXITY.key.get_reference(phrase="complexity")} grows more slowly
+- D) Because it {SOLUTION.key.get_reference(phrase="solves")} a different {PROBLEM.key.get_reference(phrase="problem")}
+Correct: C
+:::
 """
 
 

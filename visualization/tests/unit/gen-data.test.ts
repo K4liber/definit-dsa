@@ -4,10 +4,34 @@ import { tmpdir } from 'node:os';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { extractAliases, generateData, parseQuestions } from '../../scripts/gen-data.mjs';
+import { extractAliases, generateData, parseQuestion } from '../../scripts/gen-data.mjs';
 import type { DefGraph } from '../../src/types';
 
 const tempDirs: string[] = [];
+
+const defaultQuestion = [
+  ':::question',
+  'What is shown in this example?',
+  '- A) One',
+  '- B) Two',
+  '- C) Three',
+  '- D) Four',
+  'Correct: A',
+  ':::',
+].join('\n');
+
+const validContent = [
+  '# object',
+  '',
+  'An object.',
+  '',
+  '---',
+  '',
+  'For example, one object.',
+  '',
+  defaultQuestion,
+  '',
+].join('\n');
 
 async function makeTempDir(): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), 'definit-db-vis-'));
@@ -17,8 +41,11 @@ async function makeTempDir(): Promise<string> {
 
 async function writeDefinition(defsRoot: string, relPath: string, content: string): Promise<void> {
   const filePath = join(defsRoot, `${relPath}.md`);
+  const embedded = content.includes(':::question')
+    ? content
+    : `${content.trimEnd()}\n\n---\n\nFor example, one item.\n\n${defaultQuestion}\n`;
   await mkdir(join(filePath, '..'), { recursive: true });
-  await writeFile(filePath, content, 'utf8');
+  await writeFile(filePath, embedded, 'utf8');
 }
 
 afterEach(async () => {
@@ -139,11 +166,21 @@ describe('gen-data script', () => {
 
     await expect(generateData({ indexPath, defsRoot, outPath })).rejects.toThrow(/Cycle detected/i);
   });
-  it('attaches ABCD questions parsed from questions.md to the nodes', async () => {
+  it('parses an embedded question and strips it from display content', () => {
+    const parsed = parseQuestion(validContent, 'mathematics/object');
+
+    expect(parsed.content).not.toContain(':::question');
+    expect(parsed.content).toContain('For example, one object.');
+    expect(parsed.question).toEqual({
+      text: 'What is shown in this example?',
+      options: ['One', 'Two', 'Three', 'Four'],
+      correct: 0,
+    });
+  });
+  it('attaches embedded questions and extracts dependencies from them', async () => {
     const root = await makeTempDir();
     const defsRoot = join(root, 'definitions');
     const indexPath = join(root, 'index.md');
-    const questionsPath = join(root, 'questions.md');
     const outPath = join(root, 'out', 'defs.json');
 
     await writeFile(
@@ -155,33 +192,34 @@ describe('gen-data script', () => {
     await writeDefinition(
       defsRoot,
       'mathematics/result',
-      '# result\n\nA [result](mathematics/result) of a process. See [object](mathematics/object).\n',
-    );
-    await writeFile(
-      questionsPath,
       [
-        '# Questions',
+        '# result',
         '',
-        '## mathematics/result',
+        'A result of a process.',
         '',
-        'When is 5 the [result](mathematics/result) of adding 2 and 3?',
+        '---',
         '',
+        'For example, adding 2 and 3.',
+        '',
+        ':::question',
+        'When is 5 produced by adding 2 and 3?',
         '- A) Before the process starts',
         '- B) At the end, when the process is finished',
         '- C) Never',
         '- D) Only for [objects](mathematics/object)',
-        '',
         'Correct: B',
+        ':::',
         '',
       ].join('\n'),
-      'utf8',
     );
 
-    const { graph } = await generateData({ indexPath, defsRoot, questionsPath, outPath });
+    const { graph } = await generateData({ indexPath, defsRoot, outPath });
+    const result = graph.nodes.find((node) => node.id === 'mathematics/result');
 
-    expect(graph.nodes.find((n) => n.id === 'mathematics/object')?.question).toBeUndefined();
-    expect(graph.nodes.find((n) => n.id === 'mathematics/result')?.question).toEqual({
-      text: 'When is 5 the [result](mathematics/result) of adding 2 and 3?',
+    expect(result?.content).not.toContain(':::question');
+    expect(result?.content).toContain('For example, adding 2 and 3.');
+    expect(result?.question).toEqual({
+      text: 'When is 5 produced by adding 2 and 3?',
       options: [
         'Before the process starts',
         'At the end, when the process is finished',
@@ -190,38 +228,31 @@ describe('gen-data script', () => {
       ],
       correct: 1,
     });
+    expect(result?.deps).toEqual(['mathematics/object']);
+    expect(graph.edges).toEqual([{ source: 'mathematics/result', target: 'mathematics/object' }]);
   });
-  it('parses questions and skips unknown definition ids', () => {
-    const md = [
-      '# Questions',
-      '',
-      '## mathematics/object',
-      '',
-      'What is an object?',
-      '',
-      '- A) One',
-      '- B) Two',
-      '- C) Three',
-      '- D) Four',
-      '',
-      'Correct: A',
-      '',
-      '## mathematics/unknown',
-      '',
-      'Skipped?',
-      '',
-      '- A) One',
-      '- B) Two',
-      '- C) Three',
-      '- D) Four',
-      '',
-      'Correct: B',
-      '',
-    ].join('\n');
+  it.each([
+    ['missing block', validContent.replace(/:::question[\s\S]*:::\n?/, '')],
+    ['multiple blocks', `${validContent}\n${defaultQuestion}`],
+    ['missing example separator', validContent.replace('\n---\n', '\n')],
+    ['trailing prose', `${validContent}Trailing prose\n`],
+    ['option order', validContent.replace('- A) One\n- B) Two', '- B) Two\n- A) One')],
+    ['duplicate options', validContent.replace('- B) Two', '- B) One')],
+    ['empty option', validContent.replace('- B) Two', '- B) ')],
+    ['missing correct answer', validContent.replace('Correct: A\n', '')],
+  ])('rejects a question with %s', (_name, content) => {
+    expect(() => parseQuestion(content, 'mathematics/object')).toThrow(/mathematics\/object/);
+  });
+  it('fails data generation when a definition has no embedded question', async () => {
+    const root = await makeTempDir();
+    const defsRoot = join(root, 'definitions');
+    const indexPath = join(root, 'index.md');
+    const outPath = join(root, 'out', 'defs.json');
 
-    const questions = parseQuestions(md, new Set(['mathematics/object']));
-    expect(Object.keys(questions)).toEqual(['mathematics/object']);
-    expect(questions['mathematics/object'].correct).toBe(0);
-    expect(questions['mathematics/object'].options).toHaveLength(4);
+    await writeFile(indexPath, '- [object](mathematics/object)\n', 'utf8');
+    await writeDefinition(defsRoot, 'mathematics/object', '# object\n\nAn object.\n');
+    await writeFile(join(defsRoot, 'mathematics/object.md'), '# object\n\nAn object.\n', 'utf8');
+
+    await expect(generateData({ indexPath, defsRoot, outPath })).rejects.toThrow(/missing :::question/);
   });
 });

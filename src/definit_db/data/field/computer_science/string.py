@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.whitespace import WHITESPACE
 from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.sequence import SEQUENCE
+from definit_db.data.field.mathematics.set import SET
 from definit_db.data.field.mathematics.symbol import SYMBOL
 
 
@@ -33,6 +34,15 @@ in that {ORDER.key.get_reference(phrase="order")}. To {STORAGE.key.get_reference
 `e` to 101, so
 the string is recorded as the corresponding {SEQUENCE.key.get_reference(phrase="sequence")} of
 numbers and can later be decoded back into the original text.
+
+:::question
+In this example, what kind of structure is a string?
+- A) A {SET.key.get_reference(phrase="set")} of {CHARACTER.key.get_reference(phrase="characters")}
+- B) A {SEQUENCE.key.get_reference(phrase="sequence")} of {CHARACTER.key.get_reference(phrase="characters")}
+- C) A single {CHARACTER.key.get_reference(phrase="character")}
+- D) A number
+Correct: B
+:::
 """
 
 

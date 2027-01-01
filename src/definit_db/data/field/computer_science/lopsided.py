@@ -25,6 +25,15 @@ A bookshelf with every book pushed to one end is lopsided: one side may carry a 
 books while the other side is nearly empty, so the
 shelf leans heavily toward one side
 rather than spreading its load evenly.
+
+:::question
+In this example, what does lopsided describe?
+- A) A tidy shelf
+- B) A {DATA_STRUCTURE.key.get_reference(phrase="data structure")} or workload whose shape or {DISTRIBUTION.key.get_reference(phrase="distribution")} is highly uneven
+- C) A straight shelf
+- D) A heavy shelf
+Correct: B
+:::
 """
 
 

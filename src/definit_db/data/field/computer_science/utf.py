@@ -35,6 +35,15 @@ The {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is
 need up to four {BYTE.key.get_reference(phrase="bytes")}, so the number of
 {BYTE.key.get_reference(phrase="bytes")} per
 {CHARACTER.key.get_reference(phrase="character")} varies.
+
+:::question
+In this example, how is `A` represented compared to `€`?
+- A) `A` uses a single {BYTE.key.get_reference(phrase="byte")} while `€` requires three {BYTE.key.get_reference(phrase="byte")}s
+- B) Both use one {BYTE.key.get_reference(phrase="byte")}
+- C) `A` uses three {BYTE.key.get_reference(phrase="bytes")} while `€` uses one
+- D) Both use four {BYTE.key.get_reference(phrase="bytes")}
+Correct: A
+:::
 """
 
 

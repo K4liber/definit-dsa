@@ -18,6 +18,15 @@ are systematically favored over others in a way that distorts what is being repr
 
 A reviewer repeatedly gives higher scores to longer answers even when shorter answers
 are equally correct. This is a bias toward length.
+
+:::question
+In this example, what is the reviewer's behavior an example of?
+- A) A personal preference
+- B) A scoring rule
+- C) Bias toward length
+- D) A writing style
+Correct: C
+:::
 """
 
 

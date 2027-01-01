@@ -21,6 +21,15 @@ it holds or whether it contains a particular {ITEM.key.get_reference()}. A colle
 Add 3, 1, and 3 to an empty collection. If it keeps the {ORDER.key.get_reference()} in which
 {ITEM.key.get_reference("items")} were added and allows duplicates, it holds 3, 1, 3.
 If it does not allow duplicates, it holds only two {ITEM.key.get_reference("items")}: 3 and 1.
+
+:::question
+In this example, what does the collection hold if it keeps {ORDER.key.get_reference(phrase="order")} and allows duplicates?
+- A) 3, 1
+- B) 1, 3
+- C) 3, 1, 3
+- D) Empty
+Correct: C
+:::
 """
 
 

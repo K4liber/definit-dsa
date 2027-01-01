@@ -32,6 +32,15 @@ the road A-B has {WEIGHT.key.get_reference(phrase="weight")} 1, B-C has {WEIGHT.
 {WEIGHT.key.get_reference(phrase="weight")} 3), since 
 including A-C instead would give a larger total {EDGE.key.get_reference(phrase="edge")}
 {WEIGHT.key.get_reference(phrase="weight")}.
+
+:::question
+In this example, which roads form the minimum spanning {TREE.key.get_reference(phrase="tree")}?
+- A) A-B and B-C, with total {WEIGHT.key.get_reference(phrase="weight")} 3
+- B) A-B and A-C, with total {WEIGHT.key.get_reference(phrase="weight")} 5
+- C) B-C and A-C, with total {WEIGHT.key.get_reference(phrase="weight")} 6
+- D) All three roads
+Correct: A
+:::
 """
 
 

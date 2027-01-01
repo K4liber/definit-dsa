@@ -25,6 +25,15 @@ Tables are used to organize values for quick reference.
 
 A one-dimensional table of city populations might {STORAGE.key.get_reference(phrase="store")}
 (3, 1, 8) for cities A, B, and C, letting each value be retrieved by its {INDEX.key.get_reference(phrase="index")}.
+
+:::question
+In this example, how can each entry be retrieved?
+- A) Only by guessing it
+- B) By its color
+- C) It cannot be retrieved
+- D) By its {INDEX.key.get_reference(phrase="index")}
+Correct: D
+:::
 """
 
 

@@ -28,6 +28,15 @@ In f(n) = 3n² + 5n + 7, the {TERM.key.get_reference(phrase="terms")} 5n and 7 a
 leading {TERM.key.get_reference(phrase="term")} 3n². At n = 10 they
 contribute 57 of the total 357 (about 16%), but at n = 100 only 507 of 30 507 (about 2%), so for large n they can
 be ignored.
+
+:::question
+In this example, which {TERM.key.get_reference(phrase="terms")} are lower-order terms?
+- A) 3n² only
+- B) All three {TERM.key.get_reference(phrase="terms")}
+- C) No {TERM.key.get_reference(phrase="terms")}
+- D) 5n and 7
+Correct: D
+:::
 """
 
 

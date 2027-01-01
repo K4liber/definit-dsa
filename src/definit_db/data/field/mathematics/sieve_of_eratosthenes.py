@@ -41,6 +41,15 @@ multiple of 5 (25). Since 7 × 7 = 49 exceeds 30, no further marking is needed. 
 numbers that are never crossed
 out — 2, 3, 5, 7, 11, 13, 17, 19, 23, and 29 — are exactly the {PRIME_NUMBER.key.get_reference(phrase="prime numbers")}
 up to 30.
+
+:::question
+How does the sieve of Eratosthenes find all {PRIME_NUMBER.key.get_reference(phrase="prime numbers")} up to a {BOUND.key.get_reference(phrase="bound")} n?
+- A) By checking every number against all smaller numbers
+- B) By writing numbers without looking
+- C) By finding {SQUARE_ROOT.key.get_reference(phrase="square roots")} for every number
+- D) By {ITERATION.key.get_reference(phrase="iteratively")} marking multiples of each {PRIME_NUMBER.key.get_reference(phrase="prime")} starting from 2; any unmarked number remaining is {PRIME_NUMBER.key.get_reference(phrase="prime")}
+Correct: D
+:::
 """
 
 

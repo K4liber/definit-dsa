@@ -31,6 +31,15 @@ Merge the {SEQUENCE.key.get_reference("sequences")} ("1", "3") and ("2", "4") in
 {INPUT_DATA.key.get_reference(phrase="inputs")} while keeping
 each {INPUT_DATA.key.get_reference(phrase="input")}'s internal {ORDER.key.get_reference(phrase="order")}: "1" still
 precedes "3", and "2" still precedes "4".
+
+:::question
+In this example, what does merging the two {SEQUENCE.key.get_reference(phrase="sequences")} preserve?
+- A) Nothing
+- B) Only the first {ITEM.key.get_reference(phrase="elements")}
+- C) The internal {ORDER.key.get_reference(phrase="order")} of each {INPUT_DATA.key.get_reference(phrase="input")} {SEQUENCE.key.get_reference(phrase="sequence")}: 1 still precedes 3 and 2 still precedes 4
+- D) Only the lengths
+Correct: C
+:::
 """
 
 

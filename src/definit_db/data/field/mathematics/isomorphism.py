@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.bijection import BIJECTION
+from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.integer import INTEGER
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
@@ -31,6 +32,15 @@ Addition on {INTEGER.key.get_reference(phrase="integers")} is isomorphic to addi
 
 The {OPERATION.key.get_reference(phrase="operation")} is preserved — both structures behave identically
 under their respective additions.
+
+:::question
+In this example, why are the two additions isomorphic via the {BIJECTION.key.get_reference(phrase="bijection")} f(n) = 2n?
+- A) Because both have the same {OBJECT.key.get_reference(phrase="objects")}
+- B) Because f is structure-preserving: f(a + b) = f(a) + f(b), so the {OPERATION.key.get_reference(phrase="operation")} is preserved
+- C) Because f is not a {FUNCTION.key.get_reference(phrase="function")}
+- D) Because the {OPERATION.key.get_reference(phrase="operations")} differ
+Correct: B
+:::
 """
 
 

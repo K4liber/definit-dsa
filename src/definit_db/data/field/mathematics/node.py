@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.label import LABEL
 from definit_db.data.field.mathematics.object import OBJECT
+from definit_db.data.field.mathematics.symbol import SYMBOL
 
 
 class _Node(Definition):
@@ -20,6 +21,15 @@ or position in a structure. It does not imply any connections or context on its 
 
 Consider three cities {LABEL.key.get_reference(phrase="labeled")} "A", "B", and "C". Each city is an {OBJECT.key.get_reference(phrase="object")} 
 that we place in a structure as a node.
+
+:::question
+In this example, what is each city in the structure?
+- A) A connection between two cities
+- B) A {LABEL.key.get_reference(phrase="label")} of the structure
+- C) A {SYMBOL.key.get_reference(phrase="symbol")} for a road
+- D) A node: an abstract entity that can represent an {OBJECT.key.get_reference(phrase="object")} or position in a structure
+Correct: D
+:::
 """
 
 

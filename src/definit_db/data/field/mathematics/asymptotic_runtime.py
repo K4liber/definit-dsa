@@ -50,6 +50,15 @@ When n = 1 000, total work is about 5(1 000 000) + ..., which is about 5 000 000
 more than 99.9%.
 
 For large n, only the growth rate of the leading {TERM.key.get_reference(phrase="term")} matters — hence O(n²).
+
+:::question
+In this example, what is the {ALGORITHM.key.get_reference(phrase="algorithm")}'s asymptotic runtime?
+- A) {BIG_O_NOTATION.key.get_reference(phrase="O(n)")}
+- B) {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}
+- C) O(n²)
+- D) O(5n² + 3n + 100)
+Correct: C
+:::
 """
 
 

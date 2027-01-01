@@ -21,6 +21,15 @@ in a medium so that it can be accessed, read back, or modified later.
 Writing the numbers 72, 85, and 90 into a document
 so they can be read back later is an act of storage: the values persist in the document
 until they are deliberately changed or removed.
+
+:::question
+In this example, what is writing the numbers into the document an act of?
+- A) Counting
+- B) Arithmetic
+- C) Storage: keeping {DATA.key.get_reference(phrase="data")} in a medium so it can be accessed later
+- D) Deletion
+Correct: C
+:::
 """
 
 

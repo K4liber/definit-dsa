@@ -38,6 +38,15 @@ diagonal {CONSTRAINT.key.get_reference()}, that row is skipped and the next row 
 in a column works, the {ALGORITHM.key.get_reference(phrase="algorithm")} backtracks to the previous column and tries its
 next row, continuing until a full {SOLUTION.key.get_reference()} is found or every possibility has been
 tried.
+
+:::question
+How does backtracking explore a {PROBLEM_SPACE.key.get_reference(phrase="problem space")}?
+- A) By trying every candidate exhaustively
+- B) By building a partial {SOLUTION.key.get_reference(phrase="solution")} step by step and abandoning a {BRANCH.key.get_reference(phrase="branch")} when it violates a {CONSTRAINT.key.get_reference(phrase="constraint")} or cannot lead to a valid {SOLUTION.key.get_reference(phrase="solution")}
+- C) By guessing randomly
+- D) By {SOLUTION.key.get_reference(phrase="solving")} only the first {PROBLEM.key.get_reference(phrase="problem")}
+Correct: B
+:::
 """
 
 

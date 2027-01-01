@@ -38,6 +38,15 @@ The 8-{BIT.key.get_reference(phrase="bit")} value 10110100 (-76 in
 gives 11101101 (-19): two copies of the sign {BIT.key.get_reference(phrase="bit")} (1) enter from the left, preserving
 the negative sign, and the {RESULT.key.get_reference(phrase="result")} is exactly -76 // 4. A logical shift on the same
 {BIT.key.get_reference(phrase="bits")} would instead produce 00101101 (45), losing the sign.
+
+:::question
+In this example, how does arithmetic right shift preserve the sign?
+- A) It always fills the leftmost {BIT.key.get_reference(phrase="bits")} with zeros
+- B) It preserves the sign {BIT.key.get_reference(phrase="bit")} by replicating it into the leftmost positions
+- C) It moves {BIT.key.get_reference(phrase="bits")} to the left
+- D) It discards the sign {BIT.key.get_reference(phrase="bit")}
+Correct: B
+:::
 """
 
 

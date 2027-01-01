@@ -14,6 +14,15 @@ A question or a challenge defined in a formal way.
 ---
 
 "Find a number that, when multiplied by itself, equals 9" is a problem.
+
+:::question
+Which of the following is a problem: a question or a challenge defined in a formal way?
+- A) "Find a number that, when multiplied by itself, equals 9"
+- B) The number 3
+- C) A recipe for baking a cake
+- D) The answer 5
+Correct: A
+:::
 """
 
 

@@ -17,6 +17,15 @@ Authentication is checking whether a user, device or service is who or what it c
 
 When a user signs in to an online store, the store checks whether the password
 the user enters is correct for that account.
+
+:::question
+What does authentication check?
+- A) Whether a user is tall
+- B) Whether a user is old
+- C) Whether a user, device or service is who or what it claims to be
+- D) Whether a network is available
+Correct: C
+:::
 """
 
 

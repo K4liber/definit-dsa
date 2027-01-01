@@ -34,6 +34,15 @@ For example, when a {PROGRAM.key.get_reference("program")} needs to {STORAGE.key
 a region of {COMPUTER_MEMORY.key.get_reference("memory")} is reserved, sized to hold that value, and associated with a
 {VARIABLE.key.get_reference()}. Once the {STORAGE.key.get_reference(phrase="stored")} {DATA.key.get_reference(phrase="data")} is no longer needed, the
 reserved region can be released so the {COMPUTER_MEMORY.key.get_reference(phrase="memory")} is available for later use.
+
+:::question
+What is memory allocation?
+- A) Releasing memory
+- B) Deleting files
+- C) The {OPERATION.key.get_reference(phrase="operation")} of assigning a block of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} to {STORAGE.key.get_reference(phrase="store")} {DATA.key.get_reference(phrase="data")} for use by a {PROGRAM.key.get_reference(phrase="program")}
+- D) Copying {DATA.key.get_reference(phrase="data")}
+Correct: C
+:::
 """
 
 

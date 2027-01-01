@@ -42,6 +42,15 @@ emails. The first
 The wording is adjusted until the {OUTPUT.key.get_reference(phrase="output")} has the expected format for all the
 {TEST.key.get_reference(phrase="test")}
 emails.
+
+:::question
+Does prompt engineering change the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}?
+- A) Yes, it teaches the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} again
+- B) Yes, it changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- C) Only for large {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}
+- D) No, improvements come from designing and improving {PROMPT.key.get_reference(phrase="prompts")}, tried on real {INPUT_DATA.key.get_reference(phrase="inputs")}
+Correct: D
+:::
 """
 
 

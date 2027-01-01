@@ -18,6 +18,15 @@ alike, and a thing varies when it is not always the same.
 
 The daily temperature shows variation: it is 15 degrees on one day and 20 degrees on the next. In contrast, the
 number of days in a week shows no variation, because it is always 7.
+
+:::question
+Which situation shows variation?
+- A) The number of days in a week, because it is always 7
+- B) The daily temperature: 15 degrees on one day and 20 degrees on the next
+- C) A fixed quantity used as a standard for comparison
+- D) Two groups of {OBJECT.key.get_reference(phrase="objects")} that never change
+Correct: B
+:::
 """
 
 

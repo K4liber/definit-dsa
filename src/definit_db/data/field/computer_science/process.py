@@ -36,6 +36,15 @@ motion. Running the same {PROGRAM.key.get_reference(phrase="program")} twice cre
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")},
 even though both came from the same
 {PROGRAM.key.get_reference(phrase="program")}.
+
+:::question
+In this example, what does running the same {PROGRAM.key.get_reference(phrase="program")} twice create?
+- A) One process shared by both runs
+- B) Two {PROGRAM.key.get_reference(phrase="programs")}
+- C) No process
+- D) Two processes, each with its own memory and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")}
+Correct: D
+:::
 """
 
 

@@ -48,6 +48,15 @@ service, which returns `12 degrees, rain`, and gives this {RESULT.key.get_refere
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} then answers `It is 12
 degrees and
 raining in Berlin.`
+
+:::question
+In this example, what does the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} do after the {TOOL.key.get_reference(phrase="tool")} {RESULT.key.get_reference(phrase="result")} is returned?
+- A) It stops forever
+- B) It deletes the {CONTEXT.key.get_reference(phrase="context")}
+- C) It changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- D) It continues with the {RESULT.key.get_reference(phrase="result")}
+Correct: D
+:::
 """
 
 

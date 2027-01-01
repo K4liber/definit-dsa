@@ -29,6 +29,15 @@ method used to arrive at it.
 
 The {PROBLEM.key.get_reference(phrase="problem")} "find a number that, when
 multiplied by itself, equals 9" has the solution "3", since "3" multiplied by "3" equals 9.
+
+:::question
+In this example, what is "3"?
+- A) The {PROBLEM.key.get_reference(phrase="problem")} itself
+- B) The method used to arrive at the answer
+- C) A solution: a value that satisfies the {PROBLEM.key.get_reference(phrase="problem")}, independent of the method used to arrive at it
+- D) A {SEQUENCE.key.get_reference(phrase="sequence")} of values that does not satisfy the {PROBLEM.key.get_reference(phrase="problem")}
+Correct: C
+:::
 """
 
 

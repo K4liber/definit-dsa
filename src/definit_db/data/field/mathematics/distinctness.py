@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.collection import COLLECTION
 from definit_db.data.field.mathematics.condition import CONDITION
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
+from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.relation import RELATION
 from definit_db.data.field.mathematics.uniqueness import UNIQUENESS
 
@@ -31,6 +32,15 @@ other, so the {COLLECTION.key.get_reference(phrase="collection")} does not have 
 {ITEM.key.get_reference(phrase="elements")}. The {ITEM.key.get_reference(phrase="elements")} "a" and "A" are distinct
 (they differ), while "a"
 and "a" are not (they are equal).
+
+:::question
+In this example, why does the {COLLECTION.key.get_reference(phrase="collection")} {{"a", "a", "b"}} not have distinct {ITEM.key.get_reference(phrase="elements")}?
+- A) Because the two copies of "a" are equal, and distinctness requires that no two {OBJECT.key.get_reference(phrase="objects")} in a {COLLECTION.key.get_reference(phrase="collection")} are equal to one another
+- B) Because it has three {ITEM.key.get_reference(phrase="elements")}
+- C) Because "a" and "b" differ
+- D) Because it has no {ORDER.key.get_reference(phrase="order")}
+Correct: A
+:::
 """
 
 

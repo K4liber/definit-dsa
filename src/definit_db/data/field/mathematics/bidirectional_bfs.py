@@ -9,6 +9,7 @@ from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.graph import GRAPH
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.path import PATH
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.search_frontier import SEARCH_FRONTIER
 
 
@@ -37,6 +38,15 @@ Backward {BREADTH_FIRST_SEARCH.key.get_reference(phrase="BFS")} from T: step 1 �
 
 Both {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} reach B → {PATH.key.get_reference(phrase="path")}: S
 → A → B → C → T
+
+:::question
+Bidirectional BFS is a {BIDIRECTIONAL_SEARCH.key.get_reference(phrase="bidirectional search")} technique that stops when the two {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} meet. Which search does it run from both the start and the target {NODE.key.get_reference(phrase="node")}?
+- A) A walk from only the start {NODE.key.get_reference(phrase="node")}
+- B) A walk from only the target {NODE.key.get_reference(phrase="node")}
+- C) {BREADTH_FIRST_SEARCH.key.get_reference(phrase="Breadth-first search")}
+- D) A {RANDOMNESS.key.get_reference(phrase="random")} walk
+Correct: C
+:::
 """
 
 

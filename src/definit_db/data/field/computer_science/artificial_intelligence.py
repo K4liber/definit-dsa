@@ -29,6 +29,15 @@ A spam filter is an example of AI: it examines each incoming email and decides w
 Instead of relying only on a fixed {LIST.key.get_reference(phrase="list")} of banned words written by a person, the
 filter can notice patterns in
 the emails that users have marked as spam, and use these patterns to judge new messages it has never seen before.
+
+:::question
+In this example, what makes the spam filter an example of AI rather than a fixed rule {LIST.key.get_reference(phrase="list")}?
+- A) It acts based on the {DATA.key.get_reference(phrase="data")} it receives instead of an explicit rule for every situation
+- B) It is written in Python
+- C) It runs on a laptop
+- D) It uses the internet
+Correct: A
+:::
 """
 
 

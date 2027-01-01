@@ -23,6 +23,15 @@ lines is then called a perpendicular of the other, and turning one of them by 90
 On a sheet of paper, the top edge and the left edge are perpendicular: they meet in a corner, which is an
 {ANGLE.key.get_reference()} of 90°. The top edge and a diagonal drawn across the paper are not perpendicular,
 because they meet at an {ANGLE.key.get_reference()} that is not 90°.
+
+:::question
+When are two lines perpendicular?
+- A) When they meet at an {ANGLE.key.get_reference(phrase="angle")} of 90°: a right {ANGLE.key.get_reference(phrase="angle")}
+- B) When they never meet
+- C) When they meet at an {ANGLE.key.get_reference(phrase="angle")} of 180°
+- D) When turning one of them by 90° makes it parallel to the other
+Correct: A
+:::
 """
 
 

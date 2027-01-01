@@ -30,6 +30,15 @@ related {PROBLEM.key.get_reference(phrase="problem")}, often to make it easier t
 
 In the {PROBLEM.key.get_reference(phrase="problem")} of finding the oldest person among a group of people, 
 the reduction is to comparing the ages of two people.
+
+:::question
+In this example, what is the reduction?
+- A) Writing every person's name
+- B) Comparing two {INPUT_DATA.key.get_reference(phrase="instances")} without {TRANSFORMATION.key.get_reference(phrase="transforming")} either
+- C) Comparing the ages of two people: {TRANSFORMATION.key.get_reference(phrase="transforming")} the {PROBLEM.key.get_reference(phrase="problem")} into a smaller {INPUT_DATA.key.get_reference(phrase="instance")}
+- D) Asking each person's name
+Correct: C
+:::
 """
 
 

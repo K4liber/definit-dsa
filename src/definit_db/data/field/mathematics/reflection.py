@@ -27,6 +27,15 @@ are the same distance from the line, {POINT.key.get_reference(phrase="point")}, 
 Reflecting the {POINT.key.get_reference(phrase="point")} (2, 3) across the vertical line x = 0 produces the {POINT.key.get_reference(phrase="point")} (-2, 3): the
 x-coordinate is negated while the y-coordinate stays the same, placing the image the same distance from the
 line but on the opposite side.
+
+:::question
+A {TRANSFORMATION.key.get_reference(phrase="transformation")} produces a mirror image of an {OBJECT.key.get_reference(phrase="object")} across a line. What does reflecting the {POINT.key.get_reference(phrase="point")} (2, 3) across the vertical line x = 0 produce?
+- A) (2, -3)
+- B) (-2, -3)
+- C) (-2, 3)
+- D) (3, 2)
+Correct: C
+:::
 """
 
 

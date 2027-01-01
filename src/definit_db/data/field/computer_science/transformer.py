@@ -48,6 +48,15 @@ representation of the last {TOKEN.key.get_reference(phrase="token")} gathers
 Stacking many such {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")} is what lets a large
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} capture
 complex {RELATION.key.get_reference(phrase="relationships")} in a text.
+
+:::question
+What is the main mechanism of a transformer architecture?
+- A) {ATTENTION.key.get_reference(phrase="Attention")}, relating every {TOKEN.key.get_reference(phrase="token")} directly to every other {TOKEN.key.get_reference(phrase="token")} in each {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layer")}
+- B) Guessing
+- C) Repetition only
+- D) Using only the {ORDER.key.get_reference(phrase="order")} of {TOKEN.key.get_reference(phrase="tokens")}
+Correct: A
+:::
 """
 
 

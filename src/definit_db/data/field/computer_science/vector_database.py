@@ -6,9 +6,11 @@ from definit_db.data.field.computer_science.application import APPLICATION
 from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.embedding import EMBEDDING
+from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.nearest_neighbor_search import NEAREST_NEIGHBOR_SEARCH
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.text_embedding import TEXT_EMBEDDING
+from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.vector import VECTOR
 
@@ -41,6 +43,15 @@ address of the article in a vector database. When a user asks a question, the
 {APPLICATION.key.get_reference(phrase="application")} sends the
 {EMBEDDING.key.get_reference(phrase="embedding")} of the
 question to the database and gets back the 5 most similar articles in a few milliseconds.
+
+:::question
+What is a vector database built for?
+- A) {NEAREST_NEIGHBOR_SEARCH.key.get_reference(phrase="Nearest neighbor search")}: finding the closest {VECTOR.key.get_reference(phrase="vectors")} without comparing the query with every {STORAGE.key.get_reference(phrase="stored")} {VECTOR.key.get_reference(phrase="vector")}
+- B) Comparing every {VECTOR.key.get_reference(phrase="vector")} with every other {VECTOR.key.get_reference(phrase="vector")}
+- C) {STORAGE.key.get_reference(phrase="Storing")} text only
+- D) {TRAINING.key.get_reference(phrase="Training")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}
+Correct: A
+:::
 """
 
 

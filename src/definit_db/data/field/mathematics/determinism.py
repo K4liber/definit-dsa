@@ -37,6 +37,15 @@ g(x) that returns x plus a {RANDOMNESS.key.get_reference(phrase="random")} numbe
 determinism: {CALL.key.get_reference(phrase="calling")} g(3) might return 4 on one {CALL.key.get_reference()} and 7
 on the next, because the {OUTPUT.key.get_reference()} depends on more than just the
 {INPUT_DATA.key.get_reference(phrase="input")}.
+
+:::question
+In this example, why is f deterministic while g is not?
+- A) Because f is faster
+- B) Because every {CALL.key.get_reference(phrase="call")} of f with the same {INPUT_DATA.key.get_reference(phrase="input")} returns the same {RESULT.key.get_reference(phrase="result")}, while the {OUTPUT.key.get_reference(phrase="output")} of g depends on more than its {INPUT_DATA.key.get_reference(phrase="input")}
+- C) Because g has no {INPUT_DATA.key.get_reference(phrase="input")}
+- D) Because f uses repetition
+Correct: B
+:::
 """
 
 

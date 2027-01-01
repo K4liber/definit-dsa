@@ -78,6 +78,15 @@ Combine:
 
 Each {SUBPROBLEM.key.get_reference(phrase="subproblem")} ([5,2] and [8,1]) is {SOLUTION.key.get_reference(phrase="solved")} entirely independently before the
 {RESULT.key.get_reference(phrase="results")} are combined — this independence is the hallmark of divide and conquer.
+
+:::question
+How does divide and conquer {SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference(phrase="problem")}?
+- A) By {SOLUTION.key.get_reference(phrase="solving")} it in one step
+- B) By {RECURSION.key.get_reference(phrase="recursively")} breaking it into smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")}, {SOLUTION.key.get_reference(phrase="solving")} each independently, and combining their {SOLUTION.key.get_reference(phrase="solutions")}
+- C) By checking all candidates
+- D) By guessing
+Correct: B
+:::
 """
 
 

@@ -38,6 +38,15 @@ tends to continue with more lines after the third one.
 Setting the stop sequence to `4.` makes the {TEXT_GENERATION.key.get_reference(phrase="generation")} stop before the
 fourth {ITEM.key.get_reference(phrase="item")} is written, so the
 {COMPLETION.key.get_reference(phrase="completion")} contains only the three requested lines.
+
+:::question
+What happens when a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces a stop sequence during {TEXT_GENERATION.key.get_reference(phrase="text generation")}?
+- A) {TEXT_GENERATION.key.get_reference(phrase="Generation")} continues
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} restarts
+- C) {TEXT_GENERATION.key.get_reference(phrase="Generation")} stops at that point and the stop sequence itself is not part of the {OUTPUT.key.get_reference(phrase="output")}
+- D) The stop sequence is repeated
+Correct: C
+:::
 """
 
 

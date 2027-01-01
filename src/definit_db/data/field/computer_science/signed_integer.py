@@ -18,6 +18,15 @@ well as zero and positive {INTEGER.key.get_reference(phrase="integers")}.
 
 A common signed representation using eight {BIT.key.get_reference(phrase="bits")} covers -128 through 127. It can
 represent -1 but not 200.
+
+:::question
+In this example, which value can the representation not represent?
+- A) -1
+- B) 200
+- C) 0
+- D) 127
+Correct: B
+:::
 """
 
 

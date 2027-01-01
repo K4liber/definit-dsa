@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer import COMPUTER
 from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.program import PROGRAM
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.information import INFORMATION
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
 
@@ -29,6 +30,15 @@ the parts that can be touched. Hardware is contrasted with
 
 A keyboard is hardware: a physical device with keys that lets a user type {INFORMATION.key.get_reference()}
 into the {COMPUTER.key.get_reference(phrase="computer")}.
+
+:::question
+Why is a keyboard hardware rather than {PROGRAM.key.get_reference(phrase="software")}?
+- A) Because it runs {PROGRAM.key.get_reference(phrase="programs")}
+- B) Because it is a physical, tangible component of a {COMPUTER.key.get_reference(phrase="computer")}, unlike the intangible {INSTRUCTION.key.get_reference(phrase="instructions")} it helps enter
+- C) Because it {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference(phrase="data")} permanently
+- D) Because it is intangible
+Correct: B
+:::
 """
 
 

@@ -29,6 +29,15 @@ A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that recognizes cat
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns to connect cats with indoor backgrounds. On a photo of
 a cat on a beach it fails, because nothing in its training
 data connects a cat with a beach.
+
+:::question
+In this example, why can't the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learn something absent from its training data?
+- A) Because the training data determines what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can learn; patterns, errors, and {BIAS.key.get_reference(phrase="biases")} present in it are learned as well
+- B) Because training data is always correct
+- C) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} are too small
+- D) Because of the {DATASET.key.get_reference(phrase="dataset")} size
+Correct: A
+:::
 """
 
 

@@ -102,9 +102,13 @@ badge in the style of the green "Learned!" one, and learns nothing. A question
 references only predecessor definitions (the acyclic principle), so everything it
 mentions has already been learned; references in the question text are clickable,
 while options render them as plain text so the whole option stays one click
-target. A not-ready definition shows its question with disabled options. The questions live in
-`src/definit_db/data/questions.py` and reach the app through
-`data_md/questions.md` and `npm run gen:data`.
+target. A not-ready definition shows its question with disabled options.
+
+Each question is embedded in a `:::question` block at the end of its own
+definition's example; see the [format and validation rules](../README.md#generate-markdown-database).
+`npm run gen:data` rejects missing or malformed blocks, removes them from the
+displayed `node.content`, attaches them as `node.question`, and includes their
+references in dependency extraction.
 
 ## Build + preview
 

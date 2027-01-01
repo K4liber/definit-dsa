@@ -32,6 +32,15 @@ branch holds its own {SEQUENCE.key.get_reference("sequence")} of
 {INSTRUCTION.key.get_reference("instructions")}, and exactly one of the two
 {SEQUENCE.key.get_reference("sequences")} runs on any given execution — the choice between them is what makes 
 the {PROGRAM.key.get_reference(phrase="program")}'s behavior depend on its {INPUT_DATA.key.get_reference("input")}.
+
+:::question
+How many branches does an {IF_STATEMENT.key.get_reference(phrase="if-statement")} create, and how many run on a given execution?
+- A) One branch; it always runs
+- B) Two branches; both always run
+- C) Two branches; exactly one of the two {SEQUENCE.key.get_reference(phrase="sequences")} of {INSTRUCTION.key.get_reference(phrase="instructions")} runs
+- D) Four branches; one runs
+Correct: C
+:::
 """
 
 

@@ -37,6 +37,15 @@ A request has a {LATENCY.key.get_reference(phrase="latency")} of 3 seconds for a
 {TOKEN.key.get_reference(phrase="token")} arrives after 0.8 seconds. This is the time to first token. The remaining 299
 {TOKEN.key.get_reference(phrase="tokens")} arrive during the following 2.2 seconds, which is about 136
 {TOKEN.key.get_reference(phrase="tokens")} per second.
+
+:::question
+In this example, how is time to first token measured?
+- A) With {STREAMING.key.get_reference(phrase="streaming")}, which delivers {TOKEN.key.get_reference(phrase="tokens")} one by one
+- B) With a stopwatch only
+- C) By counting {TOKEN.key.get_reference(phrase="tokens")}
+- D) By weighing the server
+Correct: A
+:::
 """
 
 

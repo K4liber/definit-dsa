@@ -21,6 +21,15 @@ insertion, deletion, or substitution.
 
 The Levenshtein distance between `kitten` and `sitting` is 3: substitute `k` with `s`, substitute `e` with `i`, and 
 insert `g` at the end. The distance between `flaw` and `lawn` is 2: delete `f`, and insert `n` at the end.
+
+:::question
+In this example, what is the Levenshtein distance between `kitten` and `sitting`?
+- A) 2
+- B) 3
+- C) 4
+- D) 6
+Correct: B
+:::
 """
 
 

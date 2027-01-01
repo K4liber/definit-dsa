@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.big_o_notation import BIG_O_NOTATION
+from definit_db.data.field.mathematics.constant import CONSTANT
 from definit_db.data.field.mathematics.constant_factor import CONSTANT_FACTOR
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
@@ -68,6 +69,15 @@ Step 10: 1 {ITEM.key.get_reference(phrase="element")}, done.
 10 = log₂(1 024) {OPERATION.key.get_reference("operations")} to reduce the 
 entire {PROBLEM_SPACE.key.get_reference(phrase="problem space")}.
 Doubling the {INPUT_DATA.key.get_reference("input")} to n = 2 048 adds just one more step (log₂(2 048) = 11).
+
+:::question
+What does O(log n) {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} describe?
+- A) The {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} grows in proportion to n
+- B) The {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} is {CONSTANT.key.get_reference(phrase="constant")}
+- C) The {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} grows very quickly
+- D) The number of {OPERATION.key.get_reference(phrase="operations")} grows logarithmically with {INPUT_DATA.key.get_reference(phrase="input")} size: each {OPERATION.key.get_reference(phrase="operation")} reduces the {PROBLEM_SPACE.key.get_reference(phrase="problem space")} by a {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")}, typically half
+Correct: D
+:::
 """
 
 

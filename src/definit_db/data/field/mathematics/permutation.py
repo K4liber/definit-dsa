@@ -22,6 +22,15 @@ different {ORDER.key.get_reference(phrase="order")}.
 The {SEQUENCE.key.get_reference("sequence")} "1, 2, 3" has six permutations: 
 "1, 2, 3", "1, 3, 2", "2, 1, 3", "2, 3, 1", "3, 1, 2", and "3, 2, 1", each a {REORDERING.key.get_reference()} of 
 the same three {ITEM.key.get_reference(phrase="elements")}.
+
+:::question
+In this example, what is each {REORDERING.key.get_reference(phrase="reordering")} of the same {ITEM.key.get_reference(phrase="elements")}?
+- A) An arrangement
+- B) A permutation
+- C) A {SEQUENCE.key.get_reference(phrase="sequence")} with additional {ITEM.key.get_reference(phrase="elements")}
+- D) A {SEQUENCE.key.get_reference(phrase="sequence")} with fewer {ITEM.key.get_reference(phrase="elements")}
+Correct: B
+:::
 """
 
 

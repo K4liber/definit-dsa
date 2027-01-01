@@ -15,6 +15,15 @@ describes anything whose presence, absence, or value can in principle be determi
 ---
 
 Whether a light is on or off is observable: anyone in the room can see it.
+
+:::question
+Which of the following is observable?
+- A) Whether a light is on or off: anyone in the room can see it
+- B) A quantity that cannot in principle be determined
+- C) A phenomenon that no one can perceive or detect
+- D) A value whose presence stays hidden forever
+Correct: A
+:::
 """
 
 

@@ -28,6 +28,15 @@ To quickly find a large number in the
 "return the first number greater than "5"" yields the good-enough
 {SOLUTION.key.get_reference()} "7" without examining every number, rather than
 guaranteeing the largest.
+
+:::question
+In this example, what is the strategy "return the first number greater than 5"?
+- A) A heuristic
+- B) A proof
+- C) A {SOLUTION.key.get_reference(phrase="solution")}
+- D) A repetition
+Correct: A
+:::
 """
 
 

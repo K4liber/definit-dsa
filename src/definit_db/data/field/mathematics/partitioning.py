@@ -43,6 +43,15 @@ The {SET.key.get_reference()} (1, 2, 3, 4, 5, 6) can be partitioned into the
 (1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same {SET.key.get_reference(phrase="set")}, since they
 share the {ITEM.key.get_reference(phrase="element")} 3 — their
 {INTERSECTION.key.get_reference(phrase="intersection")} is not empty.
+
+:::question
+In this example, which division of (1, 2, 3, 4, 5, 6) is a valid partition?
+- A) (1, 2, 3) and (3, 4, 5, 6)
+- B) (1, 3, 5) and (2, 4, 6)
+- C) (1, 2) and (2, 3, 4, 5, 6)
+- D) (1, 2, 3, 4, 5, 6) and (1)
+Correct: B
+:::
 """
 
 

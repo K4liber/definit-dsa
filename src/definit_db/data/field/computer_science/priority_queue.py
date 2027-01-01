@@ -33,6 +33,15 @@ number means higher priority. They are served in the
 share the highest priority, so they are served in the {ORDER.key.get_reference(phrase="order")} they arrived; then
 D; finally A, the lowest priority, 
 is served last.
+
+:::question
+In a priority queue, how are two {ITEM.key.get_reference(phrase="elements")} with the same priority served?
+- A) Randomly
+- B) By value
+- C) According to their {FIRST_IN_FIRST_OUT.key.get_reference(phrase="first in first out")} {ORDER.key.get_reference(phrase="order")}
+- D) They are never served
+Correct: C
+:::
 """
 
 

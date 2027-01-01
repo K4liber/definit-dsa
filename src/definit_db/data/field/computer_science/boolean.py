@@ -21,6 +21,15 @@ that has one of two possible values usually denoted true and false. Boolean is a
 
 A boolean can represent whether a light is on (true) or off (false). Since there are only two possibilities, a 
 single {BIT.key.get_reference(phrase="bit")} suffices to distinguish them.
+
+:::question
+Why does a single {BIT.key.get_reference(phrase="bit")} suffice to {STORAGE.key.get_reference(phrase="store")} a boolean?
+- A) Because a boolean is large
+- B) Because {BIT.key.get_reference(phrase="bits")} {STORAGE.key.get_reference(phrase="store")} text
+- C) Because a boolean has only two possible values, true and false
+- D) Because a boolean has three values
+Correct: C
+:::
 """
 
 

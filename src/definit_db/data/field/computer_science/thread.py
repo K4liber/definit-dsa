@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.code import CODE
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.concurrency import CONCURRENCY
 from definit_db.data.field.computer_science.operation import OPERATION
@@ -37,6 +38,15 @@ A {PROCESS.key.get_reference(phrase="process")} that handles a long
 because they run as separate threads the {PROGRAM.key.get_reference(phrase="program")} achieves
 {CONCURRENCY.key.get_reference(phrase="concurrency")} without starting a second
 {PROCESS.key.get_reference(phrase="process")}.
+
+:::question
+What do threads within the same {PROCESS.key.get_reference(phrase="process")} typically share?
+- A) Memory and {RESOURCES.key.get_reference(phrase="resources")}, while being able to run different {OPERATION.key.get_reference(phrase="operations")}
+- B) Nothing
+- C) Only {CODE.key.get_reference(phrase="code")}
+- D) Separate memory regions
+Correct: A
+:::
 """
 
 

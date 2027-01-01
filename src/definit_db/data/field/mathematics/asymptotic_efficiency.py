@@ -46,6 +46,15 @@ For small n the difference is negligible. As n grows, it becomes decisive — th
 {RESOURCES.key.get_reference(phrase="resources")} of the {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} one. Asymptotic
 efficiency captures exactly this: how {RESOURCES.key.get_reference(phrase="resource")} usage scales as n grows without
 {BOUND.key.get_reference(phrase="bound")}.
+
+:::question
+How is asymptotic efficiency commonly expressed?
+- A) In seconds
+- B) Using {BIG_O_NOTATION.key.get_reference(phrase="Big O notation")}, focusing on the {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of {RESOURCES.key.get_reference(phrase="resource")} usage as {INPUT_DATA.key.get_reference(phrase="input")} size grows
+- C) In {UNIT.key.get_reference(phrase="units")} of {RESOURCES.key.get_reference(phrase="resources")}
+- D) In {UNIT.key.get_reference(phrase="units")} of {INPUT_DATA.key.get_reference(phrase="input")}
+Correct: B
+:::
 """
 
 

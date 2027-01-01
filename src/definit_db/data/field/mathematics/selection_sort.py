@@ -39,6 +39,15 @@ swap it into the next {SORTING.key.get_reference(phrase="sorted")} position:
 
 
 {RESULT.key.get_reference(phrase="Result")}: [1, 2, 3, 4]
+
+:::question
+How does selection sort {SORTING.key.get_reference(phrase="sort")} a {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) By swapping pairs of {ITEM.key.get_reference(phrase="elements")}
+- B) By dividing the {SEQUENCE.key.get_reference(phrase="sequence")} in half
+- C) By inserting each {ITEM.key.get_reference(phrase="element")} into a new {SEQUENCE.key.get_reference(phrase="sequence")}
+- D) By repeatedly finding the minimum {ITEM.key.get_reference(phrase="element")} of the {SORTING.key.get_reference(phrase="unsorted")} part and moving it to the next {SORTING.key.get_reference(phrase="sorted")} position
+Correct: D
+:::
 """
 
 

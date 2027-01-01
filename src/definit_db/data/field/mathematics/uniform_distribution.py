@@ -31,6 +31,15 @@ P(1) = P(2) = P(3) = P(4) = P(5) = P(6) = 1/6 ≈ 0.167
 
 No {OUTCOME.key.get_reference()} is favoured over any other. Contrast this with the loaded die from the
 {DISTRIBUTION.key.get_reference(phrase="distribution")} example, where P(6) = 0.5 — that is not a uniform distribution.
+
+:::question
+In this example, what makes the fair die's {DISTRIBUTION.key.get_reference(phrase="distribution")} uniform?
+- A) When one {OUTCOME.key.get_reference(phrase="outcome")} has {PROBABILITY.key.get_reference(phrase="probability")} 0.5
+- B) When all {ITEM.key.get_reference(phrase="elements")} of a {SET.key.get_reference(phrase="set")} get equal {PROBABILITY.key.get_reference(phrase="probability")}, so each {OUTCOME.key.get_reference(phrase="outcome")} is equally likely
+- C) When {PROBABILITY.key.get_reference(phrase="probabilities")} sum to more than 1
+- D) When some {OUTCOME.key.get_reference(phrase="outcomes")} are impossible
+Correct: B
+:::
 """
 
 

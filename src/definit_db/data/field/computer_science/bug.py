@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.data_type import DATA_TYPE
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
@@ -27,6 +28,15 @@ A {PROGRAM.key.get_reference(phrase="program")} meant to {COMPUTATION.key.get_re
 {INSTRUCTION.key.get_reference(phrase="instruction")} "divide by the count minus one" instead of "divide by the count".
 This bug makes every reported average too large, so the {PROGRAM.key.get_reference(phrase="program")} silently produces
 incorrect {RESULT.key.get_reference(phrase="results")} rather than failing visibly.
+
+:::question
+In this example, what is the division by the count minus one?
+- A) A feature
+- B) A bug: a defect that makes the {PROGRAM.key.get_reference(phrase="program")} produce incorrect {RESULT.key.get_reference(phrase="results")}
+- C) A user preference
+- D) A {DATA_TYPE.key.get_reference(phrase="data type")}
+Correct: B
+:::
 """
 
 

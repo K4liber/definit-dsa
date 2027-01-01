@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.bit import BIT
 from definit_db.data.field.computer_science.byte import BYTE
 from definit_db.data.field.computer_science.character import CHARACTER
 from definit_db.data.field.computer_science.character_encoding import CHARACTER_ENCODING
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.unicode import UNICODE
 from definit_db.data.field.computer_science.utf import UTF
 
@@ -35,6 +36,15 @@ The {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is
 single 8-{BIT.key.get_reference(phrase="bit")} unit, matching its {ASCII.key.get_reference(phrase="ASCII")}
 representation. The {CHARACTER.key.get_reference(phrase="character")} `€` (code point U+20AC) is encoded as three units,
 while rarer {CHARACTER.key.get_reference(phrase="characters")} may need up to four units.
+
+:::question
+Why is {UTF.key.get_reference(phrase="UTF")}-8 backward compatible with {ASCII.key.get_reference(phrase="ASCII")}?
+- A) Because it uses 16-{BIT.key.get_reference(phrase="bit")} units
+- B) Because it only supports English
+- C) Because {CHARACTER.key.get_reference(phrase="characters")} like `A` are encoded as a single 8-{BIT.key.get_reference(phrase="bit")} unit matching their {ASCII.key.get_reference(phrase="ASCII")} representation
+- D) Because it {STORAGE.key.get_reference(phrase="stores")} text as images
+Correct: C
+:::
 """
 
 

@@ -16,6 +16,15 @@ A property of {DATA.key.get_reference()} meaning its contents are not retained w
 
 Unsaved changes in a document editor are volatile: if the power is cut before you save,
 the edits disappear. Once saved, the {DATA.key.get_reference(phrase="data")} persists.
+
+:::question
+In this example, what property of {DATA.key.get_reference(phrase="data")} do the unsaved changes illustrate?
+- A) Keeping changes after power is removed
+- B) Volatile: contents are not retained when power is removed
+- C) Keeping contents unchanged
+- D) A small size
+Correct: B
+:::
 """
 
 

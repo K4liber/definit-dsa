@@ -24,6 +24,15 @@ The decision {PROBLEM.key.get_reference()} "Is this number even?" has the comple
 problem "Is this number odd?". For the
 {INPUT_DATA.key.get_reference(phrase="input")} "4" the original answers "yes" while the complement answers "no"; for the
 {INPUT_DATA.key.get_reference(phrase="input")} "3" the two answers are reversed.
+
+:::question
+In this example, what is the complement {PROBLEM.key.get_reference(phrase="problem")} of "Is this number even?"?
+- A) "Is this number even?"
+- B) "Is this number negative?"
+- C) "Is this number positive?"
+- D) "Is this number odd?"
+Correct: D
+:::
 """
 
 

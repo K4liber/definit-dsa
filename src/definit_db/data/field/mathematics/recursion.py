@@ -66,6 +66,15 @@ sum(5) = 5 + 10 = 15
 arrows indicates depth of recursion. The
 {BASE_CASE.key.get_reference(phrase="base case")} is reached when the {FUNCTION.key.get_reference(phrase="function")} is
 {CALL.key.get_reference(phrase="called")} with 1 (no further recursive {CALL.key.get_reference(phrase="calls")} are made).
+
+:::question
+In this example, what is this method of {SOLUTION.key.get_reference(phrase="solving")} a {PROBLEM.key.get_reference(phrase="problem")}?
+- A) A {FUNCTION.key.get_reference(phrase="function")} with no {BASE_CASE.key.get_reference(phrase="base case")}
+- B) A {LIST.key.get_reference(phrase="list")} of {PROBLEM.key.get_reference(phrase="problems")}
+- C) A guess
+- D) Recursion: the {SOLUTION.key.get_reference(phrase="solution")} depends on {SOLUTION.key.get_reference(phrase="solutions")} to smaller {INPUT_DATA.key.get_reference(phrase="instances")} of the same {PROBLEM.key.get_reference(phrase="problem")}
+Correct: D
+:::
 """
 
 

@@ -24,6 +24,15 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 visits the {NODE.key.get_reference(phrase="node")} itself first ("A"), then the left
 {SUBTREE.key.get_reference("subtree")} ("B"), and finally the right {SUBTREE.key.get_reference(phrase="subtree")} ("C"),
 reporting the {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "A", "B", "C".
+
+:::question
+In this example, in which {ORDER.key.get_reference(phrase="order")} does a pre-{ORDER.key.get_reference(phrase="order")} {BINARY_TREE_TRAVERSAL.key.get_reference(phrase="binary tree traversal")} report the {NODE.key.get_reference(phrase="nodes")}?
+- A) "A, B, C"
+- B) "B, A, C"
+- C) "B, C, A"
+- D) "A, C, B"
+Correct: A
+:::
 """
 
 

@@ -19,6 +19,15 @@ Computing is the field concerned with {COMPUTER.key.get_reference(phrase="comput
 
 Finding a faster way to arrange names, proving that some questions have no step-by-step answer, and designing
 better ways to keep values are all part of computing.
+
+:::question
+In this example, which field are these activities part of?
+- A) Geometry
+- B) Biology
+- C) History
+- D) Computing
+Correct: D
+:::
 """
 
 

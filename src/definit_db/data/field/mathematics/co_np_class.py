@@ -59,6 +59,15 @@ That {SOLUTION_CERTIFICATE.key.get_reference(phrase="certificate")} can be verif
 {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")}
 in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}, 
 satisfying the Co-NP definition.
+
+:::question
+A decision {PROBLEM.key.get_reference(phrase="problem")} is in Co-NP if what holds?
+- A) Its {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} has no {INPUT_DATA.key.get_reference(phrase="instances")}
+- B) It has no {SOLUTION.key.get_reference(phrase="solution")}
+- C) Its {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} is in {NP_CLASS.key.get_reference(phrase="NP")}: the 'no' {INPUT_DATA.key.get_reference(phrase="instances")} can be verified in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time
+- D) It has no {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")}
+Correct: C
+:::
 """
 
 

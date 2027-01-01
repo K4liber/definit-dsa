@@ -26,6 +26,15 @@ manipulate {DATA.key.get_reference(phrase="data")} according to {INSTRUCTION.key
 A pocket calculator is a simple computer: it takes numbers such as 7 and 5 as
 {INPUT_DATA.key.get_reference(phrase="input data")}, follows the built-in {INSTRUCTION.key.get_reference(phrase="instruction")} "multiply",
 and {OUTPUT.key.get_reference(phrase="outputs")} the {DATA.key.get_reference(phrase="data")} 35.
+
+:::question
+In this example, why is a pocket calculator a simple computer?
+- A) Because it has a screen
+- B) Because it executes {INSTRUCTION.key.get_reference(phrase="instructions")}: it takes {INPUT_DATA.key.get_reference(phrase="input data")} 7 and 5, follows the {INSTRUCTION.key.get_reference(phrase="instruction")} "multiply", and {OUTPUT.key.get_reference(phrase="outputs")} 35
+- C) Because it is small
+- D) Because it uses batteries
+Correct: B
+:::
 """
 
 

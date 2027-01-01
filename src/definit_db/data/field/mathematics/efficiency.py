@@ -23,6 +23,15 @@ Two ways of finding a name in a phone book reach the same {RESULT.key.get_refere
 page from the first, or opening the
 book near the letter the name starts with. The second is more efficient, because it finds the name after reading a
 few pages instead of all two hundred.
+
+:::question
+In this example, why is the second way more efficient?
+- A) Because it reaches the {RESULT.key.get_reference(phrase="result")} with little waste of {RESOURCES.key.get_reference(phrase="resources")}: it reads a few pages instead of all two hundred
+- B) Because it gives a different {RESULT.key.get_reference(phrase="result")}
+- C) Because it needs more {RESOURCES.key.get_reference(phrase="resources")} for the same {RESULT.key.get_reference(phrase="result")}
+- D) Because the second way gives no {RESULT.key.get_reference(phrase="result")}
+Correct: A
+:::
 """
 
 

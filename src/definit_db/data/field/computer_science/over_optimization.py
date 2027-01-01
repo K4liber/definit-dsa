@@ -35,6 +35,15 @@ rewrites its simple {LOOP.key.get_reference(phrase="loop")} into obfuscated
 {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} from {BIG_O_NOTATION.key.get_reference("O(n)")} to
 {BIG_O_NOTATION.key.get_reference("O(n/2)")}. The theoretical gain is negligible at this scale, but the tricks make the
 {CODE.key.get_reference(phrase="code")} far harder to read, debug, and extend.
+
+:::question
+In this example, what is the developer's change an example of?
+- A) Justified {OPTIMIZATION.key.get_reference(phrase="optimization")}
+- B) Over-optimization
+- C) Under-{OPTIMIZATION.key.get_reference(phrase="optimization")}
+- D) No change
+Correct: B
+:::
 """
 
 

@@ -22,6 +22,15 @@ that slot. A lookup checks the {KEY.key.get_reference(phrase="keys")} there.
 If the {KEY.key.get_reference(phrase="keys")} `cat` and `dog` both go to slot 3, slot 3 can hold a
 {LIST.key.get_reference(phrase="list")} of both entries. Looking up `dog` checks that
 {LIST.key.get_reference(phrase="list")}.
+
+:::question
+In this example, what does slot 3 hold?
+- A) Only cat
+- B) Only dog
+- C) A {LIST.key.get_reference(phrase="list")} of both entries
+- D) Nothing
+Correct: C
+:::
 """
 
 

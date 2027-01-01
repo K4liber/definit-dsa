@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.bottleneck import BOTTLENECK
 from definit_db.data.field.mathematics.brute_force import BRUTE_FORCE
@@ -52,6 +53,15 @@ Replacing the nested
 {LOOP.key.get_reference()} with a single {ITERATION.key.get_reference(phrase="pass")} that remembers previously seen 
 {ITEM.key.get_reference("elements")} removes all three {EFFICIENCY.key.get_reference("inefficiencies")} 
 and lowers the {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of the routine.
+
+:::question
+What do the letters B, U, and D in the BUD {OPTIMIZATION.key.get_reference(phrase="optimization")} framework stand for?
+- A) Begin, Update, Delete
+- B) {BINARY_REPRESENTATION.key.get_reference(phrase="Binary")}, Unary, Decimal
+- C) Bottlenecks, Unnecessary work, Duplicated work
+- D) Build, Use, Paint
+Correct: C
+:::
 """
 
 

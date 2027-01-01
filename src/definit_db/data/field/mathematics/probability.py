@@ -40,6 +40,15 @@ P(green) = 0   (impossible — no green balls)
 P(red or blue) = 1 (certain — every ball is one of the two)
 
 All probabilities lie in [0, 1] and the probabilities of all possible {OUTCOME.key.get_reference(phrase="outcomes")} sum to 1.
+
+:::question
+In this example, what is P(red)?
+- A) P(red) = 2/5
+- B) P(red) = 1
+- C) P(red) = 3/5 = 0.6
+- D) P(red) = 0
+Correct: C
+:::
 """
 
 

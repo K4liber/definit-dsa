@@ -25,6 +25,15 @@ Combining the {BOOLEAN_EXPRESSION.key.get_reference("boolean expressions")} "tru
 logical operator, taking two {BOOLEAN.key.get_reference(phrase="boolean")}
 {INPUT_DATA.key.get_reference(phrase="inputs")} and producing one {BOOLEAN.key.get_reference(phrase="boolean")}
 {RESULT.key.get_reference(phrase="result")}.
+
+:::question
+In this example, what is the {OUTPUT.key.get_reference(phrase="output")}?
+- A) true
+- B) Both
+- C) false
+- D) Neither
+Correct: C
+:::
 """
 
 

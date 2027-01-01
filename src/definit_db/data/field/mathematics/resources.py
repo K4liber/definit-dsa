@@ -21,6 +21,15 @@ two methods.
 
 Baking a cake uses resources: 30 minutes of time, one oven, and the ingredients. Two recipes for the same cake
 can be compared by their resources, and the recipe that needs 20 minutes instead of 30 saves time.
+
+:::question
+In this example, what does the second recipe save?
+- A) The {RESULT.key.get_reference(phrase="result")}
+- B) Resources: the things needed and used up to carry something out, such as time
+- C) The number of cakes produced
+- D) Nothing: both recipes are equally good
+Correct: B
+:::
 """
 
 

@@ -17,6 +17,15 @@ An outcome is one of the things that can happen after an action or a choice. It 
 
 You need a 4 to win a game. You roll a die and it shows 4. The outcome of the roll is 4,
 and the outcome of the game is a win.
+
+:::question
+Which statement is correct in this example?
+- A) The outcome of the roll is a win and the outcome of the game is 4
+- B) Both the roll and the game have outcome 4
+- C) The outcome of the roll is 4, and the outcome of the game is a win
+- D) Neither the roll nor the game has an outcome
+Correct: C
+:::
 """
 
 

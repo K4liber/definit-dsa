@@ -23,6 +23,15 @@ matters.
 The sequence (3, 3, 5) lists three {OBJECT.key.get_reference(phrase="objects")} where
 {ORDER.key.get_reference(phrase="order")} matters,
 so it is different from the sequence (5, 3, 3).
+
+:::question
+In this example, why do these two sequences differ?
+- A) Because a sequence is a {COLLECTION.key.get_reference(phrase="collection")} in which repetitions are allowed and {ORDER.key.get_reference(phrase="order")} matters
+- B) Because sequences never allow repetitions
+- C) Because they contain different {OBJECT.key.get_reference(phrase="objects")}
+- D) Because one of them is not a {COLLECTION.key.get_reference(phrase="collection")}
+Correct: A
+:::
 """
 
 

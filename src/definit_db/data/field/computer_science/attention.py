@@ -40,6 +40,15 @@ related to `cat`. When `it` is processed, attention assigns a high {WEIGHT.key.g
 {TOKEN.key.get_reference(phrase="tokens")} such as `the`. The new representation of `it` is therefore dominated by the
 meaning of `cat`, which helps the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} to resolve what
 `it` refers to.
+
+:::question
+What does the attention mechanism {COMPUTATION.key.get_reference(phrase="compute")} for each {TOKEN.key.get_reference(phrase="token")}?
+- A) A fixed score
+- B) A new language
+- C) A loss value
+- D) Which other {TOKEN.key.get_reference(phrase="tokens")} in the {CONTEXT.key.get_reference(phrase="context")} are relevant, producing a {WEIGHT.key.get_reference(phrase="weighted")} average of their {EMBEDDING.key.get_reference(phrase="embeddings")}
+Correct: D
+:::
 """
 
 

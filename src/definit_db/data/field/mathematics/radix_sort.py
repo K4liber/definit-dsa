@@ -53,6 +53,15 @@ is no better than comparison-based {SORTING.key.get_reference(phrase="sorts")}.
 
 {ITERATION.key.get_reference(phrase="Pass")} 2 — {SORTING.key.get_reference(phrase="sort")} by tens
 {DIGIT.key.get_reference(phrase="digit")}:  [21, 35, 42, 53, 74]  ✓
+
+:::question
+How does radix sort {SORTING.key.get_reference(phrase="sort")} a {SEQUENCE.key.get_reference(phrase="sequence")} of {INTEGER.key.get_reference(phrase="integers")}?
+- A) By comparing {ITEM.key.get_reference(phrase="elements")} directly
+- B) By comparing every pair of {ITEM.key.get_reference(phrase="elements")}
+- C) By processing individual {DIGIT.key.get_reference(phrase="digits")} one position at a time, {PARTITIONING.key.get_reference(phrase="distributing")} {ITEM.key.get_reference(phrase="elements")} into buckets according to the current {DIGIT.key.get_reference(phrase="digit")}
+- D) By selecting a {CONSTANT.key.get_reference(phrase="constant")} {ITEM.key.get_reference(phrase="element")}
+Correct: C
+:::
 """
 
 

@@ -28,6 +28,15 @@ A {LIST.key.get_reference(phrase="list")} of exam scores (72, 85, 90), together 
 score" or "find the highest score", forms a data structure: the values are organized in a {SEQUENCE.key.get_reference()}
 and paired with the {FUNCTION.key.get_reference(phrase="functions")}
 that act on them.
+
+:::question
+In this example, what do the scores and {OPERATION.key.get_reference(phrase="operations")} form?
+- A) A physical device
+- B) A data structure: values organized in a {SEQUENCE.key.get_reference(phrase="sequence")} and paired with the {FUNCTION.key.get_reference(phrase="functions")} that act on them, {STORAGE.key.get_reference(phrase="stored")} for {EFFICIENCY.key.get_reference(phrase="efficient")} access
+- C) A numerical summary
+- D) A written contract
+Correct: B
+:::
 """
 
 

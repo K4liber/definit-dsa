@@ -17,11 +17,31 @@ cd src
 uv run python -m definit_db.serialize
 ```
 
-This also writes `data_md/questions.md` with the ABCD questions of
-`src/definit_db/data/questions.py` (one question per definition). A question may
-reference only predecessor definitions of its own definition, so the learner has
-already learned everything it mentions; `test/test_questions.py` enforces this,
-the ABCD shape and full coverage of all definitions.
+Every definition embeds exactly one ABCD question at the end of its example,
+after the standalone `---` separator:
+
+```md
+:::question
+In this example, what is the circumference?
+- A) 5 units
+- B) 10 units
+- C) 20 units
+- D) 40 units
+Correct: C
+:::
+```
+
+The block must be the last part of the example, with options A-D in order, four
+distinct nonempty options, and one `Correct: A` through `Correct: D` line after
+them. Missing or malformed blocks fail serialization and `npm run gen:data`.
+The generator removes the block from displayed content, attaches it as
+`node.question`, and includes its references in dependency extraction.
+
+A question may reference only transitive predecessors computed from the
+explanation and example with the question block removed, so the learner has
+already learned everything it mentions. Question text and options follow the
+same reference and everyday-word guardrails as the rest of the definition.
+`test/test_questions.py` enforces these rules and full coverage.
 
 ## Analyze non-definition words
 

@@ -37,6 +37,15 @@ separate {PROCESSOR.key.get_reference(phrase="processor")} that applies the same
 {INSTRUCTION.key.get_reference("instructions")} to its {QUADRANT.key.get_reference(phrase="quadrant")} at the exact same
 instant. All four finish together, so the frame renders roughly four times faster than on a single
 {PROCESSOR.key.get_reference(phrase="processor")} — true parallel execution, not just overlapping progress.
+
+:::question
+How does parallelism differ from {CONCURRENCY.key.get_reference(phrase="concurrency")}?
+- A) They are identical
+- B) Parallelism is slower
+- C) Parallelism requires physical simultaneous execution of tasks, typically on multiple {PROCESSOR.key.get_reference(phrase="processors")}, while {CONCURRENCY.key.get_reference(phrase="concurrency")} is about managing overlapping tasks
+- D) {CONCURRENCY.key.get_reference(phrase="Concurrency")} requires multiple {PROCESSOR.key.get_reference(phrase="processors")}
+Correct: C
+:::
 """
 
 

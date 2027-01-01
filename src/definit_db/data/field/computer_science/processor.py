@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer import COMPUTER
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.data import DATA
+from definit_db.data.field.computer_science.disk import DISK
 from definit_db.data.field.computer_science.hardware import HARDWARE
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.program import PROGRAM
@@ -36,6 +37,15 @@ values from {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, executes the a
 {RESULT.key.get_reference(phrase="result")} back —
 repeating this cycle millions of times per second to run an entire {PROGRAM.key.get_reference(phrase="program")}
 containing thousands of {INSTRUCTION.key.get_reference(phrase="instructions")}.
+
+:::question
+In this example, what kind of {HARDWARE.key.get_reference(phrase="hardware")} component performs the addition?
+- A) The {DISK.key.get_reference(phrase="disk")}
+- B) The processor
+- C) The keyboard
+- D) The monitor
+Correct: B
+:::
 """
 
 

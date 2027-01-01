@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.computer import COMPUTER
 from definit_db.data.field.computer_science.data_structure import DATA_STRUCTURE
 
 
@@ -16,6 +17,15 @@ A concrete realization of a {DATA_STRUCTURE.key.get_reference(phrase="data struc
 
 A {DATA_STRUCTURE.key.get_reference(phrase="data structure")} holding the particular
 numbers 72, 85, and 90 is an object.
+
+:::question
+What is an object in {COMPUTER.key.get_reference(phrase="computer")} science?
+- A) A mathematical abstraction only
+- B) The {DATA_STRUCTURE.key.get_reference(phrase="data structure")} itself
+- C) A concrete realization of a {DATA_STRUCTURE.key.get_reference(phrase="data structure")}, such as one holding the particular numbers 72, 85, and 90
+- D) A physical component of a {COMPUTER.key.get_reference(phrase="computer")}
+Correct: C
+:::
 """
 
 

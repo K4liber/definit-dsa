@@ -48,6 +48,15 @@ added, which then has two {CHILD.key.get_reference(phrase="children")} `a` and `
 From `i`, a {CHILD.key.get_reference(phrase="child")} `n` completes `in`. Looking up any word means walking from the
 {ROOT.key.get_reference(phrase="root")} along its {CHARACTER.key.get_reference(phrase="characters")} one
 {NODE.key.get_reference(phrase="node")} at a time.
+
+:::question
+In a trie, what does the {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to a {NODE.key.get_reference(phrase="node")} represent?
+- A) A single {CHARACTER.key.get_reference(phrase="character")}
+- B) A single {NODE.key.get_reference(phrase="node")}
+- C) A {STRING_PREFIX.key.get_reference(phrase="prefix")} shared by every {STRING.key.get_reference(phrase="string")} through that {NODE.key.get_reference(phrase="node")}
+- D) An ending
+Correct: C
+:::
 """
 
 

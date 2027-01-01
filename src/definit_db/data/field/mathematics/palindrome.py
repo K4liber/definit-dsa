@@ -27,6 +27,15 @@ palindrome.
 
 The {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 3, 4) is not a palindrome, since position 0 (value 1)
 does not match position 3 (value 4).
+
+:::question
+In this example, why is the {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 3, 2, 1) a palindrome?
+- A) Because it has no repeated {ITEM.key.get_reference(phrase="items")}
+- B) Because it reads the same forwards and backwards: the {ITEM.key.get_reference(phrase="item")} at each {INDEX.key.get_reference(phrase="index")} i equals the {ITEM.key.get_reference(phrase="item")} at position n-1-i
+- C) Because all {ITEM.key.get_reference(phrase="items")} are equal
+- D) Because it has odd length
+Correct: B
+:::
 """
 
 

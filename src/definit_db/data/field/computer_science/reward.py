@@ -15,6 +15,15 @@ that give higher total rewards over time.
 ---
 
 A game gives a reward of 1 for a win, 0 for a draw and -1 for a loss.
+
+:::question
+In this example, what is a reward?
+- A) A loss
+- B) A penalty
+- C) A hint
+- D) A number a learning system receives as feedback after an action, guiding it toward choices with higher total rewards
+Correct: D
+:::
 """
 
 

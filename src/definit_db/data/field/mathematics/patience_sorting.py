@@ -62,6 +62,15 @@ tops [5, -] → pop 5 from pile 1 → [1, 2, 3, 4, 5]
 
 
 {RESULT.key.get_reference(phrase="Result")}: [1, 2, 3, 4, 5]  ✓
+
+:::question
+How does patience sorting {SORTING.key.get_reference(phrase="sort")} a {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) By swapping pairs of {ITEM.key.get_reference(phrase="elements")}
+- B) By dealing {ITEM.key.get_reference(phrase="elements")} into piles — each on the leftmost pile whose top is greater than or equal to it — then {MERGE.key.get_reference(phrase="merging")} the piles
+- C) By finding the minimum repeatedly
+- D) By dividing into buckets
+Correct: B
+:::
 """
 
 

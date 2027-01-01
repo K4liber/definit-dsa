@@ -30,6 +30,15 @@ neighboring
 In the {SEQUENCE.key.get_reference(phrase="sequence")} [a, b, c, d], the {ITEM.key.get_reference(phrase="element")}
 "b" is adjacent to "a" and "c", but not
 to "d".
+
+:::question
+In this example, which {ITEM.key.get_reference(phrase="elements")} are adjacent to "b"?
+- A) "a" and "d"
+- B) "a" and "c"
+- C) "c" and "d"
+- D) Only "d"
+Correct: B
+:::
 """
 
 

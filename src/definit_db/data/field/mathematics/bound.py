@@ -32,6 +32,15 @@ between -1 and 1. The
 number 1 is a bound: no matter which {INPUT_DATA.key.get_reference(phrase="input")} is chosen,
 the
 {FUNCTION.key.get_reference(phrase="function")} never exceeds it.
+
+:::question
+In this example, what is the number 1?
+- A) A value that the {FUNCTION.key.get_reference(phrase="function")} always exceeds
+- B) The {INPUT_DATA.key.get_reference(phrase="input")} of the {FUNCTION.key.get_reference(phrase="function")}
+- C) An {EXPRESSION.key.get_reference(phrase="expression")}
+- D) A bound: the {FUNCTION.key.get_reference(phrase="function")} never exceeds it
+Correct: D
+:::
 """
 
 

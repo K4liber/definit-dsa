@@ -32,6 +32,15 @@ has a {CHILD.key.get_reference(phrase="child")} "2". Every {PARENT.key.get_refer
 greater than or equal to its {CHILD.key.get_reference(phrase="children")}'s ("9" ≥ "5" and "4"; "5" ≥ "2"), so the heap
 property holds and the maximum {ITEM.key.get_reference(phrase="element")} "9" sits at the
 {ROOT.key.get_reference(phrase="root")}, ready to be read in a single step.
+
+:::question
+In a heap {TREE.key.get_reference(phrase="tree")} {DATA_STRUCTURE.key.get_reference(phrase="data structure")}, what must hold for every {NODE.key.get_reference(phrase="node")}?
+- A) It has exactly two {CHILD.key.get_reference(phrase="children")}
+- B) It is a {ROOT.key.get_reference(phrase="root")}
+- C) Its value is greater than or equal to (or less than or equal to) the values of its {CHILD.key.get_reference(phrase="children")}
+- D) Its value is 0
+Correct: C
+:::
 """
 
 

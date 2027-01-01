@@ -20,6 +20,15 @@ Start with a {GRAPH.key.get_reference()} of cities "A", "B", "C", and "D" with t
 "A-B", "B-C", and "C-D". Keeping only the {NODE.key.get_reference("nodes")} "A", "B", "C" together with the
 {EDGE.key.get_reference(phrase="edges")} "A-B" and "B-C" gives a subgraph of the original
 {GRAPH.key.get_reference(phrase="graph")}.
+
+:::question
+In this example, what does keeping only A, B, C and the {EDGE.key.get_reference(phrase="edges")} A-B and B-C give?
+- A) A subgraph: a {GRAPH.key.get_reference(phrase="graph")} formed from a {SUBSET.key.get_reference(phrase="subset")} of the {NODE.key.get_reference(phrase="nodes")} and {EDGE.key.get_reference(phrase="edges")} of another {GRAPH.key.get_reference(phrase="graph")}
+- B) The same {GRAPH.key.get_reference(phrase="graph")}
+- C) A {GRAPH.key.get_reference(phrase="graph")} with additional {NODE.key.get_reference(phrase="nodes")}
+- D) A single {NODE.key.get_reference(phrase="node")} without {EDGE.key.get_reference(phrase="edges")}
+Correct: A
+:::
 """
 
 

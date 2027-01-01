@@ -35,6 +35,15 @@ A brute-force {SOLUTION.key.get_reference()} to the {SUBSET_SUM.key.get_referenc
 {INPUT_DATA.key.get_reference(phrase="input")} {SET.key.get_reference(phrase="set")} and checks whether its sum 
 equals the target, examining all candidates without applying any {OPTIMIZATION.key.get_reference()} technique to 
 skip unpromising {SUBSET.key.get_reference(phrase="subsets")}.
+
+:::question
+How does a brute-force {ALGORITHM.key.get_reference(phrase="algorithm")} {SOLUTION.key.get_reference(phrase="solve")} a {PROBLEM.key.get_reference(phrase="problem")}?
+- A) By using a {SUBSET.key.get_reference(phrase="subset")} of candidates
+- B) By systematically checking all possible candidates for a {SOLUTION.key.get_reference(phrase="solution")} until the correct one is found
+- C) By choosing without looking
+- D) By {SOLUTION.key.get_reference(phrase="solving")} only one candidate
+Correct: B
+:::
 """
 
 

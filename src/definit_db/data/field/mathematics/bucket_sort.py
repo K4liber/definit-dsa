@@ -64,6 +64,15 @@ Concatenate:
 
 Because the values are spread roughly uniformly across buckets, each bucket contains only a few
 {ITEM.key.get_reference(phrase="elements")}, making the individual {SORTING.key.get_reference(phrase="sorts")} cheap.
+
+:::question
+How does bucket sort {SORTING.key.get_reference(phrase="sort")} a {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) By swapping pairs of {ITEM.key.get_reference(phrase="elements")}
+- B) By finding the minimum repeatedly
+- C) By dividing the {SEQUENCE.key.get_reference(phrase="sequence")} in half
+- D) By {PARTITIONING.key.get_reference(phrase="distributing")} the {ITEM.key.get_reference(phrase="elements")} into buckets, {SORTING.key.get_reference(phrase="sorting")} each bucket, and concatenating the {SORTING.key.get_reference(phrase="sorted")} buckets
+Correct: D
+:::
 """
 
 

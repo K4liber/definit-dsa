@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.code import CODE
+from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.queue import QUEUE
 from definit_db.data.field.computer_science.test import TEST
 from definit_db.data.field.mathematics.criterion import CRITERION
@@ -26,6 +27,15 @@ empty and we try to remove an {ITEM.key.get_reference(phrase="element")}, what s
 report that there is nothing to remove, not crash" is a conceptual test — it checks that the design handles the empty
 case correctly,
 without yet building anything.
+
+:::question
+In this example, what does the conceptual {TEST.key.get_reference(phrase="test")} check?
+- A) The correctness of running {CODE.key.get_reference(phrase="code")}
+- B) The speed of a {PROGRAM.key.get_reference(phrase="program")}
+- C) The understanding of an idea, model, or design, rather than the execution of {CODE.key.get_reference(phrase="code")}
+- D) The size of the {CODE.key.get_reference(phrase="code")}
+Correct: C
+:::
 """
 
 

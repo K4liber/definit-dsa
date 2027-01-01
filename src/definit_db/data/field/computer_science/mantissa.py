@@ -34,6 +34,15 @@ and the {EXPONENT.key.get_reference()} is 23. Because a fixed
 number of {BIT.key.get_reference(phrase="bits")} is allocated to the mantissa,
 only a limited count of significant {DIGIT.key.get_reference(phrase="digits")} can be {STORAGE.key.get_reference(phrase="stored")}; any
 {DIGIT.key.get_reference(phrase="digits")} beyond that are rounded away.
+
+:::question
+In this example, what is the mantissa?
+- A) 23
+- B) 10
+- C) 6.022
+- D) 6.022 x 10^23
+Correct: C
+:::
 """
 
 

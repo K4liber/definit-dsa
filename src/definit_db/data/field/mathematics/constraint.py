@@ -33,6 +33,15 @@ In the {SUBSET_SUM.key.get_reference(phrase="subset sum")} {PROBLEM.key.get_refe
 constraint is that a valid {SOLUTION.key.get_reference()} must sum to exactly "9": the
 {SUBSET.key.get_reference(phrase="subset")} "{{3, 1, 5}}" satisfies 
 this constraint, while "{{3, 1, 4}}", which sums to "8", does not.
+
+:::question
+In this example, which {SUBSET.key.get_reference(phrase="subset")} satisfies the constraint?
+- A) {{3, 1, 4}}
+- B) {{1, 4}}
+- C) {{3, 1, 5}}
+- D) {{3, 4}}
+Correct: C
+:::
 """
 
 

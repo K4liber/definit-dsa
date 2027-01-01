@@ -25,6 +25,15 @@ a new configuration of the same {OBJECT.key.get_reference(phrase="object")}.
 
 Applying a transformation to the {POINT.key.get_reference(phrase="point")} (2, 3) can move it to the {POINT.key.get_reference(phrase="point")} (7, 3): the {POINT.key.get_reference(phrase="point")}'s position changes,
 but it is still a {POINT.key.get_reference(phrase="point")} — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
+
+:::question
+In this example, what kind of {OPERATION.key.get_reference(phrase="operation")} moves the {POINT.key.get_reference(phrase="point")} from (2, 3) to (7, 3)?
+- A) One that destroys the {OBJECT.key.get_reference(phrase="object")}
+- B) One that changes the position of an {OBJECT.key.get_reference(phrase="object")}, producing a new configuration of the same {OBJECT.key.get_reference(phrase="object")}
+- C) One that creates a new kind of {OBJECT.key.get_reference(phrase="object")}
+- D) One that keeps everything unchanged
+Correct: B
+:::
 """
 
 

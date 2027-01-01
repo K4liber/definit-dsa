@@ -32,6 +32,15 @@ The {PROGRAM.key.get_reference(phrase="program")} that runs the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} executes the tool and gives the
 {RESULT.key.get_reference(phrase="result")} back
 to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
+
+:::question
+Who executes a tool in these systems?
+- A) The {PROGRAM.key.get_reference(phrase="program")} that runs the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}; the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} only decides that the tool should be used and with which values
+- B) The {LANGUAGE_MODEL.key.get_reference(phrase="language model")} itself
+- C) The user manually
+- D) No one
+Correct: A
+:::
 """
 
 

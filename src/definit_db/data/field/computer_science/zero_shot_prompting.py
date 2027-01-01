@@ -35,6 +35,15 @@ only on the {INSTRUCTION.key.get_reference(phrase="instruction")} and on what it
 {TRAINING.key.get_reference()}. No examples were added to the {PROMPT.key.get_reference(phrase="prompt")}, and the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 was not adapted to the task.
+
+:::question
+What distinguishes zero-shot prompting?
+- A) It includes many examples
+- B) It requires {TRAINING.key.get_reference(phrase="training")}
+- C) The {PROMPT.key.get_reference(phrase="prompt")} contains only the {INSTRUCTION.key.get_reference(phrase="instruction")}, with no example of the task
+- D) It changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+Correct: C
+:::
 """
 
 

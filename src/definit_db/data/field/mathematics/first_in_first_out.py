@@ -17,6 +17,15 @@ A principle of {ORDER.key.get_reference()} for a {SEQUENCE.key.get_reference()} 
 
 A line of customers waiting at a counter follows first in first out: the person who joined the line earliest is the
 first one served.
+
+:::question
+In this example, which principle of {ORDER.key.get_reference(phrase="order")} does the line follow?
+- A) Last in last out
+- B) First in first out
+- C) Reverse {ORDER.key.get_reference(phrase="order")}
+- D) Priority {ORDER.key.get_reference(phrase="order")}
+Correct: B
+:::
 """
 
 

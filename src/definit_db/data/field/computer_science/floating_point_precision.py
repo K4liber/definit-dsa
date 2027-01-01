@@ -35,6 +35,15 @@ representable approximation.
 Because 0.1 is {STORAGE.key.get_reference(phrase="stored")} approximately, adding it to itself three times does not produce exactly 0.3:
 0.1 + 0.1 + 0.1 = 0.30000000000000004. In contrast, values such as 0.5 and 0.25 are {STORAGE.key.get_reference(phrase="stored")} exactly, because they
 are negative {EXPONENTIATION.key.get_reference(phrase="powers")} of two (2^-1 and 2^-2).
+
+:::question
+Why can 0.1 not be {STORAGE.key.get_reference(phrase="stored")} exactly as a {FLOAT.key.get_reference(phrase="float")}?
+- A) It is too large
+- B) A {FLOAT.key.get_reference(phrase="float")} cannot {STORAGE.key.get_reference(phrase="store")} decimals
+- C) It is a repeating fraction in {BINARY_REPRESENTATION.key.get_reference(phrase="binary")}, so only the nearest representable approximation is {STORAGE.key.get_reference(phrase="stored")}
+- D) It is negative
+Correct: C
+:::
 """
 
 

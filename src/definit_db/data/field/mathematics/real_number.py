@@ -19,6 +19,15 @@ quantity on the continuous number line.
 3, -7, and 0 are real numbers — each is also an {INTEGER.key.get_reference(phrase="integer")}.
 0.5 and {PI.key.get_reference(phrase="π")} (≈ 3.14159) are real numbers too, even though neither is an
 {INTEGER.key.get_reference(phrase="integer")}.
+
+:::question
+Which of the following is a real number but not an {INTEGER.key.get_reference(phrase="integer")}?
+- A) 3
+- B) -7
+- C) 0.5
+- D) 0
+Correct: C
+:::
 """
 
 

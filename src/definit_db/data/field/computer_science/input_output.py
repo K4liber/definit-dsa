@@ -7,7 +7,9 @@ from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.hardware import HARDWARE
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.software_system import SOFTWARE_SYSTEM
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.output import OUTPUT
 
 
@@ -32,6 +34,15 @@ A keyboard provides {INPUT_DATA.key.get_reference(phrase="input")}: each key pre
 {COMPUTER.key.get_reference()} sends
 {DATA.key.get_reference(phrase="data")} out to be shown on the screen. Together these devices let a person interact with
 a running {PROGRAM.key.get_reference()}.
+
+:::question
+How does a keyboard provide {INPUT_DATA.key.get_reference(phrase="input")}?
+- A) It reads {DATA.key.get_reference(phrase="data")} from the {COMPUTER.key.get_reference(phrase="computer")}
+- B) It {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference(phrase="data")} permanently
+- C) Each key press sends {DATA.key.get_reference(phrase="data")} into the {COMPUTER.key.get_reference(phrase="computer")}
+- D) It executes {INSTRUCTION.key.get_reference(phrase="instructions")}
+Correct: C
+:::
 """
 
 

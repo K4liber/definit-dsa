@@ -46,6 +46,15 @@ compare 2,3 → ok  →  [1, 2, 3]  ✓
 
 nothing swapped in this {ITERATION.key.get_reference(phrase="pass")}, so the
 {SEQUENCE.key.get_reference("sequence")} is {SORTING.key.get_reference(phrase="sorted")}.
+
+:::question
+How does bubble sort {SORTING.key.get_reference(phrase="sort")} a {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) By repeatedly comparing {ADJACENT.key.get_reference(phrase="adjacent")} {ITEM.key.get_reference(phrase="elements")} and swapping them when they are in the wrong {ORDER.key.get_reference(phrase="order")}
+- B) By finding the minimum of the {SORTING.key.get_reference(phrase="unsorted")} part
+- C) By dividing the {SEQUENCE.key.get_reference(phrase="sequence")} in half again and again
+- D) By building a new {SEQUENCE.key.get_reference(phrase="sequence")} for every {ITERATION.key.get_reference(phrase="pass")}
+Correct: A
+:::
 """
 
 

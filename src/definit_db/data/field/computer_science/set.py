@@ -42,6 +42,15 @@ For example, a set might {STORAGE.key.get_reference(phrase="store")} the registe
 effect, since a value can appear at most once. The main {OPERATION.key.get_reference(phrase="operation")} is 
 testing whether a name belongs to the set: asking "is bob a member?" returns yes, while "is dan a member?" 
 returns no.
+
+:::question
+You add 'alice' again to a set that already {STORAGE.key.get_reference(phrase="stores")} {{'alice', 'bob', 'carol'}}. What happens?
+- A) The set now holds alice twice
+- B) The set is cleared
+- C) Nothing: a set {STORAGE.key.get_reference(phrase="stores")} only {DISTINCTNESS.key.get_reference(phrase="distinct")} values
+- D) An error always occurs
+Correct: C
+:::
 """
 
 

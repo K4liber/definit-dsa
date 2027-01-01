@@ -26,6 +26,15 @@ visited exactly once. Finding an assignment of locations to vehicles and an
 {ORDER.key.get_reference(phrase="ordering")} of stops for each vehicle, so that
 no vehicle exceeds its capacity {CONSTRAINT.key.get_reference(phrase="constraint")} while the total distance traveled is
 kept small, is a delivery-route problem.
+
+:::question
+What is the goal of a delivery route {OPTIMIZATION.key.get_reference(phrase="optimization")} {PROBLEM.key.get_reference(phrase="problem")}?
+- A) To maximize the total distance
+- B) To visit each location as many times as possible
+- C) To choose routes that satisfy the {CONSTRAINT.key.get_reference(phrase="constraints")}, such as vehicle capacity, while keeping a cost such as total distance as low as possible
+- D) To ignore vehicle capacity
+Correct: C
+:::
 """
 
 

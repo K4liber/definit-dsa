@@ -24,6 +24,15 @@ whether the circle is drawn on paper or is the size of a planet. In contrast, th
 "number of days in a week" is not a mathematical constant, because its value
 comes from a convention and not from
 a mathematical definition.
+
+:::question
+In this example, why is this ratio a mathematical constant?
+- A) Because it changes with the circle's size
+- B) Because it is approximate
+- C) Because it equals {PI.key.get_reference(phrase="π")} for every circle, independent of the situation
+- D) Because circles are round
+Correct: C
+:::
 """
 
 

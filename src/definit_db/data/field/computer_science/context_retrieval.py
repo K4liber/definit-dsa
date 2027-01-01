@@ -4,12 +4,14 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.chunking import CHUNKING
 from definit_db.data.field.computer_science.context import CONTEXT
+from definit_db.data.field.computer_science.context_window import CONTEXT_WINDOW
 from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.knowledge_base import KNOWLEDGE_BASE
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.semantic_search import SEMANTIC_SEARCH
+from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.collection import COLLECTION
 from definit_db.data.field.mathematics.result import RESULT
 
@@ -37,6 +39,15 @@ A user asks `What is the return policy for shoes?`. The context retrieval compar
 {CHUNKING.key.get_reference(phrase="chunks")} are passed to the
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, not the whole
 {COLLECTION.key.get_reference(phrase="collection")} of documents.
+
+:::question
+In this example, what is the {RESULT.key.get_reference(phrase="result")} of context retrieval?
+- A) A new {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+- B) A longer {CONTEXT_WINDOW.key.get_reference(phrase="context window")}
+- C) A {LIST.key.get_reference(phrase="list")} of pieces relevant to the query, usually ranked by relevance, of which only the first few are used
+- D) A {TRAINING.key.get_reference(phrase="trained")} judge
+Correct: C
+:::
 """
 
 

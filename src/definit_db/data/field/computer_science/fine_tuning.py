@@ -41,6 +41,15 @@ together with the answer that its support team wrote. After fine-tuning, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} writes answers in the style of the
 company and uses the names of its products, which were not in the {PRETRAINING.key.get_reference(phrase="pretraining")}
 {DATA.key.get_reference(phrase="data")}.
+
+:::question
+How does fine-tuning differ from {PRETRAINING.key.get_reference(phrase="pretraining")}?
+- A) It continues {PRETRAINING.key.get_reference(phrase="pretraining")} on a smaller {DATASET.key.get_reference(phrase="dataset")} of one specific task, changing the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} only a little
+- B) It uses more {DATA.key.get_reference(phrase="data")}
+- C) It does not change {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- D) It starts from scratch
+Correct: A
+:::
 """
 
 

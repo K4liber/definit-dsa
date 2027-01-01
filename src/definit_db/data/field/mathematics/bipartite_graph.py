@@ -29,6 +29,15 @@ Put the students in one {SET.key.get_reference(phrase="set")} and the clubs in a
 {EDGE.key.get_reference(phrase="edge")} {EDGE.key.get_reference(phrase="links")} a student to a club they belong to
 (for example "S1-C1" 
 and "S2-C1"), and never one student to another. This {GRAPH.key.get_reference(phrase="graph")} is bipartite.
+
+:::question
+In this example, why is this {GRAPH.key.get_reference(phrase="graph")} bipartite?
+- A) Because its {NODE.key.get_reference(phrase="nodes")} can be divided into two {DISJOINT_SETS.key.get_reference(phrase="disjoint sets")}, students and clubs, such that every {EDGE.key.get_reference(phrase="edge")} connects a {NODE.key.get_reference(phrase="node")} in one {SET.key.get_reference(phrase="set")} to a {NODE.key.get_reference(phrase="node")} in the other {SET.key.get_reference(phrase="set")}
+- B) Because it has exactly two {NODE.key.get_reference(phrase="nodes")}
+- C) Because every {EDGE.key.get_reference(phrase="edge")} connects two students
+- D) Because every {NODE.key.get_reference(phrase="node")} has the same {SET.key.get_reference(phrase="set")} of {EDGE.key.get_reference(phrase="edges")}
+Correct: A
+:::
 """
 
 

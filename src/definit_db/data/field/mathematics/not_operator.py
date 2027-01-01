@@ -27,6 +27,15 @@ For a {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} A:
 Given the {BOOLEAN_EXPRESSION.key.get_reference("boolean expression")} "it is raining" (true), 
 NOT inverts it as "NOT it is raining", which evaluates to false since the original 
 {EXPRESSION.key.get_reference(phrase="expression")} was true.
+
+:::question
+In this example, what does NOT invert the {BOOLEAN_EXPRESSION.key.get_reference(phrase="boolean expression")} to?
+- A) true
+- B) Both
+- C) Undefined
+- D) false
+Correct: D
+:::
 """
 
 

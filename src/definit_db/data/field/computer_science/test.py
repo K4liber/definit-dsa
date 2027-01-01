@@ -38,6 +38,15 @@ the actual {OUTPUT.key.get_reference(phrase="output")} matches the expected
 {OUTPUT.key.get_reference(phrase="output")}, and fails when it does not — revealing either a mistake in the
 {FUNCTION.key.get_reference(phrase="function")} or a mistake in the expected
 {RESULT.key.get_reference(phrase="result")}.
+
+:::question
+In this example, when is the test successful?
+- A) When the {OUTPUT.key.get_reference(phrase="output")} is [3, 1, 2]
+- B) When the {FUNCTION.key.get_reference(phrase="function")} runs slowly
+- C) When no {INPUT_DATA.key.get_reference(phrase="input")} is given
+- D) When the actual {OUTPUT.key.get_reference(phrase="output")} matches the expected {OUTPUT.key.get_reference(phrase="output")} [1, 2, 3]
+Correct: D
+:::
 """
 
 

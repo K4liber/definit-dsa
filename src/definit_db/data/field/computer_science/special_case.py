@@ -34,6 +34,15 @@ by 2". A {FUNCTION.key.get_reference()} written for all {INTEGER.key.get_referen
 handling for the even special case — for example, an {INTEGER.key.get_reference(phrase="integer")} is even exactly when
 its last {BIT.key.get_reference(phrase="binary digit")} is 0, so the check can be done with a single
 {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} test instead of division.
+
+:::question
+In this example, what makes 'even {INTEGER.key.get_reference(phrase="integer")}' a special case?
+- A) It adds the {CONDITION.key.get_reference(phrase="condition")} '{DIVISOR.key.get_reference(phrase="divisible")} by 2', making it a more specific situation
+- B) It is a {BOUNDARY.key.get_reference(phrase="boundary")} {CONDITION.key.get_reference(phrase="condition")}
+- C) It is an edge case
+- D) It is a broader category
+Correct: A
+:::
 """
 
 

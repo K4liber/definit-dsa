@@ -22,6 +22,15 @@ only when both A and B are false.
 Given the {BOOLEAN_EXPRESSION.key.get_reference("boolean expressions")} "it is raining" (true) and "it is windy" 
 (false), OR combines them as "it is raining OR it is windy", which evaluates to true 
 because at least one of the two {EXPRESSION.key.get_reference(phrase="expressions")} is true.
+
+:::question
+When is A OR B false?
+- A) When at least one is true
+- B) Only when both A and B are false
+- C) Always
+- D) Never
+Correct: B
+:::
 """
 
 

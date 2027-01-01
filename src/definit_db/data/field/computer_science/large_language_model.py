@@ -11,7 +11,9 @@ from definit_db.data.field.computer_science.neural_network_architecture import N
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.computer_science.transformer import TRANSFORMER
+from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.tree import TREE
 
 
 class _LargeLanguageModel(Definition):
@@ -40,6 +42,15 @@ The same LLM can be asked to `Summarize this article`, to `Translate this email 
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} was
 changed between the tasks; only the {INSTRUCTION.key.get_reference(phrase="instruction")} in the
 {PROMPT.key.get_reference(phrase="prompt")} differs.
+
+:::question
+What typically underlies a large language model?
+- A) A small decision {TREE.key.get_reference(phrase="tree")}
+- B) A single text file
+- C) A {DEEP_LEARNING.key.get_reference(phrase="deep learning")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} based on the {TRANSFORMER.key.get_reference(phrase="transformer architecture")}, {TRAINING.key.get_reference(phrase="trained")} on a massive {DATASET.key.get_reference(phrase="dataset")} of text
+- D) A numerical {ALGORITHM.key.get_reference(phrase="algorithm")}
+Correct: C
+:::
 """
 
 

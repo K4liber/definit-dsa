@@ -9,9 +9,11 @@ from definit_db.data.field.computer_science.machine_learning_model import MACHIN
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.determinism import DETERMINISM
+from definit_db.data.field.mathematics.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.output import OUTPUT
 from definit_db.data.field.mathematics.probability import PROBABILITY
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _GreedyDecoding(Definition):
@@ -36,6 +38,15 @@ With the {PROBABILITY.key.get_reference(phrase="probabilities")} ` Paris` = 0.6,
 decoding selects ` Paris`. Repeating the same request always gives ` Paris`, and the less likely
 {TOKEN.key.get_reference(phrase="tokens")} can never be selected, although one of them might have
 led to a better text.
+
+:::question
+Why is greedy decoding {DETERMINISM.key.get_reference(phrase="deterministic")}?
+- A) It uses {RANDOMNESS.key.get_reference(phrase="randomness")}
+- B) It chooses using a {DISTRIBUTION.key.get_reference(phrase="distribution")}
+- C) The font size
+- D) It always selects the {TOKEN.key.get_reference(phrase="token")} with the highest {PROBABILITY.key.get_reference(phrase="probability")}, so the same {PROMPT.key.get_reference(phrase="prompt")} always leads to the same {OUTPUT.key.get_reference(phrase="output")}
+Correct: D
+:::
 """
 
 

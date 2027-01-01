@@ -20,6 +20,15 @@ In the {COLLECTION.key.get_reference(phrase="collection")} (1, 2, 3), the
 number "2" is an item:
 it is a single {OBJECT.key.get_reference("object")} that belongs to the
 {COLLECTION.key.get_reference("collection")}.
+
+:::question
+In this example, what is the number 2 in the {COLLECTION.key.get_reference(phrase="collection")} (1, 2, 3)?
+- A) The whole {COLLECTION.key.get_reference(phrase="collection")}
+- B) An item: a single {OBJECT.key.get_reference(phrase="object")} considered as one of the members of the {COLLECTION.key.get_reference(phrase="collection")}
+- C) A group of {OBJECT.key.get_reference(phrase="objects")} considered together
+- D) Something outside the {COLLECTION.key.get_reference(phrase="collection")}
+Correct: B
+:::
 """
 
 

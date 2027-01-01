@@ -28,6 +28,15 @@ tokens.
 The text `I like apples` can be split into the tokens `I`, ` like` and ` apples`: each token is a word, and the
 space belongs to the token that follows it. A rare word is usually split into smaller pieces, for example
 `unbelievable` may become the tokens `un`, `believ` and `able`.
+
+:::question
+In this example, how can `I like apples` be split into tokens?
+- A) `I`, ` like`, ` apples`
+- B) `Ilikeapples`
+- C) `I`, `l`, `i`, `k`, `e`
+- D) One token per letter
+Correct: A
+:::
 """
 
 

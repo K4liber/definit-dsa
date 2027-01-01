@@ -35,6 +35,15 @@ For example, a map from student names to exam scores might contain the pairs ("A
 {KEY.key.get_reference(phrase="key")} that is not present (such as "Dan") 
 returns nothing. Assigning "Alice" a second time replaces 92 with the new value, which is what keeps the "at most one 
 value per {KEY.key.get_reference(phrase="key")}" rule intact.
+
+:::question
+In this example, what does looking up the {KEY.key.get_reference(phrase="key")} Alice return?
+- A) Alice
+- B) 92
+- C) 85
+- D) Nothing
+Correct: B
+:::
 """
 
 

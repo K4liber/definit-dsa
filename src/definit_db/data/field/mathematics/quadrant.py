@@ -36,6 +36,15 @@ quadrant II (negative x, positive y). A {SQUARE.key.get_reference(phrase="square
 equal quadrants — northwest, northeast,
 southwest, and southeast — which is the spatial layout a {QUADTREE.key.get_reference(phrase="quadtree")} uses for its
 {CHILD.key.get_reference(phrase="child")} regions.
+
+:::question
+In this example, into how many quadrants do the {AXIS.key.get_reference(phrase="axes")} divide the {CARTESIAN_PLANE.key.get_reference(phrase="Cartesian plane")}?
+- A) Two
+- B) Four
+- C) Eight
+- D) One
+Correct: B
+:::
 """
 
 

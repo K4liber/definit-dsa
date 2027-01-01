@@ -22,6 +22,15 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "A", "B", "C", touching each
 {NODE.key.get_reference(phrase="node")}
 exactly once.
+
+:::question
+In this example, in which {ORDER.key.get_reference(phrase="order")} are the {NODE.key.get_reference(phrase="nodes")} reported?
+- A) "B", "C", "A"
+- B) "C", "B", "A"
+- C) "B", "A", "C"
+- D) "A", "B", "C"
+Correct: D
+:::
 """
 
 

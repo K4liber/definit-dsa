@@ -37,6 +37,15 @@ number, the {INPUT_DATA.key.get_reference(phrase="inputs")} 17 and 27 both
 produce the {HASH.key.get_reference(phrase="hash")} 7, so they collide. When {STORAGE.key.get_reference(phrase="stored")} in a 
 {HASH_TABLE.key.get_reference(phrase="hash table")}, both entries land in the same slot, which the table must resolve 
 (for example by {SEPARATE_CHAINING.key.get_reference(phrase="separate chaining")}) so that neither value is lost.
+
+:::question
+In this example, why do 17 and 27 collide?
+- A) They are equal
+- B) Both produce the {HASH.key.get_reference(phrase="hash value")} 7
+- C) They are both even
+- D) They have the same length
+Correct: B
+:::
 """
 
 
