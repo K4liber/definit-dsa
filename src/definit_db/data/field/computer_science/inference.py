@@ -37,6 +37,15 @@ running the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} with its 
 predicted price. No examples and no error measurement are involved: the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is simply evaluated on the
 {INPUT_DATA.key.get_reference(phrase="input")}.
+
+:::question
+A {TRAINING.key.get_reference(phrase="trained")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts a price for a new house and its {MODEL_PARAMETER.key.get_reference(phrase="parameters")} remain unchanged. Which option best classifies this step?
+- A) Inference changes the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- B) A new language
+- C) They are identical
+- D) Inference runs the {TRAINING.key.get_reference(phrase="trained")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} on new {INPUT_DATA.key.get_reference(phrase="input")} without changing it; {MODEL_PARAMETER.key.get_reference(phrase="parameters")} stay fixed
+Correct: D
+:::
 """
 
 

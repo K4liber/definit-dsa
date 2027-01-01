@@ -28,11 +28,11 @@ LLM-as-a-judge is a method of {EVALUATION.key.get_reference(phrase="evaluation")
 {OUTPUT.key.get_reference(phrase="output")}, and the {CRITERION.key.get_reference(phrase="criteria")}, and it
 returns a score or a
 comparison, usually as a {STRUCTURED_OUTPUT.key.get_reference(phrase="structured output")}.
-LLM-as-a-judge is faster and cheaper than {HUMAN_EVALUATION.key.get_reference(phrase="human evaluation")},
+LLM-as-a-judge can be faster and cheaper than {HUMAN_EVALUATION.key.get_reference(phrase="human evaluation")},
 and it can run after every change. Its judgments can be {BIAS.key.get_reference(phrase="biased")},
 for example toward longer
 {OUTPUT.key.get_reference(phrase="outputs")} or
-toward its own style. They have to be checked against the judgments of people.
+toward its own style. They should be checked against the judgments of people.
 
 ---
 
@@ -44,6 +44,15 @@ document. Reply with the number
 only.`. The judge returns a number for each summary. The average of
 the numbers is used to compare two
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}.
+
+:::question
+A team runs the same check after every {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} change without asking people. Which option identifies the advantage over {HUMAN_EVALUATION.key.get_reference(phrase="human evaluation")}?
+- A) It is slower
+- B) It needs more people
+- C) It can be faster and cheaper, and it can run after every change
+- D) It cannot return scores
+Correct: C
+:::
 """
 
 

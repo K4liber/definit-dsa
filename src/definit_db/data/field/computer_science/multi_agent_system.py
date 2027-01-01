@@ -36,6 +36,15 @@ To write a technical article, one {AGENT.key.get_reference(phrase="agent")} coll
 collected {INFORMATION.key.get_reference(phrase="information")}. A third {AGENT.key.get_reference(phrase="agent")}
 reviews the article and lists its mistakes. The
 writer corrects the article, and the reviewer checks it again, until no mistakes are found.
+
+:::question
+One {AGENT.key.get_reference(phrase="agent")} searches, another writes, and a third reviews. Which option identifies a benefit of this split?
+- A) It uses more memory
+- B) It removes the need for {TOOL.key.get_reference(phrase="tools")}
+- C) It avoids {RESULT.key.get_reference(phrase="results")}
+- D) It keeps the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of each {AGENT.key.get_reference(phrase="agent")} small and separates responsibilities
+Correct: D
+:::
 """
 
 

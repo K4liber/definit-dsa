@@ -32,6 +32,15 @@ A: [B]
 B: [A, C]
 
 C: [B]
+
+:::question
+In a {GRAPH.key.get_reference(phrase="graph")} with {EDGE.key.get_reference(phrase="edges")} W-X and X-Y, what does the adjacency list {STORAGE.key.get_reference(phrase="store")} for {NODE.key.get_reference(phrase="node")} X?
+- A) [W]
+- B) [W, Y]
+- C) [X, Y]
+- D) [Y]
+Correct: B
+:::
 """
 
 

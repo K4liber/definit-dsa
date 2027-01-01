@@ -18,6 +18,15 @@ alike, and a thing varies when it is not always the same.
 
 The daily temperature shows variation: it is 15 degrees on one day and 20 degrees on the next. In contrast, the
 number of days in a week shows no variation, because it is always 7.
+
+:::question
+Which situation shows variation?
+- A) A score stays 500 across four attempts
+- B) A score changes from 500 to 550 between two attempts
+- C) The number of days in a week is always 7
+- D) Two fixed quantities never change
+Correct: B
+:::
 """
 
 

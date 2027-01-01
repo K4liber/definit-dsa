@@ -35,6 +35,15 @@ prompt `Translate every user message into German. Reply with the translation onl
 sentences, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers each of them with its German
 translation. Without the system prompt, the same
 {MESSAGE.key.get_reference(phrase="messages")} would be treated as ordinary requests and answered in English.
+
+:::question
+A system prompt says to translate into German and reply with only that translation. What should the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} return for the user {MESSAGE.key.get_reference(phrase="message")} `Good morning`?
+- A) An English reply
+- B) The German translation only
+- C) The user's {MESSAGE.key.get_reference(phrase="message")}
+- D) A final value
+Correct: B
+:::
 """
 
 

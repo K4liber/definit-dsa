@@ -1,3 +1,14 @@
+export type Question = {
+  /** Question text, markdown; may reference predecessor definitions. */
+  text: string;
+
+  /** The four answer options (A-D), markdown like the question text. */
+  options: string[];
+
+  /** Index of the correct option: 0 (A) to 3 (D). */
+  correct: number;
+};
+
 export type DefNode = {
   /**
    * Unique id used throughout the visualization, in the `<field>/<name>` form.
@@ -11,6 +22,13 @@ export type DefNode = {
 
   /** dependency ids */
   deps: string[];
+
+  /**
+   * ABCD question parsed from the definition's embedded :::question block.
+   * Generated data has one for every definition; the button remains as a
+   * fallback for older or hand-written data without a question.
+   */
+  question?: Question;
 
   /**
    * Level used for the radial ring layout. Mirrors `absLevel` (assigned in
@@ -27,7 +45,7 @@ export type DefNode = {
    */
   absLevel?: number;
 
-  /** Preloaded markdown content for viewer */
+  /** Preloaded markdown content for the viewer, with the question block removed. */
   content: string;
 };
 

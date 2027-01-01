@@ -3,12 +3,14 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.linked_list import LINKED_LIST
+from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.computer_science.pointer import POINTER
 from definit_db.data.field.computer_science.two_pointers_technique import TWO_POINTERS_TECHNIQUE
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.cycle import CYCLE
 from definit_db.data.field.mathematics.cycle_detection import CYCLE_DETECTION
 from definit_db.data.field.mathematics.node import NODE
+from definit_db.data.field.mathematics.sorting import SORTING
 
 
 class _FloydsTortoiseAndHareAlgorithm(Definition):
@@ -38,6 +40,15 @@ then B then C then D, where D points back to B, forming a {CYCLE.key.get_referen
 - After three steps: tortoise at D, hare at D
 
 Because the faster hare has caught the tortoise, a {CYCLE.key.get_reference(phrase="cycle")} is confirmed.
+
+:::question
+In a {LINKED_LIST.key.get_reference(phrase="linked list")} A → B → C → A, which {NODE.key.get_reference(phrase="node")} do the tortoise and hare reach after 3 steps?
+- A) A
+- B) B
+- C) C
+- D) D
+Correct: A
+:::
 """
 
 

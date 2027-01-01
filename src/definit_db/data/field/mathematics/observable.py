@@ -15,6 +15,15 @@ describes anything whose presence, absence, or value can in principle be determi
 ---
 
 Whether a light is on or off is observable: anyone in the room can see it.
+
+:::question
+The number of books on a shelf can be measured. Is this number observable?
+- A) Yes, because it can be measured
+- B) No, because the room is hidden
+- C) No, because it is a number
+- D) Yes, but only when a light is on
+Correct: A
+:::
 """
 
 

@@ -38,9 +38,8 @@ acceptance. It recognizes exactly the same languages as a {DETERMINISTIC_TURING_
 {PATH.key.get_reference(phrase="path")} in far fewer steps, which makes it a convenient model for reasoning about how
 hard a {PROBLEM.key.get_reference("problem")} is to {SOLUTION.key.get_reference(phrase="solve")}.
 
-No physical device implements a nondeterministic Turing machine, and none ever will. The model assumes a device that can
-always guess the correct {PATH.key.get_reference("path")} and explore every possible future at once, which no real
-device can do. It is a purely mathematical abstraction, useful for defining
+No known physical device implements a nondeterministic Turing machine. The model assumes a device that explores
+every possible future and accepts if any {PATH.key.get_reference("path")} accepts. It is a mathematical abstraction, useful for defining
 {COMPLEXITY_THEORY.key.get_reference(phrase="complexity classes")} and reasoning about
 {PROBLEM.key.get_reference(phrase="problem")} {COMPLEXITY.key.get_reference(phrase="hardness")}, not a blueprint for a
 buildable device.
@@ -54,6 +53,15 @@ same ({COMPUTATIONAL_STATE.key.get_reference(phrase="state")},
 {DETERMINISM.key.get_reference(phrase="nondeterministic")}. Conceptually it follows both {INSTRUCTION.key.get_reference("instructions")} at once and
 accepts the {INPUT_DATA.key.get_reference(phrase="input")} if any of the explored
 {PATH.key.get_reference(phrase="paths")} accepts.
+
+:::question
+From the same {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} and {SYMBOL.key.get_reference(phrase="symbol")} `1`, a machine may write `0` and move left or move right without writing. Which option best classifies it?
+- A) It has no {INSTRUCTION.key.get_reference(phrase="instructions")}
+- B) It recognizes fewer languages
+- C) Each {INSTRUCTION.key.get_reference(phrase="instruction")} can have multiple possible next {COMPUTATIONAL_STATE.key.get_reference(phrase="states")} and actions, effectively exploring multiple {COMPUTATION.key.get_reference(phrase="computational")} {PATH.key.get_reference(phrase="paths")} simultaneously
+- D) It has no tape
+Correct: C
+:::
 """
 
 

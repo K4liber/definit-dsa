@@ -34,6 +34,15 @@ For example, when a {PROGRAM.key.get_reference("program")} needs to {STORAGE.key
 a region of {COMPUTER_MEMORY.key.get_reference("memory")} is reserved, sized to hold that value, and associated with a
 {VARIABLE.key.get_reference()}. Once the {STORAGE.key.get_reference(phrase="stored")} {DATA.key.get_reference(phrase="data")} is no longer needed, the
 reserved region can be released so the {COMPUTER_MEMORY.key.get_reference(phrase="memory")} is available for later use.
+
+:::question
+After the {DATA.key.get_reference(phrase="data")} is no longer needed, what should happen to the reserved {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}?
+- A) It is released for later use
+- B) A file is deleted
+- C) The {DATA.key.get_reference(phrase="data")} is changed
+- D) The region grows
+Correct: A
+:::
 """
 
 

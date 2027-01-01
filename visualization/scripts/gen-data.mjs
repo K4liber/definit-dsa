@@ -77,6 +77,79 @@ export async function parseIndex(md, defsRootPath = defsRoot) {
   return items;
 }
 
+export function parseQuestion(content, uid) {
+  const fail = (message) => {
+    throw new Error(`${uid}: ${message}`);
+  };
+  const lines = String(content).split(/\r?\n/);
+  const starts = lines.flatMap((line, index) => (line.trim() === ':::question' ? [index] : []));
+  if (starts.length === 0) fail('missing :::question block in the example');
+  if (starts.length !== 1) fail(`expected exactly one :::question block, found ${starts.length}`);
+
+  const start = starts[0];
+  const fences = lines.flatMap((line, index) => (line.trim().startsWith(':::') ? [index] : []));
+  const ends = fences.filter((index) => index > start && lines[index].trim() === ':::');
+  if (ends.length !== 1 || fences.length !== 2 || fences[0] !== start || fences[1] !== ends[0]) {
+    fail('expected one closing ::: line and no other question fences');
+  }
+  const end = ends[0];
+
+  if (lines.slice(end + 1).some((line) => line.trim())) {
+    fail('the question block must be the last part of the example');
+  }
+  if (!lines.slice(0, start).some((line) => line.trim() === '---')) {
+    fail('the question block must follow a standalone --- example separator');
+  }
+
+  const textLines = [];
+  const options = [];
+  const letters = [];
+  let correct = null;
+  let seenCorrect = false;
+
+  for (let index = start + 1; index < end; index++) {
+    const line = lines[index];
+    const trimmed = line.trim();
+    const option = /^\s*-\s+([A-D])\)\s+(.*?)\s*$/.exec(line);
+    const correctLine = /^\s*Correct:\s*([A-D])\s*$/.exec(line);
+
+    if (seenCorrect && trimmed) fail(`unexpected content after Correct on line ${index + 1}`);
+    if (option) {
+      if (!option[2]) fail(`empty option ${option[1]} on line ${index + 1}`);
+      letters.push(option[1]);
+      options.push(option[2]);
+      continue;
+    }
+    if (correctLine) {
+      if (correct !== null) fail('multiple Correct lines');
+      if (options.length !== 4) fail('Correct must follow all four options');
+      correct = 'ABCD'.indexOf(correctLine[1]);
+      seenCorrect = true;
+      continue;
+    }
+    if (trimmed.startsWith('-') || trimmed.startsWith('Correct:')) {
+      fail(`malformed question syntax on line ${index + 1}`);
+    }
+    if (options.length > 0 && trimmed) {
+      fail(`unexpected question text after the options on line ${index + 1}`);
+    }
+    textLines.push(line);
+  }
+
+  const text = textLines.join('\n').trim();
+  if (!text) fail('question text is empty');
+  if (letters.join('') !== 'ABCD') {
+    fail(`expected options A, B, C and D in order, found ${letters.join(', ') || 'none'}`);
+  }
+  if (new Set(options).size !== 4) fail('question options must be distinct');
+  if (correct === null) fail('missing Correct line');
+
+  return {
+    content: lines.slice(0, start).join('\n').trimEnd(),
+    question: { text, options, correct },
+  };
+}
+
 export async function readIfExists(p) {
   try {
     return await fs.readFile(p, 'utf8');
@@ -228,9 +301,10 @@ export async function generateData({
   const knownIds = new Set(items.map((it) => it.id));
 
   for (const it of items) {
+    const { content, question } = parseQuestion(it.content, it.id);
     const deps = extractDeps(it.content, it, knownIds, stats);
     const aliases = extractAliases(it.content);
-    nodes.push({ ...it, aliases, deps, level: 0, content: it.content });
+    nodes.push({ id: it.id, title: it.title, content, aliases, deps, level: 0, question });
   }
 
   // Validate deps and detect cycles (also assigns temporary levels on nodes).

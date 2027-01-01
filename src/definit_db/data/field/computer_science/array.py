@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.index import INDEX
 from definit_db.data.field.mathematics.item import ITEM
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _Array(Definition):
@@ -25,6 +26,15 @@ For example, an array holding the scores [72, 85, 90, 91] {STORAGE.key.get_refer
 Reading or replacing the value at a given {INDEX.key.get_reference(phrase="index")} takes the same time no matter where
 it sits, because the {INDEX.key.get_reference(phrase="index")} directly determines the
 {ITEM.key.get_reference(phrase="element")}'s position.
+
+:::question
+In the array [10, 20, 30], what value is at {INDEX.key.get_reference(phrase="index")} 2?
+- A) 10
+- B) 20
+- C) 30
+- D) 60
+Correct: C
+:::
 """
 
 

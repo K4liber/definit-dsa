@@ -60,6 +60,15 @@ Each entry depends only on the two preceding {INDEX.key.get_reference(phrase="in
 so one {ARRAY.key.get_reference(phrase="array")} is sufficient to {STORAGE.key.get_reference(phrase="store")} all
 {SUBPROBLEM.key.get_reference(phrase="subproblem")}
 {RESULT.key.get_reference(phrase="results")}.
+
+:::question
+Using the {FIBONACCI.key.get_reference(phrase="Fibonacci")} {RECURRENCE.key.get_reference(phrase="recurrence")}, with dp[5] = 5 and dp[6] = 8, what is dp[7]?
+- A) 8
+- B) 11
+- C) 13
+- D) 21
+Correct: C
+:::
 """
 
 

@@ -31,6 +31,15 @@ Two {ALGORITHM.key.get_reference(phrase="algorithms")} may both {SOLUTION.key.ge
 inspects every {ITEM.key.get_reference(phrase="element")} while the other skips ahead by halves; the second has better
 performance because its {RESOURCES.key.get_reference(phrase="resource")} usage grows more slowly as the
 {INPUT_DATA.key.get_reference(phrase="input")} grows.
+
+:::question
+Two {ALGORITHM.key.get_reference(phrase="algorithms")} reach the same {RESULT.key.get_reference(phrase="result")}: A uses 1,000 steps and B uses 10. Which has better performance?
+- A) A
+- B) B
+- C) Both equally
+- D) Neither
+Correct: B
+:::
 """
 
 

@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.model_parameter import MODEL_PARAMETER
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.output import OUTPUT
@@ -17,10 +18,10 @@ class _Context(Definition):
         return f"""
 The context is the {SEQUENCE.key.get_reference()} of {TOKEN.key.get_reference(phrase="tokens")} that a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}
-takes into account when it produces its {OUTPUT.key.get_reference(phrase="output")}. It is the entire view that the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has of a conversation: every
+takes into account when it produces its {OUTPUT.key.get_reference(phrase="output")}. Every
 {TOKEN.key.get_reference(phrase="token")} in the context can influence the
-{OUTPUT.key.get_reference(phrase="output")}, and nothing outside the context can.
+{OUTPUT.key.get_reference(phrase="output")}, but the {MODEL_PARAMETER.key.get_reference(phrase="parameters")} and rules
+used to choose the next {TOKEN.key.get_reference(phrase="token")} also influence it.
 The context starts with the {PROMPT.key.get_reference(phrase="prompt")} and grows with every
 {TOKEN.key.get_reference(phrase="token")} the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} generates.
@@ -35,6 +36,15 @@ the {TOKEN.key.get_reference(phrase="tokens")} of this
 the context consists of the {PROMPT.key.get_reference(phrase="prompt")} followed by `Bonjour`,
 and the next {TOKEN.key.get_reference(phrase="token")} is
 chosen based on this longer context.
+
+:::question
+After `Translate to French: hello` and then `Bonjour`, what can influence what comes next?
+- A) Every {TOKEN.key.get_reference(phrase="token")} in the context, the {MODEL_PARAMETER.key.get_reference(phrase="parameters")}, and the rules used to choose the next {TOKEN.key.get_reference(phrase="token")} can influence the {OUTPUT.key.get_reference(phrase="output")}
+- B) Only the {PROMPT.key.get_reference(phrase="prompt")}
+- C) Only the last {TOKEN.key.get_reference(phrase="token")}
+- D) {TOKEN.key.get_reference(phrase="Tokens")} outside the context
+Correct: A
+:::
 """
 
 

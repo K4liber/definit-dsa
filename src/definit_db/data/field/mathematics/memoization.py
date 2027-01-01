@@ -12,6 +12,7 @@ from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.optimization import OPTIMIZATION
 from definit_db.data.field.mathematics.overlapping_subproblems import OVERLAPPING_SUBPROBLEMS
 from definit_db.data.field.mathematics.performance import PERFORMANCE
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.recursion import RECURSION
 from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.solution import SOLUTION
@@ -46,6 +47,15 @@ and "Fn-2".
 Memoization {STORAGE.key.get_reference(phrase="stores")} each "Fn" the first time it is {COMPUTATION.key.get_reference(phrase="computed")}, so later {CALL.key.get_reference(phrase="calls")} with the 
 same "n" return the {STORAGE.key.get_reference(phrase="stored")} value instead of repeating the {RECURSION.key.get_reference(phrase="recursive")}
 {CALL.key.get_reference(phrase="calls")}.
+
+:::question
+`F(10)` is {COMPUTATION.key.get_reference(phrase="computed")} once, and a later request for `F(10)` returns the saved {RESULT.key.get_reference(phrase="result")} without {RECURSION.key.get_reference(phrase="recursion")}. Which option describes what memoization {STORAGE.key.get_reference(phrase="stores")}?
+- A) The {INPUT_DATA.key.get_reference(phrase="inputs")} only
+- B) Nothing
+- C) {RANDOMNESS.key.get_reference(phrase="Random")} values
+- D) The {RESULT.key.get_reference(phrase="results")} of expensive {FUNCTION.key.get_reference(phrase="function")} {CALL.key.get_reference(phrase="calls")}, returning the {STORAGE.key.get_reference(phrase="stored")} {RESULT.key.get_reference(phrase="result")} when the same {INPUT_DATA.key.get_reference(phrase="inputs")} occur again
+Correct: D
+:::
 """
 
 

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.object import OBJECT
 from definit_db.data.field.mathematics.operation import OPERATION
 from definit_db.data.field.mathematics.result import RESULT
 
@@ -18,6 +19,15 @@ The {RESULT.key.get_reference(phrase="result")} of applying the multiplication
 
 3 × 4 = 12, so 12 is the product of 3 and 4.
 2 × 5 × 3 = 30, so 30 is the product of 2, 5, and 3.
+
+:::question
+What is the product of 6 and 7?
+- A) 36
+- B) 42
+- C) 13
+- D) 1
+Correct: B
+:::
 """
 
 

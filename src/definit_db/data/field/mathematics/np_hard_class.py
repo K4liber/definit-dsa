@@ -38,7 +38,7 @@ A {PROBLEM.key.get_reference(phrase="problem")} is NP-Hard if every {PROBLEM.key
 {SOLUTION.key.get_reference("solve")} all {NP_CLASS.key.get_reference(phrase="NP")}
 {PROBLEM.key.get_reference(phrase="problems")} {EFFICIENCY.key.get_reference("efficiently")}. NP-Hard
 {PROBLEM.key.get_reference(phrase="problems")} are not necessarily in {NP_CLASS.key.get_reference(phrase="NP")}
-themselves - they may be even harder, with no way to verify {SOLUTION.key.get_reference("solutions")} quickly. The
+themselves - they may be even harder, and it may not be possible to verify their {SOLUTION.key.get_reference("solutions")} quickly. The
 {POLYNOMIAL_REDUCTION.key.get_reference(phrase="polynomial reduction")} is used as a theoretical tool to prove {COMPLEXITY.key.get_reference(phrase="hardness")}, not to
 {SOLUTION.key.get_reference("solve")} {PROBLEM.key.get_reference(phrase="problems")}. The size of the
 {INPUT_DATA.key.get_reference(phrase="input data")} determines the {COMPLEXITY.key.get_reference(phrase="complexity")} of
@@ -78,6 +78,15 @@ This consequence makes such an {ALGORITHM.key.get_reference(phrase="algorithm")}
 also does not need to be in {NP_CLASS.key.get_reference(phrase="NP")}:
 {NP_CLASS.key.get_reference(phrase="NP")}-{COMPLEXITY.key.get_reference(phrase="hardness")} does not require H's own {SOLUTION.key.get_reference("solutions")} to
 be verifiable in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}.
+
+:::question
+To prove that {PROBLEM.key.get_reference(phrase="problem")} H is NP-Hard using a known NP-Hard {PROBLEM.key.get_reference(phrase="problem")} G, which {REDUCTION.key.get_reference(phrase="reduction")} suffices?
+- A) {REDUCTION.key.get_reference(phrase="Reduce")} H to G in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}
+- B) {REDUCTION.key.get_reference(phrase="Reduce")} G to H in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}
+- C) {SOLUTION.key.get_reference(phrase="Solve")} H in {POLYNOMIAL.key.get_reference(phrase="polynomial")} {TIME_COMPLEXITY.key.get_reference(phrase="time")}
+- D) Prove that H is in {NP_CLASS.key.get_reference(phrase="NP")}
+Correct: B
+:::
 """
 
 

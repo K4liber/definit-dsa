@@ -9,6 +9,7 @@ from definit_db.data.field.mathematics.in_degree import IN_DEGREE
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.result import RESULT
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.topological_sort import TOPOLOGICAL_SORT
 
 
@@ -39,6 +40,15 @@ Step 3: Pick C ({IN_DEGREE.key.get_reference(phrase="in-degree")} 0) → remove 
 Step 4: Pick D ({IN_DEGREE.key.get_reference(phrase="in-degree")} 0) → done
 
 {RESULT.key.get_reference(phrase="Result")}: [A, B, C, D] ✓
+
+:::question
+How does Kahn's {ALGORITHM.key.get_reference(phrase="algorithm")} perform {TOPOLOGICAL_SORT.key.get_reference(phrase="topological sorting")} of a {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="directed acyclic graph")}?
+- A) It repeatedly chooses the {NODE.key.get_reference(phrase="node")} with the highest {IN_DEGREE.key.get_reference(phrase="in-degree")}
+- B) It {SORTING.key.get_reference(phrase="sorts")} {NODE.key.get_reference(phrase="nodes")} alphabetically
+- C) It repeatedly chooses a {NODE.key.get_reference(phrase="node")} with {IN_DEGREE.key.get_reference(phrase="in-degree")} zero, appends it to the {ORDER.key.get_reference(phrase="ordering")}, and removes its outgoing {EDGE.key.get_reference(phrase="edges")}
+- D) It removes all {EDGE.key.get_reference(phrase="edges")} first
+Correct: C
+:::
 """
 
 

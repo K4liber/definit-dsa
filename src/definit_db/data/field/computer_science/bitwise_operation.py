@@ -29,6 +29,15 @@ Applying the bitwise {AND_OPERATOR.key.get_reference(phrase="AND")} {OPERATION.k
 to 1010 and 1100 produces 1000: each {OUTPUT.key.get_reference(phrase="output")}
 {BIT.key.get_reference(phrase="bit")} is 1 only where both corresponding
 {INPUT_DATA.key.get_reference(phrase="input")} {BIT.key.get_reference(phrase="bits")} are 1.
+
+:::question
+What does applying bitwise {AND_OPERATOR.key.get_reference(phrase="AND")} to 1010 and 0110 produce?
+- A) 1010
+- B) 0010
+- C) 1110
+- D) 0100
+Correct: B
+:::
 """
 
 

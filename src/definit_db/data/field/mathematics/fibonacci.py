@@ -42,6 +42,15 @@ First few {TERM.key.get_reference(phrase="terms")} of the Fibonacci {SEQUENCE.ke
   F6 = F5 + F4 = 5 + 3 = 8
 
 The {SEQUENCE.key.get_reference()} begins with: 0, 1, 1, 2, 3, 5, 8.
+
+:::question
+Using the same rule, what is F7?
+- A) 11
+- B) 12
+- C) 13
+- D) 15
+Correct: C
+:::
 """
 
 

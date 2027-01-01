@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.bit import BIT
+from definit_db.data.field.computer_science.computer import COMPUTER
 from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.unsigned_integer import UNSIGNED_INTEGER
 from definit_db.data.field.mathematics.operation import OPERATION
@@ -28,6 +29,15 @@ For example, the 8-{BIT.key.get_reference(phrase="bit")}
 possible values (0 through 255), a {SET.key.get_reference(phrase="set")} of allowed
 {OPERATION.key.get_reference(phrase="operations")} such as addition and comparison, and a representation as a
 {SEQUENCE.key.get_reference(phrase="sequence")} of 8 {BIT.key.get_reference(phrase="bits")}.
+
+:::question
+A 3-{BIT.key.get_reference(phrase="bit")} {UNSIGNED_INTEGER.key.get_reference(phrase="unsigned integer")} type uses the same representation rule. Which values can it represent?
+- A) 0 through 7
+- B) 0 through 3
+- C) 1 through 7
+- D) 0 through 8
+Correct: A
+:::
 """
 
 

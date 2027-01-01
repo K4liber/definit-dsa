@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.data import DATA
+from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.call import CALL
 from definit_db.data.field.mathematics.computation import COMPUTATION
@@ -35,6 +36,15 @@ kept in a cache so that a
 {SQUARE_ROOT.key.get_reference(phrase="square root")} of 2 is a hit on every {CALL.key.get_reference(phrase="call")} after
 the first. The first lookup {COMPUTATION.key.get_reference(phrase="computes")} the value and {STORAGE.key.get_reference(phrase="stores")} it (a miss); each
 later lookup returns the cached value immediately instead of {COMPUTATION.key.get_reference(phrase="recomputing")} it.
+
+:::question
+The first request already placed a value in the cache. What happens on the second request for that value?
+- A) The {DATA.key.get_reference(phrase="data")} must be fetched from the original source
+- B) The cache is cleared
+- C) The {DATA.key.get_reference(phrase="data")} is found in the cache and retrieved quickly without accessing slower {STORAGE.key.get_reference(phrase="storage")}
+- D) The {PROGRAM.key.get_reference(phrase="program")} stops
+Correct: C
+:::
 """
 
 

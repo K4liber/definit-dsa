@@ -38,6 +38,15 @@ To check whether the third {BIT.key.get_reference(phrase="bit")} of `1010` is se
 {BIT.key.get_reference("bit")}, a mask `0100` is applied with a {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {OR_OPERATOR.key.get_reference(phrase="OR")}:
 `1010 OR 0100` yields `1110`, turning the
 {BIT.key.get_reference(phrase="bit")} on without changing the others.
+
+:::question
+Applying mask `0010` with {BITWISE_OPERATION.key.get_reference(phrase="bitwise")} {AND_OPERATOR.key.get_reference(phrase="AND")} to `1010` yields which {BINARY_REPRESENTATION.key.get_reference(phrase="binary representation")}?
+- A) `0000`
+- B) `0010`
+- C) `1000`
+- D) `1011`
+Correct: B
+:::
 """
 
 

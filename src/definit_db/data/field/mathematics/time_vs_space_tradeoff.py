@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.collection import COLLECTION
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.lookup_table import LOOKUP_TABLE
 from definit_db.data.field.mathematics.problem import PROBLEM
+from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.trade_off import TRADE_OFF
@@ -52,6 +53,15 @@ Spending {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} extra {SPACE_COMPLEXI
 (option B) reduces each query from {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}. 
 Which option is better depends on whether {SPACE_COMPLEXITY.key.get_reference("memory")} 
 or speed is the {BOTTLENECK.key.get_reference()} for the given {PROBLEM.key.get_reference(phrase="problem")}.
+
+:::question
+Answering many membership queries by {STORAGE.key.get_reference(phrase="storing")} {RESULT.key.get_reference(phrase="results")} instead of checking again on every query illustrates what?
+- A) A time vs space trade-off
+- B) A {BOTTLENECK.key.get_reference(phrase="bottleneck")}
+- C) A {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} that never changes
+- D) Using {AUXILIARY_SPACE.key.get_reference(phrase="extra space")} without {STORAGE.key.get_reference(phrase="storing")} {RESULT.key.get_reference(phrase="results")}
+Correct: A
+:::
 """
 
 

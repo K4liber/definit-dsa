@@ -25,6 +25,15 @@ up to {REORDERING.key.get_reference("reordering")}.
 
 Both are {PRODUCT.key.get_reference("products")} of {PRIME_NUMBER.key.get_reference("prime numbers")}, and
 no other such representation exists (up to {REORDERING.key.get_reference(phrase="reordering")}).
+
+:::question
+What is the prime factorization of 18?
+- A) 2 × 9
+- B) 3 × 6
+- C) 2 × 3 × 3
+- D) 1 × 18
+Correct: C
+:::
 """
 
 

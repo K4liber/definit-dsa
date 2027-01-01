@@ -31,6 +31,15 @@ A {PROGRAM.key.get_reference(phrase="program")} that divides 100 by a
 {PROGRAM.key.get_reference(phrase="program")} crashes at that line; with a guard such as an
 {ASSERTION.key.get_reference(phrase="assertion")} or a {CONDITION.key.get_reference(phrase="conditional")}
 check, the {BUG.key.get_reference(phrase="error")} can be caught and handled gracefully instead.
+
+:::question
+A {PROGRAM.key.get_reference(phrase="program")} divides 50 by count. Which {CONDITION.key.get_reference(phrase="condition")} check avoids a division-by-zero crash?
+- A) Increase 50
+- B) Check whether count is 0 before dividing
+- C) Make it longer
+- D) Make count negative
+Correct: B
+:::
 """
 
 

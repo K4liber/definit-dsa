@@ -13,6 +13,15 @@ The diameter of a circle is the distance straight across it through its center.
 ---
 
 If the center is 5 {UNIT.key.get_reference(phrase="units")} from the circle, the diameter is 5 + 5 = 10 {UNIT.key.get_reference(phrase="units")}.
+
+:::question
+If the center is 7 {UNIT.key.get_reference(phrase="units")} from the circle, what is the diameter?
+- A) 7 {UNIT.key.get_reference(phrase="units")}
+- B) 10.5 {UNIT.key.get_reference(phrase="units")}
+- C) 14 {UNIT.key.get_reference(phrase="units")}
+- D) 49 {UNIT.key.get_reference(phrase="units")}
+Correct: C
+:::
 """
 
 

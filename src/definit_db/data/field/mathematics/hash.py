@@ -25,6 +25,15 @@ A hash is a fixed-size value used as a compact representation of an
 The short code "a1b2c3" could serve as a hash of a long document: it is a small, fixed-size value standing in
 for a much larger {OBJECT.key.get_reference(phrase="object")}.
 Because the hash is much smaller than the document, two different documents may share the same hash.
+
+:::question
+If every document had a different hash, how many possible hashes would be needed for 100 documents?
+- A) At least 100
+- B) Fewer than 100
+- C) Exactly 1
+- D) Any number
+Correct: A
+:::
 """
 
 

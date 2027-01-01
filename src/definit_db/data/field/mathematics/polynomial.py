@@ -43,6 +43,15 @@ Evaluating it at x=4 using the {OPERATION.key.get_reference("operations")} of th
 
 Non-example: 3/x is not a polynomial because the {EXPONENT.key.get_reference(phrase="exponent")} of x is -1,
 which is not a non-negative {INTEGER.key.get_reference("integer")}.
+
+:::question
+Which {EXPRESSION.key.get_reference(phrase="expression")} is a polynomial?
+- A) 2/x
+- B) x^-1
+- C) 4x^3 + 2
+- D) 3x^-2
+Correct: C
+:::
 """
 
 

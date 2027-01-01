@@ -45,6 +45,15 @@ Build a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.ge
 difference is 1, so the
 {TREE.key.get_reference(phrase="tree")} is a balanced binary
 tree.
+
+:::question
+At a {NODE.key.get_reference(phrase="node")}, the left {SUBTREE.key.get_reference(phrase="subtree")} has {TREE_HEIGHT.key.get_reference(phrase="height")} 2 and the right {SUBTREE.key.get_reference(phrase="subtree")} has {TREE_HEIGHT.key.get_reference(phrase="height")} 0. Is the {TREE.key.get_reference(phrase="tree")} balanced?
+- A) Yes, because the difference is 1
+- B) No, because the {TREE_HEIGHT.key.get_reference(phrase="height")} difference is 2
+- C) Yes, because both {SUBTREE.key.get_reference(phrase="subtrees")} exist
+- D) No, because every {NODE.key.get_reference(phrase="node")} has two {CHILD.key.get_reference(phrase="children")}
+Correct: B
+:::
 """
 
 

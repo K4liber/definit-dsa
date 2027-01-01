@@ -24,6 +24,15 @@ The {EXPRESSION.key.get_reference(phrase="expression")} "3 4 +" is written in Re
 applying the addition
 {OPERATION.key.get_reference(phrase="operation")} to the {OPERAND.key.get_reference(phrase="operands")} 3 and 4,
 which gives 7.
+
+:::question
+In Reverse Polish notation, what is the value of the {EXPRESSION.key.get_reference(phrase="expression")} "8 3 -"?
+- A) 5
+- B) 11
+- C) -5
+- D) 3
+Correct: A
+:::
 """
 
 

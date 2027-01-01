@@ -36,6 +36,15 @@ Finding a {PATH.key.get_reference()} from A to F in the {GRAPH.key.get_reference
 
   C and D are {ADJACENT.key.get_reference(phrase="adjacent")} → searches meet → 
   {PATH.key.get_reference("path")}: A → B → C → D → E → F
+
+:::question
+One search runs forward from A and another backward from F until the {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} meet. Which option describes this technique?
+- A) It searches only from the start
+- B) It searches only from the goal
+- C) It checks every {PATH.key.get_reference(phrase="path")} exhaustively
+- D) It runs a search forward from the start and backward from the goal, stopping when the two {SEARCH_FRONTIER.key.get_reference(phrase="frontiers")} meet
+Correct: D
+:::
 """
 
 

@@ -31,6 +31,15 @@ approaches the number
 1, even though f(0) itself is undefined. We write lim(x → 0) ({SINE.key.get_reference(phrase="sin")} x) / x = 1: 1
 is the limit, the value being
 approached, regardless of whether the {FUNCTION.key.get_reference(phrase="function")} ever takes that value.
+
+:::question
+As x approaches 2, `f(x)` approaches 5, but `f(2) = 9`. What is the limit as x approaches 2?
+- A) `2`
+- B) `5`
+- C) `9`
+- D) `0`
+Correct: B
+:::
 """
 
 

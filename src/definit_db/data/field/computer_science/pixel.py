@@ -22,6 +22,15 @@ The smallest addressable unit in a digital image, typically {STORAGE.key.get_ref
 In a photo that is 1920 by 1080, each pixel contributes one tiny part of the
 overall {INFORMATION.key.get_reference()}; changing many pixels changes what
 the image looks like.
+
+:::question
+How many pixels are in a 100 × 50 image?
+- A) 5,000
+- B) 150
+- C) 500
+- D) 10,000
+Correct: A
+:::
 """
 
 

@@ -23,6 +23,15 @@ The height of a {ROOT.key.get_reference(phrase="rooted")} {TREE.key.get_referenc
 A {TREE.key.get_reference(phrase="tree")} with just a {ROOT.key.get_reference(phrase="root")} has height 0. If
 its longest {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to a
 {LEAF.key.get_reference(phrase="leaf")} is `A → B → C`, its height is 2.
+
+:::question
+If the longest {PATH.key.get_reference(phrase="path")} from {ROOT.key.get_reference(phrase="root")} to {LEAF.key.get_reference(phrase="leaf")} is A → B → C → D, what is the {TREE.key.get_reference(phrase="tree")}'s height?
+- A) 2
+- B) 3
+- C) 4
+- D) 0
+Correct: B
+:::
 """
 
 

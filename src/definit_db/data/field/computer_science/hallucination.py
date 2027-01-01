@@ -35,6 +35,15 @@ Asked `Who wrote the novel The Silent Marsh?`, a {MACHINE_LEARNING_MODEL.key.get
 answer `The Silent Marsh was written by the
 novelist Anna Kovic in 1987`. Neither the book nor the author exists: the answer is only a plausible
 continuation of the question, written in the same confident tone as a correct answer.
+
+:::question
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} confidently names a book and author that do not exist. Which option explains why this can happen?
+- A) They check facts carefully
+- B) They are always wrong
+- C) They run out of memory
+- D) They choose {TOKEN.key.get_reference(phrase="tokens")} based on {PROBABILITY.key.get_reference(phrase="probability")}, not on a check of facts
+Correct: D
+:::
 """
 
 

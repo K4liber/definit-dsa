@@ -58,6 +58,15 @@ adds the new {RESULT.key.get_reference(phrase="results")} to the {CONTEXT.key.ge
 
 4. The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} writes the final answer. The
 {LOOP.key.get_reference(phrase="loop")} ends.
+
+:::question
+In an agent {LOOP.key.get_reference(phrase="loop")}, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} repeats a search because a document is outdated. What is added to the {CONTEXT.key.get_reference(phrase="context")} before the final answer?
+- A) The new search {RESULT.key.get_reference(phrase="results")}
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- C) Deleted {TOOL.key.get_reference(phrase="tools")}
+- D) Nothing
+Correct: A
+:::
 """
 
 

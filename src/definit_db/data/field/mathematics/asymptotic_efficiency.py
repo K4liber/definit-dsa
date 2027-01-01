@@ -46,6 +46,15 @@ For small n the difference is negligible. As n grows, it becomes decisive — th
 {RESOURCES.key.get_reference(phrase="resources")} of the {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} one. Asymptotic
 efficiency captures exactly this: how {RESOURCES.key.get_reference(phrase="resource")} usage scales as n grows without
 {BOUND.key.get_reference(phrase="bound")}.
+
+:::question
+As {INPUT_DATA.key.get_reference(phrase="input")} grows, which {ALGORITHM.key.get_reference(phrase="algorithm")} scales better: `O(n²)` or `O(n)`?
+- A) The `O(n²)` {ALGORITHM.key.get_reference(phrase="algorithm")}
+- B) The `O(n)` {ALGORITHM.key.get_reference(phrase="algorithm")}
+- C) Both equally
+- D) It cannot be determined
+Correct: B
+:::
 """
 
 

@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.problem import PROBLEM
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 
 
@@ -28,6 +29,15 @@ A single execution of a {SEQUENCE.key.get_reference()} of
 
 Counting from 1 to 3 takes three iterations: one
 {INSTRUCTION.key.get_reference("instruction")} carried out for each number.
+
+:::question
+An {INSTRUCTION.key.get_reference(phrase="instruction")} is carried out once for each even number from 2 through 10. How many times is it carried out?
+- A) 4
+- B) 5
+- C) 6
+- D) 10
+Correct: B
+:::
 """
 
 

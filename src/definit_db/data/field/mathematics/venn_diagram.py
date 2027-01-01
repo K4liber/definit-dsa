@@ -25,6 +25,15 @@ For {SET.key.get_reference(phrase="sets")} A = (1, 2, 3) and B = (2, 3, 4), a Ve
 overlapping circles. The overlapping region represents their {INTERSECTION.key.get_reference(phrase="intersection")}
 (2, 3), while the entire area covered by both circles together represents their
 {UNION.key.get_reference(phrase="union")} (1, 2, 3, 4).
+
+:::question
+For {SET.key.get_reference(phrase="sets")} A = (1, 2, 5) and B = (2, 4, 5), which {SET.key.get_reference(phrase="set")} is their {INTERSECTION.key.get_reference(phrase="intersection")}?
+- A) (1, 2)
+- B) (2, 5)
+- C) (1, 2, 4, 5)
+- D) (4, 5)
+Correct: B
+:::
 """
 
 

@@ -24,6 +24,15 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 visits the left {SUBTREE.key.get_reference("subtree")} first ("B"), then the {NODE.key.get_reference(phrase="node")}
 itself ("A"), and finally the right {SUBTREE.key.get_reference(phrase="subtree")} ("C"), reporting the
 {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "B", "A", "C".
+
+:::question
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has left {CHILD.key.get_reference(phrase="child")} Y and right {CHILD.key.get_reference(phrase="child")} Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, in which {ORDER.key.get_reference(phrase="order")} does an in-order traversal report the {NODE.key.get_reference(phrase="nodes")}?
+- A) X, Y, Z, W
+- B) Y, X, W, Z
+- C) Y, X, Z, W
+- D) W, Z, Y, X
+Correct: B
+:::
 """
 
 

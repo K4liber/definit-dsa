@@ -19,6 +19,15 @@ Natural numbers: 0, 1, 2, 3, 4, 5, ...
 
 -1 and -5 are not natural numbers — they are negative.
 1.5 and {PI.key.get_reference(phrase="π")} are not natural numbers either — a natural number has no fractional part.
+
+:::question
+Which of the following is not a natural number?
+- A) 6
+- B) 7
+- C) 2.5
+- D) 8
+Correct: C
+:::
 """
 
 

@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.computer_science.zero_shot_prompting import ZERO_SHOT_PROMPTING
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.instruction import INSTRUCTION
 
 
 class _FewShotPrompting(Definition):
@@ -35,6 +36,15 @@ the new {INPUT_DATA.key.get_reference(phrase="input")} `Review: The best purchas
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} continues with `positive`, copying the format of the
 examples, a sentiment after the word `Sentiment:`, instead of
 answering in a full sentence.
+
+:::question
+A {PROMPT.key.get_reference(phrase="prompt")} contains one completed example before a new {INPUT_DATA.key.get_reference(phrase="input")}. Which option best classifies this {PROMPT.key.get_reference(phrase="prompt")}?
+- A) A small number of examples of the task, each with its correct {COMPLETION.key.get_reference(phrase="completion")}
+- B) No {INSTRUCTION.key.get_reference(phrase="instruction")}
+- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- D) A new language
+Correct: A
+:::
 """
 
 

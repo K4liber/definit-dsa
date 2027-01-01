@@ -10,6 +10,7 @@ from definit.definition.definition_group import DefinitionGroup
 
 from definit_db.data.field.index import get_index
 from definit_db.data.group import get_groups
+from definit_db.questions import validate_questions
 
 _REFERENCE_PATTERN = re.compile(r"\[(?:.*?)\]\((.*?)\)")
 
@@ -39,8 +40,8 @@ def verify_definitions_package(definitions_path: Path) -> None:
 
 
 def serialize() -> Path:
-    # Write Markdown files for every definition
     all_definitions = topological_sort(definitions=list(get_index().values()))
+    validate_questions(all_definitions)
 
     groups: set[DefinitionGroup] = set(get_groups())
 

@@ -32,6 +32,15 @@ branch holds its own {SEQUENCE.key.get_reference("sequence")} of
 {INSTRUCTION.key.get_reference("instructions")}, and exactly one of the two
 {SEQUENCE.key.get_reference("sequences")} runs on any given execution — the choice between them is what makes 
 the {PROGRAM.key.get_reference(phrase="program")}'s behavior depend on its {INPUT_DATA.key.get_reference("input")}.
+
+:::question
+An {IF_STATEMENT.key.get_reference(phrase="if-statement")} has a {CONDITION.key.get_reference(phrase="condition")} that is true, false, true across three runs. How many times does each branch run?
+- A) The true branch once and the false branch twice
+- B) The true branch twice and the false branch once
+- C) The true branch three times and the false branch never
+- D) Both branches three times
+Correct: B
+:::
 """
 
 

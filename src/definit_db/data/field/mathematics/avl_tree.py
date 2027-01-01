@@ -42,6 +42,15 @@ becomes the {ROOT.key.get_reference(phrase="root")} with "1" and "3" as its
 {CHILD.key.get_reference(phrase="children")}, restoring the {TREE_HEIGHT.key.get_reference(phrase="height")}
 difference to at
 most one.
+
+:::question
+After an insertion, a {NODE.key.get_reference(phrase="node")} has a left {SUBTREE.key.get_reference(phrase="subtree")} of {TREE_HEIGHT.key.get_reference(phrase="height")} 3 and a right {SUBTREE.key.get_reference(phrase="subtree")} of {TREE_HEIGHT.key.get_reference(phrase="height")} 1. Does this satisfy the {BALANCED_BINARY_TREE.key.get_reference(phrase="balance")} rule?
+- A) Yes, the difference is 1
+- B) No, the difference is 2
+- C) No, the difference is 3
+- D) Yes, they are equal
+Correct: B
+:::
 """
 
 

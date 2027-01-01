@@ -23,6 +23,15 @@ A positive {INTEGER.key.get_reference("integer")} greater than 1 that is not a
 
 2, 3, 5, and 7 are not composite numbers — they are {PRIME_NUMBER.key.get_reference("prime numbers")}.
 1 is not composite either, since it has no positive {DIVISOR.key.get_reference(phrase="divisor")} other than itself.
+
+:::question
+Which number is composite?
+- A) 11
+- B) 13
+- C) 15
+- D) 17
+Correct: C
+:::
 """
 
 

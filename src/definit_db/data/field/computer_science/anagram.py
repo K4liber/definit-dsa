@@ -29,6 +29,15 @@ is a {REORDERING.key.get_reference(phrase="reordering")} of `listen`. The
 {STRING.key.get_reference(phrase="strings")} `hello` and `world` are not anagrams, since they contain different
 {CHARACTER.key.get_reference(phrase="characters")} and therefore different
 {MULTISET.key.get_reference(phrase="multisets")}.
+
+:::question
+Are the {STRING.key.get_reference(phrase="strings")} `cart` and `tract` anagrams?
+- A) Yes, one is a {REORDERING.key.get_reference(phrase="reordering")} of the other's {CHARACTER.key.get_reference(phrase="characters")}
+- B) No, their lengths differ
+- C) No, they do not rhyme
+- D) No, their {MULTISET.key.get_reference(phrase="multisets")} differ
+Correct: A
+:::
 """
 
 

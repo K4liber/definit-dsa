@@ -31,6 +31,15 @@ The divisors of 12 are 1, 2, 3, 4, 6, and 12, since 12 = 1×12 = 2×6 = 3×4. Ea
 By contrast, 5 is not a divisor of 12: 12 ÷ 5 leaves remainder 2, so 5 does not divide 12.
 
 A divisor of 7 is 1 (since 7 = 1 × 7), and 7 itself is also a divisor (since 7 = 7 × 1).
+
+:::question
+Which of the following divides 20 with no remainder?
+- A) 6
+- B) 8
+- C) 10
+- D) 12
+Correct: C
+:::
 """
 
 

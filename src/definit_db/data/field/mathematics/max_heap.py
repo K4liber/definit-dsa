@@ -30,6 +30,15 @@ is greater than or equal to its
 {CHILD.key.get_reference(phrase="children")}'s ("9" ≥ "7" and "6"; "7" ≥ "3" and "5"), so the largest
 {ITEM.key.get_reference(phrase="element")} "9" sits at the {ROOT.key.get_reference(phrase="root")} and can be read in a
 single step.
+
+:::question
+A max-heap contains values 4, 6, and 2, with {ROOT.key.get_reference(phrase="root")} 4 and {CHILD.key.get_reference(phrase="children")} 6 and 2. Which {ITEM.key.get_reference(phrase="element")} must move to the {ROOT.key.get_reference(phrase="root")} to satisfy the property?
+- A) 2
+- B) 4
+- C) 6
+- D) 12
+Correct: C
+:::
 """
 
 

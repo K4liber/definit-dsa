@@ -13,6 +13,7 @@ from definit_db.data.field.mathematics.call import CALL
 from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.last_in_first_out import LAST_IN_FIRST_OUT
 from definit_db.data.field.mathematics.order import ORDER
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _StackMemory(Definition):
@@ -20,7 +21,7 @@ class _StackMemory(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A region of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} used for static {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} during
+A region of {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")} used for automatic {MEMORY_ALLOCATION.key.get_reference(phrase="memory allocation")} during
 {PROGRAM.key.get_reference()} execution. It {STORAGE.key.get_reference(phrase="stores")} {DATA.key.get_reference()} in a
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last in first out")} {ORDER.key.get_reference(phrase="order")}, automatically {MEMORY_ALLOCATION.key.get_reference(phrase="allocating")} and
 {DEALLOCATION.key.get_reference(phrase="deallocating")} memory as {FUNCTION.key.get_reference("functions")} are {CALL.key.get_reference(phrase="called")}
@@ -40,6 +41,15 @@ The local {DATA.key.get_reference(phrase="data")} of each {FUNCTION.key.get_refe
 soon as that {FUNCTION.key.get_reference(phrase="function")} returns, which is what makes the
 {ORDER.key.get_reference(phrase="ordering")}
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last-in-first-out")}.
+
+:::question
+{FUNCTION.key.get_reference(phrase="Function")} A {CALL.key.get_reference(phrase="calls")} {FUNCTION.key.get_reference(phrase="function")} B, which {CALL.key.get_reference(phrase="calls")} C, which {CALL.key.get_reference(phrase="calls")} D. After D returns, which {FUNCTION.key.get_reference(phrase="function")}'s local {DATA.key.get_reference(phrase="data")} is removed next when it returns?
+- A) A
+- B) B
+- C) C
+- D) D
+Correct: C
+:::
 """
 
 

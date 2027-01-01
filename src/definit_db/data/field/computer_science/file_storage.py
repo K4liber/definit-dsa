@@ -22,6 +22,15 @@ On a laptop, saving a text document places its {DATA.key.get_reference(phrase="d
 {DISK.key.get_reference(phrase="disk")}. Reopening the document later reads that file back from the
 {DISK.key.get_reference(phrase="disk")}, and the content survives shutdown because
 {DISK.key.get_reference(phrase="disk")} {STORAGE.key.get_reference(phrase="storage")} is persistent.
+
+:::question
+A {PROGRAM.key.get_reference(phrase="program")} saves a document under the name `report` and later reads `report` again. Which option describes what file storage allows?
+- A) Only write {DATA.key.get_reference(phrase="data")} once
+- B) Locate, read, and update {DATA.key.get_reference(phrase="data")} by name rather than by physical location on the {DISK.key.get_reference(phrase="disk")}
+- C) Access {DATA.key.get_reference(phrase="data")} only by physical location
+- D) Delete all {DATA.key.get_reference(phrase="data")} on shutdown
+Correct: B
+:::
 """
 
 

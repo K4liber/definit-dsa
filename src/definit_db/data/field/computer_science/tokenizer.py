@@ -35,6 +35,15 @@ with this tokenizer expects exactly these numbers for this text. Using the
 of a different tokenizer would give the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 numbers that do not match the
 text.
+
+:::question
+Using the same tokenizer, which {TOKEN.key.get_reference(phrase="token")} ids may it return for `nap cat`?
+- A) `6849`, `5528`
+- B) `5528`, `6849`
+- C) `6849` only
+- D) `5528` only
+Correct: B
+:::
 """
 
 

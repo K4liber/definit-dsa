@@ -50,6 +50,15 @@ When n = 1 000, total work is about 5(1 000 000) + ..., which is about 5 000 000
 more than 99.9%.
 
 For large n, only the growth rate of the leading {TERM.key.get_reference(phrase="term")} matters — hence O(n²).
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} performs exactly 4n³ + 7n + 2 {OPERATION.key.get_reference(phrase="operations")} for {INPUT_DATA.key.get_reference(phrase="input data")} of size n. What is its asymptotic runtime?
+- A) {BIG_O_NOTATION.key.get_reference(phrase="O(n)")}
+- B) O(n²)
+- C) O(n³)
+- D) O(4n³ + 7n + 2)
+Correct: C
+:::
 """
 
 

@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.artificial_intelligence import ARTIF
 from definit_db.data.field.computer_science.code import CODE
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.text_generation import TEXT_GENERATION
 from definit_db.data.field.computer_science.training_data import TRAINING_DATA
 
@@ -18,9 +19,8 @@ class _GenerativeAi(Definition):
 Generative AI is the part of
 {ARTIFICIAL_INTELLIGENCE.key.get_reference(phrase="artificial intelligence")} that produces new content in
 response to a request: text, images, audio, or {CODE.key.get_reference()}. A generative
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} does not look the
-answer up in a database. It creates the content step by step, based on patterns that it learned from its
-{TRAINING_DATA.key.get_reference(phrase="training data")}. For text, this is the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} creates the content step by step, based on patterns that it learned from its
+{TRAINING_DATA.key.get_reference(phrase="training data")}, rather than only returning a {STORAGE.key.get_reference(phrase="stored")} answer. For text, this is the
 {TEXT_GENERATION.key.get_reference(phrase="text generation")} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}. For images, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} creates a new picture that
@@ -33,6 +33,15 @@ produces new lines that no one has written
 before. Asked for `a red bicycle on a beach`, a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} for
 images produces a new picture that shows exactly
 this, although no such picture is in its {TRAINING_DATA.key.get_reference(phrase="training data")}.
+
+:::question
+Which option best shows generative AI?
+- A) An existing document
+- B) New lines of text
+- C) A repeated text
+- D) A row of numbers
+Correct: B
+:::
 """
 
 

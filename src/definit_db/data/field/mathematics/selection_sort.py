@@ -39,6 +39,15 @@ swap it into the next {SORTING.key.get_reference(phrase="sorted")} position:
 
 
 {RESULT.key.get_reference(phrase="Result")}: [1, 2, 3, 4]
+
+:::question
+Using selection sort on the {SEQUENCE.key.get_reference(phrase="sequence")} [3, 1, 2], what {RESULT.key.get_reference(phrase="result")} follows after the first minimum is moved to the front?
+- A) [1, 3, 2]
+- B) [1, 2, 3]
+- C) [3, 1, 2]
+- D) [2, 1, 3]
+Correct: A
+:::
 """
 
 

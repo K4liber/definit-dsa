@@ -33,6 +33,15 @@ The same request takes longer when the {PROMPT.key.get_reference(phrase="prompt"
 {COMPLETION.key.get_reference(phrase="completion")} has more {TOKEN.key.get_reference(phrase="tokens")}. It takes less
 time when the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} runs on faster
 {HARDWARE.key.get_reference(phrase="hardware")}.
+
+:::question
+A {PROMPT.key.get_reference(phrase="prompt")} is sent at 2 seconds, and the complete {COMPLETION.key.get_reference(phrase="completion")} arrives at 7 seconds. What is the latency?
+- A) 2 seconds
+- B) 5 seconds
+- C) 7 seconds
+- D) 9 seconds
+Correct: B
+:::
 """
 
 

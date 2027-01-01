@@ -31,6 +31,15 @@ Merge the {SEQUENCE.key.get_reference("sequences")} ("1", "3") and ("2", "4") in
 {INPUT_DATA.key.get_reference(phrase="inputs")} while keeping
 each {INPUT_DATA.key.get_reference(phrase="input")}'s internal {ORDER.key.get_reference(phrase="order")}: "1" still
 precedes "3", and "2" still precedes "4".
+
+:::question
+Merging {SEQUENCE.key.get_reference(phrase="sequences")} (1, 5) and (2, 3) while preserving the internal {ORDER.key.get_reference(phrase="order")} of each {INPUT_DATA.key.get_reference(phrase="input")}, which {RESULT.key.get_reference(phrase="result")} is valid?
+- A) 1, 2, 3, 5
+- B) 1, 3, 2, 5
+- C) 5, 1, 2, 3
+- D) 2, 1, 5, 3
+Correct: A
+:::
 """
 
 

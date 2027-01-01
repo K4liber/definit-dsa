@@ -7,8 +7,11 @@ from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.function import FUNCTION
+from definit_db.data.field.mathematics.information import INFORMATION
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.metric import METRIC
+from definit_db.data.field.mathematics.probability import PROBABILITY
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
 
@@ -37,6 +40,15 @@ number per {INPUT_DATA.key.get_reference(phrase="input")}: "3"
 numbers require "3" {STORAGE.key.get_reference(phrase="stored")} numbers and "6"
 numbers require "6", so its space complexity grows in direct proportion to the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} {STORAGE.key.get_reference(phrase="stores")} 2 extra numbers per {INPUT_DATA.key.get_reference(phrase="input")}. How many extra numbers does it {STORAGE.key.get_reference(phrase="store")} for 5 {INPUT_DATA.key.get_reference(phrase="inputs")}?
+- A) 5
+- B) 7
+- C) 10
+- D) 25
+Correct: C
+:::
 """
 
 

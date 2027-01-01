@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.right_shift import RIGHT_SHIFT
 from definit_db.data.field.computer_science.unsigned_integer import UNSIGNED_INTEGER
 from definit_db.data.field.mathematics.exponentiation import EXPONENTIATION
 from definit_db.data.field.mathematics.integer import INTEGER
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _LogicalRightShift(Definition):
@@ -36,6 +37,15 @@ The 8-{BIT.key.get_reference(phrase="bit")} value 10000000 (128 as
 {UNSIGNED_INTEGER.key.get_reference(phrase="unsigned")}) shifted right by two with logical shift
 gives 00100000 (32): two zeros enter from the left, and the original sign {BIT.key.get_reference(phrase="bit")} is
 treated as ordinary {DATA.key.get_reference(phrase="data")}.
+
+:::question
+What is the 8-{BIT.key.get_reference(phrase="bit")} value after a logical right shift of 10000000 by 1?
+- A) 10000000
+- B) 01000000
+- C) 11000000
+- D) 00100000
+Correct: B
+:::
 """
 
 

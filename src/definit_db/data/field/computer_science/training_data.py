@@ -16,10 +16,10 @@ class _TrainingData(Definition):
 Training data is the {DATASET.key.get_reference()} that a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine learning model")} is
 {TRAINING.key.get_reference(phrase="trained")} on: the {COLLECTION.key.get_reference()} of examples from which the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns. The training data determines what the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns. The training data shapes what the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can learn. Patterns, errors, and
 {BIAS.key.get_reference(phrase="biases")} that are present in
-the training data are learned as well, and what is not in the training data cannot be learned from it.
+the training data can be learned as well, and missing kinds of examples can give wrong answers on unseen cases.
 
 ---
 
@@ -27,8 +27,16 @@ A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that recognizes cat
 {TRAINING.key.get_reference(phrase="trained")} on 50,000 photos of cats, each
 {LABEL.key.get_reference(phrase="labeled")} "cat". All the photos are taken indoors, so the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns to connect cats with indoor backgrounds. On a photo of
-a cat on a beach it fails, because nothing in its training
-data connects a cat with a beach.
+a cat on a beach it can fail because its training data contains no example of a cat on a beach.
+
+:::question
+All cat photos are indoors, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} fails on a cat at the beach. Which option explains what the training data determines?
+- A) Training data shapes what the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can learn; patterns, errors, and {BIAS.key.get_reference(phrase="biases")} present in it can be learned, and missing examples can give wrong answers on unseen cases
+- B) Because training data is always correct
+- C) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} are too small
+- D) Because of the {DATASET.key.get_reference(phrase="dataset")} size
+Correct: A
+:::
 """
 
 

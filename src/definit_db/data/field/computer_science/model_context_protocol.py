@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.application import APPLICATION
 from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
+from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.tool import TOOL
@@ -34,6 +35,15 @@ MCP can use the calendar: a coding assistant in an editor as well as a chat
 not have to adapt the calendar to each {APPLICATION.key.get_reference(phrase="application")}, because the
 calendar is described once, in the format
 of the protocol.
+
+:::question
+A calendar {TOOL.key.get_reference(phrase="tool")} is described once and used by two MCP-supporting {APPLICATION.key.get_reference(phrase="applications")}. Which option identifies the benefit?
+- A) It makes {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} smaller
+- B) It removes all costs
+- C) A {PROGRAM.key.get_reference(phrase="program")} that provides a {TOOL.key.get_reference(phrase="tool")} has to be written only once, and every {APPLICATION.key.get_reference(phrase="application")} supporting MCP can use it
+- D) It deletes {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}
+Correct: C
+:::
 """
 
 

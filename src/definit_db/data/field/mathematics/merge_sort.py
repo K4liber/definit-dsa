@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.base_case import BASE_CASE
 from definit_db.data.field.mathematics.bottom_up_approach import BOTTOM_UP_APPROACH
+from definit_db.data.field.mathematics.digit import DIGIT
 from definit_db.data.field.mathematics.divide_and_conquer import DIVIDE_AND_CONQUER
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.merge import MERGE
@@ -58,6 +59,15 @@ take 8 → [1, 2, 5, 8]
 
 
 {RESULT.key.get_reference(phrase="Result")}: [1, 2, 5, 8]
+
+:::question
+How does merge sort work?
+- A) It {MERGE.key.get_reference(phrase="merges")} the {SEQUENCE.key.get_reference(phrase="sequence")} without dividing it
+- B) It divides the {INPUT_DATA.key.get_reference(phrase="input")} {SEQUENCE.key.get_reference(phrase="sequence")} into two halves, {RECURSION.key.get_reference(phrase="recursively")} {SORTING.key.get_reference(phrase="sorts")} each half, and {MERGE.key.get_reference(phrase="merges")} the {SORTING.key.get_reference(phrase="sorted")} halves
+- C) It starts from the {BASE_CASE.key.get_reference(phrase="base cases")} without dividing the {INPUT_DATA.key.get_reference(phrase="input")}
+- D) It reads {DIGIT.key.get_reference(phrase="digits")} one at a time
+Correct: B
+:::
 """
 
 

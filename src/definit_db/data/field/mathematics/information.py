@@ -24,6 +24,15 @@ any medium can be said to convey some amount of information.
 
 Whether an {OBJECT.key.get_reference("object")} is present or absent at a given place 
 conveys information about that place.
+
+:::question
+A light is on at one place and off at another, and this {OBSERVABLE.key.get_reference(phrase="observable")} difference is non-{RANDOMNESS.key.get_reference(phrase="random")}. Which option best classifies what this conveys?
+- A) Only when nothing is there
+- B) When an {OBJECT.key.get_reference(phrase="object")} is present or absent there, or a non-{RANDOMNESS.key.get_reference(phrase="random")} {OBSERVABLE.key.get_reference(phrase="observable")} pattern appears
+- C) Never
+- D) Only when the pattern is completely {RANDOMNESS.key.get_reference(phrase="random")}
+Correct: B
+:::
 """
 
 

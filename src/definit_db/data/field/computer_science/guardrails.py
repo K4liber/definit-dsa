@@ -43,6 +43,15 @@ placeholder. After the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} checks whether the answer contains financial advice,
 which is not
 allowed. An answer that fails the check is blocked, and the customer gets a standard reply instead.
+
+:::question
+An {APPLICATION.key.get_reference(phrase="application")} blocks an answer containing financial advice before showing it to a user. Which option best classifies this check?
+- A) {MACHINE_LEARNING_MODEL.key.get_reference(phrase="Model")} sizes
+- B) New languages
+- C) Written contracts
+- D) Rules and checks an {APPLICATION.key.get_reference(phrase="application")} puts around a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} to keep its {INPUT_DATA.key.get_reference(phrase="input")} and {OUTPUT.key.get_reference(phrase="output")} within what is allowed
+Correct: D
+:::
 """
 
 

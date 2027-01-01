@@ -31,6 +31,15 @@ For example, a 3-bit field can {STORAGE.key.get_reference(phrase="store")} three
 clearing it to 0 revokes read access, and the same idea applies independently to the write and execute
 {BIT.key.get_reference(phrase="bits")}. Because each flag occupies its own {BIT.key.get_reference(phrase="bit")}, all
 three can be inspected or changed in a single {OPERATION.key.get_reference()} without disturbing the others.
+
+:::question
+A 3-{BIT.key.get_reference(phrase="bit")} field uses the first {BIT.key.get_reference(phrase="bit")} for read, the second for write, and the third for execute. If the {BIT.key.get_reference(phrase="bits")} are 1, 0, 1, which access is allowed?
+- A) Read and write access
+- B) Write and execute access
+- C) Read and execute access
+- D) Read, write, and execute access
+Correct: C
+:::
 """
 
 

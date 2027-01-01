@@ -12,6 +12,7 @@ from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.condition import CONDITION
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.sequence import SEQUENCE
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.window import WINDOW
 
 
@@ -48,6 +49,15 @@ of size 3 slides one position at a time:
 The maximum sum is 9, from the {SUBARRAY.key.get_reference(phrase="subarray")} [5, 1, 3]. At each step the
 {WINDOW.key.get_reference(phrase="window")} drops its leftmost value and adds the next value on the right, so each sum
 is updated from the previous one instead of {COMPUTATION.key.get_reference(phrase="recomputed")}.
+
+:::question
+A length-3 {WINDOW.key.get_reference(phrase="window")} moves from `[2, 1, 5]` to `[1, 5, 1]`. Which option describes what the technique maintains?
+- A) A fixed file
+- B) A {SORTING.key.get_reference(phrase="sorted")} copy
+- C) A single {ITEM.key.get_reference(phrase="element")}
+- D) A contiguous {WINDOW.key.get_reference(phrase="window")} whose {BOUNDARY.key.get_reference(phrase="boundaries")} move as the {COMPUTATION.key.get_reference(phrase="computation")} proceeds
+Correct: D
+:::
 """
 
 

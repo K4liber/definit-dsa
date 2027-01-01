@@ -30,6 +30,15 @@ A user searches for `car` in a {COLLECTION.key.get_reference()} of documents. A 
 documents that contain the word `car`. A semantic search also finds documents about `automobile` or `vehicle`, because
 the {EMBEDDING.key.get_reference(phrase="embeddings")} of these words are close to the
 {EMBEDDING.key.get_reference(phrase="embedding")} of `car`.
+
+:::question
+A query for `car` returns an article about `automobile` even though the exact word is absent. Which option explains what semantic search found?
+- A) Nothing
+- B) Only exact matches
+- C) Only images
+- D) Content written with other words than the query but with similar meaning
+Correct: D
+:::
 """
 
 

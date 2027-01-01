@@ -24,6 +24,15 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 visits the {NODE.key.get_reference(phrase="node")} itself first ("A"), then the left
 {SUBTREE.key.get_reference("subtree")} ("B"), and finally the right {SUBTREE.key.get_reference(phrase="subtree")} ("C"),
 reporting the {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "A", "B", "C".
+
+:::question
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has left {CHILD.key.get_reference(phrase="child")} Y and right {CHILD.key.get_reference(phrase="child")} Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, in which {ORDER.key.get_reference(phrase="order")} does a pre-order traversal report the {NODE.key.get_reference(phrase="nodes")}?
+- A) Y, X, W, Z
+- B) X, Z, W, Y
+- C) X, Y, Z, W
+- D) Y, W, Z, X
+Correct: C
+:::
 """
 
 

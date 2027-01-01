@@ -20,6 +20,15 @@ Two {SET.key.get_reference(phrase="sets")} are disjoint if they have no
 
 The {SET.key.get_reference(phrase="sets")} `{{1, 2}}` and `{{3, 4}}` are disjoint. The
 {SET.key.get_reference(phrase="sets")} `{{1, 2}}` and `{{2, 3}}` are not, because both contain 2.
+
+:::question
+Are the {SET.key.get_reference(phrase="sets")} {{1, 3}} and {{2, 4}} disjoint?
+- A) Yes, their {INTERSECTION.key.get_reference(phrase="intersection")} is empty
+- B) No, they share 2
+- C) No, they are equal
+- D) No, their {INTERSECTION.key.get_reference(phrase="intersection")} is {{1, 2}}
+Correct: A
+:::
 """
 
 

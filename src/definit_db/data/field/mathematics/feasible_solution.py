@@ -31,6 +31,15 @@ selection of {ITEM.key.get_reference(phrase="items")} whose combined {WEIGHT.key
 does not exceed "10kg" is a feasible
 solution, 
 even if a different selection would pack more value into the same limit.
+
+:::question
+A packing {PROBLEM.key.get_reference(phrase="problem")} has a {WEIGHT.key.get_reference(phrase="weight")} {CONSTRAINT.key.get_reference(phrase="constraint")} of 10kg. Which selection is a feasible {SOLUTION.key.get_reference(phrase="solution")}?
+- A) 8kg
+- B) 12kg
+- C) 15kg
+- D) 20kg
+Correct: A
+:::
 """
 
 

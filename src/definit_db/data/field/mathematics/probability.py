@@ -40,6 +40,15 @@ P(green) = 0   (impossible — no green balls)
 P(red or blue) = 1 (certain — every ball is one of the two)
 
 All probabilities lie in [0, 1] and the probabilities of all possible {OUTCOME.key.get_reference(phrase="outcomes")} sum to 1.
+
+:::question
+A bag contains 4 red balls and 1 blue ball. If one ball is drawn, what is P(blue)?
+- A) 1/4
+- B) 1/5 = 0.2
+- C) 4/5 = 0.8
+- D) 0
+Correct: B
+:::
 """
 
 

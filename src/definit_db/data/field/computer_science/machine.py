@@ -28,6 +28,15 @@ work together to run {PROGRAM.key.get_reference(phrase="programs")}. A virtual m
 implemented in {PROGRAM.key.get_reference(phrase="software")} that emulates physical {HARDWARE.key.get_reference(phrase="hardware")}, so
 {PROGRAM.key.get_reference(phrase="programs")} run on it as if it were real
 {HARDWARE.key.get_reference(phrase="hardware")}.
+
+:::question
+A {COMPUTER.key.get_reference(phrase="computer")} runs {PROGRAM.key.get_reference(phrase="programs")} directly on its {HARDWARE.key.get_reference(phrase="hardware")}. Is it a physical or virtual machine?
+- A) Physical, because {PROGRAM.key.get_reference(phrase="programs")} use {HARDWARE.key.get_reference(phrase="hardware")} directly
+- B) Virtual, because {PROGRAM.key.get_reference(phrase="programs")} use {HARDWARE.key.get_reference(phrase="hardware")} directly
+- C) Both
+- D) Neither
+Correct: A
+:::
 """
 
 

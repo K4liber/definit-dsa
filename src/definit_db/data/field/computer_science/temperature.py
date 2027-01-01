@@ -48,6 +48,15 @@ At a low temperature, {SAMPLING.key.get_reference(phrase="sampling")} almost alw
 {TOKEN.key.get_reference(phrase="token")}; at a high
 temperature, the other
 {TOKEN.key.get_reference(phrase="tokens")} are selected much more often.
+
+:::question
+At a low temperature, one {TOKEN.key.get_reference(phrase="token")} gets {PROBABILITY.key.get_reference(phrase="probability")} 0.97 and the others share 0.03. Which option describes the {DISTRIBUTION.key.get_reference(phrase="distribution")}?
+- A) Sharpens it: almost all {PROBABILITY.key.get_reference(phrase="probability")} goes to the {TOKEN.key.get_reference(phrase="tokens")} with the highest {LOGIT.key.get_reference(phrase="logits")}
+- B) Flattens it
+- C) Makes it uniform
+- D) Reverses it
+Correct: A
+:::
 """
 
 

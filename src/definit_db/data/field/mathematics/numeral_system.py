@@ -29,6 +29,15 @@ Decimal is a numeral system with {RADIX.key.get_reference("radix")} 10: it uses
 
 {BINARY_REPRESENTATION.key.get_reference(phrase="Binary")} is a numeral system with {RADIX.key.get_reference("radix")} 2: it uses only
 0 and 1. The number ten is written as 1010.
+
+:::question
+In a positional numeral system with {RADIX.key.get_reference(phrase="radix")} 16, what decimal value does `10` represent?
+- A) 10
+- B) 16
+- C) 26
+- D) 60
+Correct: B
+:::
 """
 
 

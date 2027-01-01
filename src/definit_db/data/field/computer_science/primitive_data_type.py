@@ -28,6 +28,15 @@ or {INTEGER.key.get_reference(phrase="whole numbers")} within a fixed {INTERVAL.
 Each value of such a
 {DATA_TYPE.key.get_reference(phrase="type")} is treated as an indivisible unit: unlike a composite
 {DATA_TYPE.key.get_reference(phrase="type")}, it cannot be broken down into smaller named components.
+
+:::question
+Which value is not treated as an indivisible unit: a {INTEGER.key.get_reference(phrase="whole number")} within a fixed {INTERVAL.key.get_reference(phrase="range")}, or a group of named values?
+- A) The number
+- B) The group of named values
+- C) Both
+- D) Neither
+Correct: B
+:::
 """
 
 

@@ -32,6 +32,15 @@ or "not spam". The {ALGORITHM.key.get_reference(phrase="algorithm")} learns whic
 spam emails. When a new email arrives, the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} uses the learned
 patterns to predict the
 {LABEL.key.get_reference(phrase="label")} of the email, although nobody wrote explicit rules for it.
+
+:::question
+A spam filter improves by finding patterns in {LABEL.key.get_reference(phrase="labeled")} emails rather than following only hand-written rules. Which option describes this approach?
+- A) It uses no {DATA.key.get_reference(phrase="data")}
+- B) It does not produce {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")}
+- C) {PROGRAM.key.get_reference(phrase="Programs")} improve at a task by learning patterns from {DATA.key.get_reference(phrase="data")} instead of following only hand-written rules
+- D) It only runs on large {COMPUTER.key.get_reference(phrase="computers")}
+Correct: C
+:::
 """
 
 

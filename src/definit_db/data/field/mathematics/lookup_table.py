@@ -22,6 +22,15 @@ A lookup table for {SQUARE.key.get_reference(phrase="squares")} can {STORAGE.key
 Given 3,
 reading its entry returns 9 directly
 instead of {COMPUTATION.key.get_reference("calculating")} 3 × 3 again.
+
+:::question
+A lookup {TABLE.key.get_reference(phrase="table")} {STORAGE.key.get_reference(phrase="stores")} the {SQUARE.key.get_reference(phrase="square")} of each number from 0 through 3. What happens when it is given 5?
+- A) It returns 25 from a {STORAGE.key.get_reference(phrase="stored")} entry
+- B) No entry is {STORAGE.key.get_reference(phrase="stored")}, so 25 must be {COMPUTATION.key.get_reference(phrase="computed")}
+- C) It returns 9
+- D) The {TABLE.key.get_reference(phrase="table")} changes size
+Correct: B
+:::
 """
 
 

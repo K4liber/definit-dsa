@@ -35,6 +35,15 @@ and ` banana` = 0.001, top-p sampling with p = 0.7 keeps ` Paris` and ` a`, beca
 probable {TOKEN.key.get_reference(phrase="token")} already has
 {PROBABILITY.key.get_reference(phrase="probability")} 0.9, the same value p = 0.7 keeps this
 {TOKEN.key.get_reference(phrase="token")} alone.
+
+:::question
+The most probable {TOKEN.key.get_reference(phrase="tokens")} have {PROBABILITY.key.get_reference(phrase="probabilities")} 0.5, 0.3, and 0.2, and p = 0.7. Which {TOKEN.key.get_reference(phrase="tokens")} does top-p sampling keep?
+- A) Only the first {TOKEN.key.get_reference(phrase="token")}
+- B) The first two {TOKEN.key.get_reference(phrase="tokens")}
+- C) All three {TOKEN.key.get_reference(phrase="tokens")}
+- D) The last two {TOKEN.key.get_reference(phrase="tokens")}
+Correct: B
+:::
 """
 
 

@@ -20,6 +20,15 @@ JSON is a text format for sending {DATA.key.get_reference(phrase="data")}. It re
 
 `{{"name": "Ada", "age": 30}}` gives two named values. The name is a {STRING.key.get_reference(phrase="string")}
 and the age is a number.
+
+:::question
+`{{"name": "Ada", "age": 30, "active": true}}` is a JSON value. Which values does it contain?
+- A) A {STRING.key.get_reference(phrase="string")} and a number
+- B) Two numbers
+- C) A {STRING.key.get_reference(phrase="string")}, a number, and true
+- D) A {LIST.key.get_reference(phrase="list")} and {NULL.key.get_reference(phrase="null")}
+Correct: C
+:::
 """
 
 

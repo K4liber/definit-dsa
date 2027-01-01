@@ -30,8 +30,9 @@ non-empty, pairwise-{DISJOINT_SETS.key.get_reference(phrase="disjoint")} {SUBSET
 whose {UNION.key.get_reference()} is the original
 {SET.key.get_reference(phrase="set")}.
 
-Equivalently, a partition is a {SET.key.get_reference(phrase="set")} of {SUBSET.key.get_reference(phrase="subsets")}
-whose pairwise {INTERSECTION.key.get_reference()} is empty.
+Equivalently, a partition is a {SET.key.get_reference(phrase="set")} of non-empty, pairwise
+{DISJOINT_SETS.key.get_reference(phrase="disjoint")} {SUBSET.key.get_reference(phrase="subsets")} whose
+{UNION.key.get_reference()} is the original {SET.key.get_reference(phrase="set")}.
 
 ---
 
@@ -43,6 +44,15 @@ The {SET.key.get_reference()} (1, 2, 3, 4, 5, 6) can be partitioned into the
 (1, 2, 3) and (3, 4, 5, 6) would not be a valid partition of the same {SET.key.get_reference(phrase="set")}, since they
 share the {ITEM.key.get_reference(phrase="element")} 3 — their
 {INTERSECTION.key.get_reference(phrase="intersection")} is not empty.
+
+:::question
+Which division of the {SET.key.get_reference(phrase="set")} (1, 2, 3, 4) is a valid partition?
+- A) (1, 2) and (2, 3, 4)
+- B) (1, 3) and (2, 4)
+- C) (1, 2, 3) and (3, 4)
+- D) (1, 2, 3, 4) and (1)
+Correct: B
+:::
 """
 
 

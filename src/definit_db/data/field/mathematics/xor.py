@@ -22,6 +22,15 @@ when A and B have different truth values.
 Given the {BOOLEAN_EXPRESSION.key.get_reference("boolean expressions")} "the light is on" (true) and "the switch 
 is up" (false), XOR combines them as "the light is on XOR the switch is up", which 
 evaluates to true because exactly one of the two {EXPRESSION.key.get_reference(phrase="expressions")} is true.
+
+:::question
+A is true and B is true. What is the value of A XOR B?
+- A) True
+- B) False
+- C) True only when both are false
+- D) Always true
+Correct: B
+:::
 """
 
 

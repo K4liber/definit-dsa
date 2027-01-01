@@ -30,6 +30,15 @@ and its own {RESULT.key.get_reference(phrase="result")}.
 For f(x) = x + 1, one call with the {INPUT_DATA.key.get_reference(phrase="input")} 3 returns 4. Using the
 {FUNCTION.key.get_reference(phrase="function")} again with the {INPUT_DATA.key.get_reference(phrase="input")} 5 is a
 second call, and it returns 6.
+
+:::question
+A {FUNCTION.key.get_reference(phrase="function")} is used as `f(2)`, `f(4)`, and `f(6)`. How many calls were made?
+- A) One
+- B) Two
+- C) Three
+- D) Four
+Correct: C
+:::
 """
 
 

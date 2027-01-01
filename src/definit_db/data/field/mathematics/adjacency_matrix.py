@@ -28,6 +28,15 @@ Consider three {NODE.key.get_reference(phrase="nodes")} {LABEL.key.get_reference
 If the only {EDGE.key.get_reference(phrase="edges")} go from 1 to 2 and from 2 to 3,
 the {MATRIX.key.get_reference(phrase="matrix")} contains a 1
 at positions (1,2) and (2,3), and 0 everywhere else.
+
+:::question
+A {MATRIX.key.get_reference(phrase="matrix")} has rows and columns for {NODE.key.get_reference(phrase="nodes")} 1, 2, 3. If the only {EDGE.key.get_reference(phrase="edges")} go from 1 to 3 and from 3 to 2, where does it contain 1?
+- A) At positions (1,2) and (2,3)
+- B) At positions (1,3) and (3,2)
+- C) At positions (3,1) and (2,3)
+- D) Everywhere
+Correct: B
+:::
 """
 
 

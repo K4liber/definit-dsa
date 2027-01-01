@@ -22,6 +22,15 @@ that lies entirely within it.
 A sheet of paper is a finite region of a plane; idealized, the plane extends without end in every direction. 
 A straight line drawn between any two {POINT.key.get_reference(phrase="points")} on the sheet stays on the same flat surface, illustrating that the
 line lies within the plane.
+
+:::question
+Two {POINT.key.get_reference(phrase="points")} are drawn on a flat surface, and every straight line between them stays on it. What does this show about the surface?
+- A) It is flat and two-dimensional
+- B) It is an exact position
+- C) It is only a finite sheet
+- D) It is a circle
+Correct: A
+:::
 """
 
 

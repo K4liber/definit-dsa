@@ -24,6 +24,14 @@ By convention, 0! = 1.
 
 0! = 1  (by convention)
 
+:::question
+What is 4!?
+- A) 12
+- B) 18
+- C) 24
+- D) 48
+Correct: C
+:::
 """
 
 

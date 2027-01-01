@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer import COMPUTER
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
 from definit_db.data.field.computer_science.data import DATA
+from definit_db.data.field.computer_science.disk import DISK
 from definit_db.data.field.computer_science.hardware import HARDWARE
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.program import PROGRAM
@@ -36,6 +37,15 @@ values from {COMPUTER_MEMORY.key.get_reference(phrase="memory")}, executes the a
 {RESULT.key.get_reference(phrase="result")} back —
 repeating this cycle millions of times per second to run an entire {PROGRAM.key.get_reference(phrase="program")}
 containing thousands of {INSTRUCTION.key.get_reference(phrase="instructions")}.
+
+:::question
+The processor reads values 6 and 7 from {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and executes 6 × 7. What {RESULT.key.get_reference(phrase="result")} does it write back?
+- A) 13
+- B) 42
+- C) 67
+- D) 76
+Correct: B
+:::
 """
 
 

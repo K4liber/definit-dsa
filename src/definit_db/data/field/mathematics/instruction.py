@@ -3,6 +3,8 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.information import INFORMATION
+from definit_db.data.field.mathematics.outcome import OUTCOME
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _Instruction(Definition):
@@ -18,6 +20,15 @@ A piece of {INFORMATION.key.get_reference(phrase="information")} that describes 
 
 "Turn the key to the right" is an instruction: a piece of
 {INFORMATION.key.get_reference(phrase="information")} that tells someone how to open a lock.
+
+:::question
+Which is an instruction?
+- A) Turn the key left
+- B) The door is open
+- C) A guess
+- D) A mathematical proof
+Correct: A
+:::
 """
 
 

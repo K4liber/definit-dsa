@@ -23,6 +23,15 @@ keeping the distance from each {POINT.key.get_reference(phrase="point")} to the 
 Rotating the {POINT.key.get_reference(phrase="point")} (1, 0) by 90 degrees counterclockwise around the origin produces the {POINT.key.get_reference(phrase="point")} (0, 1): the
 {POINT.key.get_reference(phrase="point")}'s distance from the origin (1) stays the same, but its position turns around the center by the given
 {ANGLE.key.get_reference(phrase="angle")}.
+
+:::question
+Which {POINT.key.get_reference(phrase="point")} does rotating (0, 1) by 90 degrees counterclockwise produce?
+- A) (0, -1)
+- B) (-1, 0)
+- C) (1, 0)
+- D) (0, 1)
+Correct: B
+:::
 """
 
 

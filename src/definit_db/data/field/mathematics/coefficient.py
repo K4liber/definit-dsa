@@ -25,6 +25,15 @@ coefficient is 3, and in ½y² it is ½.
 In the {EXPRESSION.key.get_reference()} 4y - 7 the coefficient of y is 4. In 6.022 × 10^23 the coefficient is
 6.022: it is the {CONSTANT_FACTOR.key.get_reference(phrase="constant factor")} that multiplies the
 {EXPONENTIATION.key.get_reference(phrase="power")} of ten.
+
+:::question
+In the {EXPRESSION.key.get_reference(phrase="expression")} 9y + 2, what is the coefficient of y?
+- A) 2
+- B) 4
+- C) 9
+- D) y
+Correct: C
+:::
 """
 
 

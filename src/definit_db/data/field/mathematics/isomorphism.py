@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.bijection import BIJECTION
+from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.integer import INTEGER
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
@@ -31,6 +32,15 @@ Addition on {INTEGER.key.get_reference(phrase="integers")} is isomorphic to addi
 
 The {OPERATION.key.get_reference(phrase="operation")} is preserved — both structures behave identically
 under their respective additions.
+
+:::question
+For f(n) = 3n, which pair of values shows that addition is preserved?
+- A) f(2+4) = 18 and f(2)+f(4) = 18
+- B) f(2+4) = 6
+- C) f cannot be used
+- D) The {OPERATION.key.get_reference(phrase="operations")} differ
+Correct: A
+:::
 """
 
 

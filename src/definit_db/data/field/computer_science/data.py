@@ -22,6 +22,15 @@ be further interpreted formally.
 The numbers (72, 85, 90) are data representing three exam scores. On their own they
 are just values, but when interpreted as "scores out of 100", they convey
 {INFORMATION.key.get_reference(phrase="information")} about how well a group of students performed.
+
+:::question
+When do the values 80 and 90 convey {INFORMATION.key.get_reference(phrase="information")}?
+- A) When read as exam scores
+- B) When the numbers are larger
+- C) When they are written differently
+- D) Never
+Correct: A
+:::
 """
 
 

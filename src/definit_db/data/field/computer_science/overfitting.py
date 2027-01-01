@@ -41,6 +41,15 @@ was unusually cheap because it was in poor condition. An overfit
 predicts a low price for every house of the same size. A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that
 is not overfit captures only the general trend, that the price grows with the size of the house, and it predicts the
 price of a new house better.
+
+:::question
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gets 100% on previous examples but 60% on new {DATA.key.get_reference(phrase="data")}. Which option best classifies this behavior?
+- A) It gives good {RESULT.key.get_reference(phrase="results")} on {TRAINING_DATA.key.get_reference(phrase="training data")} and poor {RESULT.key.get_reference(phrase="results")} on new {DATA.key.get_reference(phrase="data")}
+- B) It gives poor {RESULT.key.get_reference(phrase="results")} everywhere
+- C) It refuses to answer
+- D) It has no {TRAINING_DATA.key.get_reference(phrase="training data")}
+Correct: A
+:::
 """
 
 

@@ -60,6 +60,15 @@ There are 6 {PATH.key.get_reference(phrase="paths")} from (0,0) to (2,2). The
 column),
 which is why a single {INDEX.key.get_reference()}, as in 
 {ONE_DIMENSIONAL_DYNAMIC_PROGRAMMING.key.get_reference(phrase="1D dynamic programming")}, is not sufficient.
+
+:::question
+Using the {MATRIX.key.get_reference(phrase="matrix")} {RECURRENCE.key.get_reference(phrase="recurrence")}, what is dp[3][3]?
+- A) 10
+- B) 15
+- C) 20
+- D) 35
+Correct: C
+:::
 """
 
 

@@ -16,25 +16,33 @@ class _Utf(Definition):
         "code",
         "point",
         "points",
-        "variable",
     )
 
     def _get_content(self) -> str:
         return f"""
-UTF is a {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")}
-standard that represents {UNICODE.key.get_reference(phrase="Unicode")} 
-{CHARACTER.key.get_reference(phrase="characters")} using variable-length 
-{SEQUENCE.key.get_reference(phrase="sequences")} of {BYTE.key.get_reference(phrase="bytes")}.
+UTF is a family of {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")} schemes that represent
+{UNICODE.key.get_reference(phrase="Unicode")} {CHARACTER.key.get_reference(phrase="characters")} using
+{SEQUENCE.key.get_reference(phrase="sequences")} of {BYTE.key.get_reference(phrase="bytes")}. The number of {BYTE.key.get_reference(phrase="bytes")} depends
+on the particular scheme and {CHARACTER.key.get_reference(phrase="character")}.
 
 ---
 
-The {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is represented by a single
+In one common UTF scheme, the {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is represented by a single
 {BYTE.key.get_reference(phrase="byte")}, while `€`
 (code point U+20AC) requires three {BYTE.key.get_reference(phrase="bytes")}.
 {CHARACTER.key.get_reference(phrase="Characters")} with higher code points may
-need up to four {BYTE.key.get_reference(phrase="bytes")}, so the number of
+need up to four {BYTE.key.get_reference(phrase="bytes")} in that scheme, so the number of
 {BYTE.key.get_reference(phrase="bytes")} per
 {CHARACTER.key.get_reference(phrase="character")} varies.
+
+:::question
+Under the same {CHARACTER_ENCODING.key.get_reference(phrase="character encoding")}, how many {BYTE.key.get_reference(phrase="bytes")} does the text `A€` require?
+- A) 2
+- B) 3
+- C) 4
+- D) 6
+Correct: C
+:::
 """
 
 

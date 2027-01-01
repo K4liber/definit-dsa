@@ -24,6 +24,15 @@ Take a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get
 the last level is filled left to right ("D", "E", "F") with no gap before "F". Because every
 {NODE.key.get_reference(phrase="node")} sits as far left as possible, this is a complete
 binary tree.
+
+:::question
+A {BINARY_TREE.key.get_reference(phrase="binary tree")} has every level full except the last, and the last level has a gap before its rightmost {NODE.key.get_reference(phrase="node")}. Is it complete?
+- A) Yes, because the other levels are full
+- B) No, the last level is not filled from the left
+- C) Yes, because every {NODE.key.get_reference(phrase="node")} has two {CHILD.key.get_reference(phrase="children")}
+- D) No, because it has no {NODE.key.get_reference(phrase="nodes")}
+Correct: B
+:::
 """
 
 

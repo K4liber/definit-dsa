@@ -27,11 +27,11 @@ The provider runs the {INFERENCE.key.get_reference(phrase="inference")} on its o
 {HARDWARE.key.get_reference(phrase="hardware")}. An {APPLICATION.key.get_reference(phrase="application")} sends
 a {PROMPT.key.get_reference(phrase="prompt")}
 to the {APPLICATION_PROGRAMMING_INTERFACE.key.get_reference(phrase="API")} and receives the
-{COMPLETION.key.get_reference()}. The {APPLICATION.key.get_reference(phrase="application")} never runs the
-{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself. Using a model provider means that no
+{COMPLETION.key.get_reference()}. In this case, the {APPLICATION.key.get_reference(phrase="application")} does not run the
+{MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} itself. Using a model provider means that no separate
 {HARDWARE.key.get_reference(phrase="hardware")} for {INFERENCE.key.get_reference(phrase="inference")} is needed, but
-every request leaves the {APPLICATION.key.get_reference(phrase="application")} and has to be paid for, usually
-per {TOKEN.key.get_reference()}.
+every request leaves the {APPLICATION.key.get_reference(phrase="application")} and is usually paid for according to the
+provider's rules, often per {TOKEN.key.get_reference()}.
 
 ---
 
@@ -45,6 +45,15 @@ The provider runs a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} 
 {TOKEN.key.get_reference(phrase="tokens")} of the {PROMPT.key.get_reference(phrase="prompt")} and of the
 {COMPLETION.key.get_reference(phrase="completion")}. It does not know on which
 {HARDWARE.key.get_reference(phrase="hardware")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} runs.
+
+:::question
+If the provider changes the {HARDWARE.key.get_reference(phrase="hardware")} used for {INFERENCE.key.get_reference(phrase="inference")}, what must the {APPLICATION.key.get_reference(phrase="application")} change?
+- A) Nothing; the {APPLICATION_PROGRAMMING_INTERFACE.key.get_reference(phrase="API")} hides that {HARDWARE.key.get_reference(phrase="hardware")}
+- B) Every {PROMPT.key.get_reference(phrase="prompt")}
+- C) Its own {HARDWARE.key.get_reference(phrase="hardware")}
+- D) It must stop receiving {COMPLETION.key.get_reference(phrase="completions")}
+Correct: A
+:::
 """
 
 

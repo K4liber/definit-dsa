@@ -38,6 +38,15 @@ carries out the steps one by one. When the {DATA.key.get_reference(phrase="data"
 missing, the
 {AGENT.key.get_reference(phrase="agent")} changes the plan and first calls a {TOOL.key.get_reference(phrase="tool")}
 that finds the missing {DATA.key.get_reference(phrase="data")}.
+
+:::question
+When can an {AGENT.key.get_reference(phrase="agent")}'s plan be changed?
+- A) Never
+- B) Only by the user
+- C) After every action, when the {AGENT.key.get_reference(phrase="agent")} sees the {RESULT.key.get_reference(phrase="result")} of the previous step
+- D) Only before the {AGENT.key.get_reference(phrase="agent")} sees a {RESULT.key.get_reference(phrase="result")}
+Correct: C
+:::
 """
 
 

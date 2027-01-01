@@ -3,10 +3,12 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.agent import AGENT
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.machine_learning import MACHINE_LEARNING
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.reward import REWARD
+from definit_db.data.field.mathematics.label import LABEL
 from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
@@ -33,6 +35,15 @@ beginning it moves at
 {RANDOMNESS.key.get_reference(phrase="random")}. Over many
 games it learns to prefer the moves that lead to wins, because these moves give a higher total
 {REWARD.key.get_reference(phrase="reward")}.
+
+:::question
+An {AGENT.key.get_reference(phrase="agent")} takes actions, observes the new situation, receives {REWARD.key.get_reference(phrase="rewards")}, and improves its total {REWARD.key.get_reference(phrase="reward")} over time. Which option describes how it learns?
+- A) From {LABEL.key.get_reference(phrase="labeled")} examples
+- B) From a teacher {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+- C) By trial and error: it takes an action, observes the new situation, and receives a {REWARD.key.get_reference(phrase="reward")}, learning to choose actions with the highest total {REWARD.key.get_reference(phrase="reward")}
+- D) By memorizing {DATA.key.get_reference(phrase="data")}
+Correct: C
+:::
 """
 
 

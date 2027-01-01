@@ -27,6 +27,15 @@ out differently or on different things.
 
 Adding 2 and 3 by hand is a process whose result is 5. Looking for a name in a phone book is a process whose result
 is the address that is found, or the finding that the name is not listed.
+
+:::question
+What is the result of adding 4 and 6?
+- A) 4
+- B) 6
+- C) 10
+- D) 46
+Correct: C
+:::
 """
 
 

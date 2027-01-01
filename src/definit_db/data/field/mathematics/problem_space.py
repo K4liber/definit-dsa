@@ -25,6 +25,15 @@ For the {PROBLEM.key.get_reference()} "choose an even number from "2", "4", "5",
 "7"", the problem space is the {SET.key.get_reference()} containing "2", "4", "5", and "7" — every candidate that 
 must be examined. Inspecting each one shows that "2" and "4" are the valid 
 {SOLUTION.key.get_reference("solutions")}.
+
+:::question
+For the {PROBLEM.key.get_reference(phrase="problem")} "choose an odd number from 3, 6, 9, and 10", what is the problem space?
+- A) {{3, 9}}
+- B) {{3, 6, 9, 10}}
+- C) {{3}}
+- D) The empty {SET.key.get_reference(phrase="set")}
+Correct: B
+:::
 """
 
 

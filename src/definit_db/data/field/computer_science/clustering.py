@@ -37,6 +37,15 @@ clustering {ALGORITHM.key.get_reference(phrase="algorithm")} might form three gr
 high spenders. Customers within a single group have similar spending amounts, while customers in different groups differ
 noticeably. Each group can then be assigned a {LABEL.key.get_reference(phrase="label")} such as "low", "medium", or
 "high" for later use.
+
+:::question
+Monthly spending values are 10, 12, 11, 100, and 102. Which grouping best shows clustering?
+- A) `{{10, 100}}`, `{{12, 102}}`, `{{11}}`
+- B) `{{10, 11, 12}}`, `{{100, 102}}`
+- C) `{{10, 12}}`, `{{11, 100}}`, `{{102}}`
+- D) `{{10, 11, 12, 100, 102}}`
+Correct: B
+:::
 """
 
 

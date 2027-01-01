@@ -19,6 +19,15 @@ It occurs if the actual {OUTCOME.key.get_reference(phrase="outcome")} belongs to
 
 When rolling a die, the event of rolling an even number consists of the
 {OUTCOME.key.get_reference(phrase="outcomes")} 2, 4 and 6. A roll of 4 makes the event occur.
+
+:::question
+For the event "roll is even" with {OUTCOME.key.get_reference(phrase="outcomes")} {{2, 4, 6}}, does a roll of 5 make the event occur?
+- A) Yes, on every roll
+- B) No, the {OUTCOME.key.get_reference(phrase="outcome")} is not in the {SET.key.get_reference(phrase="set")}
+- C) Only when the roll is 1
+- D) Yes, because the {SET.key.get_reference(phrase="set")} is empty
+Correct: B
+:::
 """
 
 

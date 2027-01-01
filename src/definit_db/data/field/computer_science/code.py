@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer import COMPUTER
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.parsing import PARSING
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.programming_language import PROGRAMMING_LANGUAGE
@@ -37,6 +38,15 @@ as `a + b`, in another as a keyword like `ADD`, and in yet another as a single
 {SYMBOL.key.get_reference(phrase="symbol")}. Each snippet is valid code in its
 own language, but the underlying {INSTRUCTION.key.get_reference(phrase="instruction")} is the same — only the textual
 representation differs.
+
+:::question
+The same {INSTRUCTION.key.get_reference(phrase="instruction")} is written `a+b` and `ADD a b` in two {PROGRAMMING_LANGUAGE.key.get_reference(phrase="programming languages")}. What changes?
+- A) Only the text used to write them
+- B) The underlying logic
+- C) The {COMPUTER.key.get_reference(phrase="computer")}
+- D) The physical component
+Correct: A
+:::
 """
 
 

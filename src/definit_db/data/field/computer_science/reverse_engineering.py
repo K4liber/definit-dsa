@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.square import SQUARE
 
 
@@ -32,6 +33,15 @@ unavailable, an engineer studies what it does for many different {INPUT_DATA.key
 underlying {ALGORITHM.key.get_reference()} {SQUARE.key.get_reference(phrase="squares")} the
 {INPUT_DATA.key.get_reference(phrase="input")} — reconstructing
 the logic from behavior alone, without ever reading the original {CODE.key.get_reference(phrase="code")}.
+
+:::question
+An engineer studies {INPUT_DATA.key.get_reference(phrase="inputs")} `5 -> 25` and `6 -> 36` and infers {SQUARE.key.get_reference(phrase="squaring")} without {CODE.key.get_reference(phrase="source code")}. Which option best classifies this work?
+- A) Writing new {CODE.key.get_reference(phrase="code")}
+- B) Analyzing a {PROGRAM.key.get_reference(phrase="program")} or system to discover its components, structure, and {OPERATION.key.get_reference(phrase="operation")}, often without access to its source {CODE.key.get_reference(phrase="code")}
+- C) Deleting {PROGRAM.key.get_reference(phrase="programs")}
+- D) Translating {CODE.key.get_reference(phrase="code")} into low-level {INSTRUCTION.key.get_reference(phrase="instructions")}
+Correct: B
+:::
 """
 
 

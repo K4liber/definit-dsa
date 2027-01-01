@@ -17,6 +17,15 @@ The union of two {SET.key.get_reference("sets")} A and B is the {SET.key.get_ref
 A = (1, 2, 3) and B = (2, 3, 4).
 The union of A and B is the {SET.key.get_reference("set")} (1, 2, 3, 4), because it gathers every
 {ITEM.key.get_reference("element")} that appears in either {SET.key.get_reference(phrase="set")}, without repetition.
+
+:::question
+For {SET.key.get_reference(phrase="sets")} A = (1, 2, 5) and B = (2, 4, 5), what is their union?
+- A) (1, 2)
+- B) (2, 5)
+- C) (1, 2, 4, 5)
+- D) (4, 5)
+Correct: C
+:::
 """
 
 

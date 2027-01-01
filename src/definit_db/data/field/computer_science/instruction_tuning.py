@@ -10,6 +10,7 @@ from definit_db.data.field.computer_science.pretraining import PRETRAINING
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
+from definit_db.data.field.mathematics.label import LABEL
 
 
 class _InstructionTuning(Definition):
@@ -20,9 +21,10 @@ Instruction tuning is a {FINE_TUNING.key.get_reference(phrase="fine-tuning")} in
 {DATASET.key.get_reference()} of pairs: an {INSTRUCTION.key.get_reference()} and a good answer to it. The
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} learns
 to follow an {INSTRUCTION.key.get_reference(phrase="instruction")} that is written in natural language, instead of only
-continuing a text. Instruction tuning is what makes it possible to give a
+continuing a text. Instruction tuning improves the ability to give a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")} a new task by describing it in a
-{PROMPT.key.get_reference()}.
+{PROMPT.key.get_reference()}; a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can also use a
+{PROMPT.key.get_reference(phrase="prompt")} for a new task without this tuning.
 
 ---
 
@@ -31,6 +33,15 @@ A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} after
 When it is asked `What is the capital of France?`, it may continue with `What is the capital of Germany?`. After
 instruction tuning on many pairs of questions and answers, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers the same question with `Paris.`
+
+:::question
+After tuning on many {INSTRUCTION.key.get_reference(phrase="instruction")}-answer pairs, how should a {LANGUAGE_MODEL.key.get_reference(phrase="language model")} answer a new question?
+- A) Continue the question
+- B) Give an answer
+- C) Show images
+- D) Play games
+Correct: B
+:::
 """
 
 

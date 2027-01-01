@@ -37,6 +37,15 @@ A request has a {LATENCY.key.get_reference(phrase="latency")} of 3 seconds for a
 {TOKEN.key.get_reference(phrase="token")} arrives after 0.8 seconds. This is the time to first token. The remaining 299
 {TOKEN.key.get_reference(phrase="tokens")} arrive during the following 2.2 seconds, which is about 136
 {TOKEN.key.get_reference(phrase="tokens")} per second.
+
+:::question
+The first {TOKEN.key.get_reference(phrase="token")} arrives after 0.5 seconds and the complete {COMPLETION.key.get_reference(phrase="completion")} after 4 seconds. What is the time to first token?
+- A) 0.5 seconds
+- B) 3.5 seconds
+- C) 4 seconds
+- D) 0.2 seconds
+Correct: A
+:::
 """
 
 

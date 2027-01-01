@@ -42,6 +42,15 @@ When the
 the {COMPLETION.key.get_reference(phrase="completion")}. `[END]` works as a
 {STOP_SEQUENCE.key.get_reference(phrase="stop sequence")} that the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} has learned to produce.
+
+:::question
+When a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces [END], what should the {APPLICATION.key.get_reference(phrase="application")} do?
+- A) Continue {TEXT_GENERATION.key.get_reference(phrase="text generation")}
+- B) Stop {TEXT_GENERATION.key.get_reference(phrase="generation")} and remove the {TOKEN.key.get_reference(phrase="token")} from the {COMPLETION.key.get_reference(phrase="completion")}
+- C) Split the {TOKEN.key.get_reference(phrase="token")}
+- D) Add a {VOCABULARY.key.get_reference(phrase="vocabulary")}
+Correct: B
+:::
 """
 
 

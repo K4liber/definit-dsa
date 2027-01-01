@@ -35,6 +35,15 @@ A multimodal model receives a photo of a dog together with the question `What is
 image and the text together and answers `A dog.` A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that works
 with text only cannot use
 the photo.
+
+:::question
+A text-only {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} receives a photo and a written question. Which {INPUT_DATA.key.get_reference(phrase="input")} can it use?
+- A) The photo
+- B) The written question
+- C) Numbers
+- D) A text answer
+Correct: B
+:::
 """
 
 

@@ -15,6 +15,15 @@ Syntax specifies the rules for arranging {SYMBOL.key.get_reference(phrase="symbo
 ---
 
 If a language requires matching parentheses, `2 * (3 + 4)` follows its syntax but `2 * (3 + 4` does not.
+
+:::question
+If a language requires matching parentheses, which new text follows its syntax?
+- A) 3 * (4 + 5
+- B) 3 * (4 + 5)
+- C) (3 * 4 + 5
+- D) 3 * )4 + 5(
+Correct: B
+:::
 """
 
 

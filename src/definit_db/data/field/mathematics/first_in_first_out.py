@@ -17,6 +17,15 @@ A principle of {ORDER.key.get_reference()} for a {SEQUENCE.key.get_reference()} 
 
 A line of customers waiting at a counter follows first in first out: the person who joined the line earliest is the
 first one served.
+
+:::question
+Customers A, B, C, D, and E are in a line, with A first and E last. Who is served second?
+- A) Customer A
+- B) Customer B
+- C) Customer C
+- D) Customer E
+Correct: B
+:::
 """
 
 

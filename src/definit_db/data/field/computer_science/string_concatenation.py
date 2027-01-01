@@ -18,6 +18,15 @@ The {OPERATION.key.get_reference(phrase="operation")} of joining two or more
 
 Concatenating `foo` and `bar` yields `foobar`. Concatenating `hello`, a single space ` `, and `world` yields 
 `hello world`.
+
+:::question
+What does concatenating `cat`, a single space ` `, and `dog` yield?
+- A) `catdog`
+- B) `cat dog`
+- C) `dog cat`
+- D) `dogcat`
+Correct: B
+:::
 """
 
 

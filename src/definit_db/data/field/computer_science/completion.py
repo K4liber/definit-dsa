@@ -29,6 +29,15 @@ be ` Paris, a city known for the Eiffel Tower`. Everything after the {INPUT_DATA
 completion. The same {INPUT_DATA.key.get_reference(phrase="input")} can lead to different completions, depending on the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} and on how each next
 {TOKEN.key.get_reference(phrase="token")} is selected.
+
+:::question
+For the {INPUT_DATA.key.get_reference(phrase="input")} `The capital of Italy is`, which text could be the completion?
+- A) `The capital of Italy is`
+- B) ` Rome`
+- C) `The capital of Italy is Rome`
+- D) Nothing
+Correct: B
+:::
 """
 
 

@@ -17,6 +17,15 @@ The intersection of two {SET.key.get_reference("sets")} A and B is the {SET.key.
 A = (1, 2, 3) and B = (2, 3, 4).
 The intersection of A and B is the {SET.key.get_reference("set")} (2, 3), because 2 and 3 are the only
 {ITEM.key.get_reference("elements")} that appear in both {SET.key.get_reference(phrase="sets")}.
+
+:::question
+For {SET.key.get_reference(phrase="sets")} A = (1, 2, 5) and B = (2, 4, 5), what is their intersection?
+- A) (1, 2)
+- B) (2, 5)
+- C) (1, 2, 4, 5)
+- D) (4, 5)
+Correct: B
+:::
 """
 
 

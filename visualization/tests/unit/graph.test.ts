@@ -292,6 +292,18 @@ describe('graph helpers', () => {
     expect(byId.get('math/target')?.absLevel).toBe(2);
   });
 
+  it('recomputes readiness when a definition becomes unlearned', () => {
+    const raw = buildRaw(makeGraph());
+    const mid = raw.byId.get('math/mid')!;
+    const learned = new Set(['math/root_a', 'math/mid']);
+
+    expect(learnStateForNode(mid, learned)).toBe('learned');
+    learned.delete('math/mid');
+    expect(learnStateForNode(mid, learned)).toBe('ready');
+    learned.delete('math/root_a');
+    expect(learnStateForNode(mid, learned)).toBe('not-ready');
+  });
+
   it('keeps a definition not-ready while a hidden prerequisite is unlearned', () => {
     const raw = buildRaw(makeGraph());
 

@@ -4,10 +4,12 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.binary_tree import BINARY_TREE
 from definit_db.data.field.mathematics.child import CHILD
+from definit_db.data.field.mathematics.condition import CONDITION
 from definit_db.data.field.mathematics.full_binary_tree import FULL_BINARY_TREE
 from definit_db.data.field.mathematics.leaf import LEAF
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.node_depth import NODE_DEPTH
+from definit_db.data.field.mathematics.tree import TREE
 
 
 class _PerfectBinaryTree(Definition):
@@ -29,6 +31,15 @@ and "G". Every internal {NODE.key.get_reference(phrase="node")} has exactly two
 {CHILD.key.get_reference(phrase="children")}, and the {LEAF.key.get_reference("leaves")} "D", "E", "F", "G" all sit at
 the same {NODE_DEPTH.key.get_reference(phrase="depth")}, so this {FULL_BINARY_TREE.key.get_reference("full")}
 {BINARY_TREE.key.get_reference(phrase="binary tree")} is also perfect.
+
+:::question
+A {FULL_BINARY_TREE.key.get_reference(phrase="full binary tree")} has {LEAF.key.get_reference(phrase="leaves")} at {NODE_DEPTH.key.get_reference(phrase="depths")} 2 and 3. Is it perfect?
+- A) Yes, being full is enough
+- B) No, the {LEAF.key.get_reference(phrase="leaves")} are not at the same {NODE_DEPTH.key.get_reference(phrase="depth")}
+- C) Yes, because internal {NODE.key.get_reference(phrase="nodes")} have two {CHILD.key.get_reference(phrase="children")}
+- D) No, because it has no {LEAF.key.get_reference(phrase="leaves")}
+Correct: B
+:::
 """
 
 

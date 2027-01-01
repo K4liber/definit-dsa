@@ -32,6 +32,15 @@ has a {CHILD.key.get_reference(phrase="child")} "2". Every {PARENT.key.get_refer
 greater than or equal to its {CHILD.key.get_reference(phrase="children")}'s ("9" ≥ "5" and "4"; "5" ≥ "2"), so the heap
 property holds and the maximum {ITEM.key.get_reference(phrase="element")} "9" sits at the
 {ROOT.key.get_reference(phrase="root")}, ready to be read in a single step.
+
+:::question
+Which {ROOT.key.get_reference(phrase="root")} and {CHILD.key.get_reference(phrase="children")} satisfy the heap property?
+- A) {ROOT.key.get_reference(phrase="Root")} 9 with {CHILD.key.get_reference(phrase="children")} 5 and 4
+- B) {ROOT.key.get_reference(phrase="Root")} 3 with {CHILD.key.get_reference(phrase="children")} 5 and 1
+- C) {ROOT.key.get_reference(phrase="Root")} 2 with {CHILD.key.get_reference(phrase="children")} 4 and 3
+- D) {ROOT.key.get_reference(phrase="Root")} 1 with {CHILD.key.get_reference(phrase="children")} 2 and 3
+Correct: A
+:::
 """
 
 

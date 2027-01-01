@@ -18,6 +18,15 @@ The multiplicity of an {ITEM.key.get_reference(phrase="item")} in a
 
 In the {COLLECTION.key.get_reference(phrase="collection")} `A, B, A, A`, the multiplicity of A is 3, that of B is
 1, and that of C is 0.
+
+:::question
+In the {COLLECTION.key.get_reference(phrase="collection")} A, B, A, A, how many more copies of A than B are there?
+- A) 0
+- B) 1
+- C) 2
+- D) 3
+Correct: C
+:::
 """
 
 

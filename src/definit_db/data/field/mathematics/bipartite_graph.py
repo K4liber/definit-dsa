@@ -29,6 +29,15 @@ Put the students in one {SET.key.get_reference(phrase="set")} and the clubs in a
 {EDGE.key.get_reference(phrase="edge")} {EDGE.key.get_reference(phrase="links")} a student to a club they belong to
 (for example "S1-C1" 
 and "S2-C1"), and never one student to another. This {GRAPH.key.get_reference(phrase="graph")} is bipartite.
+
+:::question
+Students S1 and S2 form one {SET.key.get_reference(phrase="set")}, and clubs C1 and C2 form another. The {EDGE.key.get_reference(phrase="edges")} are S1-C1, S2-C2, and S1-S2. Is the {GRAPH.key.get_reference(phrase="graph")} bipartite?
+- A) Yes, every {EDGE.key.get_reference(phrase="edge")} crosses between the {SET.key.get_reference(phrase="sets")}
+- B) No, S1-S2 connects {NODE.key.get_reference(phrase="nodes")} within the same {SET.key.get_reference(phrase="set")}
+- C) Yes, because there are exactly two {NODE.key.get_reference(phrase="nodes")}
+- D) No, because there are no {EDGE.key.get_reference(phrase="edges")}
+Correct: B
+:::
 """
 
 

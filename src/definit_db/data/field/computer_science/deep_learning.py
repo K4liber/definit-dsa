@@ -41,6 +41,15 @@ the deepest {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")} combine th
 emerge during
 {TRAINING.key.get_reference(phrase="training")} on a large
 {DATASET.key.get_reference()} of {LABEL.key.get_reference(phrase="labeled")} images.
+
+:::question
+An approach learns edges, then shapes, then whole {OBJECT.key.get_reference(phrase="objects")} across many {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")}. Which option identifies what distinguishes it?
+- A) It uses no {DATA.key.get_reference(phrase="data")}
+- B) It only works on images
+- C) It requires no {TRAINING.key.get_reference(phrase="training")}
+- D) It uses {NEURAL_NETWORK.key.get_reference(phrase="neural networks")} with many {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")} that build increasingly abstract representations of the {INPUT_DATA.key.get_reference(phrase="input")}
+Correct: D
+:::
 """
 
 

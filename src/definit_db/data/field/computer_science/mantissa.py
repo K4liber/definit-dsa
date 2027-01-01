@@ -34,6 +34,15 @@ and the {EXPONENT.key.get_reference()} is 23. Because a fixed
 number of {BIT.key.get_reference(phrase="bits")} is allocated to the mantissa,
 only a limited count of significant {DIGIT.key.get_reference(phrase="digits")} can be {STORAGE.key.get_reference(phrase="stored")}; any
 {DIGIT.key.get_reference(phrase="digits")} beyond that are rounded away.
+
+:::question
+If the mantissa {STORAGE.key.get_reference(phrase="stores")} only 2 significant {DIGIT.key.get_reference(phrase="digits")}, what happens to 4.56?
+- A) It stays 4.56
+- B) It becomes 4.6
+- C) It becomes 4.5
+- D) It becomes 456
+Correct: B
+:::
 """
 
 

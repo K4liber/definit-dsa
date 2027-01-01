@@ -19,6 +19,15 @@ exactly one {INPUT_DATA.key.get_reference(phrase="input")} (one {OPERAND.key.get
 Negating the number "7" to get "-7" is a unary operation:
 it takes exactly one {INPUT_DATA.key.get_reference(phrase="input")}, "7", and produces one
 {OUTPUT.key.get_reference(phrase="output")}, "-7".
+
+:::question
+Which {OPERATION.key.get_reference(phrase="operation")} takes exactly one {OPERAND.key.get_reference(phrase="operand")}?
+- A) Negating 4
+- B) 2 + 3
+- C) 2 × 3
+- D) 2 < 3
+Correct: A
+:::
 """
 
 

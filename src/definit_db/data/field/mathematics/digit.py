@@ -21,6 +21,15 @@ position in that {SEQUENCE.key.get_reference()}.
 
 The number 305 is written with three digits: "3", "0", and "5". The digit "0" contributes
 nothing here, but it still occupies a position, so 305 differs from 35 and from 350.
+
+:::question
+In 407, what is the value of the digit 4?
+- A) 4
+- B) 40
+- C) 400
+- D) 407
+Correct: C
+:::
 """
 
 

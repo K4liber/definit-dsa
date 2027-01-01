@@ -48,6 +48,15 @@ two {KEY.key.get_reference(phrase="keys")} "10" and "20" and has three
 "25"). All three
 {CHILD.key.get_reference(phrase="child")} {LEAF.key.get_reference(phrase="leaves")} sit at the same
 {NODE_DEPTH.key.get_reference(phrase="depth")}.
+
+:::question
+A B-tree {ROOT.key.get_reference(phrase="root")} holds {KEY.key.get_reference(phrase="keys")} 30 and 60. Its left {SUBTREE.key.get_reference(phrase="subtree")} holds values below 30, its middle {SUBTREE.key.get_reference(phrase="subtree")} values from 30 to 60, and its right {SUBTREE.key.get_reference(phrase="subtree")} values above 60. Which {SUBTREE.key.get_reference(phrase="subtree")} contains 45?
+- A) The left {SUBTREE.key.get_reference(phrase="subtree")}
+- B) The middle {SUBTREE.key.get_reference(phrase="subtree")}
+- C) The right {SUBTREE.key.get_reference(phrase="subtree")}
+- D) No {SUBTREE.key.get_reference(phrase="subtree")}
+Correct: B
+:::
 """
 
 

@@ -25,6 +25,15 @@ a new configuration of the same {OBJECT.key.get_reference(phrase="object")}.
 
 Applying a transformation to the {POINT.key.get_reference(phrase="point")} (2, 3) can move it to the {POINT.key.get_reference(phrase="point")} (7, 3): the {POINT.key.get_reference(phrase="point")}'s position changes,
 but it is still a {POINT.key.get_reference(phrase="point")} — the same {OBJECT.key.get_reference(phrase="object")} in a new configuration.
+
+:::question
+A transformation moves the {POINT.key.get_reference(phrase="point")} (2, 3) to (2, 8). What changes?
+- A) The {OBJECT.key.get_reference(phrase="object")}'s kind
+- B) The position
+- C) The number of {POINT.key.get_reference(phrase="points")}
+- D) Nothing
+Correct: B
+:::
 """
 
 

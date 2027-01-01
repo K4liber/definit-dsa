@@ -30,6 +30,15 @@ How many loaves are left?`, a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="
 give a wrong number. With a chain of thought,
 the {COMPLETION.key.get_reference()} contains the steps: `Half of 24 is 12 loaves sold in the morning. In the
 afternoon 5 more are sold: 12 + 5 = 17. 24 - 17 = 7`. The final answer, 7 loaves, follows from the steps.
+
+:::question
+The steps `18 + 7 = 20 + 5 = 25` are written before the final answer `25`. Which option explains why this can help?
+- A) The intermediate steps let the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} use additional {TOKEN.key.get_reference(phrase="tokens")} on the {PROBLEM.key.get_reference(phrase="problem")} before stating the final answer
+- B) It uses fewer {TOKEN.key.get_reference(phrase="tokens")}
+- C) It changes the answer format
+- D) It removes the {PROMPT.key.get_reference(phrase="prompt")}
+Correct: A
+:::
 """
 
 

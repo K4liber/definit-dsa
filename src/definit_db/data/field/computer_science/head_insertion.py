@@ -28,6 +28,15 @@ creates a new {NODE.key.get_reference(phrase="node")} `A`, points it to `B`, and
 {POINTER.key.get_reference(phrase="pointer")} to `A`, yielding `A -> B -> C`. The
 {ITEM.key.get_reference(phrase="item")} is now first, and the rest of the {LIST.key.get_reference(phrase="list")}
 follows unchanged.
+
+:::question
+Given a {LINKED_LIST.key.get_reference(phrase="linked list")} `X -> Y`, what does head insertion of `Z` produce?
+- A) `X -> Y -> Z`
+- B) `X -> Z -> Y`
+- C) `Z -> X -> Y`
+- D) `Z -> Y -> X`
+Correct: C
+:::
 """
 
 

@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.application import APPLICATION
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.prompt_engineering import PROMPT_ENGINEERING
+from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.computer_science.variable import VARIABLE
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
@@ -28,6 +29,15 @@ The template `Classify this review as positive or negative: {{review}}` contains
 review, the {APPLICATION.key.get_reference(phrase="application")} replaces the placeholder with the text of the
 review: `Classify this review as positive or negative: The battery lasts forever.` The
 {INSTRUCTION.key.get_reference(phrase="instruction")} is the same for every review; only the inserted text changes.
+
+:::question
+A template contains `{{review}}`, and an {APPLICATION.key.get_reference(phrase="application")} fills it with a different review each time. Which option best classifies `{{review}}`?
+- A) A placeholder filled with a concrete value each time the template is used
+- B) A final value
+- C) A fixed {INSTRUCTION.key.get_reference(phrase="instruction")}
+- D) A {TOKEN.key.get_reference(phrase="token")} id
+Correct: A
+:::
 """
 
 

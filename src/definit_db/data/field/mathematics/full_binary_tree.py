@@ -24,6 +24,15 @@ Build a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refer
 and "E". The {NODE.key.get_reference("nodes")} "C", "D", and "E" have no {CHILD.key.get_reference(phrase="children")},
 so they are {LEAF.key.get_reference("leaves")}. Every {NODE.key.get_reference(phrase="node")} holds either 0 or 2
 {CHILD.key.get_reference(phrase="children")}, so this is a full binary tree.
+
+:::question
+A {BINARY_TREE.key.get_reference(phrase="binary tree")} has {NODE.key.get_reference(phrase="node")} A with {CHILD.key.get_reference(phrase="children")} B and C. B is a {LEAF.key.get_reference(phrase="leaf")}, and C has one {CHILD.key.get_reference(phrase="child")} D. Is it a full binary tree?
+- A) Yes, every {NODE.key.get_reference(phrase="node")} has 0 or 2 {CHILD.key.get_reference(phrase="children")}
+- B) No, C has one {CHILD.key.get_reference(phrase="child")}
+- C) Yes, because A has two {CHILD.key.get_reference(phrase="children")}
+- D) No, because B is a {LEAF.key.get_reference(phrase="leaf")}
+Correct: B
+:::
 """
 
 

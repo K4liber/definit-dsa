@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.balanced_binary_tree import BALANCED_BINARY_TREE
 from definit_db.data.field.mathematics.binary_search_tree import BINARY_SEARCH_TREE
 from definit_db.data.field.mathematics.child import CHILD
+from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
 from definit_db.data.field.mathematics.interval import INTERVAL
 from definit_db.data.field.mathematics.node import NODE
@@ -57,6 +58,15 @@ continues into the right
 {CHILD.key.get_reference(phrase="child")} [20, 25], which also does not contain 9 and has no
 {CHILD.key.get_reference(phrase="children")} left to check, so it correctly concludes that no {STORAGE.key.get_reference(phrase="stored")}
 {INTERVAL.key.get_reference(phrase="interval")} overlaps 9.
+
+:::question
+In the same interval tree, a search concerns {POINT.key.get_reference(phrase="point")} 7. The left {SUBTREE.key.get_reference(phrase="subtree")} has annotation 8. Can that {SUBTREE.key.get_reference(phrase="subtree")} be skipped?
+- A) Yes, because 8 < 7
+- B) No, because 8 ≥ 7, so an {INTERVAL.key.get_reference(phrase="interval")} may reach 7
+- C) Yes, because the {ROOT.key.get_reference(phrase="root")} does not contain 7
+- D) No, because the annotation is 25
+Correct: B
+:::
 """
 
 

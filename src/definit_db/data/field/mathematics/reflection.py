@@ -27,6 +27,15 @@ are the same distance from the line, {POINT.key.get_reference(phrase="point")}, 
 Reflecting the {POINT.key.get_reference(phrase="point")} (2, 3) across the vertical line x = 0 produces the {POINT.key.get_reference(phrase="point")} (-2, 3): the
 x-coordinate is negated while the y-coordinate stays the same, placing the image the same distance from the
 line but on the opposite side.
+
+:::question
+What does reflecting the {POINT.key.get_reference(phrase="point")} (-4, 5) across the vertical line x = 0 produce?
+- A) (-4, -5)
+- B) (4, 5)
+- C) (-4, 5)
+- D) (5, -4)
+Correct: B
+:::
 """
 
 

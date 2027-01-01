@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.bit import BIT
 from definit_db.data.field.computer_science.data_type import DATA_TYPE
 from definit_db.data.field.mathematics.digit import DIGIT
 from definit_db.data.field.mathematics.exponent import EXPONENT
+from definit_db.data.field.mathematics.integer import INTEGER
 from definit_db.data.field.mathematics.pi import PI
 from definit_db.data.field.mathematics.real_number import REAL_NUMBER
 
@@ -29,6 +30,15 @@ A float can hold common values such as 3.14 (an approximation of {PI.key.get_ref
 as very large magnitudes such as 6.022e23 and very small ones such as 1.6e-19, since it encodes each value as a sign
 {BIT.key.get_reference(phrase="bit")}, an {EXPONENT.key.get_reference(phrase="exponent")},
 and its significant {DIGIT.key.get_reference(phrase="digits")}.
+
+:::question
+In a float, which component records whether the value is negative?
+- A) The sign {BIT.key.get_reference(phrase="bit")}
+- B) The {EXPONENT.key.get_reference(phrase="exponent")}
+- C) The significant {DIGIT.key.get_reference(phrase="digits")}
+- D) An exact fraction
+Correct: A
+:::
 """
 
 

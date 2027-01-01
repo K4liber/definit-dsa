@@ -50,6 +50,15 @@ Suppose we want to show that {PROBLEM.key.get_reference()} A {REDUCTION.key.get_
 If f runs in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")} and
 preserves the yes/no answer, then A ≤ₚ B. This means B is at least as hard as A: if B were
 {EFFICIENCY.key.get_reference(phrase="efficiently")} {SOLUTION.key.get_reference(phrase="solvable")}, A would be too (apply f first, then {SOLUTION.key.get_reference(phrase="solve")} B).
+
+:::question
+A {POLYNOMIAL.key.get_reference(phrase="polynomial")}-time {TRANSFORMATION.key.get_reference(phrase="transformation")} changes each {INPUT_DATA.key.get_reference(phrase="input")} for {PROBLEM.key.get_reference(phrase="problem")} A into an equivalent {INPUT_DATA.key.get_reference(phrase="input")} for B. If B can be {SOLUTION.key.get_reference(phrase="solved")} {EFFICIENCY.key.get_reference(phrase="efficiently")}, what follows for A?
+- A) A is harder
+- B) A is also {EFFICIENCY.key.get_reference(phrase="efficient")}
+- C) A and B are equal
+- D) B {REDUCTION.key.get_reference(phrase="reduces")} to A
+Correct: B
+:::
 """
 
 

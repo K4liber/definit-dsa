@@ -6,6 +6,7 @@ from definit_db.data.field.mathematics.collection import COLLECTION
 from definit_db.data.field.mathematics.condition import CONDITION
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
+from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.relation import RELATION
 from definit_db.data.field.mathematics.uniqueness import UNIQUENESS
 
@@ -31,6 +32,15 @@ other, so the {COLLECTION.key.get_reference(phrase="collection")} does not have 
 {ITEM.key.get_reference(phrase="elements")}. The {ITEM.key.get_reference(phrase="elements")} "a" and "A" are distinct
 (they differ), while "a"
 and "a" are not (they are equal).
+
+:::question
+Does the {COLLECTION.key.get_reference(phrase="collection")} {{x, x, y}} have distinct {ITEM.key.get_reference(phrase="elements")}?
+- A) Yes, all {ITEM.key.get_reference(phrase="elements")} differ
+- B) No, the two x values are equal
+- C) No, because of its size
+- D) No, because x and y differ
+Correct: B
+:::
 """
 
 

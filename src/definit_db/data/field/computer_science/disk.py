@@ -27,6 +27,15 @@ A {HARDWARE.key.get_reference(phrase="hardware")} component that {STORAGE.key.ge
 A disk in a {COMPUTER.key.get_reference()} retains documents and photos even after the 
 {COMPUTER.key.get_reference()} is shut down: they remain {STORAGE.key.get_reference(phrase="stored")} on it
 and are available again when it next starts.
+
+:::question
+A document is saved on a disk and power is then turned off. Which option explains what happens to the document?
+- A) Because it loses {DATA.key.get_reference(phrase="data")} on shutdown
+- B) Because it is {PROGRAM.key.get_reference(phrase="software")}
+- C) Because it retains {DATA.key.get_reference(phrase="data")} even when power is turned off
+- D) Because it is temporary
+Correct: C
+:::
 """
 
 

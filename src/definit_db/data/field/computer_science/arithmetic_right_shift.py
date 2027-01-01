@@ -27,9 +27,10 @@ A {BITWISE_OPERATION.key.get_reference("bitwise operation")} and a variant of
 zeros, it replicates the sign
 {BIT.key.get_reference(phrase="bit")}, maintaining the correct sign for negative
 numbers in
-{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. This
-{OPERATION.key.get_reference()} effectively performs {SIGNED_INTEGER.key.get_reference(phrase="signed integer")}
-division by {EXPONENTIATION.key.get_reference(phrase="powers")} of 2.
+{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")} representation. For negative values in
+{TWOS_COMPLEMENT.key.get_reference(phrase="two's complement")}, this {OPERATION.key.get_reference()} effectively performs
+{SIGNED_INTEGER.key.get_reference(phrase="signed integer")} division by {EXPONENTIATION.key.get_reference(phrase="powers")} of 2
+with rounding down.
 
 ---
 
@@ -38,6 +39,15 @@ The 8-{BIT.key.get_reference(phrase="bit")} value 10110100 (-76 in
 gives 11101101 (-19): two copies of the sign {BIT.key.get_reference(phrase="bit")} (1) enter from the left, preserving
 the negative sign, and the {RESULT.key.get_reference(phrase="result")} is exactly -76 // 4. A logical shift on the same
 {BIT.key.get_reference(phrase="bits")} would instead produce 00101101 (45), losing the sign.
+
+:::question
+Using 8 {BIT.key.get_reference(phrase="bits")}, what is `11110000` shifted right by two with an arithmetic right shift?
+- A) `00111100`
+- B) `11111100`
+- C) `11110011`
+- D) `00001111`
+Correct: B
+:::
 """
 
 

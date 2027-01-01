@@ -17,6 +17,15 @@ images or audio.
 
 A photo and a written description of the photo give {INFORMATION.key.get_reference(phrase="information")} about
 the same subject in two modalities.
+
+:::question
+Which pair gives {INFORMATION.key.get_reference(phrase="information")} in two modalities?
+- A) Two photos
+- B) Two sounds
+- C) A photo and audio
+- D) Two written descriptions
+Correct: C
+:::
 """
 
 

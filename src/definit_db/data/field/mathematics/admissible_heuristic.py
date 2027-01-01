@@ -20,6 +20,15 @@ it never gives a value above the minimum possible remaining cost.
 
 If the shortest {PATH.key.get_reference(phrase="path")} to the goal has length 8, an estimate of 6 is allowed but
 9 is not. The rule must hold at every starting point.
+
+:::question
+A {HEURISTIC.key.get_reference(phrase="heuristic")} is admissible when it never estimates above the minimum possible remaining cost. If the shortest {PATH.key.get_reference(phrase="path")} to the goal has length 10, which estimate is allowed?
+- A) 6
+- B) 7
+- C) 9
+- D) 11
+Correct: B
+:::
 """
 
 

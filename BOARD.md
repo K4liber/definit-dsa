@@ -10,17 +10,11 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## IN PROGRESS
 
-### 24. [FEATURE] Flatten definition module directories
-
-Move every definition module directly into its field package, for example `src/definit_db/data/field/mathematics/avl_tree.py`. Remove the `definitions/` directory and all category/group subdirectories without changing definition IDs, content, references, groups, or serialized output.
-
-- [x] Move all definition modules directly into `field/mathematics/` and `field/computer_science/`.
-- [x] Remove nested packages and empty obsolete modules, keeping the AI group ordering in `field/computer_science/index.py`.
-- [x] Update imports, indexes, tests, and contributor documentation.
-- [x] Add a structure regression test and verify definition/group equivalence, tests, Ruff, and import contracts.
-- [ ] Review and merge the flattening PR.
-
 ## BACKLOG
+
+### 25. [FEATURE] The inner circle with number of definitions can have different states
+
+We should enable to have different states for the inner circle, not only learned definitions. And then we should have a circle graph that shows the proportion of definitions in each state. For example, if 25 definitions are ready-to-learn, 75 defintions lerned in the inner circle levels, then the inner circle should be divided into 4 segments: 25% ready-to-learn, 75% learned, 0% pre-ready, and 0% not-ready. The colors of the segments should be the same as the colors used in the visualization for the three states: learned, ready-to-learn, and not-ready. The number in the circle should show the total number of definitions in all states.
 
 ### 8. [FEATURE] Create a json serializer compatible with the definit-visualization package
 
@@ -37,9 +31,27 @@ Figure out conditions for limiting the number of nodes displayed.
 
 We could go for 200 most low-level (according to topological sorting) definitions after filters are applied. Then we could "cut-off" the already-learned definitions.
 
+## DONE
+
+### 24. [FEATURE] Flatten definition module directories
+
+Move every definition module directly into its field package, for example `src/definit_db/data/field/mathematics/avl_tree.py`. Remove the `definitions/` directory and all category/group subdirectories without changing definition IDs, content, references, groups, or serialized output.
+
+- [x] Move all definition modules directly into `field/mathematics/` and `field/computer_science/`.
+- [x] Remove nested packages and empty obsolete modules, keeping the AI group ordering in `field/computer_science/index.py`.
+- [x] Update imports, indexes, tests, and contributor documentation.
+- [x] Add a structure regression test and verify definition/group equivalence, tests, Ruff, and import contracts.
+- [x] Review and merge the flattening PR.
+
 ### 7. [FEATURE] Asking question instead of "Mark as learned"
 
-## DONE
+- [x] Instead of "Mark as learned", a ready definition that has a question shows one ABCD question (four options A-D). Answering correctly marks the definition as learned (the usual green celebration); a wrong answer flashes a red glow around the whole bottom panel with an "Incorrect, try again" badge in the style of the green "Learned!" one, and learns nothing.
+- [x] A question follows the acyclic principle: it may reference only definitions that are predecessors (transitive prerequisites) of its own definition, computed from the explanation and example with the question block removed, so the learner has already learned everything the question mentions. Enforced by `test/test_questions.py`, which also checks the ABCD shape (four distinct options, a valid correct index) and full coverage of all definitions.
+- [x] Each question lives in a strict `:::question` block at the end of its own definition's example. Serialization and `parseQuestion` in `visualization/scripts/gen-data.mjs` reject missing or malformed blocks; the generator strips the block from displayed content, attaches it as `node.question`, and includes its references in dependency extraction.
+- [x] Every definition has exactly one embedded question; a not-ready definition shows its question with disabled options.
+- [x] Option buttons render references as plain text: a link inside a button would be a nested interactive element and would navigate away instead of answering when clicked. References in the question text stay clickable.
+- [x] Tests: parser, malformed-block, coverage and predecessor tests in `test/test_questions.py`, unit tests of `parseQuestion` and of question attachment (`visualization/tests/unit/gen-data.test.ts`), integration tests of the question flow (`visualization/tests/integration/app.test.tsx`), an e2e test and a manual test scenario.
+- [x] Review the experience and extend the questions to all definitions.
 
 ### 20. [CONTENT] Create a "LLM-based systems" definition group
 

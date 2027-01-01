@@ -32,6 +32,15 @@ A single byte can {STORAGE.key.get_reference(phrase="store")} 256 {DISTINCTNESS.
 to 11111111 in 
 {BINARY_REPRESENTATION.key.get_reference(phrase="binary")}. For example, the byte 01000001 represents the decimal 
 value 65.
+
+:::question
+How many different values can 9 {BIT.key.get_reference(phrase="bits")} represent?
+- A) 256
+- B) 512
+- C) 1,024
+- D) 9
+Correct: B
+:::
 """
 
 

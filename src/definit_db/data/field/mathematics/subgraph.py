@@ -20,6 +20,15 @@ Start with a {GRAPH.key.get_reference()} of cities "A", "B", "C", and "D" with t
 "A-B", "B-C", and "C-D". Keeping only the {NODE.key.get_reference("nodes")} "A", "B", "C" together with the
 {EDGE.key.get_reference(phrase="edges")} "A-B" and "B-C" gives a subgraph of the original
 {GRAPH.key.get_reference(phrase="graph")}.
+
+:::question
+A {GRAPH.key.get_reference(phrase="graph")} has {NODE.key.get_reference(phrase="nodes")} A, B, C, D and {EDGE.key.get_reference(phrase="edges")} A-B, B-C, C-D. Which {EDGE.key.get_reference(phrase="edges")} form a subgraph with only {NODE.key.get_reference(phrase="nodes")} A, C, D?
+- A) A-B and B-C
+- B) C-D only
+- C) A-C
+- D) All three {EDGE.key.get_reference(phrase="edges")}
+Correct: B
+:::
 """
 
 

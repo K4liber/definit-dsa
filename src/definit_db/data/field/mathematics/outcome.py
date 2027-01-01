@@ -17,6 +17,15 @@ An outcome is one of the things that can happen after an action or a choice. It 
 
 You need a 4 to win a game. You roll a die and it shows 4. The outcome of the roll is 4,
 and the outcome of the game is a win.
+
+:::question
+If a roll shows 2 and the game is lost, which statement about their outcomes is correct?
+- A) The roll has outcome a loss and the game has outcome 2
+- B) The roll has outcome 2 and the game has outcome a loss
+- C) Both have outcome 2
+- D) Neither has an outcome
+Correct: B
+:::
 """
 
 

@@ -12,6 +12,7 @@ from definit_db.data.field.computer_science.message import MESSAGE
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.prompt_engineering import PROMPT_ENGINEERING
 from definit_db.data.field.computer_science.system_prompt import SYSTEM_PROMPT
+from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.computer_science.tool import TOOL
 from definit_db.data.field.mathematics.information import INFORMATION
 from definit_db.data.field.mathematics.instruction import INSTRUCTION
@@ -49,6 +50,15 @@ each request: the
 conversation, and the three help articles that are most relevant to the question. Older
 {MESSAGE.key.get_reference(phrase="messages")} and all other articles
 are left out, so that everything fits in the {CONTEXT_WINDOW.key.get_reference(phrase="context window")}.
+
+:::question
+A request has no room left, so older {MESSAGE.key.get_reference(phrase="messages")} and other articles are removed. Which option explains why?
+- A) Because the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} is limited, so the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} should get exactly the {INFORMATION.key.get_reference(phrase="information")} it needs and nothing more
+- B) Because {TOKEN.key.get_reference(phrase="tokens")} cost nothing
+- C) Because {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} dislike text
+- D) Because {PROMPT.key.get_reference(phrase="prompts")} are always short
+Correct: A
+:::
 """
 
 

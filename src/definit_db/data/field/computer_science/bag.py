@@ -7,10 +7,12 @@ from definit_db.data.field.computer_science.collection import COLLECTION
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.storage import STORAGE
+from definit_db.data.field.mathematics.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.iteration import ITERATION
 from definit_db.data.field.mathematics.multiplicity import MULTIPLICITY
 from definit_db.data.field.mathematics.multiset import MULTISET
+from definit_db.data.field.mathematics.set import SET
 
 
 class _Bag(Definition):
@@ -33,6 +35,15 @@ For example, a bag collecting exam scores might hold {72, 85, 72, 90}: the score
 {MULTIPLICITY.key.get_reference(phrase="multiplicity")} is preserved. A
 {PROGRAM.key.get_reference(phrase="program")} can add more scores and walk through
 every {STORAGE.key.get_reference(phrase="stored")} {ITEM.key.get_reference(phrase="item")}, but it cannot remove a specific one.
+
+:::question
+A bag holds `(85, 90)`. The score 85 is added again. What does it hold now?
+- A) `(85, 90)`
+- B) `(85, 90, 85)`
+- C) `(90, 85)`
+- D) `(85)`
+Correct: B
+:::
 """
 
 

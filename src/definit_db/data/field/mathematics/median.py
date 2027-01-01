@@ -28,6 +28,15 @@ the
 values gives (1, 2, 3, 4). Since there is an even
 number of values, the median is the average of
 the two middle values, 2 and 3, which is 2.5.
+
+:::question
+What is the median of the {SEQUENCE.key.get_reference(phrase="sequence")} (10, 2, 6, 4)?
+- A) 3
+- B) 4
+- C) 5
+- D) 6
+Correct: C
+:::
 """
 
 

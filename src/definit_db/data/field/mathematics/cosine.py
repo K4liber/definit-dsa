@@ -28,6 +28,15 @@ For the {VECTOR.key.get_reference(phrase="vectors")} (1, 0) and (0, 1) the {ANGL
 is 90° and the cosine is 0. For (1, 0) and (2, 0) the {ANGLE.key.get_reference()} is 0° and the cosine is 1: the sum
 of {PRODUCT.key.get_reference(phrase="products")} is 1×2 + 0×0 = 2, the {PRODUCT.key.get_reference()} of the
 lengths is 1 × 2 = 2, and 2 / 2 = 1.
+
+:::question
+For the {VECTOR.key.get_reference(phrase="vectors")} `(1, 1)` and `(1, 0)`, what is the cosine of the {ANGLE.key.get_reference(phrase="angle")} between them?
+- A) `0`
+- B) `1`
+- C) Approximately `0.707`
+- D) `-1`
+Correct: C
+:::
 """
 
 

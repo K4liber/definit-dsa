@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.exponential import EXPONENTIAL
 from definit_db.data.field.mathematics.function import FUNCTION
+from definit_db.data.field.mathematics.integer import INTEGER
 from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.probability import PROBABILITY
 from definit_db.data.field.mathematics.result import RESULT
@@ -37,6 +38,15 @@ The softmax is therefore approximately (0.67, 0.24, 0.09).
 
 The highest score gets the largest {PROBABILITY.key.get_reference(phrase="probability")}, and the three
 {PROBABILITY.key.get_reference(phrase="probabilities")} add up to 1.
+
+:::question
+What {PROBABILITY.key.get_reference(phrase="probabilities")} does softmax produce for the scores `(0, 0, 0)`?
+- A) `(1, 0, 0)`
+- B) `(1/3, 1/3, 1/3)`
+- C) `(0, 0, 0)`
+- D) `(-1/3, -1/3, -1/3)`
+Correct: B
+:::
 """
 
 

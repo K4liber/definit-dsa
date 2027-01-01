@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.array import ARRAY
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.asymptotic_behavior import ASYMPTOTIC_BEHAVIOR
 from definit_db.data.field.mathematics.constant import CONSTANT
@@ -30,10 +31,11 @@ class _BigONotation(Definition):
 A mathematical notation used to describe the {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of a 
 {FUNCTION.key.get_reference()}, particularly the {UPPER_BOUND.key.get_reference(phrase="upper bound")} of 
 {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} or {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} as the 
-{INPUT_DATA.key.get_reference(phrase="input")} size grows. Big O notation characterizes the 
-{WORST_CASE.key.get_reference(phrase="worst-case")} growth rate, allowing comparison of 
-{ALGORITHM.key.get_reference(phrase="algorithm")} {EFFICIENCY.key.get_reference()} independent of 
-implementation details.
+{INPUT_DATA.key.get_reference(phrase="input")} size grows. Big O notation characterizes an {UPPER_BOUND.key.get_reference(phrase="upper bound")} on growth rate,
+not only the {WORST_CASE.key.get_reference(phrase="worst-case")} growth rate; the same
+{UPPER_BOUND.key.get_reference(phrase="upper bound")} can describe other {INPUT_DATA.key.get_reference(phrase="input")}
+behavior. This allows comparison of {ALGORITHM.key.get_reference(phrase="algorithm")}
+{EFFICIENCY.key.get_reference()} independent of implementation details.
 
 ---
 
@@ -58,6 +60,15 @@ n = 1 000 000:  3n + 7 = 3 000 007  ≈  3n
 
 
 The notation captures growth rate, not exact {OPERATION.key.get_reference(phrase="operation")} count.
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} performs `3n + 7` {OPERATION.key.get_reference(phrase="operations")}. Which option best describes the growth captured by Big O notation?
+- A) The exact number of seconds
+- B) The {ASYMPTOTIC_BEHAVIOR.key.get_reference(phrase="asymptotic behavior")} of a {FUNCTION.key.get_reference(phrase="function")}, particularly the {UPPER_BOUND.key.get_reference(phrase="upper bound")} of {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} or {SPACE_COMPLEXITY.key.get_reference(phrase="space complexity")} as {INPUT_DATA.key.get_reference(phrase="input")} size grows
+- C) The {INDEX.key.get_reference(phrase="index")} of {DATA.key.get_reference(phrase="data")}
+- D) The number of {OPERATION.key.get_reference(phrase="operations")}
+Correct: B
+:::
 """
 
 

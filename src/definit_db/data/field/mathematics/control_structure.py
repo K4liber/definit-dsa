@@ -17,6 +17,15 @@ A construct that determines the {ORDER.key.get_reference(phrase="order")} in whi
 
 A rule that says "repeat the next {INSTRUCTION.key.get_reference("instruction")} while the door is open"
 is a control structure: it decides when and how often the {INSTRUCTION.key.get_reference(phrase="instruction")} runs.
+
+:::question
+A rule repeats an {INSTRUCTION.key.get_reference(phrase="instruction")} while a door is open and decides how often it runs. Which option best classifies the rule?
+- A) A single {INSTRUCTION.key.get_reference(phrase="instruction")}
+- B) A construct that determines the {ORDER.key.get_reference(phrase="order")} in which a {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} is executed
+- C) A single {SEQUENCE.key.get_reference(phrase="sequence")}
+- D) A finished {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")}
+Correct: B
+:::
 """
 
 

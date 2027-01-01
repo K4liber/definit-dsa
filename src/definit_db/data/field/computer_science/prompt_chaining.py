@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.completion import COMPLETION
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
+from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
@@ -29,6 +30,15 @@ writes the email. The third {PROMPT.key.get_reference(phrase="prompt")} checks t
 Each {PROMPT.key.get_reference(phrase="prompt")} does one thing, and the
 {COMPLETION.key.get_reference(phrase="completion")} of the previous {PROMPT.key.get_reference(phrase="prompt")} is the
 {INPUT_DATA.key.get_reference(phrase="input")} of the next one.
+
+:::question
+In {PROMPT.key.get_reference(phrase="prompt")} chaining, the first step extracts decisions and the second writes an email. What becomes the {INPUT_DATA.key.get_reference(phrase="input")} to a third checking step?
+- A) The original transcript
+- B) The {COMPLETION.key.get_reference(phrase="completion")} of the second step
+- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- D) The first {PROMPT.key.get_reference(phrase="prompt")} only
+Correct: B
+:::
 """
 
 

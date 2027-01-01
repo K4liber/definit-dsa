@@ -17,6 +17,15 @@ not defined.
 ---
 
 The reciprocal of 4 is 1/4 = 0.25, and 4 × 0.25 = 1. The reciprocal of 1/2 is 2, and the reciprocal of -5 is -0.2.
+
+:::question
+What is the reciprocal of 8?
+- A) 1/4
+- B) 1/8
+- C) 8
+- D) -1/8
+Correct: B
+:::
 """
 
 

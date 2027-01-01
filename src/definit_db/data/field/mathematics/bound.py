@@ -32,6 +32,15 @@ between -1 and 1. The
 number 1 is a bound: no matter which {INPUT_DATA.key.get_reference(phrase="input")} is chosen,
 the
 {FUNCTION.key.get_reference(phrase="function")} never exceeds it.
+
+:::question
+For the {FUNCTION.key.get_reference(phrase="function")} f(x) = 2{SINE.key.get_reference(phrase="sin")}(x), what is the smallest value it never exceeds?
+- A) 1
+- B) 2
+- C) 3
+- D) 4
+Correct: B
+:::
 """
 
 

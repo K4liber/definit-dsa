@@ -18,6 +18,15 @@ are systematically favored over others in a way that distorts what is being repr
 
 A reviewer repeatedly gives higher scores to longer answers even when shorter answers
 are equally correct. This is a bias toward length.
+
+:::question
+A reviewer repeatedly gives higher scores to answers that mention Alice, even when other answers are equally correct. What is this an example of?
+- A) A personal preference
+- B) A scoring rule
+- C) Bias toward Alice
+- D) A writing style
+Correct: C
+:::
 """
 
 

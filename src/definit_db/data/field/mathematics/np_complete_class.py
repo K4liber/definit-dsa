@@ -10,6 +10,7 @@ from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.intersection import INTERSECTION
 from definit_db.data.field.mathematics.np_class import NP_CLASS
 from definit_db.data.field.mathematics.np_hard_class import NP_HARD_CLASS
+from definit_db.data.field.mathematics.p_class import P_CLASS
 from definit_db.data.field.mathematics.polynomial import POLYNOMIAL
 from definit_db.data.field.mathematics.polynomial_reduction import POLYNOMIAL_REDUCTION
 from definit_db.data.field.mathematics.problem import PROBLEM
@@ -56,6 +57,15 @@ Because it satisfies both {CONDITION.key.get_reference(phrase="conditions")}, {S
 at the {INTERSECTION.key.get_reference(phrase="intersection")} of
 {NP_CLASS.key.get_reference(phrase="NP")} and {NP_HARD_CLASS.key.get_reference(phrase="NP-Hard")} —
 the definition of NP-Complete class.
+
+:::question
+Two {PROBLEM.key.get_reference(phrase="problems")} are considered: X is in {NP_CLASS.key.get_reference(phrase="NP")} but not known to be {NP_HARD_CLASS.key.get_reference(phrase="NP-Hard")}, while Y is both. Which can be classified NP-Complete?
+- A) X only
+- B) Y only
+- C) Both
+- D) Neither
+Correct: B
+:::
 """
 
 

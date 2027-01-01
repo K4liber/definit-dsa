@@ -26,6 +26,15 @@ visited exactly once. Finding an assignment of locations to vehicles and an
 {ORDER.key.get_reference(phrase="ordering")} of stops for each vehicle, so that
 no vehicle exceeds its capacity {CONSTRAINT.key.get_reference(phrase="constraint")} while the total distance traveled is
 kept small, is a delivery-route problem.
+
+:::question
+A vehicle has a capacity {CONSTRAINT.key.get_reference(phrase="constraint")} of 10 packages. Which load satisfies it?
+- A) 8 packages
+- B) 12 packages
+- C) 15 packages
+- D) 20 packages
+Correct: A
+:::
 """
 
 

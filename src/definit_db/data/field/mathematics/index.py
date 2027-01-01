@@ -35,6 +35,15 @@ Given the {SEQUENCE.key.get_reference()} ['a', 'b', 'c', 'd']:
   One-based  indices: 1 → 'a',  2 → 'b',  3 → 'c',  4 → 'd'
 
 Using zero-based indexing, the {ITEM.key.get_reference(phrase="element")} at index 2 is 'c'.
+
+:::question
+Using one-based indexing, which {ITEM.key.get_reference(phrase="element")} is at position 5 in ['a', 'b', 'c', 'd', 'e']?
+- A) 'a'
+- B) 'b'
+- C) 'd'
+- D) 'e'
+Correct: D
+:::
 """
 
 

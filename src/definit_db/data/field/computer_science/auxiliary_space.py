@@ -29,6 +29,15 @@ using only a fixed number of temporary values has
 that builds a full copy of its {INPUT_DATA.key.get_reference(phrase="input")} into a separate structure uses auxiliary
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} that grows in proportion to the
 {INPUT_DATA.key.get_reference(phrase="input")} size.
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} builds a full copy of its {INPUT_DATA.key.get_reference(phrase="input")}. What is its auxiliary space?
+- A) `O(1)`
+- B) `O(log n)`
+- C) `O(n)`
+- D) `O(n²)`
+Correct: C
+:::
 """
 
 

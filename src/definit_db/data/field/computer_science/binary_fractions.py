@@ -27,6 +27,15 @@ negative {EXPONENTIATION.key.get_reference(phrase="powers")} of 10.
 ---
 
 The binary fraction 0.101 represents 1/2 + 0/4 + 1/8 = 5/8.
+
+:::question
+What does the {BINARY_REPRESENTATION.key.get_reference(phrase="binary")} fraction 0.011 represent?
+- A) 1/4
+- B) 3/8
+- C) 5/8
+- D) 3/4
+Correct: B
+:::
 """
 
 

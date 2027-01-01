@@ -48,6 +48,15 @@ added, which then has two {CHILD.key.get_reference(phrase="children")} `a` and `
 From `i`, a {CHILD.key.get_reference(phrase="child")} `n` completes `in`. Looking up any word means walking from the
 {ROOT.key.get_reference(phrase="root")} along its {CHARACTER.key.get_reference(phrase="characters")} one
 {NODE.key.get_reference(phrase="node")} at a time.
+
+:::question
+In a trie {STORAGE.key.get_reference(phrase="storing")} `tea`, `ten`, and `team`, which {STRING.key.get_reference(phrase="string")} segment does the {PATH.key.get_reference(phrase="path")} {ROOT.key.get_reference(phrase="root")} -> t -> e -> a -> m represent?
+- A) A single {CHARACTER.key.get_reference(phrase="character")}
+- B) The {STRING_PREFIX.key.get_reference(phrase="prefix")} `team`
+- C) The ending `am`
+- D) The whole {TREE.key.get_reference(phrase="tree")}
+Correct: B
+:::
 """
 
 

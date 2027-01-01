@@ -33,6 +33,15 @@ selected {ITEM.key.get_reference(phrase="items")} are not contiguous in the orig
 The {SEQUENCE.key.get_reference(phrase="sequence")} (3, 1) is not a subsequence of (1, 2, 3, 4, 5), since no choice of
 increasing {INDEX.key.get_reference(phrase="indices")} produces
 the values 3 followed by 1.
+
+:::question
+Which {SEQUENCE.key.get_reference(phrase="sequence")} is a subsequence of (1, 2, 3, 4, 5)?
+- A) (2, 4)
+- B) (4, 2)
+- C) (1, 6)
+- D) (5, 1)
+Correct: A
+:::
 """
 
 

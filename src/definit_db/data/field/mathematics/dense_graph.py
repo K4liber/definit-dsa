@@ -20,6 +20,15 @@ A {GRAPH.key.get_reference(phrase="graph")} is dense when it contains a large fr
 With four {NODE.key.get_reference(phrase="nodes")}, at most one {EDGE.key.get_reference(phrase="edge")} per pair
 and no {EDGE.key.get_reference(phrase="edge")} from a {NODE.key.get_reference(phrase="node")} to itself, five of
 the six possible pairs are connected in a dense example.
+
+:::question
+A {GRAPH.key.get_reference(phrase="graph")} has five {NODE.key.get_reference(phrase="nodes")} and eight of the ten possible {EDGE.key.get_reference(phrase="edges")} between different pairs. Which option best classifies it?
+- A) When it contains no {EDGE.key.get_reference(phrase="edges")}
+- B) When it contains a large fraction of the possible {EDGE.key.get_reference(phrase="edges")} between its {NODE.key.get_reference(phrase="nodes")}
+- C) When every {NODE.key.get_reference(phrase="node")} has exactly one {EDGE.key.get_reference(phrase="edge")}
+- D) When its {NODE.key.get_reference(phrase="nodes")} are cities
+Correct: B
+:::
 """
 
 

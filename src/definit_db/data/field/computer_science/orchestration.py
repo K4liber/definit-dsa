@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.agent import AGENT
+from definit_db.data.field.computer_science.hardware import HARDWARE
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.message import MESSAGE
 from definit_db.data.field.computer_science.multi_agent_system import MULTI_AGENT_SYSTEM
@@ -41,6 +42,15 @@ about technical problems go to an {AGENT.key.get_reference(phrase="agent")} with
 a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. The orchestration decides which way each
 {MESSAGE.key.get_reference(phrase="message")} goes before any
 {AGENT.key.get_reference(phrase="agent")} is {CALL.key.get_reference(phrase="called")}.
+
+:::question
+A support system sends billing questions to a billing {AGENT.key.get_reference(phrase="agent")} and technical questions to a manual {AGENT.key.get_reference(phrase="agent")}. Which option describes what orchestration decides?
+- A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+- B) The {SEQUENCE.key.get_reference(phrase="sequence")} of {MESSAGE.key.get_reference(phrase="messages")}
+- C) The {HARDWARE.key.get_reference(phrase="hardware")}
+- D) Which {AGENT.key.get_reference(phrase="agent")} or {TOOL.key.get_reference(phrase="tool")} is used, with which {INPUT_DATA.key.get_reference(phrase="input")}, in which {ORDER.key.get_reference(phrase="order")}, and what happens with the {RESULT.key.get_reference(phrase="result")}
+Correct: D
+:::
 """
 
 

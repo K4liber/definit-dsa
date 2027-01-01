@@ -45,6 +45,15 @@ Level 2: [D, E] (unvisited {ADJACENT.key.get_reference(phrase="neighbors")} of B
 
 
 Visit {ORDER.key.get_reference(phrase="order")}: A, B, C, D, E
+
+:::question
+A {GRAPH.key.get_reference(phrase="graph")} has {EDGE.key.get_reference(phrase="edges")} A-C, A-B, B-D, and B-E, and {ADJACENT.key.get_reference(phrase="neighbors")} are visited in that {ORDER.key.get_reference(phrase="order")}. Which visit {ORDER.key.get_reference(phrase="order")} is valid for breadth-first search from A?
+- A) A, B, C, D, E
+- B) A, C, B, D, E
+- C) A, C, D, B, E
+- D) A, B, D, C, E
+Correct: B
+:::
 """
 
 

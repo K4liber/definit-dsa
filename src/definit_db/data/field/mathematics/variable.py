@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.square import SQUARE
 from definit_db.data.field.mathematics.symbol import SYMBOL
 
@@ -19,6 +20,15 @@ freely, or may change from one case to the next. A variable is usually written a
 In the equation x + 2 = 5, the variable x stands for an unknown value; here it is 3. In the formula A = s², the
 variables A and s stand for the area and the side length of any {SQUARE.key.get_reference(phrase="square")}, and they
 change from one {SQUARE.key.get_reference(phrase="square")} to the next.
+
+:::question
+In the equation x + 4 = 9, what is x?
+- A) 3
+- B) 4
+- C) 5
+- D) 6
+Correct: C
+:::
 """
 
 

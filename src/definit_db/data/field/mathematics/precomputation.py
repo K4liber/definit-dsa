@@ -4,15 +4,18 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.array import ARRAY
 from definit_db.data.field.computer_science.auxiliary_space import AUXILIARY_SPACE
+from definit_db.data.field.computer_science.computing import COMPUTING
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.index import INDEX
+from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.interval import INTERVAL
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.operation import OPERATION
 from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.sequence import SEQUENCE
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.space_complexity import SPACE_COMPLEXITY
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
 from definit_db.data.field.mathematics.time_vs_space_tradeoff import TIME_VS_SPACE_TRADE_OFF
@@ -57,6 +60,15 @@ For example, sum of {ITEM.key.get_reference(phrase="elements")} at {INDEX.key.ge
 
 The {COMPUTATION.key.get_reference(phrase="precomputed")} {ARRAY.key.get_reference(phrase="array")} costs {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} {AUXILIARY_SPACE.key.get_reference(phrase="extra space")} but reduces each query's
 {TIME_COMPLEXITY.key.get_reference("time complexity")} from {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} to {BIG_O_NOTATION.key.get_reference(phrase="O(1)")}.
+
+:::question
+Using prefix sums P = [0, 3, 4, 8, 9, 14], what is the sum at {INDEX.key.get_reference(phrase="indices")} 0 through 2?
+- A) 3
+- B) 6
+- C) 8
+- D) 14
+Correct: C
+:::
 """
 
 

@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 
 
 class _MachineLearningModel(Definition):
@@ -31,6 +32,15 @@ A model that predicts house prices takes as {INPUT_DATA.key.get_reference(phrase
 returns a price. The numbers inside the model are not written by a programmer;
 they come from examples of previously
 sold houses. The finished model can then be run on a house that was not among the examples, to get a prediction for it.
+
+:::question
+A price model's internal numbers change after many examples, then remain fixed for new houses. Which option explains where the numbers came from?
+- A) They are written by a programmer
+- B) They are {RANDOMNESS.key.get_reference(phrase="random")} and never change
+- C) They come from the {INPUT_DATA.key.get_reference(phrase="input")} only
+- D) They are learned from examples, {STORAGE.key.get_reference(phrase="storing")} the patterns found in them
+Correct: D
+:::
 """
 
 

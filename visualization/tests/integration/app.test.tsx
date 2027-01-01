@@ -201,12 +201,28 @@ function getProgressRing(): HTMLElement {
   return screen.getByRole('button', { name: /^Level \d+: \d+ of \d+ learned\. Remaining definitions$/ });
 }
 
+/**
+ * Answer the ABCD question of the currently selected definition (read from the
+ * `sel` URL param), picking either the correct option or a wrong one. Every
+ * definition has a question.
+ */
+async function answerSelectedQuestion(pick: 'correct' | 'wrong' = 'correct') {
+  const selectedId = new URLSearchParams(currentRouterSearch).get('sel');
+  const node = defs.nodes.find((n) => n.id === selectedId) as DefNode | undefined;
+  if (!node?.question) throw new Error(`Selected definition ${selectedId} has no question`);
+  const group = await screen.findByRole('group', { name: 'Question' });
+  const buttons = within(group).getAllByRole('button');
+  expect(buttons).toHaveLength(4);
+  const index = pick === 'correct' ? node.question.correct : (node.question.correct + 1) % 4;
+  fireEvent.click(buttons[index]);
+}
+
 describe('App integration scenarios', () => {
   it('tracks the Focus level rather than the selected ring and advances after learning', async () => {
     const { user } = await renderApp(['/?groups=&defs=mathematics/result,mathematics/problem&learned=0']);
     const ring = getProgressRing();
     expect(ring).toHaveAccessibleName(/Level 0: 0 of 2 learned/);
-    await user.click(screen.getByRole('button', { name: 'Mark object as learned' }));
+    await answerSelectedQuestion();
     expect(ring).toHaveTextContent('1/2');
     expect(getGraphNodeButtonByTitle('object')).toBeNull();
 
@@ -214,9 +230,9 @@ describe('App integration scenarios', () => {
     expect(ring).toHaveAccessibleName(/Level 0: 1 of 2 learned/);
     await user.click(screen.getByRole('button', { name: 'Focus' }));
     expect(getSelectedGraphNodeButton()).toHaveTextContent('problem');
-    await user.click(screen.getByRole('button', { name: 'Mark problem as learned' }));
+    await answerSelectedQuestion();
     expect(ring).toHaveAccessibleName(/Level 1: 0 of 1 learned/);
-    await user.click(screen.getByRole('button', { name: 'Mark result as learned' }));
+    await answerSelectedQuestion();
     expect(ring).not.toBeInTheDocument();
   });
 
@@ -250,7 +266,10 @@ describe('App integration scenarios', () => {
     expect(screen.getByRole('img', { name: 'Definitions graph' })).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { level: 3 })).not.toHaveTextContent(/^\s*$/);
-    expect(screen.getByRole('button', { name: /Mark .* as learned/ })).toBeEnabled();
+    const question = await screen.findByRole('group', { name: 'Question' });
+    for (const option of within(question).getAllByRole('button')) {
+      expect(option).toBeEnabled();
+    }
 
     expect(getSelectedGraphNodeButton()).toBeTruthy();
   });
@@ -308,9 +327,9 @@ describe('App integration scenarios', () => {
   it('celebrates the last definition of a filtered level without replaying on reload', async () => {
     const url = '/?groups=&ref=0&defs=mathematics%2Fobject,mathematics%2Fobservable';
     await renderApp([url]);
-    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
     expect(screen.getByRole('status')).toHaveTextContent('Learned!');
-    fireEvent.click(await screen.findByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
     const celebration = screen.getByRole('status');
     expect(celebration).toHaveTextContent('Level 0 complete!');
     fireEvent.animationEnd(celebration);
@@ -320,11 +339,74 @@ describe('App integration scenarios', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
+  it('asks a question instead of "Mark as learned" and flashes red on a wrong answer', async () => {
+    await renderApp(['/?groups=&ref=0&defs=mathematics%2Fobject']);
+
+    // mathematics/object has a question: four options, no "Mark as learned" button.
+    expect(screen.queryByRole('button', { name: /Mark .* as learned/ })).toBeNull();
+    const group = screen.getByRole('group', { name: 'Question' });
+    expect(within(group).getAllByRole('button')).toHaveLength(4);
+
+    await answerSelectedQuestion('wrong');
+    expect(screen.getByText('Incorrect, try again')).toBeInTheDocument();
+    expect(document.querySelector('.definitionLoss')).not.toBeNull();
+    expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toHaveLength(0);
+    expect(screen.getByRole('group', { name: 'Question' })).toBeInTheDocument();
+
+    await answerSelectedQuestion('correct');
+    expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toEqual(['mathematics/object']);
+    expect(screen.getByText(/Learned!|Level 0 complete!/)).toBeInTheDocument();
+  });
+
+  it('marks a learned definition as unlearned and shows its question again', async () => {
+    localStorage.setItem(
+      'definit-db.learned',
+      JSON.stringify(['mathematics/object', 'mathematics/observable']),
+    );
+    const { user } = await renderApp([
+      '/?groups=&ref=0&defs=mathematics%2Fobject&sel=mathematics%2Fobject',
+    ]);
+
+    expect(screen.getByRole('heading', { level: 3, name: 'object' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Question' })).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Mark object as unlearned' }));
+
+    expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toEqual([
+      'mathematics/observable',
+    ]);
+    expect(screen.getByRole('heading', { level: 3, name: 'object' })).toBeInTheDocument();
+    expect(new URLSearchParams(currentRouterSearch).get('sel')).toBe('mathematics/object');
+    expect(screen.queryByRole('button', { name: 'Mark object as unlearned' })).toBeNull();
+    const options = within(screen.getByRole('group', { name: 'Question' })).getAllByRole('button');
+    expect(options).toHaveLength(4);
+    for (const option of options) expect(option).toBeEnabled();
+
+    await answerSelectedQuestion();
+    expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toEqual([
+      'mathematics/observable',
+      'mathematics/object',
+    ]);
+  });
+
+  it('disables the question options for a not-ready definition', async () => {
+    // mathematics/result depends on mathematics/object, which is not learned.
+    await renderApp(['/?groups=&ref=0&defs=mathematics%2Fresult&sel=mathematics%2Fresult']);
+
+    expect(screen.queryByRole('button', { name: /Mark .* as learned/ })).toBeNull();
+    const group = screen.getByRole('group', { name: 'Question' });
+    const buttons = within(group).getAllByRole('button');
+    expect(buttons).toHaveLength(4);
+    for (const button of buttons) {
+      expect(button).toBeDisabled();
+    }
+  });
+
   it('marks a definition as learned and restores progress from localStorage', async () => {
     const { user } = await renderApp();
     const selectedBefore = getSelectedGraphNodeButton()?.textContent;
 
-    await user.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
 
     await waitFor(() => {
       expect(getSelectedGraphNodeButton()?.textContent).not.toBe(selectedBefore);
@@ -362,9 +444,9 @@ describe('App integration scenarios', () => {
     if (!panel) throw new Error('Bottom panel content not found');
     panel.scrollTop = 400;
 
-    // Marking as learned selects the next ready definition: the scroll must
+    // Answering the question selects the next ready definition: the scroll must
     // reset to the top for the newly displayed content.
-    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
 
     await waitFor(() => {
       expect(heading()).not.toBe(firstDef);
@@ -432,7 +514,7 @@ describe('App integration scenarios', () => {
     expect(selectedTitle).not.toBe('');
 
     // Learn one definition, then open the Progress tab.
-    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
     fireEvent.click(screen.getByRole('button', { name: 'Progress' }));
     await waitFor(() => {
       expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent(/^1 out of \d+$/);
@@ -478,11 +560,11 @@ describe('App integration scenarios', () => {
   }, 20000);
 
   it('excludes learned definitions from the graph when unchecking show learned', async () => {
-    const { user } = await renderApp();
+    await renderApp();
     const markedTitle = getSelectedGraphNodeButton()?.textContent ?? '';
     expect(markedTitle).not.toBe('');
 
-    await user.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
     // The learned node disappears from the graph only after "Show learned" is off.
     expect(getGraphNodeButtonByTitle(markedTitle)).not.toBeNull();
 
@@ -596,7 +678,10 @@ describe('App integration scenarios', () => {
     await waitFor(
       () => {
         expect(screen.getByRole('heading', { level: 3, name: 'fibonacci' })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Mark .* as learned/ })).toBeDisabled();
+        const group = screen.getByRole('group', { name: 'Question' });
+        for (const option of within(group).getAllByRole('button')) {
+          expect(option).toBeDisabled();
+        }
       },
       { timeout: 5000 },
     );
@@ -605,7 +690,7 @@ describe('App integration scenarios', () => {
   it('resets learned progress after confirmation', async () => {
     const { user } = await renderApp();
 
-    await user.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
     await waitFor(() => {
       expect(JSON.parse(localStorage.getItem('definit-db.learned') ?? '[]')).toHaveLength(1);
     });
@@ -649,8 +734,8 @@ describe('Progress bar (Progress button)', () => {
       ),
     );
 
-    // Marking the selected definition as learned moves it to the learned segment.
-    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    // Answering the selected definition's question moves it to the learned segment.
+    await answerSelectedQuestion();
     await waitFor(() => {
       expect(progressBarCounts().learned).toBe(1);
     });
@@ -706,7 +791,7 @@ describe('Progress bar (Progress button)', () => {
   it('is unaffected by visualization filters', async () => {
     await renderApp();
 
-    fireEvent.click(screen.getByRole('button', { name: /Mark .* as learned/ }));
+    await answerSelectedQuestion();
     await waitFor(() => {
       expect(progressBarCounts().learned).toBe(1);
     });

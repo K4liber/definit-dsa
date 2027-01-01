@@ -30,6 +30,15 @@ support employees
 read each pair of answers without knowing which version wrote which answer, and they pick the better
 one. Version A wins 68 of the pairs. The team decides to release version A, although an automatic
 {EVALUATION.key.get_reference(phrase="evaluation")} did not show a difference between the two versions.
+
+:::question
+Three people give different judgments and need a week to rate 100 pairs. Which option identifies the disadvantage?
+- A) It is fast and cheap
+- B) It cannot judge style
+- C) It uses no {CRITERION.key.get_reference(phrase="criteria")}
+- D) It is slow and expensive, and judgments of different people do not always agree
+Correct: D
+:::
 """
 
 

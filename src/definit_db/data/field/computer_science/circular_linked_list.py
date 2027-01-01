@@ -25,6 +25,15 @@ For example, three {NODE.key.get_reference(phrase="nodes")} holding 7, 9, and 2 
 7 → 9 → 2 → (back to 7). Starting at the {NODE.key.get_reference(phrase="node")} holding 7 and following each
 {EDGE.key.get_reference(phrase="link")} visits 7, 9, 2, 7, 9, 2, ... 
 repeating forever instead of reaching an end.
+
+:::question
+In a circular {LINKED_LIST.key.get_reference(phrase="linked list")} 7 → 9 → 2 → 7, starting at 7, which {NODE.key.get_reference(phrase="node")} is reached after 4 moves?
+- A) 7
+- B) 9
+- C) 2
+- D) None
+Correct: B
+:::
 """
 
 

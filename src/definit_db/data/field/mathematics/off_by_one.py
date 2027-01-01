@@ -40,6 +40,15 @@ a 5-{ITEM.key.get_reference(phrase="element")} {SEQUENCE.key.get_reference(phras
 "i <= 5" instead of "i < 5". On its last {ITERATION.key.get_reference(phrase="pass")} the {INDEX.key.get_reference()}
 "i" equals "5", which lies outside the valid {INTERVAL.key.get_reference(phrase="range")} of "0" to "4", causing an
 off-by-one error.
+
+:::question
+For 5 {ITEM.key.get_reference(phrase="elements")} with {INDEX.key.get_reference(phrase="indices")} 0 through 4, does the {LOOP.key.get_reference(phrase="loop")} {CONDITION.key.get_reference(phrase="condition")} i < 5 visit every {ITEM.key.get_reference(phrase="element")} exactly once?
+- A) Yes
+- B) No, it runs once too many
+- C) No, it runs once too few
+- D) No, it never runs
+Correct: A
+:::
 """
 
 

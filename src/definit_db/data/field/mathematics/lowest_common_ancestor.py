@@ -25,6 +25,15 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 "C", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D" and "E", the lowest common
 {ANCESTOR.key.get_reference(phrase="ancestor")} of {NODE.key.get_reference(phrase="nodes")} "D" and "E" is "B", while
 the lowest common ancestor of "D" and "C" is "A".
+
+:::question
+In a {TREE.key.get_reference(phrase="tree")} where W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, X is the {PARENT.key.get_reference(phrase="parent")} of Z, and Y is the {PARENT.key.get_reference(phrase="parent")} of V, what is the lowest common {ANCESTOR.key.get_reference(phrase="ancestor")} of Z and V?
+- A) W
+- B) X
+- C) Y
+- D) Z
+Correct: A
+:::
 """
 
 

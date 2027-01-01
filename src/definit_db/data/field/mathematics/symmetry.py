@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
 from definit_db.data.field.mathematics.operation import OPERATION
 from definit_db.data.field.mathematics.palindrome import PALINDROME
@@ -35,6 +36,15 @@ unchanged. In contrast, reversing the {SEQUENCE.key.get_reference(phrase="sequen
 which is different from the original, so this
 {SEQUENCE.key.get_reference(phrase="sequence")} does not exhibit symmetry under
 reversal.
+
+:::question
+Does reversing the {SEQUENCE.key.get_reference(phrase="sequence")} (1, 2, 2, 1) leave it unchanged?
+- A) Yes, so it is symmetric under reversal
+- B) No, reversal changes it
+- C) No, because of its length
+- D) No, because it contains 2
+Correct: A
+:::
 """
 
 

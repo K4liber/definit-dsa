@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.fine_tuning import FINE_TUNING
 from definit_db.data.field.computer_science.large_language_model import LARGE_LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.model_parameter import MODEL_PARAMETER
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.computer_science.training_data import TRAINING_DATA
@@ -32,6 +33,15 @@ documents. For each task, the developers adapt the same {MACHINE_LEARNING_MODEL.
 a small {SET.key.get_reference(phrase="set")} of examples for the task or with a
 {PROMPT.key.get_reference(phrase="prompt")}, instead of {TRAINING.key.get_reference(phrase="training")} a
 separate {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} for each task from scratch.
+
+:::question
+One {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is adapted to summaries, classification, and question answering using {PROMPT.key.get_reference(phrase="prompts")}. Is it a foundation model?
+- A) Yes, because it can be used for many tasks
+- B) No, because it has one task
+- C) No, because it cannot be {FINE_TUNING.key.get_reference(phrase="fine-tuned")}
+- D) No, because it has no values
+Correct: A
+:::
 """
 
 

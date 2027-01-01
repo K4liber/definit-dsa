@@ -32,6 +32,15 @@ One valid topological ordering is [A, B, C, D].
 Another valid topological ordering is [A, C, B, D].
 
 Both place A first (it has no incoming {EDGE.key.get_reference(phrase="edge")}) and D last (it depends on both B and C).
+
+:::question
+For a {DIRECTED_ACYCLIC_GRAPH.key.get_reference(phrase="DAG")} with {NODE.key.get_reference(phrase="nodes")} W, X, Y, Z and {EDGE.key.get_reference(phrase="edges")} W→X, W→Y, X→Z, Y→Z, which {SORTING.key.get_reference(phrase="ordering")} is valid?
+- A) Z, Y, X, W
+- B) X, W, Z, Y
+- C) W, X, Y, Z
+- D) Y, Z, W, X
+Correct: C
+:::
 """
 
 

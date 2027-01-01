@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.model_parameter import MODEL_PARAMETER
 from definit_db.data.field.computer_science.prompt import PROMPT
+from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.computer_science.training_data import TRAINING_DATA
 from definit_db.data.field.mathematics.solution import SOLUTION
 
@@ -32,6 +33,15 @@ same style, although this style is not in its
 {MODEL_PARAMETER.key.get_reference(phrase="parameters")} were not changed. Everything that the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} uses to {SOLUTION.key.get_reference(phrase="solve")} the
 task is in the {CONTEXT.key.get_reference(phrase="context")}.
+
+:::question
+After a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answers using 20 examples in its {CONTEXT.key.get_reference(phrase="context")}, what changed?
+- A) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {MODEL_PARAMETER.key.get_reference(phrase="parameters")}
+- B) Only the {CONTEXT.key.get_reference(phrase="context")}
+- C) The {TRAINING_DATA.key.get_reference(phrase="training data")}
+- D) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s size
+Correct: B
+:::
 """
 
 

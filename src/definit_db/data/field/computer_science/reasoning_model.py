@@ -19,11 +19,11 @@ class _ReasoningModel(Definition):
 A reasoning model is a
 {LARGE_LANGUAGE_MODEL.key.get_reference(phrase="large language model")} that is
 {TRAINING.key.get_reference(phrase="trained")} to produce a long
-{CHAIN_OF_THOUGHT.key.get_reference(phrase="chain-of-thought")} before its final answer. It spends more
-{TOKEN.key.get_reference(phrase="tokens")} on thinking about a difficult {PROBLEM.key.get_reference()}, which makes
-every request slower and more expensive, but gives better {RESULT.key.get_reference(phrase="results")} on tasks such
-as mathematics, writing
-{CODE.key.get_reference()}, and {PROBLEM.key.get_reference(phrase="problems")} with several steps. The
+{CHAIN_OF_THOUGHT.key.get_reference(phrase="chain-of-thought")} before its final answer. It can spend more
+{TOKEN.key.get_reference(phrase="tokens")} on thinking about a difficult {PROBLEM.key.get_reference()}, which can give better
+{RESULT.key.get_reference(phrase="results")} on tasks such as mathematics, writing {CODE.key.get_reference()}, and
+{PROBLEM.key.get_reference(phrase="problems")} with several steps, but usually makes requests slower and more expensive.
+Not every request gets better {RESULT.key.get_reference(phrase="results")}. The
 {CHAIN_OF_THOUGHT.key.get_reference(phrase="chain of thought")} is usually produced in a separate part of the
 {COMPLETION.key.get_reference()}, which can be hidden
 from the user.
@@ -34,6 +34,15 @@ Asked to place five meetings into one day without overlaps, a regular
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} may give a schedule in which
 two meetings overlap. A reasoning model first writes down the possible time slots and checks them against
 each other. Only then it gives the final schedule, in which no two meetings overlap.
+
+:::question
+A {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produces a long chain before its final answer and can give better answers on difficult tasks. Which option describes the cost?
+- A) It can give better {RESULT.key.get_reference(phrase="results")} but usually makes requests slower and more expensive because it produces a long {CHAIN_OF_THOUGHT.key.get_reference(phrase="chain-of-thought")} before the final answer
+- B) Faster but worse
+- C) Cheaper but no answers
+- D) Nothing
+Correct: A
+:::
 """
 
 

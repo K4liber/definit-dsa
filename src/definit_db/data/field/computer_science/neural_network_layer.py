@@ -18,6 +18,15 @@ Together they receive or produce values that other stages can use.
 ---
 
 In an image task, an early layer may detect lines and a later layer may combine those lines into shapes.
+
+:::question
+If an early layer detects shapes and a later layer combines them, what might the later layer detect?
+- A) Lines
+- B) Larger parts
+- C) The same shapes
+- D) Nothing
+Correct: B
+:::
 """
 
 

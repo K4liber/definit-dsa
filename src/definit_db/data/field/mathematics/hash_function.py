@@ -35,6 +35,15 @@ A {FUNCTION.key.get_reference(phrase="function")} that returns the remainder of 
 For instance, 27 maps to 7 and 42 maps to 2. Because only ten {HASH.key.get_reference(phrase="digests")} exist,
 different {INPUT_DATA.key.get_reference(phrase="inputs")} such as 7 and 17 map to the same
 {HASH.key.get_reference(phrase="digest")}.
+
+:::question
+Under the same hash function, which pair of {INPUT_DATA.key.get_reference(phrase="inputs")} produces the same {HASH.key.get_reference(phrase="hash")}?
+- A) 38 and 48
+- B) 12 and 23
+- C) 19 and 28
+- D) 20 and 31
+Correct: A
+:::
 """
 
 

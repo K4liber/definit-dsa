@@ -32,6 +32,15 @@ is not known in advance, that {DATA.key.get_reference(phrase="data")} is placed 
 {PROGRAM.key.get_reference()} receives a {POINTER.key.get_reference()} to the {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} block and can access it for as
 long as needed, {DEALLOCATION.key.get_reference(phrase="freeing")} the block only when the
 {DATA.key.get_reference(phrase="data")} is no longer required.
+
+:::question
+Block A is {DEALLOCATION.key.get_reference(phrase="freed")} before block B, although B was {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} before A. Which option describes whether this is allowed?
+- A) No, they must follow a fixed {ORDER.key.get_reference(phrase="order")}
+- B) Yes, they can be {MEMORY_ALLOCATION.key.get_reference(phrase="allocated")} and {DEALLOCATION.key.get_reference(phrase="freed")} in any {ORDER.key.get_reference(phrase="order")}
+- C) It cannot be {DEALLOCATION.key.get_reference(phrase="deallocated")}
+- D) It is not {COMPUTER_MEMORY.key.get_reference(phrase="computer memory")}
+Correct: B
+:::
 """
 
 

@@ -36,6 +36,15 @@ quadrant II (negative x, positive y). A {SQUARE.key.get_reference(phrase="square
 equal quadrants — northwest, northeast,
 southwest, and southeast — which is the spatial layout a {QUADTREE.key.get_reference(phrase="quadtree")} uses for its
 {CHILD.key.get_reference(phrase="child")} regions.
+
+:::question
+In the {CARTESIAN_PLANE.key.get_reference(phrase="Cartesian plane")}, which quadrant contains the {POINT.key.get_reference(phrase="point")} (-2, -5)?
+- A) Quadrant I
+- B) Quadrant II
+- C) Quadrant III
+- D) Quadrant IV
+Correct: C
+:::
 """
 
 

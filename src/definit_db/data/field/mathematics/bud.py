@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.binary_representation import BINARY_REPRESENTATION
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.bottleneck import BOTTLENECK
 from definit_db.data.field.mathematics.brute_force import BRUTE_FORCE
@@ -16,6 +17,7 @@ from definit_db.data.field.mathematics.overlapping_subproblems import OVERLAPPIN
 from definit_db.data.field.mathematics.performance import PERFORMANCE
 from definit_db.data.field.mathematics.result import RESULT
 from definit_db.data.field.mathematics.sequence import SEQUENCE
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
 
 
@@ -52,6 +54,15 @@ Replacing the nested
 {LOOP.key.get_reference()} with a single {ITERATION.key.get_reference(phrase="pass")} that remembers previously seen 
 {ITEM.key.get_reference("elements")} removes all three {EFFICIENCY.key.get_reference("inefficiencies")} 
 and lowers the {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of the routine.
+
+:::question
+A routine applies {SORTING.key.get_reference(phrase="sorting")} in `O(n log n)` before a scan, and the {SORTING.key.get_reference(phrase="sorting")} step dominates. Which BUD category applies?
+- A) {BOTTLENECK.key.get_reference(phrase="Bottlenecks")}, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+- B) Unnecessary work, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+- C) Duplicated work, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+- D) Build, because {SORTING.key.get_reference(phrase="sorting")} dominates the routine
+Correct: A
+:::
 """
 
 

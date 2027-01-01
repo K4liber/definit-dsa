@@ -24,6 +24,15 @@ Take a {GRAPH.key.get_reference(phrase="graph")} of cities "A", "B", and "C" wit
 two {EDGE.key.get_reference(phrase="edges")}, but the direct {EDGE.key.get_reference(phrase="edge")} "A-C" uses one. The
 graph distance between {NODE.key.get_reference(phrase="nodes")} "A" and "C" is therefore 1, the length of the shortest
 {PATH.key.get_reference(phrase="path")}.
+
+:::question
+In a {GRAPH.key.get_reference(phrase="graph")} with {EDGE.key.get_reference(phrase="edges")} A-B, B-C, C-D, what is the graph distance between {NODE.key.get_reference(phrase="nodes")} A and D?
+- A) 1
+- B) 2
+- C) 3
+- D) 4
+Correct: C
+:::
 """
 
 

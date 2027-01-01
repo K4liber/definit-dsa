@@ -31,6 +31,15 @@ set and are typically mathematical {OBJECT.key.get_reference(phrase="objects")} 
 (1, 2, 3) is a set containing three {OBJECT.key.get_reference(phrase="objects")}.
 The {ORDER.key.get_reference(phrase="order")} does not matter — (3, 1, 2) is the same set.
 However, (1, 1, 2, 3) is not valid because "1" appears twice; sets only contain different things.
+
+:::question
+Is (2, 2, 3) a valid set?
+- A) Yes, because {ORDER.key.get_reference(phrase="order")} matters
+- B) No, because 2 appears twice
+- C) No, because numbers cannot be members
+- D) Yes, because it has four things
+Correct: B
+:::
 """
 
 

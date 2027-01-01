@@ -40,6 +40,15 @@ percent. A second {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} get
 first {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} ranks higher, although a second benchmark about
 {CODE.key.get_reference(phrase="code")} may rank the two {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} the
 other way around.
+
+:::question
+One system scores 90% on a school benchmark and 70% on another benchmark, while a second system gets the reverse scores. What does the school score alone guarantee?
+- A) Everything
+- B) General intelligence
+- C) Nothing beyond performance on its own tasks
+- D) Perfect accuracy
+Correct: C
+:::
 """
 
 

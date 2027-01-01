@@ -24,6 +24,15 @@ For the {INTEGER.key.get_reference(phrase="integer")} {INTERVAL.key.get_referenc
 boundaries are 0 and 4: any value
 inside this {INTERVAL.key.get_reference(phrase="range")} is valid, while a
 value outside it (such as -1 or 5) crosses a boundary and lies out of {INTERVAL.key.get_reference(phrase="range")}.
+
+:::question
+For the {INTEGER.key.get_reference(phrase="integer")} {INTERVAL.key.get_reference(phrase="range")} -2 through 6, which value lies outside it?
+- A) -2
+- B) 0
+- C) 6
+- D) 7
+Correct: D
+:::
 """
 
 

@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.edge import EDGE
+from definit_db.data.field.mathematics.graph import GRAPH
 from definit_db.data.field.mathematics.graph_distance import GRAPH_DISTANCE
 from definit_db.data.field.mathematics.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.iteration import ITERATION
@@ -82,6 +83,14 @@ At this point all {NODE.key.get_reference(phrase="nodes")} have been visited and
 
 - A to E: 7
 
+:::question
+In a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with {NODE.key.get_reference(phrase="nodes")} A, B, C and {EDGE.key.get_reference(phrase="edges")} (A, B) = 1, (B, C) = 2, (A, C) = 5, what is the shortest {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from A to C?
+- A) 2
+- B) 3
+- C) 5
+- D) 8
+Correct: B
+:::
 """
 
 

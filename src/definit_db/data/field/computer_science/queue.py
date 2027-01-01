@@ -30,6 +30,15 @@ Starting empty, enqueueing A, then B, then C places them in the queue in that
 {ORDER.key.get_reference(phrase="order")}. The first dequeue removes A, 
 the {ITEM.key.get_reference(phrase="element")} added earliest; the next removes B; the last removes C. The 
 {ITEM.key.get_reference(phrase="element")} that has waited longest is always the one removed next.
+
+:::question
+Starting empty, enqueue W, X, Y; dequeue once; enqueue Z. Which {ITEM.key.get_reference(phrase="element")} does the next dequeue remove?
+- A) W
+- B) X
+- C) Y
+- D) Z
+Correct: B
+:::
 """
 
 

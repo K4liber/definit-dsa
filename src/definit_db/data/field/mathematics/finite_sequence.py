@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.item import ITEM
 from definit_db.data.field.mathematics.object import OBJECT
+from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 
 
@@ -20,6 +21,15 @@ principle count and finish counting.
 ---
 
 (2, 4, 6, 8, 10) is a finite sequence with five {ITEM.key.get_reference(phrase="elements")}.
+
+:::question
+How many {ITEM.key.get_reference(phrase="items")} are in the finite {SEQUENCE.key.get_reference(phrase="sequence")} (1, 3, 5, 7)?
+- A) 3
+- B) 4
+- C) 5
+- D) No end
+Correct: B
+:::
 """
 
 

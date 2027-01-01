@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.base_case import BASE_CASE
 from definit_db.data.field.mathematics.call import CALL
 from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.fibonacci import FIBONACCI
@@ -38,6 +39,15 @@ breaking the
 both "F4" and "F5", its {RESULT.key.get_reference(phrase="result")} is {STORAGE.key.get_reference(phrase="stored")} the first time it is {COMPUTATION.key.get_reference(phrase="computed")} and
 reused the second time, exploiting the 
 {OVERLAPPING_SUBPROBLEMS.key.get_reference(phrase="overlapping subproblems")}.
+
+:::question
+`F(6)` is expressed as `F(5) + F(4)`, each {CALL.key.get_reference(phrase="call")} breaks the {PROBLEM.key.get_reference(phrase="problem")} into smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")}, and repeated {RESULT.key.get_reference(phrase="results")} are {STORAGE.key.get_reference(phrase="stored")}. Which option describes this approach?
+- A) By {SOLUTION.key.get_reference(phrase="solving")} repeatedly from {BASE_CASE.key.get_reference(phrase="base cases")}
+- B) By guessing
+- C) By {SOLUTION.key.get_reference(phrase="solving")} every {SUBPROBLEM.key.get_reference(phrase="subproblem")} independently
+- D) By breaking it into smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")} and {SOLUTION.key.get_reference(phrase="solving")} them using {RECURSION.key.get_reference(phrase="recursion")}, often {STORAGE.key.get_reference(phrase="storing")} {RESULT.key.get_reference(phrase="results")} to avoid redundant work
+Correct: D
+:::
 """
 
 

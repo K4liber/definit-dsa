@@ -25,6 +25,15 @@ In a {TREE.key.get_reference("tree")} where {NODE.key.get_reference("node")} "A"
 {PARENT.key.get_reference(phrase="parent")} of "B" and "C", and "B"
 is the {PARENT.key.get_reference(phrase="parent")} of "D", only "A" has no
 {PARENT.key.get_reference(phrase="parent")}. "A" is therefore the root of the {TREE.key.get_reference(phrase="tree")}.
+
+:::question
+In a {TREE.key.get_reference(phrase="tree")}, W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, and X is the {PARENT.key.get_reference(phrase="parent")} of Z. Which {NODE.key.get_reference(phrase="node")} is the root?
+- A) X
+- B) W
+- C) Y
+- D) Z
+Correct: B
+:::
 """
 
 

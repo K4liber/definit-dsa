@@ -41,6 +41,15 @@ F(3) = F(2) + F(1) → F(3), F(2), and F(1) {SOLUTION.key.get_reference(phrase="
 So the {SUBPROBLEM.key.get_reference(phrase="subproblems")} "find F(3)", "find F(2)", and "find F(1)" are each 
 {SOLUTION.key.get_reference(phrase="solved")} more than once — they overlap across separate {BRANCH.key.get_reference(phrase="branches")} of the
 {RECURSION.key.get_reference(phrase="recursion")}.
+
+:::question
+`F(5)` requires `F(3)` on two separate {BRANCH.key.get_reference(phrase="branches")}. Which option describes these {SUBPROBLEM.key.get_reference(phrase="subproblems")}?
+- A) When each {SUBPROBLEM.key.get_reference(phrase="subproblem")} is {SOLUTION.key.get_reference(phrase="solved")} once
+- B) When it can be broken down into smaller {SUBPROBLEM.key.get_reference(phrase="subproblems")} that are reused several times
+- C) When it has no {SUBPROBLEM.key.get_reference(phrase="subproblems")}
+- D) When it cannot be broken down
+Correct: B
+:::
 """
 
 

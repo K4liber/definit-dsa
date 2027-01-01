@@ -20,6 +20,15 @@ A domain is a {SET.key.get_reference(phrase="set")} of all values for which some
 
 For a six-sided die, the domain is the {SET.key.get_reference(phrase="set")} (1, 2, 3, 4, 5, 6): only those {OUTCOME.key.get_reference(phrase="outcomes")} are
 possible.
+
+:::question
+A die has 8 sides, with one {OUTCOME.key.get_reference(phrase="outcome")} for each number from 1 through 8. Which {SET.key.get_reference(phrase="set")} is its domain?
+- A) (1, 8)
+- B) (0, 1, 2, 3, 4, 5, 6, 7)
+- C) (1, 2, 3, 4, 5, 6)
+- D) (1, 2, 3, 4, 5, 6, 7, 8)
+Correct: D
+:::
 """
 
 

@@ -35,6 +35,15 @@ place of "A", and "A" becomes the left {CHILD.key.get_reference(phrase="child")}
 {IN_ORDER_TRAVERSAL.key.get_reference(phrase="in-order traversal")} remains
 unchanged — any {SUBTREE.key.get_reference(phrase="subtree")} that was between "A" and "B" stays between them after the
 rotation.
+
+:::question
+In a {BINARY_TREE.key.get_reference(phrase="binary tree")}, X has right {CHILD.key.get_reference(phrase="child")} Y. After a left rotation at X, which {NODE.key.get_reference(phrase="node")} becomes the {PARENT.key.get_reference(phrase="parent")}?
+- A) X
+- B) Y
+- C) Neither
+- D) Both
+Correct: B
+:::
 """
 
 

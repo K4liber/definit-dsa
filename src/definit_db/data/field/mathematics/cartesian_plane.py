@@ -34,6 +34,15 @@ five {UNIT.key.get_reference(phrase="units")} along the y-{AXIS.key.get_referenc
 y-{AXIS.key.get_reference(phrase="axis")} and four {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}. The two
 {AXIS.key.get_reference(phrase="axes")} {PARTITIONING.key.get_reference(phrase="partition")} the {PLANE.key.get_reference(phrase="plane")} into four regions, one
 in each combination of positive/negative x and y.
+
+:::question
+How is the {POINT.key.get_reference(phrase="point")} (-4, 2) located in the Cartesian plane?
+- A) Four {UNIT.key.get_reference(phrase="units")} left of the y-{AXIS.key.get_reference(phrase="axis")} and two {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}
+- B) Four {UNIT.key.get_reference(phrase="units")} right of the y-{AXIS.key.get_reference(phrase="axis")} and two {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}
+- C) Two {UNIT.key.get_reference(phrase="units")} left of the y-{AXIS.key.get_reference(phrase="axis")} and four {UNIT.key.get_reference(phrase="units")} above the x-{AXIS.key.get_reference(phrase="axis")}
+- D) Four {UNIT.key.get_reference(phrase="units")} left of the y-{AXIS.key.get_reference(phrase="axis")} and two {UNIT.key.get_reference(phrase="units")} below the x-{AXIS.key.get_reference(phrase="axis")}
+Correct: A
+:::
 """
 
 

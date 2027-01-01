@@ -37,6 +37,15 @@ In the two-dimensional {PLANE.key.get_reference(phrase="plane")}, the x-axis and
 lines. The {POINT.key.get_reference(phrase="point")} (3, 5) is located three {UNIT.key.get_reference(phrase="units")} along the x-axis and five {UNIT.key.get_reference(phrase="units")} along the y-axis. Reflecting that {POINT.key.get_reference(phrase="point")}
 across the x-axis gives (3, -5): the axis serves both as a basis for measuring position and as the line of
 {REFLECTION.key.get_reference(phrase="reflection")}.
+
+:::question
+Reflecting the {POINT.key.get_reference(phrase="point")} (4, -2) across the x-axis gives which {POINT.key.get_reference(phrase="point")}?
+- A) (4, 2)
+- B) (-4, -2)
+- C) (-4, 2)
+- D) (4, -2)
+Correct: A
+:::
 """
 
 

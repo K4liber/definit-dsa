@@ -59,6 +59,15 @@ That {SOLUTION_CERTIFICATE.key.get_reference(phrase="certificate")} can be verif
 {DETERMINISTIC_TURING_MACHINE.key.get_reference("deterministic Turing machine")}
 in {POLYNOMIAL.key.get_reference("polynomial")} {TIME_COMPLEXITY.key.get_reference("time")}, 
 satisfying the Co-NP definition.
+
+:::question
+The {COMPLEMENT_PROBLEM.key.get_reference(phrase="complement")} of a decision {PROBLEM.key.get_reference(phrase="problem")} Z is in {NP_CLASS.key.get_reference(phrase="NP")}. For Z itself, which {INPUT_DATA.key.get_reference(phrase="instances")} can be verified in {POLYNOMIAL.key.get_reference(phrase="polynomial")} time?
+- A) The yes {INPUT_DATA.key.get_reference(phrase="instances")}
+- B) The no {INPUT_DATA.key.get_reference(phrase="instances")}
+- C) Every {INPUT_DATA.key.get_reference(phrase="instance")}
+- D) No {INPUT_DATA.key.get_reference(phrase="instance")}
+Correct: B
+:::
 """
 
 

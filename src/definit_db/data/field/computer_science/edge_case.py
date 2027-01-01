@@ -9,8 +9,11 @@ from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.boundary import BOUNDARY
 from definit_db.data.field.mathematics.condition import CONDITION
 from definit_db.data.field.mathematics.function import FUNCTION
+from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.item import ITEM
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.result import RESULT
+from definit_db.data.field.mathematics.sorting import SORTING
 from definit_db.data.field.mathematics.uniqueness import UNIQUENESS
 
 
@@ -33,6 +36,15 @@ For a {FUNCTION.key.get_reference(phrase="function")} that finds the smallest {I
 {ITEM.key.get_reference()} is equal (no {UNIQUENESS.key.get_reference(phrase="unique")} smallest). Each sits at a
 {BOUNDARY.key.get_reference(phrase="boundary")} the {FUNCTION.key.get_reference(phrase="function")} must handle without
 crashing or returning a wrong {RESULT.key.get_reference(phrase="result")}.
+
+:::question
+For a {FUNCTION.key.get_reference(phrase="function")} that divides one number by another, which {INPUT_DATA.key.get_reference(phrase="input")} is an edge case?
+- A) The second number is 0
+- B) The second number is 2
+- C) The first number is 10
+- D) Both numbers are positive
+Correct: A
+:::
 """
 
 

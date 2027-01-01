@@ -19,6 +19,15 @@ Computing is the field concerned with {COMPUTER.key.get_reference(phrase="comput
 
 Finding a faster way to arrange names, proving that some questions have no step-by-step answer, and designing
 better ways to keep values are all part of computing.
+
+:::question
+Which of these is not part of computing?
+- A) Finding a faster way to arrange names
+- B) Proving that some questions have no step-by-step answer
+- C) Designing better ways to keep values
+- D) Rolling a die
+Correct: D
+:::
 """
 
 

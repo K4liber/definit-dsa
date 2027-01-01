@@ -37,6 +37,15 @@ is a case of mathematical programming: the profit formula is the
 {OBJECTIVE_FUNCTION.key.get_reference(phrase="objective function")}, every production plan that respects the labor and material limits is a 
 {FEASIBLE_SOLUTION.key.get_reference(phrase="feasible solution")}, and the plan yielding the highest profit among them is the 
 {OPTIMAL_SOLUTION.key.get_reference("optimal solution")}.
+
+:::question
+A factory {PROBLEM.key.get_reference(phrase="problem")} has feasible options with values 100 and 120, and an option that is not feasible with value 200. Which option is {OPTIMAL_SOLUTION.key.get_reference(phrase="optimal")}?
+- A) The option with value 100
+- B) The option with value 120
+- C) The option with value 200
+- D) The first feasible option
+Correct: B
+:::
 """
 
 

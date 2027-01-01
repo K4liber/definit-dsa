@@ -25,6 +25,15 @@ In a {TREE.key.get_reference(phrase="tree")} where {ROOT.key.get_reference(phras
 {PARENT.key.get_reference(phrase="parent")} of "B", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D",
 the ancestors of {NODE.key.get_reference(phrase="node")} "D" are "B" and "A", since both lie on the
 {PATH.key.get_reference(phrase="path")} from the {ROOT.key.get_reference(phrase="root")} to "D".
+
+:::question
+In a {TREE.key.get_reference(phrase="tree")} where {ROOT.key.get_reference(phrase="root")} W is the {PARENT.key.get_reference(phrase="parent")} of X, X is the {PARENT.key.get_reference(phrase="parent")} of Y, and Y is the {PARENT.key.get_reference(phrase="parent")} of Z, which {NODE.key.get_reference(phrase="nodes")} are ancestors of Z, following the example's convention?
+- A) W, X, and Y
+- B) X and Y
+- C) Y only
+- D) Z only
+Correct: A
+:::
 """
 
 

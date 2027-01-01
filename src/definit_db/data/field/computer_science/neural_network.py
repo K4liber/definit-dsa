@@ -49,6 +49,15 @@ of the house), two units in a hidden {NEURAL_NETWORK_LAYER.key.get_reference(phr
 {OUTPUT.key.get_reference(phrase="output")} unit
 combines them into the predicted price.
 Changing any {MODEL_PARAMETER.key.get_reference(phrase="weight")} changes the prediction.
+
+:::question
+In a neural network, an {INPUT_DATA.key.get_reference(phrase="input")} 2 passes through a connection with {MODEL_PARAMETER.key.get_reference(phrase="weight")} 3. What value comes out?
+- A) 5
+- B) 6
+- C) 9
+- D) 1
+Correct: B
+:::
 """
 
 

@@ -23,6 +23,15 @@ Two ways of finding a name in a phone book reach the same {RESULT.key.get_refere
 page from the first, or opening the
 book near the letter the name starts with. The second is more efficient, because it finds the name after reading a
 few pages instead of all two hundred.
+
+:::question
+Two ways reach the same {RESULT.key.get_reference(phrase="result")}: one uses 100 steps and the other uses 20. Which way is more efficient?
+- A) The 100-step way
+- B) The 20-step way
+- C) Both equally
+- D) Neither
+Correct: B
+:::
 """
 
 

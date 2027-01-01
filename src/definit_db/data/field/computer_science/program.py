@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer import COMPUTER
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.computation import COMPUTATION
@@ -32,6 +33,15 @@ A program that {COMPUTATION.key.get_reference(phrase="computes")} the average of
 score, add them, then divide by the count. The same {ALGORITHM.key.get_reference(phrase="algorithm")} can be expressed
 by many
 different programs.
+
+:::question
+A concrete {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} reads scores, adds them, and divides by the count. Which option best classifies this {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) A physical component of a {COMPUTER.key.get_reference(phrase="computer")}
+- B) A {SEQUENCE.key.get_reference(phrase="sequence")} of {INSTRUCTION.key.get_reference(phrase="instructions")} that a {COMPUTER.key.get_reference(phrase="computer")} can execute to perform a specific task
+- C) A {DATA.key.get_reference(phrase="data")} value
+- D) A user
+Correct: B
+:::
 """
 
 

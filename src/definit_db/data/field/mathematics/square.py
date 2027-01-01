@@ -22,6 +22,15 @@ number by itself
 5² = 5 × 5 = 25
 
 7² = 7 × 7 = 49
+
+:::question
+What is the square of 6?
+- A) 12
+- B) 30
+- C) 36
+- D) 48
+Correct: C
+:::
 """
 
 

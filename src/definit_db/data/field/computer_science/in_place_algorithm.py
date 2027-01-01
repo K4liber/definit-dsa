@@ -39,6 +39,15 @@ The {ARRAY.key.get_reference(phrase="array")} is modified directly, using only a
 value during each swap, so the {AUXILIARY_SPACE.key.get_reference(phrase="auxiliary space")} stays
 {CONSTANT.key.get_reference(phrase="constant")} regardless
 of the {ARRAY.key.get_reference(phrase="array")}'s length.
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} reverses an {ARRAY.key.get_reference(phrase="array")} by swapping {ITEM.key.get_reference(phrase="elements")} and uses one temporary {VARIABLE.key.get_reference(phrase="variable")} regardless of length. Which option best classifies it?
+- A) It uses {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} {AUXILIARY_SPACE.key.get_reference(phrase="extra space")}
+- B) It {TRANSFORMATION.key.get_reference(phrase="transforms")} the {DATA_STRUCTURE.key.get_reference(phrase="data structure")} using only a {CONSTANT.key.get_reference(phrase="constant")} amount of {AUXILIARY_SPACE.key.get_reference(phrase="auxiliary space")}, {OPERATION.key.get_reference(phrase="operating")} directly on the {INPUT_DATA.key.get_reference(phrase="input")}
+- C) It creates a full copy of the {INPUT_DATA.key.get_reference(phrase="input")}
+- D) It cannot modify the {INPUT_DATA.key.get_reference(phrase="input")}
+Correct: B
+:::
 """
 
 

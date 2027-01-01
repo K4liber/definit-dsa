@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.computer_memory import COMPUTER_MEMORY
+from definit_db.data.field.computer_science.disk import DISK
 from definit_db.data.field.computer_science.memory_address import MEMORY_ADDRESS
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.storage import STORAGE
@@ -35,6 +36,15 @@ whose value is 100 lets a
 {PROGRAM.key.get_reference(phrase="program")} read or
 update that reading without copying it. Many pointers can refer to the same location, so an update made through
 one pointer is immediately visible through any other pointer to that location.
+
+:::question
+Memory holds a reading at {MEMORY_ADDRESS.key.get_reference(phrase="address")} 100. Two pointers have value 100. If one pointer updates the reading to 25, what does the other pointer read?
+- A) 100
+- B) 25
+- C) 0
+- D) Nothing
+Correct: B
+:::
 """
 
 

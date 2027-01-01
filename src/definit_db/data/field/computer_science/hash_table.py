@@ -11,6 +11,7 @@ from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.hash import HASH
 from definit_db.data.field.mathematics.hash_function import HASH_FUNCTION
 from definit_db.data.field.mathematics.index import INDEX
+from definit_db.data.field.mathematics.sorting import SORTING
 
 
 class _HashTable(Definition):
@@ -37,6 +38,15 @@ The pair ("Alice", "555-0100") is then {STORAGE.key.get_reference(phrase="stored
 {KEY.key.get_reference(phrase="key")} is {HASH.key.get_reference(phrase="hashed")} again to obtain
 {INDEX.key.get_reference(phrase="index")} 42, and the value is read directly from that position, making lookup very fast
 on average.
+
+:::question
+A {HASH_FUNCTION.key.get_reference(phrase="hash function")} gives {KEY.key.get_reference(phrase="key")} Bob the {INDEX.key.get_reference(phrase="index")} 7. Where is Bob's value {STORAGE.key.get_reference(phrase="stored")} in the {ARRAY.key.get_reference(phrase="array")}?
+- A) With every {KEY.key.get_reference(phrase="key")}
+- B) In bucket 7
+- C) In every entry
+- D) In one value
+Correct: B
+:::
 """
 
 

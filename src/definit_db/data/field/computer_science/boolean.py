@@ -13,14 +13,24 @@ class _Boolean(Definition):
     def _get_content(self) -> str:
         return f"""
 Boolean is a {PRIMITIVE_DATA_TYPE.key.get_reference(phrase="primitive data type")}
-that has one of two possible values usually denoted true and false. Boolean is a 
-{BIT_FIELD.key.get_reference(phrase="bit field")} that {STORAGE.key.get_reference(phrase="stores")} a single {BIT.key.get_reference(phrase="bit")} of 
-{INFORMATION.key.get_reference(phrase="information")}.
+that has one of two possible values usually denoted true and false. Boolean can be represented by a single
+{BIT.key.get_reference(phrase="bit")} of {INFORMATION.key.get_reference(phrase="information")}, but a
+{BIT_FIELD.key.get_reference(phrase="bit field")} can {STORAGE.key.get_reference(phrase="store")} it with more than one
+{BIT.key.get_reference(phrase="bit")}.
 
 ---
 
 A boolean can represent whether a light is on (true) or off (false). Since there are only two possibilities, a 
 single {BIT.key.get_reference(phrase="bit")} suffices to distinguish them.
+
+:::question
+Four independent boolean values must be kept. What minimum number of {BIT.key.get_reference(phrase="bits")} is needed?
+- A) 2
+- B) 4
+- C) 8
+- D) 16
+Correct: B
+:::
 """
 
 

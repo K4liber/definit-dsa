@@ -42,6 +42,15 @@ makes the
 {AGENT.key.get_reference(phrase="agent")} reveal an internal document. The team adds a
 {GUARDRAILS.key.get_reference(phrase="guardrail")} that blocks requests for
 internal documents and {TEST.key.get_reference(phrase="tests")} again.
+
+:::question
+Before release, a team deliberately works to make a support {AGENT.key.get_reference(phrase="agent")} reveal internal documents. Which option best classifies this?
+- A) {TEST.key.get_reference(phrase="Testing")} a system by trying to break it on purpose, in the way an attacker would
+- B) Painting servers red
+- C) Hiring new developers
+- D) Writing documentation
+Correct: A
+:::
 """
 
 

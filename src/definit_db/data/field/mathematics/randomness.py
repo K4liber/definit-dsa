@@ -36,6 +36,15 @@ P(tails) = 0.5
 Flipping the coin 10 times might produce: H T H H T T H T T H (unpredictable in advance).
 Flipping it 1,000,000 times will produce heads approximately 500,000 times — the randomness of
 individual {OUTCOME.key.get_reference(phrase="outcomes")} averages out to a predictable long-run behavior.
+
+:::question
+A coin has P(heads) = 0.8. Can the next flip be predicted with certainty?
+- A) Yes, heads is certain
+- B) No, the individual {OUTCOME.key.get_reference(phrase="outcome")} remains uncertain
+- C) Yes, tails is certain
+- D) No, the {DISTRIBUTION.key.get_reference(phrase="distribution")} is unknown
+Correct: B
+:::
 """
 
 

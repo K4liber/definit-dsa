@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.integer import INTEGER
 from definit_db.data.field.mathematics.adjacent import ADJACENT
 from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.graph import GRAPH
+from definit_db.data.field.mathematics.integer import INTEGER as MATHEMATICS_INTEGER
 from definit_db.data.field.mathematics.label import LABEL
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.problem import PROBLEM
@@ -27,6 +28,15 @@ assignment is a valid {LABEL.key.get_reference(phrase="labeling")}; whether it s
 {PROBLEM.key.get_reference(phrase="problem")}, such as requiring {ADJACENT.key.get_reference(phrase="adjacent")}
 {NODE.key.get_reference(phrase="nodes")} to
 receive different {LABEL.key.get_reference(phrase="labels")}.
+
+:::question
+In a {GRAPH.key.get_reference(phrase="graph")}, which assignment is a valid {LABEL.key.get_reference(phrase="labeling")}?
+- A) A = 2, B = 4, C = 6
+- B) Only the {EDGE.key.get_reference(phrase="edges")} are marked
+- C) The {GRAPH.key.get_reference(phrase="graph")} is large
+- D) The {GRAPH.key.get_reference(phrase="graph")} is drawn
+Correct: A
+:::
 """
 
 

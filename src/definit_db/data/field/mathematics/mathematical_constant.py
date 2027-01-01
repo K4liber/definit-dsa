@@ -24,6 +24,15 @@ whether the circle is drawn on paper or is the size of a planet. In contrast, th
 "number of days in a week" is not a mathematical constant, because its value
 comes from a convention and not from
 a mathematical definition.
+
+:::question
+If a circle becomes twice as large, what happens to the ratio of its {CIRCUMFERENCE.key.get_reference(phrase="circumference")} to its {DIAMETER.key.get_reference(phrase="diameter")}?
+- A) It becomes twice as large
+- B) It halves
+- C) It stays {PI.key.get_reference(phrase="π")}
+- D) It becomes 2{PI.key.get_reference(phrase="π")}
+Correct: C
+:::
 """
 
 

@@ -30,6 +30,15 @@ equal to its
 {CHILD.key.get_reference(phrase="children")}'s ("1" ≤ "3" and "2"; "3" ≤ "5" and "4"), so the smallest
 {ITEM.key.get_reference(phrase="element")} "1" sits at the {ROOT.key.get_reference(phrase="root")} and can be read in a
 single step.
+
+:::question
+A min-heap has {ROOT.key.get_reference(phrase="root")} 9 with {CHILD.key.get_reference(phrase="children")} 12 and 11, and 11 has {CHILD.key.get_reference(phrase="children")} 15 and 13. Which {ITEM.key.get_reference(phrase="element")} is the minimum?
+- A) 9
+- B) 11
+- C) 12
+- D) 15
+Correct: A
+:::
 """
 
 

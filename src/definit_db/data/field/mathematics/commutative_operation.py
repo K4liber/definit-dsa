@@ -19,6 +19,15 @@ depend on the
 ---
 
 Addition is commutative: 2 + 3 and 3 + 2 both give the same {RESULT.key.get_reference(phrase="result")}, 5.
+
+:::question
+Is subtraction commutative?
+- A) Yes, the {ORDER.key.get_reference(phrase="order")} gives the same {RESULT.key.get_reference(phrase="result")}
+- B) No, the {ORDER.key.get_reference(phrase="order")} changes the {RESULT.key.get_reference(phrase="result")}
+- C) Yes, because the {OPERAND.key.get_reference(phrase="operands")} are equal
+- D) No, because it has one {OPERAND.key.get_reference(phrase="operand")}
+Correct: B
+:::
 """
 
 

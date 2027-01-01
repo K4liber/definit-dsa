@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.ascii import ASCII
 from definit_db.data.field.computer_science.bit import BIT
 from definit_db.data.field.computer_science.character import CHARACTER
 from definit_db.data.field.computer_science.character_encoding import CHARACTER_ENCODING
+from definit_db.data.field.mathematics.set import SET
 from definit_db.data.field.mathematics.symbol import SYMBOL
 
 
@@ -26,6 +27,15 @@ The first 128 code points match {ASCII.key.get_reference(phrase="ASCII")} exactl
 The remaining 128 code points (values 128-255) are used for additional {SYMBOL.key.get_reference(phrase="symbols")},
 such as accented letters and box-drawing
 {CHARACTER.key.get_reference(phrase="characters")}.
+
+:::question
+In extended {ASCII.key.get_reference(phrase="ASCII")}, which group contains value 200?
+- A) The first 128 values matching {ASCII.key.get_reference(phrase="ASCII")}
+- B) The second group, values 128-255, for additional {SYMBOL.key.get_reference(phrase="symbols")}
+- C) A value outside all code points
+- D) The sign {BIT.key.get_reference(phrase="bit")}
+Correct: B
+:::
 """
 
 

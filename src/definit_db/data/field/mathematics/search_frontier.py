@@ -20,6 +20,15 @@ of {NODE.key.get_reference(phrase="nodes")} already discovered but still waiting
 ---
 
 If the search starts at A and finds B and C while exploring A, the frontier now contains B and C.
+
+:::question
+A search starts at A and finds B and C. It then explores B and finds D, while C still waits. Which {NODE.key.get_reference(phrase="nodes")} are now in the frontier?
+- A) B and C
+- B) C and D
+- C) A, B, and C
+- D) D only
+Correct: B
+:::
 """
 
 

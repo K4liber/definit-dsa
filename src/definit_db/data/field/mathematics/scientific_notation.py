@@ -31,6 +31,15 @@ as 6.022 × 10^23: the {COEFFICIENT.key.get_reference()} is 6.022 (significant
 {DIGIT.key.get_reference(phrase="digits")}) and the {EXPONENT.key.get_reference()} 23 sets the magnitude.
 Likewise, 0.00032 is written as 3.2 × 10^-4, where the negative {EXPONENT.key.get_reference()} indicates a small
 magnitude.
+
+:::question
+How is 0.000056 written in scientific notation?
+- A) 5.6 × 10^-6
+- B) 5.6 × 10^-5
+- C) 56 × 10^-6
+- D) 5.6 × 10^5
+Correct: B
+:::
 """
 
 

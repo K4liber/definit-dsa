@@ -93,6 +93,28 @@ definition back to its parent). App-driven jumps (auto-select next ready,
 A shared `?sel=...` link opens that definition directly without overriding the
 recipient's persisted filters; an unknown id falls back to auto-selection.
 
+## Questions instead of "Mark as learned"
+
+Every definition asks one ABCD question instead of showing the "Mark as learned"
+button. Answering correctly marks the definition as learned; a wrong answer
+flashes a red glow around the whole bottom panel with an "Incorrect, try again"
+badge in the style of the green "Learned!" one, and learns nothing. A question
+references only predecessor definitions (the acyclic principle), so everything it
+mentions has already been learned; references in the question text are clickable,
+while options render them as plain text so the whole option stays one click
+target. A not-ready definition shows its question with disabled options.
+
+A learned definition shows a "Mark as unlearned" button instead. Activating it
+removes only that definition from persisted learned progress, keeps it selected,
+and shows its question again. The options are enabled when its prerequisites are
+learned and disabled otherwise; other learned definitions are not changed.
+
+Each question is embedded in a `:::question` block at the end of its own
+definition's example; see the [format and validation rules](../README.md#generate-markdown-database).
+`npm run gen:data` rejects missing or malformed blocks, removes them from the
+displayed `node.content`, attaches them as `node.question`, and includes their
+references in dependency extraction.
+
 ## Build + preview
 
 - `npm run build`

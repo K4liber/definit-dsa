@@ -2,11 +2,14 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.data import DATA
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.prompt_injection import PROMPT_INJECTION
 from definit_db.data.field.computer_science.role import ROLE
+from definit_db.data.field.computer_science.tool import TOOL
+from definit_db.data.field.mathematics.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.output import OUTPUT
 
 
@@ -38,6 +41,15 @@ this {ROLE.key.get_reference(phrase="role")}, the {MACHINE_LEARNING_MODEL.key.ge
 write the letter, although it refused the same content
 before. The jailbreak does not change the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}. It changes the
 way in which the request is made.
+
+:::question
+One user directly uses a {ROLE.key.get_reference(phrase="role")} to get content that was refused, while another attacker hides a request in a document. Which option correctly distinguishes these approaches?
+- A) There is no difference
+- B) A jailbreak uses {TOOL.key.get_reference(phrase="tools")}
+- C) A jailbreak is usually used by the user of the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} directly, while {PROMPT_INJECTION.key.get_reference(phrase="prompt injection")} hides {INSTRUCTION.key.get_reference(phrase="instructions")} in {DATA.key.get_reference(phrase="data")}
+- D) {PROMPT_INJECTION.key.get_reference(phrase="Prompt injection")} is legal
+Correct: C
+:::
 """
 
 

@@ -28,6 +28,15 @@ In a {GRAPH.key.get_reference(phrase="graph")} of cities "A", "B", "C", and "D" 
 {SEQUENCE.key.get_reference(phrase="sequence")} A-B, B-C, C-D is a path: it walks through the
 {DISTINCTNESS.key.get_reference(phrase="distinct")} 
 {NODE.key.get_reference(phrase="nodes")} A, B, C, D without repeating any of them.
+
+:::question
+In a {GRAPH.key.get_reference(phrase="graph")} with {EDGE.key.get_reference(phrase="edges")} W-X, X-Y, Y-Z, which {SEQUENCE.key.get_reference(phrase="sequence")} forms a path?
+- A) W-X, X-Y, Y-Z
+- B) W-X, X-W
+- C) W-X, X-Y, Y-X
+- D) W-Y, Y-Z
+Correct: A
+:::
 """
 
 

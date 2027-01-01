@@ -40,6 +40,15 @@ related to `cat`. When `it` is processed, attention assigns a high {WEIGHT.key.g
 {TOKEN.key.get_reference(phrase="tokens")} such as `the`. The new representation of `it` is therefore dominated by the
 meaning of `cat`, which helps the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} to resolve what
 `it` refers to.
+
+:::question
+In `The trophy did not fit in the suitcase because it was too large`, which word should receive the highest attention {WEIGHT.key.get_reference(phrase="weight")} for `it`?
+- A) `trophy`
+- B) `suitcase`
+- C) `fit`
+- D) `large`
+Correct: A
+:::
 """
 
 

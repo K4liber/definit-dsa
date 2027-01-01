@@ -24,6 +24,15 @@ Picture three tasks "A", "B", and "C" as {NODE.key.get_reference(phrase="nodes")
 you can never return to a task you already completed, so this 
 {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} has no {CYCLE.key.get_reference(phrase="cycle")} 
 and is a directed acyclic graph.
+
+:::question
+A {DIRECTED_GRAPH.key.get_reference(phrase="directed graph")} has {EDGE.key.get_reference(phrase="edges")} A→B, B→C, and C→A. Is it a directed acyclic graph?
+- A) Yes, it contains no {CYCLE.key.get_reference(phrase="cycle")}
+- B) No, it contains the {CYCLE.key.get_reference(phrase="cycle")} A→B→C→A
+- C) Yes, because every {NODE.key.get_reference(phrase="node")} has an {EDGE.key.get_reference(phrase="edge")}
+- D) No, because it has no {EDGE.key.get_reference(phrase="edges")}
+Correct: B
+:::
 """
 
 

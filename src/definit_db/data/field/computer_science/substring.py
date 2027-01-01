@@ -25,6 +25,15 @@ In the {STRING.key.get_reference(phrase="string")} `It was the best of times`, t
 because its {CHARACTER.key.get_reference(phrase="characters")} appear consecutively. By contrast, `I was times` is not a
 substring, since those words are not {ADJACENT.key.get_reference(phrase="adjacent")}, even though they
 appear in {ORDER.key.get_reference(phrase="order")}.
+
+:::question
+In the {STRING.key.get_reference(phrase="string")} `abcdef`, which segment is a substring?
+- A) `bcd`
+- B) `ace`
+- C) `fba`
+- D) `aef`
+Correct: A
+:::
 """
 
 

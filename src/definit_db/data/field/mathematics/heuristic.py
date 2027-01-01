@@ -28,6 +28,15 @@ To quickly find a large number in the
 "return the first number greater than "5"" yields the good-enough
 {SOLUTION.key.get_reference()} "7" without examining every number, rather than
 guaranteeing the largest.
+
+:::question
+Using the strategy "return the first number greater than 5" on the {SEQUENCE.key.get_reference(phrase="sequence")} 2, 4, 8, 10, which {SOLUTION.key.get_reference(phrase="solution")} is returned?
+- A) 2
+- B) 4
+- C) 8
+- D) 10
+Correct: C
+:::
 """
 
 

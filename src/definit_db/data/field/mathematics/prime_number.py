@@ -20,6 +20,15 @@ exactly two positive {DIVISOR.key.get_reference(phrase="divisors")}: 1 and itsel
 
 4 is not a prime number because it has three {DIVISOR.key.get_reference(phrase="divisors")}: 1, 2, and 4.
 1 is not a prime number because it has only one {DIVISOR.key.get_reference(phrase="divisor")}, not two.
+
+:::question
+Which number is prime?
+- A) 9
+- B) 15
+- C) 17
+- D) 21
+Correct: C
+:::
 """
 
 

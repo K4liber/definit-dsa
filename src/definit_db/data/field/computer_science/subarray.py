@@ -24,6 +24,15 @@ A contiguous {SUBSEQUENCE.key.get_reference(phrase="subsequence")} of an
 For example, [2, 3, 4] is a subarray of [1, 2, 3, 4, 5], while [1, 3, 5] is not because its 
 {ITEM.key.get_reference(phrase="elements")} are not {ADJACENT.key.get_reference(phrase="adjacent")} in the original
 {ARRAY.key.get_reference(phrase="array")}.
+
+:::question
+Which {ITEM.key.get_reference(phrase="elements")} form a subarray of the {ARRAY.key.get_reference(phrase="array")} [4, 5, 6, 7, 8]?
+- A) [5, 6]
+- B) [4, 6, 8]
+- C) [8, 4]
+- D) [5, 7]
+Correct: A
+:::
 """
 
 

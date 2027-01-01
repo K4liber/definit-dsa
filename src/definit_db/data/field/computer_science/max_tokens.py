@@ -23,8 +23,8 @@ class _MaxTokens(Definition):
 Max tokens is a setting that limits the number of
 {TOKEN.key.get_reference(phrase="tokens")} that a {COMPLETION.key.get_reference()} may contain. The
 {TEXT_GENERATION.key.get_reference(phrase="text generation")} stops when the limit is reached, even if the text is not
-finished. A {COMPLETION.key.get_reference(phrase="completion")} that reaches the limit is cut in the middle of a
-sentence. The limit keeps the {OUTPUT.key.get_reference(phrase="output")} shorter, and it keeps a request from using
+finished. A {COMPLETION.key.get_reference(phrase="completion")} that reaches the limit can be cut off before a natural
+ending, even in the middle of a sentence. The limit keeps the {OUTPUT.key.get_reference(phrase="output")} shorter, and it keeps a request from using
 more
 {TOKEN.key.get_reference(phrase="tokens")} than planned.
 
@@ -35,6 +35,15 @@ tokens is set to 20. The
 {TEXT_GENERATION.key.get_reference(phrase="generation")} stops after 20 {TOKEN.key.get_reference(phrase="tokens")}, and
 the {COMPLETION.key.get_reference(phrase="completion")} ends with an unfinished sentence, such
 as `The dragon opened its`. With a higher limit, the story can be completed.
+
+:::question
+If the {TOKEN.key.get_reference(phrase="token")} limit is 10 and a {COMPLETION.key.get_reference(phrase="completion")} has 10 {TOKEN.key.get_reference(phrase="tokens")}, can {TEXT_GENERATION.key.get_reference(phrase="text generation")} continue?
+- A) Yes
+- B) No, it must stop at the limit
+- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} restarts
+- D) The limit becomes twice as large
+Correct: B
+:::
 """
 
 

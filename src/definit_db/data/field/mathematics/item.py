@@ -20,6 +20,15 @@ In the {COLLECTION.key.get_reference(phrase="collection")} (1, 2, 3), the
 number "2" is an item:
 it is a single {OBJECT.key.get_reference("object")} that belongs to the
 {COLLECTION.key.get_reference("collection")}.
+
+:::question
+How many items are in the {COLLECTION.key.get_reference(phrase="collection")} (4, 5, 6)?
+- A) 1
+- B) 2
+- C) 3
+- D) 6
+Correct: C
+:::
 """
 
 

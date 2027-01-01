@@ -26,6 +26,15 @@ grows when the multiplied quantity grows.
 
 In f(n) = 5n² the constant factor is 5: for every n, f(n) is 5 times as large as n². Doubling n makes both n² and
 5n² about four times larger, so the constant factor does not change how f(n) grows with n.
+
+:::question
+If n becomes twice as large, by what {FACTOR.key.get_reference(phrase="factor")} does 7n² grow?
+- A) 4
+- B) 2
+- C) 7
+- D) 14
+Correct: A
+:::
 """
 
 

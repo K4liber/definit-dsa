@@ -24,6 +24,15 @@ In 2^5 the exponent is 5 and the base is 2: the base is used as a {FACTOR.key.ge
 five times, 2 × 2 × 2 × 2 × 2 = 32.
 In 10^-3 the exponent is -3: 1 / (10 × 10 × 10) = 0.001. In 5^0 the exponent is 0, and the
 {RESULT.key.get_reference(phrase="result")} is 1.
+
+:::question
+What is the value of 3^4?
+- A) 12
+- B) 27
+- C) 64
+- D) 81
+Correct: D
+:::
 """
 
 

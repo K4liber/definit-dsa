@@ -33,6 +33,15 @@ covers [4, 2, 7]. Moving the start one step right and the end one step right shi
 then [7, 1, 9]. At each step the window drops its leftmost {ITEM.key.get_reference(phrase="item")} and picks up the next
 {ITEM.key.get_reference(phrase="item")} on the right, so the contents are updated incrementally rather than re-examined
 from the beginning.
+
+:::question
+On the {SEQUENCE.key.get_reference(phrase="sequence")} [3, 5, 8, 2, 6], which {ITEM.key.get_reference(phrase="items")} does a window of size 2 cover after moving one step right from the left?
+- A) [3, 5]
+- B) [5, 8]
+- C) [8, 2]
+- D) [2, 6]
+Correct: B
+:::
 """
 
 

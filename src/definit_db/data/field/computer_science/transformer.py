@@ -48,6 +48,15 @@ representation of the last {TOKEN.key.get_reference(phrase="token")} gathers
 Stacking many such {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")} is what lets a large
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} capture
 complex {RELATION.key.get_reference(phrase="relationships")} in a text.
+
+:::question
+If {TOKEN.key.get_reference(phrase="tokens")} swap positions but no position {INFORMATION.key.get_reference(phrase="information")} is added, what would {ATTENTION.key.get_reference(phrase="attention")} alone fail to distinguish?
+- A) Their {ORDER.key.get_reference(phrase="order")}
+- B) Their length
+- C) The number of {NEURAL_NETWORK_LAYER.key.get_reference(phrase="layers")}
+- D) The number of {TOKEN.key.get_reference(phrase="tokens")}
+Correct: A
+:::
 """
 
 

@@ -30,6 +30,15 @@ related {PROBLEM.key.get_reference(phrase="problem")}, often to make it easier t
 
 In the {PROBLEM.key.get_reference(phrase="problem")} of finding the oldest person among a group of people, 
 the reduction is to comparing the ages of two people.
+
+:::question
+To find the largest of three numbers, which smaller {PROBLEM.key.get_reference(phrase="problem")} can be used?
+- A) Comparing two numbers
+- B) Writing three names
+- C) Writing every number
+- D) Asking for names
+Correct: A
+:::
 """
 
 

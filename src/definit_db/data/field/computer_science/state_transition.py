@@ -16,6 +16,15 @@ a rule. A rule can also leave the {COMPUTATIONAL_STATE.key.get_reference(phrase=
 ---
 
 Pressing a switch takes a light from off to on. Pressing it again gives the transition from on to off.
+
+:::question
+A light starts off. What happens to its {COMPUTATIONAL_STATE.key.get_reference(phrase="state")} when the switch is used twice?
+- A) Off → on → off
+- B) Off → off → on
+- C) On → off → on
+- D) Off → on → on
+Correct: A
+:::
 """
 
 

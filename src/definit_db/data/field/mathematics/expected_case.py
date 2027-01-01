@@ -12,6 +12,7 @@ from definit_db.data.field.mathematics.partition_pivot import PARTITION_PIVOT
 from definit_db.data.field.mathematics.quick_sort import QUICK_SORT
 from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
+from definit_db.data.field.mathematics.worst_case import WORST_CASE
 
 
 class _ExpectedCase(Definition):
@@ -36,6 +37,15 @@ It describes the {ALGORITHM.key.get_reference(phrase="algorithm")}'s typical {AS
 {PARTITION_PIVOT.key.get_reference(phrase="pivot")} choice on some
 {INPUT_DATA.key.get_reference(phrase="inputs")} can degrade its {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} to
 "O(n²)".
+
+:::question
+Across {RANDOMNESS.key.get_reference(phrase="random")} {INPUT_DATA.key.get_reference(phrase="inputs")}, an {ALGORITHM.key.get_reference(phrase="algorithm")} has average {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} `O(n log n)`, although some {INPUT_DATA.key.get_reference(phrase="inputs")} take `O(n²)`. Which option best classifies `O(n log n)` here?
+- A) Its {WORST_CASE.key.get_reference(phrase="worst-case")} {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
+- B) Its fastest {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
+- C) The {EXPECTED_VALUE.key.get_reference(phrase="expected value")} of its {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} over a probability {DISTRIBUTION.key.get_reference(phrase="distribution")} of {INPUT_DATA.key.get_reference(phrase="inputs")}: its typical {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
+- D) Its {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")} on one fixed {INPUT_DATA.key.get_reference(phrase="input")}
+Correct: C
+:::
 """
 
 

@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.machine_learning_model import MACHIN
 from definit_db.data.field.computer_science.prompt import PROMPT
 from definit_db.data.field.computer_science.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.computer_science.test import TEST
+from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.label import LABEL
 from definit_db.data.field.mathematics.metric import METRIC
@@ -44,6 +45,15 @@ reviews with known {LABEL.key.get_reference(phrase="labels")}. The system gives 
 {LABEL.key.get_reference(phrase="label")} for 920 of them, so the {METRIC.key.get_reference(phrase="metric")} accuracy
 is 92 percent. After a change of the {PROMPT.key.get_reference(phrase="prompt")}, the evaluation runs again. The
 accuracy drops to 90 percent, so the change is reverted.
+
+:::question
+A system answers 950 of 1,000 known cases correctly. Which option gives the accuracy?
+- A) 90%
+- B) 95%
+- C) 950%
+- D) 1,000%
+Correct: B
+:::
 """
 
 

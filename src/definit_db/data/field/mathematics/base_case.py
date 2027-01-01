@@ -20,6 +20,15 @@ The simplest {INPUT_DATA.key.get_reference(phrase="instance")} of the {PROBLEM.k
 
 In the {PROBLEM.key.get_reference()} of finding the oldest person among a group of people, the base case is
 a {REDUCTION.key.get_reference(phrase="reduction")} to comparing the ages of two people.
+
+:::question
+For finding the oldest person, what is the base case when the group has one person?
+- A) The largest group
+- B) Return that person directly
+- C) The final answer
+- D) An impossible group
+Correct: B
+:::
 """
 
 

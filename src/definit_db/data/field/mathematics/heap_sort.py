@@ -35,6 +35,15 @@ Extract 3 → [2, 1] ; {SORTING.key.get_reference(phrase="sorted")}: [3, 4]
 Extract 2 → [1] ; {SORTING.key.get_reference(phrase="sorted")}: [2, 3, 4]
 
 Extract 1 → [] ; {SORTING.key.get_reference(phrase="sorted")}: [1, 2, 3, 4]  ✓
+
+:::question
+How does heap sort {SORTING.key.get_reference(phrase="sort")} a {SEQUENCE.key.get_reference(phrase="sequence")}?
+- A) By swapping pairs of {ITEM.key.get_reference(phrase="elements")}
+- B) By finding the minimum repeatedly
+- C) By dividing into buckets
+- D) By building a {HEAP_TREE.key.get_reference(phrase="heap")} from the {ITEM.key.get_reference(phrase="elements")} and repeatedly extracting the {ROOT.key.get_reference(phrase="root")}, restoring the {HEAP_TREE.key.get_reference(phrase="heap")}
+Correct: D
+:::
 """
 
 

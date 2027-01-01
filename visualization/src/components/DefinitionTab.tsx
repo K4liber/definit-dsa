@@ -7,17 +7,39 @@ type Props = {
   renderedNodes: DefNode[];
   learned: Set<string>;
   onMarkLearned: (id: string) => void;
+  onMarkUnlearned: (id: string) => void;
+  onWrongAnswer: (id: string) => void;
   onDepClick: (id: string) => void;
 };
 
-const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLearned, onDepClick }) => {
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+/** Ids of the definitions referenced in markdown, so question links render as clickable dependencies. */
+function referencedIds(md: string): string[] {
+  const ids = new Set<string>();
+  for (const match of md.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+    ids.add(match[2].trim());
+  }
+  return [...ids];
+}
+
+const DefinitionTab: React.FC<Props> = ({
+  node,
+  renderedNodes,
+  learned,
+  onMarkLearned,
+  onMarkUnlearned,
+  onWrongAnswer,
+  onDepClick,
+}) => {
   const bodyRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const lastNodeIdRef = useRef<string | null>(null);
 
-  // Bind dep click handlers after rendering HTML
+  // Bind dep click handlers after rendering HTML (definition content and question)
   useEffect(() => {
-    if (!bodyRef.current) return;
-    const els = bodyRef.current.querySelectorAll<HTMLElement>('span.dep[data-dep]');
+    if (!sectionRef.current) return;
+    const els = sectionRef.current.querySelectorAll<HTMLElement>('span.dep[data-dep]');
     els.forEach((el) => {
       el.onclick = (ev) => {
         ev.preventDefault();
@@ -58,6 +80,25 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
   const isLearned = state === 'learned';
   const html = renderMdToHtml(node.content || '(no content)', node.deps ?? [], renderedNodes);
 
+  const question = node.question;
+  const questionDeps = question ? referencedIds(question.text) : [];
+  const questionHtml = question ? renderMdToHtml(question.text, questionDeps, renderedNodes) : '';
+  // Options render references as plain label text (no dep links): a link inside
+  // a button would be a nested interactive element and would navigate away
+  // instead of answering when clicked.
+  const optionHtml = question
+    ? question.options.map((option) => renderMdToHtml(option, [], renderedNodes))
+    : [];
+
+  const handleAnswer = (index: number) => {
+    if (!question) return;
+    if (index === question.correct) {
+      onMarkLearned(node.id);
+    } else {
+      onWrongAnswer(node.id);
+    }
+  };
+
   const field = node.id.split('/')[0] ?? node.id;
   const metaParts = [`field: ${field}`];
   if (node.aliases && node.aliases.length > 0) {
@@ -65,7 +106,7 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
   }
 
   return (
-    <section className="panelSection viewer" aria-labelledby="definition-title">
+    <section ref={sectionRef} className="panelSection viewer" aria-labelledby="definition-title">
       <h3 id="definition-title">{node.title}</h3>
       <div
         className="path"
@@ -81,7 +122,36 @@ const DefinitionTab: React.FC<Props> = ({ node, renderedNodes, learned, onMarkLe
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <div className="viewerActions">
-        {!isLearned && (
+        {isLearned && (
+          <button
+            type="button"
+            className="btn"
+            aria-label={`Mark ${node.title} as unlearned`}
+            onClick={() => onMarkUnlearned(node.id)}
+          >
+            Mark as unlearned
+          </button>
+        )}
+        {!isLearned && question && (
+          <div className="questionBlock" role="group" aria-label="Question">
+            <div className="questionText" dangerouslySetInnerHTML={{ __html: questionHtml }} />
+            <div className="questionOptions">
+              {question.options.map((option, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className="btn questionOption"
+                  disabled={!isReady}
+                  onClick={() => handleAnswer(index)}
+                >
+                  <span className="optionLetter">{OPTION_LETTERS[index]})</span>
+                  <span className="optionText" dangerouslySetInnerHTML={{ __html: optionHtml[index] }} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {!isLearned && !question && (
           <button
             className="btn"
             aria-label={`Mark ${node.title} as learned`}

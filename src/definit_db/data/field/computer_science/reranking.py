@@ -9,6 +9,7 @@ from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.nearest_neighbor_search import NEAREST_NEIGHBOR_SEARCH
 from definit_db.data.field.computer_science.semantic_search import SEMANTIC_SEARCH
+from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.result import RESULT
 
@@ -41,6 +42,15 @@ Passing all 50 to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 {CONTEXT_WINDOW.key.get_reference(phrase="context window")}. A reranker reads the question together with each
 article and scores how well each article answers the question. The 3 articles with the highest scores
 are passed to the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
+
+:::question
+A reranker reads the query with each of 50 articles and sends only the top 3 to the next step. Which option describes its task?
+- A) It retrieves more candidates
+- B) It deletes {RESULT.key.get_reference(phrase="results")}
+- C) It {TRAINING.key.get_reference(phrase="trains")} the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+- D) It reads each candidate together with the query and changes the {ORDER.key.get_reference(phrase="order")} of the {RESULT.key.get_reference(phrase="results")} so the most relevant come first
+Correct: D
+:::
 """
 
 

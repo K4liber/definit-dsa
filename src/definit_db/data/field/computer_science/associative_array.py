@@ -5,10 +5,13 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.abstract_data_type import ABSTRACT_DATA_TYPE
 from definit_db.data.field.computer_science.collection import COLLECTION
 from definit_db.data.field.computer_science.key import KEY
+from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.computer_science.map import MAP
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.mathematics.distinctness import DISTINCTNESS
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.sequence import SEQUENCE
+from definit_db.data.field.mathematics.sorting import SORTING
 
 
 class _AssociativeArray(Definition):
@@ -42,6 +45,15 @@ For example, a phone book can be modeled as an associative array where each pers
 {KEY.key.get_reference(phrase="key")}-value pair, and deleting "Alice" removes her entry. Because each
 {KEY.key.get_reference(phrase="key")} must be {DISTINCTNESS.key.get_reference(phrase="distinct")}, assigning a second
 number to "Alice" replaces the previous value rather than creating a duplicate entry.
+
+:::question
+An associative array maps {KEY.key.get_reference(phrase="key")} Bob to 123. After assigning Bob 456, what does lookup return?
+- A) 123
+- B) 456
+- C) Bob
+- D) Two entries
+Correct: B
+:::
 """
 
 

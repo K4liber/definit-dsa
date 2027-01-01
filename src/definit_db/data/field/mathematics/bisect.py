@@ -29,6 +29,15 @@ equal values are already present.
 
   bisect_left(5)  → {INDEX.key.get_reference("index")} 2  (leftmost position before existing 5s)
   bisect_right(5) → {INDEX.key.get_reference("index")} 4  (rightmost position after existing 5s)
+
+:::question
+On the {SORTING.key.get_reference(phrase="sorted")} {SEQUENCE.key.get_reference(phrase="sequence")} [1, 3, 5, 7, 9], what {INDEX.key.get_reference(phrase="index")} does bisect(6) return?
+- A) 2
+- B) 3
+- C) 6
+- D) 4
+Correct: B
+:::
 """
 
 

@@ -13,6 +13,7 @@ from definit_db.data.field.mathematics.index import INDEX
 from definit_db.data.field.mathematics.iteration import ITERATION
 from definit_db.data.field.mathematics.loop import LOOP
 from definit_db.data.field.mathematics.problem import PROBLEM
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.reduction import REDUCTION
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 from definit_db.data.field.mathematics.sorting import SORTING
@@ -52,6 +53,15 @@ advances rightward to a larger value; if too large, the right {POINTER.key.get_r
 leftward to a smaller value. On the {ARRAY.key.get_reference(phrase="array")} [1, 2, 3, 4, 6, 8] searching for a sum
 of 10, the {POINTER.key.get_reference(phrase="pointers")} skip past the 1, then settle on 2 and 8, the pair whose sum
 equals the target.
+
+:::question
+On a {SORTING.key.get_reference(phrase="sorted")} {ARRAY.key.get_reference(phrase="array")} `[1, 4, 6, 9]`, one {POINTER.key.get_reference(phrase="pointer")} starts at 1 and another {POINTER.key.get_reference(phrase="pointer")} at 9. The target is 12. After the appropriate {POINTER.key.get_reference(phrase="pointer")} move, what is the new sum?
+- A) 10
+- B) 12
+- C) 13
+- D) 15
+Correct: C
+:::
 """
 
 

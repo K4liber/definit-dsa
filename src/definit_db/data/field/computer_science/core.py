@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.computer import COMPUTER
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.computer_science.parallelism import PARALLELISM
 from definit_db.data.field.computer_science.processor import PROCESSOR
@@ -35,6 +36,15 @@ A quad-core {PROCESSOR.key.get_reference(phrase="processor")} has four cores, ea
 {PROGRAM.key.get_reference()}, the other three can handle audio decoding, network
 {INPUT_DATA.key.get_reference(phrase="input")}, and user interface updates —
 all at the same time, with each core unaware of the others' work.
+
+:::question
+One core fails while three others remain available. What can the other three do?
+- A) They must all stop
+- B) They can continue their work independently
+- C) They become one core
+- D) They share one task
+Correct: B
+:::
 """
 
 

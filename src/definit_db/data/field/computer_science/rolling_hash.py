@@ -102,6 +102,15 @@ total: 5 mults + 4 adds over 3 {WINDOW.key.get_reference(phrase="windows")}
 The naive cost grows as O(k) per {WINDOW.key.get_reference(phrase="window")}, so over n positions it is O(n·k); the
 rolling hash pays O(k) once
 and then {BIG_O_NOTATION.key.get_reference(phrase="O(1)")} per slide, for O(n + k) total. As k grows, the savings scale accordingly.
+
+:::question
+A {WINDOW.key.get_reference(phrase="window")} slides from `[4, 7, 2]` to `[7, 2, 9]`. Which option describes the main benefit of updating the {HASH.key.get_reference(phrase="hash")} from the previous value?
+- A) It never collides
+- B) It uses no memory
+- C) It {COMPUTATION.key.get_reference(phrase="recomputes")} the {HASH.key.get_reference(phrase="hash")} for the whole {SEQUENCE.key.get_reference(phrase="sequence")} on every change
+- D) It enables {EFFICIENCY.key.get_reference(phrase="efficient")} {HASH.key.get_reference(phrase="hash")} {COMPUTATION.key.get_reference(phrase="computation")} when {INPUT_DATA.key.get_reference(phrase="input")} is modified incrementally, such as a {WINDOW.key.get_reference(phrase="window")} sliding over a {SEQUENCE.key.get_reference(phrase="sequence")}
+Correct: D
+:::
 """
 
 

@@ -30,6 +30,15 @@ Answer: yes. The {SUBSET.key.get_reference(phrase="subset")} {{3, 1, 5}} (and al
 {SOLUTION_CERTIFICATE.key.get_reference(phrase="witness")}.
 
 Counter-example: S = {{2, 4, 6}},  T = 5 → no subset sums to 5, answer: no.
+
+:::question
+For {SET.key.get_reference(phrase="set")} S = {{2, 4, 6}} and target T = 8, which {SUBSET.key.get_reference(phrase="subset")} sums exactly to T?
+- A) No {SUBSET.key.get_reference(phrase="subset")} sums to 8
+- B) {{2, 6}}
+- C) The whole {SET.key.get_reference(phrase="set")}
+- D) {{4, 6}}
+Correct: B
+:::
 """
 
 

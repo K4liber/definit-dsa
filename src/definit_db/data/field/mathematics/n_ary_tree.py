@@ -21,6 +21,15 @@ Fix n = 3 and build a {TREE.key.get_reference("tree")} where no {NODE.key.get_re
 three {CHILD.key.get_reference(phrase="children")}: "A" has {CHILD.key.get_reference(phrase="children")} "B", "C", "D",
 and "B" has a single {CHILD.key.get_reference(phrase="child")} "E". Every {NODE.key.get_reference(phrase="node")} stays
 within the limit of three {CHILD.key.get_reference(phrase="children")}, so this is an n-ary tree with n = 3.
+
+:::question
+In an n-ary {TREE.key.get_reference(phrase="tree")} with n = 4, a {NODE.key.get_reference(phrase="node")} has 3 {CHILD.key.get_reference(phrase="children")}. How many more {CHILD.key.get_reference(phrase="children")} are allowed?
+- A) 0
+- B) 1
+- C) 2
+- D) 4
+Correct: B
+:::
 """
 
 

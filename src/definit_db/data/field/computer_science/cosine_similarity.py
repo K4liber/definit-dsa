@@ -31,6 +31,15 @@ The {VECTOR.key.get_reference(phrase="vectors")} (1, 0) and (1, 0) have a cosine
 the same direction. The {VECTOR.key.get_reference(phrase="vectors")} (1, 0) and (0, 1) have a cosine similarity of 0,
 because they are {PERPENDICULAR.key.get_reference()}. The {VECTOR.key.get_reference(phrase="vectors")} (1, 0) and
 (2, 0) also have a cosine similarity of 1, although the second one is twice as long as the first one.
+
+:::question
+What is the cosine similarity of two {VECTOR.key.get_reference(phrase="vectors")} that point in opposite directions?
+- A) 1
+- B) 0
+- C) -1
+- D) 2
+Correct: C
+:::
 """
 
 

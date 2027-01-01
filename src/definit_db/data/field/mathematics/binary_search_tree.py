@@ -37,6 +37,15 @@ the left {SUBTREE.key.get_reference(phrase="subtree")} ("3") is smaller than "8"
 {KEY.key.get_reference(phrase="key")} in the right
 {SUBTREE.key.get_reference(phrase="subtree")} ("10") is larger, satisfying
 the {ORDER.key.get_reference(phrase="ordering")} property.
+
+:::question
+A binary search tree has {ROOT.key.get_reference(phrase="root")} 8, left {CHILD.key.get_reference(phrase="child")} 3 with right {CHILD.key.get_reference(phrase="child")} 7, and right {CHILD.key.get_reference(phrase="child")} 10. Which {NODE.key.get_reference(phrase="nodes")} are visited, in {ORDER.key.get_reference(phrase="order")}, to find {KEY.key.get_reference(phrase="key")} 7?
+- A) 8 → 10 → 7
+- B) 8 → 3 → 7
+- C) 8 → 7
+- D) 3 → 8 → 7
+Correct: B
+:::
 """
 
 

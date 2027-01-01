@@ -37,6 +37,15 @@ number, the {INPUT_DATA.key.get_reference(phrase="inputs")} 17 and 27 both
 produce the {HASH.key.get_reference(phrase="hash")} 7, so they collide. When {STORAGE.key.get_reference(phrase="stored")} in a 
 {HASH_TABLE.key.get_reference(phrase="hash table")}, both entries land in the same slot, which the table must resolve 
 (for example by {SEPARATE_CHAINING.key.get_reference(phrase="separate chaining")}) so that neither value is lost.
+
+:::question
+Under the same {HASH_FUNCTION.key.get_reference(phrase="hash function")}, which pair of {INPUT_DATA.key.get_reference(phrase="inputs")} collides, and what value do they produce?
+- A) 12 and 22, both producing 2
+- B) 13 and 24, both producing 3
+- C) 18 and 27, both producing 8
+- D) 11 and 22, both producing 1
+Correct: A
+:::
 """
 
 

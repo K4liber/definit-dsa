@@ -37,6 +37,15 @@ each {EDGE.key.get_reference(phrase="link")} visits the values in {ORDER.key.get
 doubly linked list, each
 {NODE.key.get_reference(phrase="node")} would also
 carry a backward {EDGE.key.get_reference(phrase="link")} to the previous {NODE.key.get_reference(phrase="node")}.
+
+:::question
+A singly linked list holds `4 -> 8 -> 15`. Starting at the first {NODE.key.get_reference(phrase="node")} and following {EDGE.key.get_reference(phrase="links")}, which value is visited after 8?
+- A) `4`
+- B) `8`
+- C) `15`
+- D) `20`
+Correct: C
+:::
 """
 
 

@@ -37,6 +37,15 @@ g(x) that returns x plus a {RANDOMNESS.key.get_reference(phrase="random")} numbe
 determinism: {CALL.key.get_reference(phrase="calling")} g(3) might return 4 on one {CALL.key.get_reference()} and 7
 on the next, because the {OUTPUT.key.get_reference()} depends on more than just the
 {INPUT_DATA.key.get_reference(phrase="input")}.
+
+:::question
+A {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1 returns 6 on two {CALL.key.get_reference(phrase="calls")} with {INPUT_DATA.key.get_reference(phrase="input")} 5. Is it deterministic?
+- A) Yes, the same {INPUT_DATA.key.get_reference(phrase="input")} gives the same {RESULT.key.get_reference(phrase="result")}
+- B) No, the {OUTPUT.key.get_reference(phrase="output")} changes
+- C) No, because the {INPUT_DATA.key.get_reference(phrase="input")} is odd
+- D) Yes, because it is faster
+Correct: A
+:::
 """
 
 

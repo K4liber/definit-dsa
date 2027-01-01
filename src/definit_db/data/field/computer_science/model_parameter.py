@@ -34,6 +34,15 @@ values of `a` and `b` for which the
 predictions fit the known example prices best. Once {TRAINING.key.get_reference(phrase="training")} is finished, `a`
 and `b` are fixed, and every prediction is
 {COMPUTATION.key.get_reference(phrase="computed")} with the same values.
+
+:::question
+When are {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} parameters adjusted, and when do they stay fixed?
+- A) Adjusted during use, fixed during {TRAINING.key.get_reference(phrase="training")}
+- B) Always changing
+- C) Adjusted during {TRAINING.key.get_reference(phrase="training")}, fixed when the {TRAINING.key.get_reference(phrase="trained")} {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is used
+- D) Never changing
+Correct: C
+:::
 """
 
 

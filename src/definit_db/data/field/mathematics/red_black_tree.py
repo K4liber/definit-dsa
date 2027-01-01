@@ -85,6 +85,15 @@ which count as black, so no red {NODE.key.get_reference(phrase="node")} has a re
 exactly one black {NODE.key.get_reference(phrase="node")} — the {ROOT.key.get_reference(phrase="root")} itself — so the
 black-{NODE.key.get_reference(phrase="node")} count is the same on every {PATH.key.get_reference(phrase="path")}, and
 the {TREE.key.get_reference(phrase="tree")} satisfies all five properties.
+
+:::question
+A {NODE.key.get_reference(phrase="node")} in a red-black {TREE.key.get_reference(phrase="tree")} is red and has a red {CHILD.key.get_reference(phrase="child")}. Can this arrangement satisfy all five properties?
+- A) Yes, if the {ROOT.key.get_reference(phrase="root")} is black
+- B) No, a red {NODE.key.get_reference(phrase="node")} must have black {CHILD.key.get_reference(phrase="children")}
+- C) Yes, if the {PATH.key.get_reference(phrase="path")} counts match
+- D) No, the {ROOT.key.get_reference(phrase="root")} must be red
+Correct: B
+:::
 """
 
 

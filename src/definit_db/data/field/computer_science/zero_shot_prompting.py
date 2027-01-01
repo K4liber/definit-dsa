@@ -35,6 +35,15 @@ only on the {INSTRUCTION.key.get_reference(phrase="instruction")} and on what it
 {TRAINING.key.get_reference()}. No examples were added to the {PROMPT.key.get_reference(phrase="prompt")}, and the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
 was not adapted to the task.
+
+:::question
+A {PROMPT.key.get_reference(phrase="prompt")} contains an {INSTRUCTION.key.get_reference(phrase="instruction")} and two classified examples. Is this zero-shot prompting?
+- A) Yes, because it has an {INSTRUCTION.key.get_reference(phrase="instruction")}
+- B) No, because examples are included
+- C) Yes, because the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} was {TRAINING.key.get_reference(phrase="trained")}
+- D) No, because the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} changed
+Correct: B
+:::
 """
 
 

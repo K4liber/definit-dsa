@@ -101,6 +101,14 @@ C: (A: 3, B: 6, C: 0, D: 1)
 
 D: (A: 2, B: 5, C: 7, D: 0)
 
+:::question
+In a {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")} with {EDGE.key.get_reference(phrase="edges")} A→B = 2, B→C = 3, and A→C = 10, what shortest {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from A to C does Floyd-Warshall find?
+- A) 5
+- B) 10
+- C) 13
+- D) 2
+Correct: A
+:::
 """
 
 

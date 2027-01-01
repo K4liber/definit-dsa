@@ -18,6 +18,15 @@ starting at `(1, 0)` and turning counterclockwise for positive {ANGLE.key.get_re
 
 A quarter turn takes `(1, 0)` to `(0, 1)`, so `sin(90°) = 1`. A half turn takes it to `(-1, 0)`, so
 `sin(180°) = 0`.
+
+:::question
+What is sin(270°)?
+- A) 1
+- B) 0
+- C) -1
+- D) -0.5
+Correct: C
+:::
 """
 
 

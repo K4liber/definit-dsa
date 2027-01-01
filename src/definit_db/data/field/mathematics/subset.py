@@ -21,6 +21,15 @@ another {SET.key.get_reference(phrase="set")}. If every {ITEM.key.get_reference(
 The {SET.key.get_reference(phrase="set")} (1, 3) is a subset of (1, 2, 3, 4), since every
 {ITEM.key.get_reference(phrase="element")} of (1, 3) also belongs to (1, 2, 3, 4). The
 {SET.key.get_reference(phrase="set")} (1, 5) is not a subset of (1, 2, 3, 4), since 5 is not contained in it.
+
+:::question
+Is the {SET.key.get_reference(phrase="set")} (2, 6) a subset of (1, 2, 3, 4)?
+- A) Yes, every {ITEM.key.get_reference(phrase="element")} belongs to both
+- B) No, 6 is not contained in (1, 2, 3, 4)
+- C) No, a subset must be empty
+- D) Yes, because both {SET.key.get_reference(phrase="sets")} have the same size
+Correct: B
+:::
 """
 
 

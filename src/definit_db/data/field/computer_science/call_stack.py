@@ -2,9 +2,11 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.disk import DISK
 from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.stack_memory import STACK_MEMORY
 from definit_db.data.field.computer_science.storage import STORAGE
+from definit_db.data.field.computer_science.variable import VARIABLE
 from definit_db.data.field.mathematics.call import CALL
 from definit_db.data.field.mathematics.function import FUNCTION
 from definit_db.data.field.mathematics.information import INFORMATION
@@ -34,6 +36,15 @@ For example, when `main` {CALL.key.get_reference(phrase="calls")} `compute`, whi
 then `save`. When `save` returns, its entry is the first removed; `compute` then becomes the top again and resumes. The
 most recently {CALL.key.get_reference(phrase="called")} {FUNCTION.key.get_reference(phrase="function")} is always the first to return, which is exactly the
 {LAST_IN_FIRST_OUT.key.get_reference(phrase="last-in-first-out")} rule.
+
+:::question
+`main` {CALL.key.get_reference(phrase="calls")} `load`, which {CALL.key.get_reference(phrase="calls")} `store`. When `store` returns, which {FUNCTION.key.get_reference(phrase="function")} resumes?
+- A) `main`
+- B) `load`
+- C) `store`
+- D) None
+Correct: B
+:::
 """
 
 

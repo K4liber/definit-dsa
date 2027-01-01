@@ -35,6 +35,15 @@ produces [72, 85, 90, 91], removing 85 leaves [72, 90, 91], and popping the last
 {ITEM.key.get_reference(phrase="element")} returns 91 and leaves [72, 90]. Because
 {ORDER.key.get_reference(phrase="order")} matters, [72, 85, 90] is a
 different list from [90, 85, 72].
+
+:::question
+A list holds [4, 8, 15]. After adding 16 to the end and removing 8, what does the list contain?
+- A) [4, 8, 15, 16]
+- B) [4, 15, 16]
+- C) [4, 8, 16]
+- D) [8, 15, 16]
+Correct: B
+:::
 """
 
 

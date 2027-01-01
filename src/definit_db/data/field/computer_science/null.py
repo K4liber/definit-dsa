@@ -30,6 +30,15 @@ In a {LINKED_LIST.key.get_reference(phrase="linked list")}, each {NODE.key.get_r
 null to mark the end of the {LIST.key.get_reference(phrase="list")}. {CODE.key.get_reference(phrase="Code")} that
 walks the
 {LIST.key.get_reference(phrase="list")} checks for null to know when to stop.
+
+:::question
+In a {LINKED_LIST.key.get_reference(phrase="linked list")} A → B → C, what does the last {NODE.key.get_reference(phrase="node")}'s {POINTER.key.get_reference(phrase="pointer")} tell walking {CODE.key.get_reference(phrase="code")}?
+- A) There is no next {NODE.key.get_reference(phrase="node")}; the {LIST.key.get_reference(phrase="list")} stops here
+- B) {NODE.key.get_reference(phrase="Node")} A comes next
+- C) {NODE.key.get_reference(phrase="Node")} C repeats
+- D) The {LIST.key.get_reference(phrase="list")} has four {NODE.key.get_reference(phrase="nodes")}
+Correct: A
+:::
 """
 
 

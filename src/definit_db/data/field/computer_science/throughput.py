@@ -18,17 +18,27 @@ class _Throughput(Definition):
 Throughput is the number of {UNIT.key.get_reference(phrase="units")} of work that a system completes in
 a given time. For the {INFERENCE.key.get_reference()} of a
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}, throughput is measured in
-{TOKEN.key.get_reference(phrase="tokens")} per second, over all requests together. Throughput is raised by
-serving many requests at once. This is a {TRADE_OFF.key.get_reference(phrase="trade-off")} with
-{LATENCY.key.get_reference()}: the more requests are served at once, the slower each single request is.
+{TOKEN.key.get_reference(phrase="tokens")} per second, over all requests together. Serving many requests at once can
+increase throughput. This is a {TRADE_OFF.key.get_reference(phrase="trade-off")} with {LATENCY.key.get_reference()}: serving
+more requests at once can increase {LATENCY.key.get_reference(phrase="latency")}, but it does not always make each single
+request slower.
 
 ---
 
 A server that handles one request at a time produces 500 {TOKEN.key.get_reference(phrase="tokens")} per second. When it
 handles 20 requests at once, it produces 2,000 {TOKEN.key.get_reference(phrase="tokens")} per second in total, so its
-throughput is four times higher. Each single request then receives about 100 {TOKEN.key.get_reference(phrase="tokens")}
-per second, so the {LATENCY.key.get_reference(phrase="latency")} of each request is higher than
+throughput is four times higher. The average rate for each single request is then about 100
+{TOKEN.key.get_reference(phrase="tokens")} per second, so the {LATENCY.key.get_reference(phrase="latency")} of each request is higher than
 before.
+
+:::question
+A server handles 20 requests and produces 3,000 {TOKEN.key.get_reference(phrase="tokens")} per second in total. If the total is shared equally among the 20 requests, what rate does each request receive?
+- A) 500 {TOKEN.key.get_reference(phrase="tokens")} per second
+- B) 150 {TOKEN.key.get_reference(phrase="tokens")} per second
+- C) 3,000 {TOKEN.key.get_reference(phrase="tokens")} per second
+- D) 20 {TOKEN.key.get_reference(phrase="tokens")} per second
+Correct: B
+:::
 """
 
 

@@ -22,6 +22,15 @@ Take a {BINARY_TREE.key.get_reference("binary tree")} where {NODE.key.get_refere
 {NODE.key.get_reference("nodes")} in the {ORDER.key.get_reference(phrase="order")} "A", "B", "C", touching each
 {NODE.key.get_reference(phrase="node")}
 exactly once.
+
+:::question
+For a {BINARY_TREE.key.get_reference(phrase="binary tree")} where {NODE.key.get_reference(phrase="node")} X has {CHILD.key.get_reference(phrase="children")} Y and Z, and Z has left {CHILD.key.get_reference(phrase="child")} W, which {ORDER.key.get_reference(phrase="order")} visits every {NODE.key.get_reference(phrase="node")} before its {CHILD.key.get_reference(phrase="children")} and visits left {CHILD.key.get_reference(phrase="children")} before right {CHILD.key.get_reference(phrase="children")}?
+- A) X, Y, Z, W
+- B) W, Z, Y, X
+- C) X, Z, W, Y
+- D) Y, X, W, Z
+Correct: A
+:::
 """
 
 

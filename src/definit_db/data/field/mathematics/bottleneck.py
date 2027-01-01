@@ -40,6 +40,15 @@ An {ALGORITHM.key.get_reference(phrase="algorithm")} first applies {SORTING.key.
 {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} time. The {SORTING.key.get_reference("sorting")} step is the
 bottleneck, since its {COMPLEXITY.key.get_reference("complexity")} grows faster than the scanning step as n
 increases, so it dominates the {ALGORITHM.key.get_reference(phrase="algorithm")}'s overall running time.
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} has three steps with {COMPLEXITY.key.get_reference(phrase="complexity")} `O(n)`, `O(n²)`, and `O(log n)`. Which step is the bottleneck?
+- A) `O(n)`
+- B) `O(n²)`
+- C) `O(log n)`
+- D) All three equally
+Correct: B
+:::
 """
 
 

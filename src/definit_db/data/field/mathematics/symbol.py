@@ -19,6 +19,15 @@ convention, not from its shape, and the same thing can be represented by differe
 The mark "7" is a symbol: it is only a shape, but by convention it stands for the number seven.
 The same number is written as "VII" in Roman numerals and as the word "seven": three different
 symbols for one number.
+
+:::question
+The mark `7` and the Roman numeral `VII` stand for the same number, although their shapes differ. Which option explains what determines what they stand for?
+- A) From its shape
+- B) From the number of letters it has
+- C) From its size
+- D) From convention, not from its shape
+Correct: D
+:::
 """
 
 

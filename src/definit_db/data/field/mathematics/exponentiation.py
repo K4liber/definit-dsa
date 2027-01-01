@@ -21,6 +21,15 @@ is the {PRODUCT.key.get_reference(phrase="product")} of n copies of b.
 
 `3^4 = 3 × 3 × 3 × 3 = 81`. For a nonzero base, an {EXPONENT.key.get_reference(phrase="exponent")} of zero gives
 1, so `3^0 = 1`.
+
+:::question
+Which option equals `b^4` for a positive {INTEGER.key.get_reference(phrase="integer")} {EXPONENT.key.get_reference(phrase="exponent")}?
+- A) `b + b + b + b`
+- B) `b × b × b × b`
+- C) `4 × b`
+- D) `b^2 + b^2`
+Correct: B
+:::
 """
 
 

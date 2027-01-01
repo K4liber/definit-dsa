@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.bit import BIT
 from definit_db.data.field.computer_science.byte import BYTE
 from definit_db.data.field.computer_science.character import CHARACTER
 from definit_db.data.field.computer_science.character_encoding import CHARACTER_ENCODING
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.unicode import UNICODE
 from definit_db.data.field.computer_science.utf import UTF
 
@@ -35,6 +36,15 @@ The {CHARACTER.key.get_reference(phrase="character")} `A` (code point U+0041) is
 single 8-{BIT.key.get_reference(phrase="bit")} unit, matching its {ASCII.key.get_reference(phrase="ASCII")}
 representation. The {CHARACTER.key.get_reference(phrase="character")} `€` (code point U+20AC) is encoded as three units,
 while rarer {CHARACTER.key.get_reference(phrase="characters")} may need up to four units.
+
+:::question
+In {UTF.key.get_reference(phrase="UTF")}-8, how many 8-{BIT.key.get_reference(phrase="bit")} units does the text `AB` require?
+- A) 1
+- B) 2
+- C) 3
+- D) 4
+Correct: B
+:::
 """
 
 

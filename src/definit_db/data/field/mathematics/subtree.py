@@ -23,6 +23,15 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 "C", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D" and "E", the subtree {ROOT.key.get_reference(phrase="rooted")} at
 {NODE.key.get_reference(phrase="node")} "B" consists of "B" together with its
 {DESCENDANT.key.get_reference(phrase="descendants")} "D" and "E".
+
+:::question
+In a {TREE.key.get_reference(phrase="tree")} where W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, and X is the {PARENT.key.get_reference(phrase="parent")} of Z, which {NODE.key.get_reference(phrase="nodes")} form the subtree {ROOT.key.get_reference(phrase="rooted")} at X?
+- A) W, X, and Y
+- B) X and Z
+- C) X, Y, and Z
+- D) Z only
+Correct: B
+:::
 """
 
 

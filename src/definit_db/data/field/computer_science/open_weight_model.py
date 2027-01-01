@@ -38,6 +38,15 @@ open-{MODEL_PARAMETER.key.get_reference(phrase="weight")}
 leave the company. With a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that is available only as a
 service, every request, together with the documents in it, would have to be sent to the provider of the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}.
+
+:::question
+A company can download {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} {MODEL_PARAMETER.key.get_reference(phrase="parameters")} but not the original {TRAINING_DATA.key.get_reference(phrase="training data")}. Which option best classifies the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}?
+- A) {TRAINING_DATA.key.get_reference(phrase="Training data")} is published, {MODEL_PARAMETER.key.get_reference(phrase="weights")} are not
+- B) Everything is published
+- C) The {MODEL_PARAMETER.key.get_reference(phrase="parameters")} ({MODEL_PARAMETER.key.get_reference(phrase="weights")}) are published; the {TRAINING_DATA.key.get_reference(phrase="training data")} and {TRAINING.key.get_reference(phrase="training")} details usually are not
+- D) Nothing is published
+Correct: C
+:::
 """
 
 

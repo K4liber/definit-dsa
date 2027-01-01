@@ -14,6 +14,15 @@ The additive inverse of a number is the number that gives a sum of zero when add
 ---
 
 The additive inverse of 5 is -5 because `5 + (-5) = 0`. Zero is its own additive inverse.
+
+:::question
+Which number is the additive inverse of 7: the number that gives a sum of zero when added to 7?
+- A) 7
+- B) 0
+- C) -7
+- D) 1/7
+Correct: C
+:::
 """
 
 

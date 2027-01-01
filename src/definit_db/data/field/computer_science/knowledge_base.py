@@ -4,8 +4,10 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.chunking import CHUNKING
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
+from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.text_embedding import TEXT_EMBEDDING
+from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.computer_science.vector_database import VECTOR_DATABASE
 from definit_db.data.field.mathematics.collection import COLLECTION
 from definit_db.data.field.mathematics.information import INFORMATION
@@ -31,6 +33,15 @@ A company builds a knowledge base from its internal documents: the employee hand
 manuals, and past support tickets. When an employee asks `How many vacation days do I get?`, the
 system finds the paragraph of the handbook that answers the question and gives this paragraph to the
 {LANGUAGE_MODEL.key.get_reference(phrase="language model")}.
+
+:::question
+When an employee asks a vacation question, what does the system give the {LANGUAGE_MODEL.key.get_reference(phrase="language model")}?
+- A) All documents
+- B) The relevant handbook paragraph
+- C) A new system
+- D) Deleted documents
+Correct: B
+:::
 """
 
 

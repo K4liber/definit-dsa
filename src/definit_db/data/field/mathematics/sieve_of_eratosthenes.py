@@ -41,6 +41,15 @@ multiple of 5 (25). Since 7 × 7 = 49 exceeds 30, no further marking is needed. 
 numbers that are never crossed
 out — 2, 3, 5, 7, 11, 13, 17, 19, 23, and 29 — are exactly the {PRIME_NUMBER.key.get_reference(phrase="prime numbers")}
 up to 30.
+
+:::question
+Using the sieve up to 20, which numbers remain {PRIME_NUMBER.key.get_reference(phrase="prime")} after marking multiples of 2, 3, and 5?
+- A) The {PRIME_NUMBER.key.get_reference(phrase="primes")} are 2, 3, 5, 7, 11, 13, 17, 19
+- B) The {PRIME_NUMBER.key.get_reference(phrase="primes")} are the same numbers, plus 21
+- C) The {PRIME_NUMBER.key.get_reference(phrase="primes")} are the same numbers, plus 25
+- D) The only {PRIME_NUMBER.key.get_reference(phrase="prime")} is 2
+Correct: A
+:::
 """
 
 

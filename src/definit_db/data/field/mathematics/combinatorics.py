@@ -24,6 +24,15 @@ A branch of mathematics concerned with counting, arranging, and selecting
 Counting how many {PERMUTATION.key.get_reference("orderings")} exist for 3 books on a shelf, or how many 
 {COMBINATION.key.get_reference("combinations")} of 2 people can be chosen from a group of 5, are both 
 {PROBLEM.key.get_reference(phrase="problems")} studied in combinatorics.
+
+:::question
+How many {PERMUTATION.key.get_reference(phrase="orderings")} exist for 4 books on a shelf?
+- A) 8
+- B) 12
+- C) 16
+- D) 24
+Correct: D
+:::
 """
 
 

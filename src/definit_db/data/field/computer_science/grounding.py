@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.context_retrieval import CONTEXT_RET
 from definit_db.data.field.computer_science.hallucination import HALLUCINATION
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
+from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.information import INFORMATION
 from definit_db.data.field.mathematics.metric import METRIC
 
@@ -38,6 +39,15 @@ document that was given to it says
 supported by the document. If the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} had answered `30 days`,
 the answer would not be grounded,
 although it is written in the same confident tone.
+
+:::question
+A document says 20 vacation days, and the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} answer says 20. Is the {COMPLETION.key.get_reference(phrase="completion")} grounded in the {CONTEXT.key.get_reference(phrase="context")}?
+- A) Yes, the statement is supported
+- B) No, because of its confident tone
+- C) No, because it is long
+- D) No, because it is creative
+Correct: A
+:::
 """
 
 

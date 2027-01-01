@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.in_place_algorithm import IN_PLACE_ALGORITHM
 from definit_db.data.field.computer_science.memory_buffer import MEMORY_BUFFER
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
+from definit_db.data.field.mathematics.asymptotic_runtime import ASYMPTOTIC_RUNTIME
 from definit_db.data.field.mathematics.big_o_notation import BIG_O_NOTATION
 from definit_db.data.field.mathematics.complexity import COMPLEXITY
 from definit_db.data.field.mathematics.constant_factor import CONSTANT_FACTOR
@@ -59,6 +60,15 @@ Both are {BIG_O_NOTATION.key.get_reference("O(n)")} — identical theoretical
 {ALGORITHM.key.get_reference(phrase="implementation")} B has worse real-life {EFFICIENCY.key.get_reference()} due to a
 {CONSTANT_FACTOR.key.get_reference(phrase="constant-factor")} {EFFICIENCY.key.get_reference("overhead")} that theory
 ignores.
+
+:::question
+Two implementations have the same `O(n)` {COMPLEXITY.key.get_reference(phrase="complexity")}, but one copies the {INPUT_DATA.key.get_reference(phrase="input")} first and performs n extra steps. Which option explains their practical difference?
+- A) {BIG_O_NOTATION.key.get_reference(phrase="Big-O notation")} is wrong
+- B) Real-life efficiency also depends on implementation, {CONSTANT_FACTOR.key.get_reference(phrase="constant factors")}, and typical {INPUT_DATA.key.get_reference(phrase="inputs")}
+- C) One must be incorrect
+- D) {BIG_O_NOTATION.key.get_reference(phrase="O(n)")} guarantees equal {ASYMPTOTIC_RUNTIME.key.get_reference(phrase="runtime")}
+Correct: B
+:::
 """
 
 

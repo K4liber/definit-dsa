@@ -28,6 +28,15 @@ Under one encoding, the {CHARACTER.key.get_reference(phrase="character")} `A` is
 number 65, `B` is assigned 66, and so on. {STORAGE.key.get_reference(phrase="Storing")} the text `AB` then means {STORAGE.key.get_reference(phrase="storing")}
 the two numbers 65 and 66, which can later be mapped back to the original
 {CHARACTER.key.get_reference(phrase="characters")}.
+
+:::question
+Under the same encoding, what does {STORAGE.key.get_reference(phrase="storing")} the text `BA` represent?
+- A) {STORAGE.key.get_reference(phrase="Storing")} the two numbers 65 and 66
+- B) {STORAGE.key.get_reference(phrase="Storing")} the two numbers 66 and 65
+- C) {STORAGE.key.get_reference(phrase="Storing")} one number 131
+- D) {STORAGE.key.get_reference(phrase="Storing")} only B
+Correct: B
+:::
 """
 
 

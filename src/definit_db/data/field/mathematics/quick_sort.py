@@ -56,6 +56,14 @@ combine: [3] + [4] = [3, 4]
 
 Combine all:  [1] + [2] + [3, 4]  =  [1, 2, 3, 4]
 
+:::question
+How does quicksort {SORTING.key.get_reference(phrase="sort")} {ITEM.key.get_reference(phrase="elements")}?
+- A) By swapping pairs of {ITEM.key.get_reference(phrase="elements")}
+- B) By building a {SUBSEQUENCE.key.get_reference(phrase="subsequence")} for every {ITEM.key.get_reference(phrase="element")}
+- C) By dealing into piles
+- D) By selecting a {PARTITION_PIVOT.key.get_reference(phrase="pivot")} {ITEM.key.get_reference(phrase="element")}, {PARTITIONING.key.get_reference(phrase="partitioning")} the others into those less than and greater than it, and {RECURSION.key.get_reference(phrase="recursively")} {SORTING.key.get_reference(phrase="sorting")} the {SUBSEQUENCE.key.get_reference(phrase="sub-sequences")}
+Correct: D
+:::
 """
 
 

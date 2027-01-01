@@ -8,8 +8,8 @@ from definit_db.data.field.mathematics.computation import COMPUTATION
 from definit_db.data.field.mathematics.dijkstras_algorithm import DIJKSTRAS_ALGORITHM
 from definit_db.data.field.mathematics.edge import EDGE
 from definit_db.data.field.mathematics.efficiency import EFFICIENCY
+from definit_db.data.field.mathematics.graph import GRAPH
 from definit_db.data.field.mathematics.graph_distance import GRAPH_DISTANCE
-from definit_db.data.field.mathematics.greedy_algorithm import GREEDY_ALGORITHM
 from definit_db.data.field.mathematics.heuristic import HEURISTIC
 from definit_db.data.field.mathematics.node import NODE
 from definit_db.data.field.mathematics.optimal_solution import OPTIMAL_SOLUTION
@@ -25,7 +25,7 @@ class _AStarAlgorithm(Definition):
 
     def _get_content(self) -> str:
         return f"""
-A {GREEDY_ALGORITHM.key.get_reference("greedy")} {ALGORITHM.key.get_reference()} that finds the shortest
+An informed best-first {ALGORITHM.key.get_reference()} that finds the shortest
 {PATH.key.get_reference()} between two {NODE.key.get_reference("nodes")} in a
 {WEIGHTED_GRAPH.key.get_reference(phrase="weighted graph")}. It
 extends {DIJKSTRAS_ALGORITHM.key.get_reference("Dijkstra's algorithm")} by using a
@@ -36,10 +36,13 @@ prioritize more promising {PATH.key.get_reference(phrase="paths")} and find the 
 {ALGORITHM.key.get_reference(phrase="algorithm")} maintains two costs: the actual cost from the start
 {NODE.key.get_reference(phrase="node")} (g-score) and the estimated total cost through the current
 {NODE.key.get_reference(phrase="node")} to the goal (f-score = g-score +
-{HEURISTIC.key.get_reference(phrase="heuristic")}). It requires the {HEURISTIC.key.get_reference(phrase="heuristic")} to
-be {ADMISSIBLE_HEURISTIC.key.get_reference(phrase="admissible")} (never overestimating the actual cost) to
-guarantee finding the
-{OPTIMAL_SOLUTION.key.get_reference("optimal")} {PATH.key.get_reference(phrase="path")}.
+{HEURISTIC.key.get_reference(phrase="heuristic")}). An {ADMISSIBLE_HEURISTIC.key.get_reference(phrase="admissible")} {HEURISTIC.key.get_reference(phrase="heuristic")}
+(never overestimating the actual cost) guarantees the
+{OPTIMAL_SOLUTION.key.get_reference("optimal")} {PATH.key.get_reference(phrase="path")} when the search keeps other
+{PATH.key.get_reference(phrase="paths")} open. If the search removes {NODE.key.get_reference(phrase="nodes")} and never
+uses them again, it also needs another rule: each {HEURISTIC.key.get_reference(phrase="heuristic")} estimate must never
+exceed the cost of an {EDGE.key.get_reference(phrase="edge")} plus the estimate at the next
+{NODE.key.get_reference(phrase="node")}.
 
 ---
 
@@ -92,6 +95,14 @@ E with total cost 6.
 {HEURISTIC.key.get_reference(phrase="heuristic")} steers the search and improves
 {EFFICIENCY.key.get_reference("efficiency")}.
 
+:::question
+A* ranks a {NODE.key.get_reference(phrase="node")} by `f = g + h`, where `h` estimates the remaining distance to the goal. Which option describes how it extends {DIJKSTRAS_ALGORITHM.key.get_reference(phrase="Dijkstra's algorithm")}?
+- A) By ignoring {EDGE.key.get_reference(phrase="edge")} {WEIGHT.key.get_reference(phrase="weights")}
+- B) By searching only from the goal
+- C) By using a {HEURISTIC.key.get_reference(phrase="heuristic")} function to estimate the {GRAPH_DISTANCE.key.get_reference(phrase="distance")} from the current {NODE.key.get_reference(phrase="node")} to the goal, prioritizing more promising {PATH.key.get_reference(phrase="paths")}
+- D) By removing the {GRAPH.key.get_reference(phrase="graph")}
+Correct: C
+:::
 """
 
 

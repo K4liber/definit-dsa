@@ -3,7 +3,9 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.function import FUNCTION
+from definit_db.data.field.mathematics.operation import OPERATION
 from definit_db.data.field.mathematics.output import OUTPUT
+from definit_db.data.field.mathematics.result import RESULT
 
 
 class _InputData(Definition):
@@ -25,6 +27,15 @@ that the {FUNCTION.key.get_reference(phrase="function")} operates on to produce 
 For the {FUNCTION.key.get_reference(phrase="function")} f(x) = x + 1, the number 3
 is the input data; the {FUNCTION.key.get_reference(phrase="function")} processes it to produce the
 {OUTPUT.key.get_reference(phrase="output")} 4.
+
+:::question
+For `f(x) = x + 1`, using input 8 returns 9. Which value is the input data?
+- A) `8`
+- B) `9`
+- C) `x + 1`
+- D) `1`
+Correct: A
+:::
 """
 
 

@@ -30,6 +30,15 @@ possible value by its {PROBABILITY.key.get_reference()} and summing the {RESULT.
 Rolling a fair six-sided die gives each {OUTCOME.key.get_reference()} "1" through "6" an equal {PROBABILITY.key.get_reference()} of
 "1/6". The expected value of a roll is "(1+2+3+4+5+6) × (1/6) = 3.5", the long-run 
 average {RESULT.key.get_reference(phrase="result")} over many rolls.
+
+:::question
+A fair four-sided die gives each {OUTCOME.key.get_reference(phrase="outcome")} 1 through 4 {PROBABILITY.key.get_reference(phrase="probability")} 1/4. What is the expected value of a roll?
+- A) 2
+- B) 2.5
+- C) 4
+- D) 10
+Correct: B
+:::
 """
 
 

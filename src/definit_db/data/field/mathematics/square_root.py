@@ -22,6 +22,14 @@ It is the non-negative number y whose {SQUARE.key.get_reference()} is x.
 
 √2  ≈ 1.414 because 1.414² ≈ 2
 
+:::question
+What is the non-negative number whose {SQUARE.key.get_reference(phrase="square")} is 49?
+- A) 5
+- B) 6
+- C) 7
+- D) 24.5
+Correct: C
+:::
 """
 
 

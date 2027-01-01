@@ -25,6 +25,15 @@ A variable associates a name with a value that can change over time.
 For example, a variable named `count` might initially hold the number 0. Each time a relevant
 event occurs, the {STORAGE.key.get_reference(phrase="stored")} value is updated — to 1, then 2, and so on. The name `count` stays the same throughout, but 
 the {DATA.key.get_reference(phrase="data")} at that location changes over time.
+
+:::question
+A variable named `count` starts at 0 and increases by 1 on each update. After 3 updates, what value does `count` hold?
+- A) 0
+- B) 1
+- C) 3
+- D) 4
+Correct: C
+:::
 """
 
 

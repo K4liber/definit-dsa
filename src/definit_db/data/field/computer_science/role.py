@@ -29,6 +29,15 @@ role `system`, `What is the capital of France?` has the role `user`,
 and `Paris.` has the role `assistant`. The same text would be treated
 differently with another role: with the role `user`, `What is the capital of France?`
 is a request to answer, not something the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} wrote.
+
+:::question
+The text `You are concise` is {LABEL.key.get_reference(phrase="labeled")} system rather than user. Which option describes what this role specifies?
+- A) The user's requests
+- B) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}'s answers
+- C) {INSTRUCTION.key.get_reference(phrase="Instructions")} that define how the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} should behave
+- D) A final value
+Correct: C
+:::
 """
 
 

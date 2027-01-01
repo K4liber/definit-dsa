@@ -77,6 +77,27 @@ body {
     box-shadow: inset 0 0 0 2px #79efb5ad, inset 0 0 24px #42df952e;
     animation: winFade 700ms ease-out both;
   }
+
+  /* A wrong answer glows red around the whole bottom panel, in the same
+     manner as the green glow of a learned definition, only red. */
+  .viewport:has(> .definitionLoss) .bottomPanel:has(.viewer)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px #f87171ad, inset 0 0 24px #ef444430;
+    animation: winFade 700ms ease-out both;
+  }
+}
+
+/* The wrong-answer badge mirrors the green "Learned!" one, only red. */
+.definitionLoss {
+  color: #f87171;
+}
+
+.definitionLoss .winBadge {
+  background: #2b1416;
+  box-shadow: 0 0 16px #ef444430;
 }
 
 /* A finished level glows in the green of a finished definition, only longer
@@ -776,6 +797,69 @@ input[type="text"] {
   display: flex;
   gap: 8px;
   justify-content: flex-start;
+}
+
+/* ============================== */
+/*  Definition Question            */
+/* ============================== */
+
+.questionBlock {
+  width: 100%;
+}
+
+.questionText {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e6edf3;
+  margin-bottom: 8px;
+}
+
+.questionText p {
+  margin: 0 0 8px 0;
+}
+
+.questionText .dep,
+.questionOption .dep {
+  color: #7dd3fc;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.questionText .dep:hover,
+.questionOption .dep:hover {
+  color: #bae6fd;
+}
+
+.questionOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.questionOption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.questionOption .optionLetter {
+  font-weight: 700;
+  color: #fbbf24;
+  flex: 0 0 auto;
+}
+
+.questionOption .optionText {
+  flex: 1 1 auto;
+}
+
+.questionOption .optionText p {
+  display: inline;
+  margin: 0;
 }
 
 /* ============================== */

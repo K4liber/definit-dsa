@@ -14,6 +14,7 @@ from definit_db.data.field.mathematics.problem import PROBLEM
 from definit_db.data.field.mathematics.sequence import SEQUENCE
 from definit_db.data.field.mathematics.solution import SOLUTION
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
+from definit_db.data.field.mathematics.worst_case import WORST_CASE
 
 
 class _BestConceivableRuntime(Definition):
@@ -39,6 +40,15 @@ number in the {INPUT_DATA.key.get_reference(phrase="input data")} must be inspec
 otherwise the unexamined number could turn out to be the largest. The BCR for this
 {PROBLEM.key.get_reference(phrase="problem")} is therefore "n" steps, and no
 {ALGORITHM.key.get_reference(phrase="algorithm")} can {SOLUTION.key.get_reference(phrase="solve")} it correctly any faster.
+
+:::question
+For finding the largest in a {SEQUENCE.key.get_reference(phrase="sequence")} of n numbers, why can no {ALGORITHM.key.get_reference(phrase="algorithm")} correctly use fewer than n steps?
+- A) Because of the fastest existing {ALGORITHM.key.get_reference(phrase="algorithm")}
+- B) Because an unexamined number could be the largest
+- C) Because of the slowest run
+- D) Because of the typical run
+Correct: B
+:::
 """
 
 

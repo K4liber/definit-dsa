@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.agent import AGENT
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.planning import PLANNING
 from definit_db.data.field.computer_science.software_system import SOFTWARE_SYSTEM
+from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.computer_science.tool import TOOL
 
 
@@ -32,6 +33,15 @@ the email is sent, the {AGENT.key.get_reference(phrase="agent")} shows the draft
 corrects two sentences and approves. Only then the {AGENT.key.get_reference(phrase="agent")} calls the
 {TOOL.key.get_reference(phrase="tool")} that sends the email. Emails that the {AGENT.key.get_reference(phrase="agent")}
 marks as unimportant are sent without approval.
+
+:::question
+When does an {AGENT.key.get_reference(phrase="agent")} stop for human approval in a human-in-the-loop design?
+- A) Before an action that is risky or hard to undo, such as a payment or sending an email
+- B) After every {TOKEN.key.get_reference(phrase="token")}
+- C) Never
+- D) Only at the start
+Correct: A
+:::
 """
 
 

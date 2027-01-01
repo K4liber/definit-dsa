@@ -23,6 +23,15 @@ between two endpoints. Each endpoint may be included in or excluded from the int
 The interval [2, 5] is the {SET.key.get_reference(phrase="set")} of 
 {REAL_NUMBER.key.get_reference(phrase="real numbers")} from 2 to 5, including both endpoints.
 The interval (2, 5) is the same {SET.key.get_reference(phrase="set")}, except the endpoints 2 and 5 are excluded.
+
+:::question
+Which interval includes 5 but excludes 2?
+- A) [2, 5]
+- B) (2, 5)
+- C) [2, 5)
+- D) (2, 5]
+Correct: D
+:::
 """
 
 

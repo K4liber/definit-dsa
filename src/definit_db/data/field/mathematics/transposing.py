@@ -4,6 +4,7 @@ from definit.definition.definition_key import DefinitionKey
 from definit_db.data.field import FieldName
 from definit_db.data.field.mathematics.matrix import MATRIX
 from definit_db.data.field.mathematics.operation import OPERATION
+from definit_db.data.field.mathematics.order import ORDER
 
 
 class _Transposing(Definition):
@@ -22,6 +23,15 @@ Transpose the {MATRIX.key.get_reference(phrase="matrix")} A with rows ("1", "2",
 columns as the new rows gives A^T with rows ("1", "4"), ("2", "5"), and ("3", "6"): the 2-by-3
 {MATRIX.key.get_reference(phrase="matrix")} becomes a 3-by-2 {MATRIX.key.get_reference(phrase="matrix")}, and the entry
 "6" at row 2, column 3 of A moves to row 3, column 2 of A^T.
+
+:::question
+What is A^T when the {MATRIX.key.get_reference(phrase="matrix")} A has rows (1, 2), (3, 4), and (5, 6)?
+- A) Rows (1, 2), (3, 4), (5, 6)
+- B) Rows (1, 3, 5), (2, 4, 6)
+- C) Rows (2, 1), (4, 3), (6, 5)
+- D) Rows (5, 6), (3, 4), (1, 2)
+Correct: B
+:::
 """
 
 

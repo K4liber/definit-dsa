@@ -38,6 +38,15 @@ the actual {OUTPUT.key.get_reference(phrase="output")} matches the expected
 {OUTPUT.key.get_reference(phrase="output")}, and fails when it does not — revealing either a mistake in the
 {FUNCTION.key.get_reference(phrase="function")} or a mistake in the expected
 {RESULT.key.get_reference(phrase="result")}.
+
+:::question
+A {SORTING.key.get_reference(phrase="sorting")} {FUNCTION.key.get_reference(phrase="function")} receives {INPUT_DATA.key.get_reference(phrase="input")} [3, 1, 2]. The expected {OUTPUT.key.get_reference(phrase="output")} is [1, 2, 3], but the actual {OUTPUT.key.get_reference(phrase="output")} is [1, 3, 2]. Is the test successful?
+- A) Yes, the actual {OUTPUT.key.get_reference(phrase="output")} matches
+- B) No, the actual {OUTPUT.key.get_reference(phrase="output")} differs
+- C) Yes, the {INPUT_DATA.key.get_reference(phrase="input")} is {SORTING.key.get_reference(phrase="sorted")}
+- D) No, the {INPUT_DATA.key.get_reference(phrase="input")} is empty
+Correct: B
+:::
 """
 
 

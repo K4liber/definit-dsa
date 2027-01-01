@@ -26,6 +26,15 @@ In a {TREE.key.get_reference(phrase="tree")} where "A" is the {PARENT.key.get_re
 "C", and "B" is the {PARENT.key.get_reference(phrase="parent")} of "D" and "E", the descendants of
 {NODE.key.get_reference(phrase="node")} "A" are "B", "C", "D", and "E", while the
 descendants of "B" are "D" and "E".
+
+:::question
+In a {TREE.key.get_reference(phrase="tree")}, W is the {PARENT.key.get_reference(phrase="parent")} of X and Y, and X is the {PARENT.key.get_reference(phrase="parent")} of Z. Which {NODE.key.get_reference(phrase="nodes")} are descendants of W?
+- A) X, Y, and Z
+- B) X and Z
+- C) Y and Z
+- D) W, X, Y, and Z
+Correct: A
+:::
 """
 
 

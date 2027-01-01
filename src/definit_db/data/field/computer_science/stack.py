@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.collection import COLLECTION
 from definit_db.data.field.computer_science.data_structure import DATA_STRUCTURE
 from definit_db.data.field.computer_science.operation import OPERATION
 from definit_db.data.field.mathematics.item import ITEM
+from definit_db.data.field.mathematics.randomness import RANDOMNESS
 from definit_db.data.field.mathematics.set import SET
 
 
@@ -37,6 +38,15 @@ such as a stack of plates.
 Starting empty, pushing A, then B, then C places C on top. The first pop removes C, the most recently added 
 {ITEM.key.get_reference(phrase="element")}; the next removes B; the last removes A. 
 The {ITEM.key.get_reference(phrase="element")} added last is always the one removed next.
+
+:::question
+Starting empty, push W, X, Y; pop once; push Z; pop once. Which {ITEM.key.get_reference(phrase="element")} does the next pop remove?
+- A) W
+- B) X
+- C) Y
+- D) Z
+Correct: B
+:::
 """
 
 

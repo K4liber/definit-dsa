@@ -8,6 +8,7 @@ from definit_db.data.field.computer_science.completion import COMPLETION
 from definit_db.data.field.computer_science.context import CONTEXT
 from definit_db.data.field.computer_science.context_window import CONTEXT_WINDOW
 from definit_db.data.field.computer_science.conversation_history import CONVERSATION_HISTORY
+from definit_db.data.field.computer_science.list import LIST
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.message import MESSAGE
 from definit_db.data.field.computer_science.system_prompt import SYSTEM_PROMPT
@@ -44,6 +45,15 @@ An {APPLICATION.key.get_reference(phrase="application")} uses a
 {TOKEN.key.get_reference(phrase="tokens")} for the {COMPLETION.key.get_reference(phrase="completion")}. When the
 {CONVERSATION_HISTORY.key.get_reference(phrase="conversation history")} grows longer than 3,500
 {TOKEN.key.get_reference(phrase="tokens")}, the oldest {MESSAGE.key.get_reference(phrase="messages")} are left out.
+
+:::question
+A request has an 8,000 {TOKEN.key.get_reference(phrase="token")} budget: 500 for the {SYSTEM_PROMPT.key.get_reference(phrase="system prompt")}, 2,000 for documents, 3,500 for history, and 2,000 for {COMPLETION.key.get_reference(phrase="completion")}. If history grows to 4,000, what happens?
+- A) The price increases
+- B) Some old history must be left out
+- C) The {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} size becomes twice as large
+- D) The time limit changes
+Correct: B
+:::
 """
 
 

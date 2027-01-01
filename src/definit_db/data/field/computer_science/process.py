@@ -36,6 +36,15 @@ motion. Running the same {PROGRAM.key.get_reference(phrase="program")} twice cre
 {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")},
 even though both came from the same
 {PROGRAM.key.get_reference(phrase="program")}.
+
+:::question
+If the same {PROGRAM.key.get_reference(phrase="program")} is run three times, what is created?
+- A) One process shared by all runs
+- B) Three processes, each with its own {COMPUTER_MEMORY.key.get_reference(phrase="memory")} and {COMPUTATIONAL_STATE.key.get_reference(phrase="state")}
+- C) Three {PROGRAM.key.get_reference(phrase="programs")}
+- D) No process
+Correct: B
+:::
 """
 
 

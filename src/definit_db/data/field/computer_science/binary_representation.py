@@ -29,6 +29,15 @@ numbers and other types of {INFORMATION.key.get_reference(phrase="information")}
 The number 13 has the binary representation 1101: reading the
 {BIT.key.get_reference(phrase="bits")} from left to right as {EXPONENTIATION.key.get_reference(phrase="powers")} of two
 gives 1x2^3 + 1x2^2 + 0x2^1 + 1x2^0 = 8 + 4 + 0 + 1 = 13.
+
+:::question
+What decimal number does the binary representation `1011` represent?
+- A) 9
+- B) 11
+- C) 13
+- D) 22
+Correct: B
+:::
 """
 
 

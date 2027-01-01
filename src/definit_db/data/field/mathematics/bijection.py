@@ -37,6 +37,15 @@ and every
 The mapping {{A↔1, B↔2, C↔3}} is a bijection between the {SET.key.get_reference(phrase="sets")} {{A, B, C}}
 and {{1, 2, 3}}: each {ITEM.key.get_reference(phrase="element")} is paired with exactly one
 {ITEM.key.get_reference(phrase="element")} on the other side.
+
+:::question
+Which mapping is a bijection between the {SET.key.get_reference(phrase="sets")} {{A, B, C}} and {{1, 2, 3}}?
+- A) A↔1, B↔2
+- B) A↔1, B↔2, C↔3
+- C) A↔1, B↔1, C↔2
+- D) A↔nothing
+Correct: B
+:::
 """
 
 

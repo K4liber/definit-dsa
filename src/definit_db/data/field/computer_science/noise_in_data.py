@@ -20,6 +20,15 @@ that does not come from the pattern we want to learn.
 
 A device reports slightly different values each time even when the actual temperature stays the same. These
 small differences are noise.
+
+:::question
+The same temperature produces slightly different values on repeated checks. Which option best classifies the differences?
+- A) Patterns
+- B) The {DATA.key.get_reference(phrase="data")} itself
+- C) Noise: {VARIATION.key.get_reference(phrase="variation")} in {DATA.key.get_reference(phrase="data")} that does not come from the pattern we want to learn
+- D) Averages
+Correct: C
+:::
 """
 
 

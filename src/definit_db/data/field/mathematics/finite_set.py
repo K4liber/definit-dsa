@@ -19,6 +19,14 @@ could in principle count and finish counting.
 
 (2, 4, 6, 8, 10) is a finite set with five {ITEM.key.get_reference("elements")}.
 
+:::question
+How many {ITEM.key.get_reference(phrase="items")} are in the finite {SET.key.get_reference(phrase="set")} (2, 4, 6)?
+- A) 2
+- B) 3
+- C) 4
+- D) No end
+Correct: B
+:::
 """
 
 

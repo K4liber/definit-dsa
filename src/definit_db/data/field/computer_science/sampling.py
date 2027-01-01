@@ -33,6 +33,15 @@ about one run in ten gives ` a`. Running the same {PROMPT.key.get_reference(phra
 therefore leads to different continuations,
 whereas always taking the most probable {TOKEN.key.get_reference(phrase="token")} would give the same continuation each
 time.
+
+:::question
+A {TOKEN.key.get_reference(phrase="token")} has {PROBABILITY.key.get_reference(phrase="probability")} 0.3 under sampling. How often is it selected?
+- A) Never
+- B) Always
+- C) In about 3 runs out of 10
+- D) Once per day
+Correct: C
+:::
 """
 
 

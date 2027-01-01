@@ -35,6 +35,15 @@ rewrites its simple {LOOP.key.get_reference(phrase="loop")} into obfuscated
 {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} from {BIG_O_NOTATION.key.get_reference("O(n)")} to
 {BIG_O_NOTATION.key.get_reference("O(n/2)")}. The theoretical gain is negligible at this scale, but the tricks make the
 {CODE.key.get_reference(phrase="code")} far harder to read, debug, and extend.
+
+:::question
+A developer adds complex tricks to a {PROGRAM.key.get_reference(phrase="program")} used for only 10 records, making the {CODE.key.get_reference(phrase="code")} harder to read for a negligible gain. Which option classifies this change?
+- A) Justified {OPTIMIZATION.key.get_reference(phrase="optimization")}
+- B) Over-optimization
+- C) Under-{OPTIMIZATION.key.get_reference(phrase="optimization")}
+- D) No change
+Correct: B
+:::
 """
 
 

@@ -18,6 +18,15 @@ An unsigned integer uses a representation that allows only zero and positive
 
 With eight {BIT.key.get_reference(phrase="bits")}, an unsigned integer can represent 0 through 255. It can
 represent 200 but not -1.
+
+:::question
+With eight {BIT.key.get_reference(phrase="bits")}, an unsigned integer can represent 0 through 255. Which new value can it not represent?
+- A) 0
+- B) 200
+- C) 255
+- D) 256
+Correct: D
+:::
 """
 
 

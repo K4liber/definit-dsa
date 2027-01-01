@@ -38,6 +38,15 @@ Choosing 2 {ITEM.key.get_reference(phrase="items")} from 5 gives 10 possible
 In `(a + b)^5`, there are five copies of the {BINOMIAL.key.get_reference(phrase="binomial")} `a + b`.
 Taking `b` from two copies and `a` from the other three gives `a³b²`.
 There are 10 ways to do this, so together they give `10a³b²`.
+
+:::question
+How many ways are there to choose 2 {ITEM.key.get_reference(phrase="items")} from 6, ignoring {ORDER.key.get_reference(phrase="order")}?
+- A) 12
+- B) 15
+- C) 20
+- D) 30
+Correct: B
+:::
 """
 
 

@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.context import CONTEXT
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.prompt import PROMPT
+from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.computer_science.token import TOKEN
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.output import OUTPUT
@@ -39,6 +40,15 @@ before the {CONTEXT.key.get_reference(phrase="context")} is full. To process a b
 {TOKEN.key.get_reference(phrase="tokens")} with such a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")},
 the book has to be split into parts that each fit in the
 context window.
+
+:::question
+The context window holds 8,000 {TOKEN.key.get_reference(phrase="tokens")}, and the {INPUT_DATA.key.get_reference(phrase="input")} already contains 5,000 {TOKEN.key.get_reference(phrase="tokens")}. About how many {TOKEN.key.get_reference(phrase="tokens")} can still be generated?
+- A) 2,000 {TOKEN.key.get_reference(phrase="tokens")}
+- B) 3,000 {TOKEN.key.get_reference(phrase="tokens")}
+- C) 5,000 {TOKEN.key.get_reference(phrase="tokens")}
+- D) 8,000 {TOKEN.key.get_reference(phrase="tokens")}
+Correct: B
+:::
 """
 
 

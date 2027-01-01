@@ -7,6 +7,7 @@ from definit_db.data.field.computer_science.fine_tuning import FINE_TUNING
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.model_parameter import MODEL_PARAMETER
 from definit_db.data.field.computer_science.pretrained_model import PRETRAINED_MODEL
+from definit_db.data.field.computer_science.pretraining import PRETRAINING
 from definit_db.data.field.computer_science.training import TRAINING
 from definit_db.data.field.mathematics.matrix import MATRIX
 from definit_db.data.field.mathematics.product import PRODUCT
@@ -47,6 +48,15 @@ percent of the original count, and only these values are {TRAINING.key.get_refer
 a small file. The base
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} stays
 unchanged, and it can be combined with many such files, one for each task.
+
+:::question
+A {PRETRAINED_MODEL.key.get_reference(phrase="pretrained model")} has 7 billion {MODEL_PARAMETER.key.get_reference(phrase="parameters")}. LoRA {TRAINING.key.get_reference(phrase="trains")} new values equal to 0.5% of that count. How many values are {TRAINING.key.get_reference(phrase="trained")}?
+- A) 7 million
+- B) 35 million
+- C) 70 million
+- D) 700 million
+Correct: B
+:::
 """
 
 

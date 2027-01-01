@@ -11,6 +11,7 @@ from definit_db.data.field.computer_science.program import PROGRAM
 from definit_db.data.field.computer_science.storage import STORAGE
 from definit_db.data.field.mathematics.constant import CONSTANT
 from definit_db.data.field.mathematics.index import INDEX
+from definit_db.data.field.mathematics.instruction import INSTRUCTION
 from definit_db.data.field.mathematics.item import ITEM
 
 
@@ -36,6 +37,15 @@ is what lets
 {PROGRAM.key.get_reference(phrase="programs")} {INDEX.key.get_reference(phrase="index")} into
 {ARRAY.key.get_reference(phrase="arrays")} and other
 {DATA_STRUCTURE.key.get_reference(phrase="data structures")} without slowdown.
+
+:::question
+Reading location 900 takes about the same time as reading location 100. Which option explains what makes RAM suitable?
+- A) It is the slowest memory
+- B) {DATA.key.get_reference(phrase="Data")} can be read or written in almost the same time regardless of its physical location within the {COMPUTER_MEMORY.key.get_reference(phrase="memory")}
+- C) It retains {DATA.key.get_reference(phrase="data")} without electricity
+- D) It {STORAGE.key.get_reference(phrase="stores")} only {INSTRUCTION.key.get_reference(phrase="instructions")}
+Correct: B
+:::
 """
 
 

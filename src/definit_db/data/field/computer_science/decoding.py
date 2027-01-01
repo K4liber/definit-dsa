@@ -44,6 +44,15 @@ another rule may occasionally select a different {TOKEN.key.get_reference(phrase
 selection, ` Paris` is part of the {CONTEXT.key.get_reference(phrase="context")}, and the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} predicts the
 {TOKEN.key.get_reference(phrase="token")} that follows it.
+
+:::question
+After a selected {TOKEN.key.get_reference(phrase="token")} is added to the {CONTEXT.key.get_reference(phrase="context")}, what does the {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} produce next?
+- A) A final stop
+- B) A {DISTRIBUTION.key.get_reference(phrase="distribution")} over the next {TOKEN.key.get_reference(phrase="token")}
+- C) A smaller {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")}
+- D) A new {VOCABULARY.key.get_reference(phrase="vocabulary")}
+Correct: B
+:::
 """
 
 

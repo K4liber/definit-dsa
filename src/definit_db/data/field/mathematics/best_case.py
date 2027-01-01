@@ -7,6 +7,7 @@ from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.condition import CONDITION
 from definit_db.data.field.mathematics.input_data import INPUT_DATA
 from definit_db.data.field.mathematics.item import ITEM
+from definit_db.data.field.mathematics.order import ORDER
 from definit_db.data.field.mathematics.time_complexity import TIME_COMPLEXITY
 
 
@@ -27,6 +28,15 @@ For an {ALGORITHM.key.get_reference()} that searches a {LIST.key.get_reference(p
 for a target value, the best case occurs when the target is the first {ITEM.key.get_reference(phrase="item")}
 checked, giving a {TIME_COMPLEXITY.key.get_reference(phrase="time complexity")} of a single comparison regardless of the
 {LIST.key.get_reference(phrase="list")}'s length.
+
+:::question
+An {ALGORITHM.key.get_reference(phrase="algorithm")} searches a {LIST.key.get_reference(phrase="list")} of 500 {ITEM.key.get_reference(phrase="items")} one by one. How many comparisons does the best case require?
+- A) One comparison
+- B) 250 comparisons
+- C) 500 comparisons
+- D) 501 comparisons
+Correct: A
+:::
 """
 
 
