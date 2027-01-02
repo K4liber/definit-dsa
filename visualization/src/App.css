@@ -35,7 +35,7 @@ body {
   width: min(1100px, 100%);
   height: 100%;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   min-height: 0;
   position: relative;
 }
@@ -187,11 +187,11 @@ body {
 .mainPanel {
   min-height: 0;
   display: grid;
-  grid-template-rows: 1fr;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .mainPanel.expanded {
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 /* ============================== */
@@ -286,10 +286,14 @@ svg {
   backdrop-filter: blur(8px);
   border: 1px solid rgba(31, 42, 68, 0.9);
   box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
   height: 100%;
   max-height: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
+  contain: layout;
 }
 
 .bottomPanelMenu {
@@ -334,11 +338,46 @@ svg {
 /*  Filter checkboxes              */
 /* ============================== */
 
+.filtersLayout {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.filterSection {
+  min-width: 0;
+}
+
+.filterSectionTitle {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #a9b4c0;
+}
+
+.filterSubheading {
+  margin: 8px 0 4px;
+  font-size: 11px;
+  color: #a9b4c0;
+}
+
+.filterOptions {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.visualizationOptions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
 .filterCheck {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   margin: 0;
+  line-height: 1.35;
 }
 
 .filterCheck input[type='checkbox'] {
@@ -348,27 +387,104 @@ svg {
   margin: 0;
 }
 
-.filterCheck input[type='number'] {
-  width: 5em;
-  padding: 4px 6px;
-  border-radius: 6px;
+.recentLevelsControl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.recentLevelsLabel {
+  font-size: 12px;
+}
+
+.recentLevelsStepper {
+  display: grid;
+  grid-template-columns: 32px 64px 32px;
+  flex: none;
+  align-items: stretch;
+}
+
+.levelStepperButton {
   border: 1px solid #43526a;
+  background: #121a2f;
+  color: #e6edf3;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.levelStepperButton:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.levelStepperButton:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.levelStepperButton:hover:not(:disabled) {
+  background: #162040;
+}
+
+.levelStepperButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.recentLevelsStepper input[type='number'] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1px solid #43526a;
+  border-right: none;
+  border-left: none;
+  border-radius: 0;
   background: #0b0f19;
   color: inherit;
   color-scheme: dark;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.recentLevelsStepper input[type='number']::-webkit-outer-spin-button,
+.recentLevelsStepper input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
 }
 
 /* ============================== */
 /*  Search dropdown                */
 /* ============================== */
 
+.searchBox {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.searchBox input {
+  width: 100%;
+}
+
+.searchBox input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
 .searchMatches {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  max-height: 320px;
+  box-sizing: border-box;
+  max-height: min(320px, 40vh);
   overflow: auto;
+  overscroll-behavior: contain;
   border-radius: 12px;
   border: 1px solid rgba(56, 189, 248, 0.4);
   background: #0b0f19;
@@ -380,7 +496,8 @@ svg {
 .searchMatch {
   display: flex;
   gap: 8px;
-  align-items: flex-start;
+  align-items: center;
+  min-width: 0;
   padding: 6px 8px;
   border-radius: 10px;
   cursor: pointer;
@@ -395,16 +512,48 @@ svg {
   flex: none;
   width: 14px;
   height: 14px;
-  margin: 2px 0 0;
+  margin: 0;
 }
 
-.searchBox input {
-  width: 100%;
+.definitionSummary {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
 }
 
-.searchBox input:focus {
-  outline: none;
-  border-color: rgba(56, 189, 248, 0.6);
+.definitionName {
+  overflow: hidden;
+  color: #e6edf3;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.definitionMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  color: #a9b4c0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.definitionField {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.definitionLevel {
+  flex: none;
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 /* ============================== */
@@ -412,7 +561,7 @@ svg {
 /* ============================== */
 
 .filterNote {
-  margin: 0 0 8px 0;
+  margin: 0 0 8px;
   font-size: 11px;
   line-height: 1.5;
   color: #a9b4c0;
@@ -428,15 +577,23 @@ svg {
   padding: 0;
   display: grid;
   gap: 4px;
-  max-height: 280px;
+  max-height: min(280px, 40vh);
   overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.filterResults li {
+  min-width: 0;
 }
 
 .filterResultItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 6px 10px;
   font-size: 12px;
   text-align: left;
@@ -452,17 +609,6 @@ svg {
   border-color: rgba(56, 189, 248, 0.35);
 }
 
-.filterResultLevel {
-  flex: none;
-  margin-top: 1px;
-  font-size: 10px;
-  font-weight: 600;
-  color: #38bdf8;
-  background: rgba(30, 58, 138, 0.25);
-  border-radius: 6px;
-  padding: 1px 6px;
-}
-
 .selectedDefinitions {
   display: flex;
   flex-wrap: wrap;
@@ -474,57 +620,46 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 2px 8px;
   font-size: 11px;
   color: #e6edf3;
   background: rgba(30, 58, 138, 0.25);
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 999px;
-  max-width: 100%;
+}
+
+.selectedDefinitionLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chipRemove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
   border: none;
   background: transparent;
   color: #a9b4c0;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  padding: 0 2px;
+  touch-action: manipulation;
 }
 
 .chipRemove:hover {
   color: #f87171;
 }
 
-.searchBox {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.searchItemText {
+.filterReset {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.searchItemId {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-  font-size: 12px;
-  color: #e6edf3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.searchItemTitle {
-  font-size: 12px;
-  color: #a9b4c0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ============================== */
@@ -1155,4 +1290,111 @@ input[type="text"] {
 .btnDanger:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  #app {
+    padding: 6px;
+  }
+
+  .bottomPanelContent {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .filtersLayout {
+    gap: 10px;
+  }
+
+  .filterSectionTitle {
+    font-size: 13px;
+  }
+
+  .filterOptions,
+  .visualizationOptions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .filterCheck {
+    min-height: 44px;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .filterCheck input[type='checkbox'],
+  .searchMatch input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+  }
+
+  .recentLevelsControl {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .recentLevelsLabel {
+    font-size: 13px;
+  }
+
+  .recentLevelsStepper {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    width: 100%;
+  }
+
+  .levelStepperButton {
+    min-height: 44px;
+    font-size: 22px;
+  }
+
+  .recentLevelsStepper input[type='number'] {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .filterNote {
+    font-size: 12px;
+  }
+
+  .searchBox input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .searchMatches {
+    max-height: min(280px, 35vh);
+  }
+
+  .searchMatch {
+    min-height: 52px;
+    padding: 6px;
+  }
+
+  .definitionName {
+    font-size: 13px;
+  }
+
+  .filterResultItem {
+    min-height: 52px;
+    padding: 6px 8px;
+  }
+
+  .filterResults {
+    max-height: min(280px, 35vh);
+  }
+
+  .selectedDefinitionChip {
+    min-height: 44px;
+  }
+
+  .chipRemove {
+    width: 44px;
+    height: 44px;
+  }
+
+  .filterReset .btn {
+    width: 100%;
+    min-height: 44px;
+  }
 }

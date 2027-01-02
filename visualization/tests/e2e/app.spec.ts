@@ -94,6 +94,33 @@ test('recent levels follow Focus and group only completed levels', async ({ page
   await expect(progressRing).toHaveCount(1);
 });
 
+test('keeps the filters panel stable on a phone while searching', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await gotoApp(page);
+  await closeInfoModalIfVisible(page);
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+
+  const panel = page.locator('.bottomPanel');
+  const before = await panel.boundingBox();
+  if (!before) throw new Error('Bottom panel has no layout box');
+
+  await page.getByLabel('Search definition').fill('fibonacci');
+  await expect(page.getByRole('listbox', { name: 'Definition matches' })).toBeVisible();
+  const after = await panel.boundingBox();
+  expect(after?.width).toBe(before.width);
+  expect(after?.height).toBe(before.height);
+
+  const horizontalOverflow = await page.locator('.bottomPanelContent').evaluate(
+    (element) => element.scrollWidth - element.clientWidth,
+  );
+  expect(horizontalOverflow).toBeLessThanOrEqual(1);
+  await expect(page.locator('.searchMatch .definitionName').first()).toBeVisible();
+  await expect(page.locator('.searchMatch .definitionMeta').first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Increase recent levels' }).click();
+  await expect(page.getByRole('spinbutton', { name: 'Recent levels to keep' })).toHaveValue('4');
+});
+
 test('shows the main layout and auto-selects an initial ready definition', async ({ page }) => {
   await gotoApp(page);
   await page.evaluate(() => localStorage.clear()); // initial clear
@@ -143,7 +170,7 @@ test('adds a definition to the track and expands it with its references', async 
   const searchInput = page.getByLabel('Search definition');
   await searchInput.fill('fibonacci');
   await expect(page.getByRole('listbox', { name: 'Definition matches' })).toBeVisible();
-  await page.getByText(selectedId, { exact: true }).click();
+  await page.locator(`[data-definition-id="${selectedId}"]`).click();
 
   await expect
     .poll(async () => page.evaluate(() => document.querySelectorAll('g.node').length))

@@ -156,8 +156,8 @@ async function searchAndToggleDefinition(query: string, id: string) {
   fireEvent.change(searchInput, { target: { value: query } });
 
   const matches = await screen.findByRole('listbox', { name: 'Definition matches' });
-  const matchText = within(matches).getByText(id, { exact: true });
-  const matchLabel = matchText.closest('label');
+  const match = matches.querySelector(`[data-definition-id="${id}"]`);
+  const matchLabel = match?.closest('label');
   if (!matchLabel) throw new Error(`Search match label not found for ${id}`);
 
   const checkbox = matchLabel.querySelector('input[type="checkbox"]');
@@ -584,7 +584,9 @@ describe('App integration scenarios', () => {
     fireEvent.change(searchInput, { target: { value: 'dfs' } });
 
     const matches = await screen.findByRole('listbox', { name: 'Definition matches' });
-    expect(within(matches).getByText('mathematics/depth_first_search')).toBeInTheDocument();
+    const match = matches.querySelector('[data-definition-id="mathematics/depth_first_search"]');
+    expect(match).toHaveTextContent('depth_first_search');
+    expect(match).toHaveTextContent(/mathematics.*L\d+/);
   });
 
   it('counts prerequisites per group and counts shared definitions once in the track', async () => {
@@ -632,6 +634,29 @@ describe('App integration scenarios', () => {
     fireEvent.keyDown(overall, { key: 'ArrowLeft' });
     expect(filtered).toHaveFocus();
     expect(screen.getByText('Definitions learned').nextElementSibling).toHaveTextContent('0 out of 1');
+  });
+
+  it('changes recent levels with stepper buttons without requiring keyboard input', async () => {
+    await renderApp();
+    openFilters();
+
+    const input = screen.getByRole('spinbutton', { name: 'Recent levels to keep' });
+    const decrease = screen.getByRole('button', { name: 'Decrease recent levels' });
+    const increase = screen.getByRole('button', { name: 'Increase recent levels' });
+    expect(input).toHaveValue(3);
+
+    fireEvent.click(increase);
+    expect(input).toHaveValue(4);
+    fireEvent.click(decrease);
+    expect(input).toHaveValue(3);
+
+    fireEvent.change(input, { target: { value: '' } });
+    expect(input).toHaveValue(null);
+    fireEvent.click(increase);
+    expect(input).toHaveValue(1);
+    fireEvent.click(decrease);
+    expect(input).toHaveValue(0);
+    expect(decrease).toBeDisabled();
   });
 
   it('resets filters to the default values', async () => {

@@ -3,6 +3,22 @@ import type { Raw, DefNode } from '../types';
 import { computeTrackSet, nodeSearchLabel, referencesClosure } from '../lib/graph';
 import { isLevelCount, type TrackFilters, type VisualizationFilters } from '../lib/filters';
 
+function DefinitionSummary({ node }: { node: DefNode }) {
+  const field = node.id.split('/')[0] || node.id;
+  const level = node.absLevel ?? node.level ?? 0;
+
+  return (
+    <span className="definitionSummary" data-definition-id={node.id} title={nodeSearchLabel(node)}>
+      <span className="definitionName">{node.title}</span>
+      <span className="definitionMeta">
+        <span className="definitionField">{field}</span>
+        <span aria-hidden="true">·</span>
+        <span className="definitionLevel">L{level}</span>
+      </span>
+    </span>
+  );
+}
+
 type Props = {
   // Track filtering
   raw: Raw;
@@ -101,14 +117,23 @@ const FiltersTab: React.FC<Props> = ({
 
   const trackSize = useMemo(() => computeTrackSet(raw, trackFilters).size, [raw, trackFilters]);
 
+  const setRecentLevels = useCallback(
+    (recentLevels: number, cleared = false) => {
+      if (!isLevelCount(recentLevels)) return;
+      setLevelsCleared(cleared);
+      onSetVisualizationFilters({ ...visualizationFilters, recentLevels });
+    },
+    [onSetVisualizationFilters, visualizationFilters],
+  );
+
   return (
-    <div className="panelSection">
+    <div className="panelSection filtersTab">
       <h3>Filters</h3>
 
-      <div style={{ display: 'grid', gap: 12 }}>
+      <div className="filtersLayout">
         {/* ── Track filtering ─────────────────────────────────────── */}
-        <section aria-label="Track filtering">
-          <h4 style={{ margin: '0 0 6px 0', fontSize: 12, color: '#a9b4c0' }}>
+        <section className="filterSection" aria-label="Track filtering">
+          <h4 className="filterSectionTitle">
             Track ({trackSize} definitions selected)
           </h4>
 
@@ -124,25 +149,29 @@ const FiltersTab: React.FC<Props> = ({
             Include prerequisites
           </label>
 
-          <h5 style={{ margin: '8px 0 4px 0', fontSize: 11, color: '#a9b4c0' }}>Groups</h5>
-          {groups.map((group) => (
-            <label key={group.id} className="filterCheck">
-              <input
-                type="checkbox"
-                aria-label={`Group ${group.name}`}
-                checked={selectedGroupIds.has(group.id)}
-                onChange={(e) => toggleGroup(group.id, e.target.checked)}
-              />
-              {group.name} ({group.count})
-            </label>
-          ))}
+          <h5 className="filterSubheading">Groups</h5>
+          <div className="filterOptions filterGroups">
+            {groups.map((group) => (
+              <label key={group.id} className="filterCheck">
+                <input
+                  type="checkbox"
+                  aria-label={`Group ${group.name}`}
+                  checked={selectedGroupIds.has(group.id)}
+                  onChange={(e) => toggleGroup(group.id, e.target.checked)}
+                />
+                {group.name} ({group.count})
+              </label>
+            ))}
+          </div>
 
-          <h5 style={{ margin: '8px 0 4px 0', fontSize: 11, color: '#a9b4c0' }}>Definitions</h5>
+          <h5 className="filterSubheading">Definitions</h5>
           <div className="searchBox" ref={searchBoxRef} role="combobox" aria-expanded={searchOpen}>
             <input
               type="text"
               aria-label="Search definition"
-              placeholder="Search definition by id/title/alias..."
+              placeholder="Search name, id or alias"
+              autoComplete="off"
+              enterKeyHint="search"
               value={searchQuery}
               onChange={(e) => {
                 onSearchChange(e.target.value);
@@ -166,10 +195,7 @@ const FiltersTab: React.FC<Props> = ({
                           toggleDefinition(m.id, ev.target.checked);
                         }}
                       />
-                      <span className="searchItemText">
-                        <span className="searchItemId">{m.id}</span>
-                        <span className="searchItemTitle">{nodeSearchLabel(m)}</span>
-                      </span>
+                      <DefinitionSummary node={m} />
                     </label>
                   );
                 })}
@@ -181,10 +207,10 @@ const FiltersTab: React.FC<Props> = ({
             <div className="selectedDefinitions" role="list" aria-label="Selected definitions">
               {trackFilters.definitionIds.map((id) => {
                 const node = raw.byId.get(id);
-                const label = node ? nodeSearchLabel(node) : id;
+                const label = node?.title ?? id;
                 return (
-                  <span key={id} className="selectedDefinitionChip" role="listitem">
-                    {label}
+                  <span key={id} className="selectedDefinitionChip" role="listitem" title={node ? nodeSearchLabel(node) : id}>
+                    <span className="selectedDefinitionLabel">{label}</span>
                     <button
                       type="button"
                       className="chipRemove"
@@ -201,89 +227,112 @@ const FiltersTab: React.FC<Props> = ({
         </section>
 
         {/* ── Visualization filtering ──────────────────────────────── */}
-        <section aria-label="Visualization filtering">
-          <h4 style={{ margin: '0 0 6px 0', fontSize: 12, color: '#a9b4c0' }}>Visualization</h4>
+        <section className="filterSection" aria-label="Visualization filtering">
+          <h4 className="filterSectionTitle">Visualization</h4>
 
           <p className="filterNote">These settings only change the graph, not your track or progress.</p>
 
-          <label className="filterCheck">
-            Recent levels to keep
-            <input
-              type="number"
-              min="0"
-              step="1"
-              inputMode="numeric"
-              aria-describedby="recentLevelsHint"
-              value={levelsCleared && visualizationFilters.recentLevels === 0 ? '' : visualizationFilters.recentLevels}
-              onChange={(e) => {
-                const { value, validity } = e.currentTarget;
-                const recentLevels = Number(value);
-                if (!validity.valid || !isLevelCount(recentLevels)) return;
-                setLevelsCleared(value === '');
-                onSetVisualizationFilters({ ...visualizationFilters, recentLevels });
-              }}
-            />
-          </label>
+          <div className="recentLevelsControl">
+            <label className="recentLevelsLabel" htmlFor="recent-levels">
+              Recent levels to keep
+            </label>
+            <div className="recentLevelsStepper">
+              <button
+                type="button"
+                className="levelStepperButton"
+                aria-label="Decrease recent levels"
+                disabled={visualizationFilters.recentLevels === 0}
+                onClick={() => setRecentLevels(visualizationFilters.recentLevels - 1)}
+              >
+                −
+              </button>
+              <input
+                id="recent-levels"
+                type="number"
+                min="0"
+                step="1"
+                inputMode="numeric"
+                aria-label="Recent levels to keep"
+                aria-describedby="recentLevelsHint"
+                value={levelsCleared && visualizationFilters.recentLevels === 0 ? '' : visualizationFilters.recentLevels}
+                onChange={(e) => {
+                  const { value, validity } = e.currentTarget;
+                  if (!validity.valid) return;
+                  setRecentLevels(Number(value), value === '');
+                }}
+              />
+              <button
+                type="button"
+                className="levelStepperButton"
+                aria-label="Increase recent levels"
+                onClick={() => setRecentLevels(visualizationFilters.recentLevels + 1)}
+              >
+                +
+              </button>
+            </div>
+          </div>
           <p className="filterNote" id="recentLevelsHint">
             Count back from the Focus level, including it. The green center shows how many
             definitions are grouped from earlier, completed levels. Enter 0 or clear the
             field to group all completed levels.
           </p>
 
-          <label className="filterCheck">
-            <input
-              type="checkbox"
-              aria-label="Show learned definitions"
-              checked={visualizationFilters.showLearned}
-              onChange={(e) =>
-                onSetVisualizationFilters({ ...visualizationFilters, showLearned: e.target.checked })
-              }
-            />
-            Show learned definitions
-          </label>
-          <label className="filterCheck">
-            <input
-              type="checkbox"
-              aria-label="Show ready-to-learn definitions"
-              checked={visualizationFilters.showReady}
-              onChange={(e) =>
-                onSetVisualizationFilters({ ...visualizationFilters, showReady: e.target.checked })
-              }
-            />
-            Show ready-to-learn definitions
-          </label>
-          <label className="filterCheck">
-            <input
-              type="checkbox"
-              aria-label="Show pre-ready definitions"
-              checked={visualizationFilters.showPreReady}
-              onChange={(e) =>
-                onSetVisualizationFilters({
-                  ...visualizationFilters,
-                  showPreReady: e.target.checked,
-                })
-              }
-            />
-            Show pre-ready definitions
-          </label>
-          <label className="filterCheck">
-            <input
-              type="checkbox"
-              aria-label="Show not-ready definitions"
-              checked={visualizationFilters.showNotReady}
-              onChange={(e) =>
-                onSetVisualizationFilters({
-                  ...visualizationFilters,
-                  showNotReady: e.target.checked,
-                })
-              }
-            />
-            Show not-ready definitions
-          </label>
+          <div className="filterOptions visualizationOptions">
+            <label className="filterCheck">
+              <input
+                type="checkbox"
+                aria-label="Show learned definitions"
+                checked={visualizationFilters.showLearned}
+                onChange={(e) =>
+                  onSetVisualizationFilters({ ...visualizationFilters, showLearned: e.target.checked })
+                }
+              />
+              Show learned definitions
+            </label>
+            <label className="filterCheck">
+              <input
+                type="checkbox"
+                aria-label="Show ready-to-learn definitions"
+                checked={visualizationFilters.showReady}
+                onChange={(e) =>
+                  onSetVisualizationFilters({ ...visualizationFilters, showReady: e.target.checked })
+                }
+              />
+              Show ready-to-learn definitions
+            </label>
+            <label className="filterCheck">
+              <input
+                type="checkbox"
+                aria-label="Show pre-ready definitions"
+                checked={visualizationFilters.showPreReady}
+                onChange={(e) =>
+                  onSetVisualizationFilters({
+                    ...visualizationFilters,
+                    showPreReady: e.target.checked,
+                  })
+                }
+              />
+              Show pre-ready definitions
+            </label>
+            <label className="filterCheck">
+              <input
+                type="checkbox"
+                aria-label="Show not-ready definitions"
+                checked={visualizationFilters.showNotReady}
+                onChange={(e) =>
+                  onSetVisualizationFilters({
+                    ...visualizationFilters,
+                    showNotReady: e.target.checked,
+                  })
+                }
+              />
+              Show not-ready definitions
+            </label>
+          </div>
         </section>
         {/* ── Filtering results ────────────────────────────────────── */}
-        <section aria-label="Filtering results">
-          <h4 style={{ margin: '0 0 6px 0', fontSize: 12, color: '#a9b4c0' }}>
+        <section className="filterSection" aria-label="Filtering results">
+          <h4 className="filterSectionTitle">
             Filtering results ({visibleNodes.length} definitions on the graph)
           </h4>
 
@@ -299,11 +348,7 @@ const FiltersTab: React.FC<Props> = ({
                     aria-label={`Select ${n.id} on the graph`}
                     onClick={() => onSelectDefinition(n.id)}
                   >
-                    <span className="filterResultLevel">L{n.absLevel ?? n.level ?? 0}</span>
-                    <span className="searchItemText">
-                      <span className="searchItemId">{n.id}</span>
-                      <span className="searchItemTitle">{nodeSearchLabel(n)}</span>
-                    </span>
+                    <DefinitionSummary node={n} />
                   </button>
                 </li>
               ))}
@@ -311,7 +356,7 @@ const FiltersTab: React.FC<Props> = ({
           )}
         </section>
         {/* ── Reset ────────────────────────────────────────────────── */}
-        <div>
+        <div className="filterReset">
           <button type="button" className="btn" aria-label="Reset filters" onClick={onResetFilters}>
             Reset filters
           </button>
