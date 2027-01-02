@@ -32,6 +32,10 @@ jobs:
           uv sync --extra dev
           cd visualization && npm ci
 
+      - name: Serialize definitions to markdown
+        run: |
+          cd src && uv run python -m definit_db.serialize
+
       - name: Regenerate docs
         run: |
           cd visualization
@@ -46,6 +50,7 @@ jobs:
           cp -r visualization/dist/assets docs/assets
           if git status --porcelain docs/ | grep -q .; then
             echo "::error::Docs are out of sync. Run the following and commit the results:"
+            echo "  cd src && uv run python -m definit_db.serialize"
             echo "  cd visualization && npm run gen:data && npm run build"
             echo "  cp visualization/public/defs.json docs/defs.json"
             echo "  cp visualization/dist/index.html docs/index.html"
