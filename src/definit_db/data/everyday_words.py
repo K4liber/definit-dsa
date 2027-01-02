@@ -1281,7 +1281,6 @@ EVERYDAY_WORDS: tuple[str, ...] = (
     "km",
     "know",
     "knowing",
-    "knowledge",
     "known",
     "knows",
     "kovic",

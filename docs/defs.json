@@ -5499,6 +5499,26 @@
       }
     },
     {
+      "id": "computer_science/knowledge",
+      "title": "knowledge",
+      "content": "# knowledge\n\n\nKnowledge is [information](mathematics/information) that a person or system has learned and can use to make\ndecisions and guide actions. It grows through experience and understanding.\n\n---\n\nA person reads a manual that says `word X opens door A`. After using word X on door A many times,\nthe person knows to use word X for door A without reading the manual. The [information](mathematics/information) from\nthe manual, combined with experience, becomes knowledge that guides the action of choosing word X.",
+      "aliases": [],
+      "deps": [
+        "mathematics/information"
+      ],
+      "level": 14,
+      "question": {
+        "text": "A person reads that `word X opens door A` and then uses word X on door A many times. What does the person gain?",
+        "options": [
+          "Only [information](mathematics/information) from the manual",
+          "Knowledge that combines [information](mathematics/information) with experience to guide actions",
+          "Nothing new",
+          "Only experience without [information](mathematics/information)"
+        ],
+        "correct": 1
+      }
+    },
+    {
       "id": "computer_science/dataset",
       "title": "dataset",
       "content": "# dataset (data set)\n\n\nA [set](mathematics/set) of [data](computer_science/data), \ntypically organized into rows and columns or grouped as examples for analysis or testing.\n\n---\n\nA group of 100 rows, each containing a student's exam scores across five subjects, is a dataset: it is a\n[set](mathematics/set) of [data](computer_science/data) records that can be analyzed to study\nstudent performance.",
@@ -5989,7 +6009,7 @@
     {
       "id": "mathematics/a_star_algorithm",
       "title": "a_star_algorithm",
-      "content": "# A-star algorithm (A*, A-star)\n\n\nAn informed best-first [algorithm](mathematics/algorithm) that finds the shortest\n[path](mathematics/path) between two [nodes](mathematics/node) in a\n[weighted graph](mathematics/weighted_graph). It\nextends [Dijkstra's algorithm](mathematics/dijkstras_algorithm) by using a\n[heuristic function](mathematics/heuristic) to estimate the [distance](mathematics/graph_distance) from\nthe current [node](mathematics/node) to the goal [node](mathematics/node), allowing it to\nprioritize more promising [paths](mathematics/path) and find the shortest\n[path](mathematics/path) more [efficiently](mathematics/efficiency). The\n[algorithm](mathematics/algorithm) maintains two costs: the actual cost from the start\n[node](mathematics/node) (g-score) and the estimated total cost through the current\n[node](mathematics/node) to the goal (f-score = g-score +\n[heuristic](mathematics/heuristic)). An [admissible](mathematics/admissible_heuristic) [heuristic](mathematics/heuristic)\n(never overestimating the actual cost) guarantees the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) when the search keeps other\n[paths](mathematics/path) open. If the search removes [nodes](mathematics/node) and never\nuses them again, it also needs another rule: each [heuristic](mathematics/heuristic) estimate must never\nexceed the cost of an [edge](mathematics/edge) plus the estimate at the next\n[node](mathematics/node).\n\n---\n\nConsider [nodes](mathematics/node) A, B, C, D, E with [weighted](mathematics/weight)\n[edges](mathematics/edge): \n(A, B)=1, (A, C)=2, (B, C)=2, (B, D)=5, (C, D)=1, (D, E)=3.\n\n\nGoal: find the shortest [path](mathematics/path) from A (start) to E (goal).\n\n\nCandidate [path](mathematics/path) 1: A -> B -> C -> D -> E has cost 1 + 2 + 1 + 3 = 7.\n\nCandidate [path](mathematics/path) 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is \n[optimal](mathematics/optimal_solution).\n\nBecause this is a tiny example, we can [compute](mathematics/computation) those two [path](mathematics/path) costs by hand at the\nstart. That is only a quick sanity check. In general, the [algorithm](mathematics/algorithm) does not know the best\n[path](mathematics/path) cost in advance, so it must still explore step by step.\n\n\nAssume [heuristic](mathematics/heuristic) estimates to E are: h(A)=6, h(B)=6, h(C)=4, h(D)=3, h(E)=0.\n\nThese [heuristic](mathematics/heuristic) values are chosen only for this small worked example to\nillustrate how A* ranks [nodes](mathematics/node). They are not a fixed built-in\n[heuristic](mathematics/heuristic); for a real [problem](mathematics/problem), the\n[heuristic function](mathematics/heuristic) is defined from domain knowledge (for example, geometry or\nother [problem](mathematics/problem)-specific structure).\n\n\nAt each step, expand the [node](mathematics/node) with lowest f-score, where f = g + h and g is known\ncost from A.\n\n\nStep 1: start at A with g(A)=0, h(A)=6, f(A)=6. Open={A:6}, Closed={}.\n\nStep 2: visit A. Discover B with g=1, h=6, f=7 and C with g=2, h=4, f=6. Open={C:6, B:7}, Closed={A}.\n\nStep 3: visit C. Discover D with g=3, h=3, f=6. Open={D:6, B:7}, Closed={A, C}.\n\nStep 4: visit D. Discover E with g=6, h=0, f=6. Open={E:6, B:7}, Closed={A, C, D}.\n\nStep 5: visit E. Goal reached.\n\n\n[Result](mathematics/result): the shortest [path](mathematics/path) is A -> C -> D ->\nE with total cost 6.\n[Node](mathematics/node) B is never expanded because its f-score (7) stays worse than the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) score (6), so the\n[heuristic](mathematics/heuristic) steers the search and improves\n[efficiency](mathematics/efficiency).",
+      "content": "# A-star algorithm (A*, A-star)\n\n\nAn informed best-first [algorithm](mathematics/algorithm) that finds the shortest\n[path](mathematics/path) between two [nodes](mathematics/node) in a\n[weighted graph](mathematics/weighted_graph). It\nextends [Dijkstra's algorithm](mathematics/dijkstras_algorithm) by using a\n[heuristic function](mathematics/heuristic) to estimate the [distance](mathematics/graph_distance) from\nthe current [node](mathematics/node) to the goal [node](mathematics/node), allowing it to\nprioritize more promising [paths](mathematics/path) and find the shortest\n[path](mathematics/path) more [efficiently](mathematics/efficiency). The\n[algorithm](mathematics/algorithm) maintains two costs: the actual cost from the start\n[node](mathematics/node) (g-score) and the estimated total cost through the current\n[node](mathematics/node) to the goal (f-score = g-score +\n[heuristic](mathematics/heuristic)). An [admissible](mathematics/admissible_heuristic) [heuristic](mathematics/heuristic)\n(never overestimating the actual cost) guarantees the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) when the search keeps other\n[paths](mathematics/path) open. If the search removes [nodes](mathematics/node) and never\nuses them again, it also needs another rule: each [heuristic](mathematics/heuristic) estimate must never\nexceed the cost of an [edge](mathematics/edge) plus the estimate at the next\n[node](mathematics/node).\n\n---\n\nConsider [nodes](mathematics/node) A, B, C, D, E with [weighted](mathematics/weight)\n[edges](mathematics/edge): \n(A, B)=1, (A, C)=2, (B, C)=2, (B, D)=5, (C, D)=1, (D, E)=3.\n\n\nGoal: find the shortest [path](mathematics/path) from A (start) to E (goal).\n\n\nCandidate [path](mathematics/path) 1: A -> B -> C -> D -> E has cost 1 + 2 + 1 + 3 = 7.\n\nCandidate [path](mathematics/path) 2: A -> C -> D -> E has cost 2 + 1 + 3 = 6, which is \n[optimal](mathematics/optimal_solution).\n\nBecause this is a tiny example, we can [compute](mathematics/computation) those two [path](mathematics/path) costs by hand at the\nstart. That is only a quick sanity check. In general, the [algorithm](mathematics/algorithm) does not know the best\n[path](mathematics/path) cost in advance, so it must still explore step by step.\n\n\nAssume [heuristic](mathematics/heuristic) estimates to E are: h(A)=6, h(B)=6, h(C)=4, h(D)=3, h(E)=0.\n\nThese [heuristic](mathematics/heuristic) values are chosen only for this small worked example to\nillustrate how A* ranks [nodes](mathematics/node). They are not a fixed built-in\n[heuristic](mathematics/heuristic); for a real [problem](mathematics/problem), the\n[heuristic function](mathematics/heuristic) is defined from domain [knowledge](computer_science/knowledge) (for example, geometry or\nother [problem](mathematics/problem)-specific structure).\n\n\nAt each step, expand the [node](mathematics/node) with lowest f-score, where f = g + h and g is known\ncost from A.\n\n\nStep 1: start at A with g(A)=0, h(A)=6, f(A)=6. Open={A:6}, Closed={}.\n\nStep 2: visit A. Discover B with g=1, h=6, f=7 and C with g=2, h=4, f=6. Open={C:6, B:7}, Closed={A}.\n\nStep 3: visit C. Discover D with g=3, h=3, f=6. Open={D:6, B:7}, Closed={A, C}.\n\nStep 4: visit D. Discover E with g=6, h=0, f=6. Open={E:6, B:7}, Closed={A, C, D}.\n\nStep 5: visit E. Goal reached.\n\n\n[Result](mathematics/result): the shortest [path](mathematics/path) is A -> C -> D ->\nE with total cost 6.\n[Node](mathematics/node) B is never expanded because its f-score (7) stays worse than the\n[optimal](mathematics/optimal_solution) [path](mathematics/path) score (6), so the\n[heuristic](mathematics/heuristic) steers the search and improves\n[efficiency](mathematics/efficiency).",
       "aliases": [
         "A*",
         "A-star"
@@ -6009,6 +6029,7 @@
         "mathematics/weight",
         "mathematics/computation",
         "mathematics/problem",
+        "computer_science/knowledge",
         "mathematics/result",
         "mathematics/graph"
       ],
@@ -12057,14 +12078,15 @@
     {
       "id": "computer_science/language_model",
       "title": "language_model",
-      "content": "# language model (LM)\n\n\nA language model is a [machine learning model](computer_science/machine_learning_model) that assigns a\n[probability](mathematics/probability) to a piece of text.\nGiven the beginning of a text, it produces a [distribution](mathematics/distribution) over the\npieces of text that may come next. A language model learns the regularities of a language\nand of the knowledge expressed in texts, which lets it judge how likely a piece of text is and to continue a text in a\nplausible way.\n\n---\n\nGiven the text `The capital of France is`, a language model assigns a high\n[probability](mathematics/probability) to ` Paris` as the next piece of text,\nand a very low [probability](mathematics/probability) to pieces of text such\nas ` banana`. For a complete sentence, it can score how natural the sentence is: `I ate an apple` gets a higher\n[probability](mathematics/probability) than `I ate a song`.",
+      "content": "# language model (LM)\n\n\nA language model is a [machine learning model](computer_science/machine_learning_model) that assigns a\n[probability](mathematics/probability) to a piece of text.\nGiven the beginning of a text, it produces a [distribution](mathematics/distribution) over the\npieces of text that may come next. A language model learns the regularities of a language\nand of the [knowledge](computer_science/knowledge) expressed in texts, which lets it judge how likely a piece of text is and to continue a text in a\nplausible way.\n\n---\n\nGiven the text `The capital of France is`, a language model assigns a high\n[probability](mathematics/probability) to ` Paris` as the next piece of text,\nand a very low [probability](mathematics/probability) to pieces of text such\nas ` banana`. For a complete sentence, it can score how natural the sentence is: `I ate an apple` gets a higher\n[probability](mathematics/probability) than `I ate a song`.",
       "aliases": [
         "LM"
       ],
       "deps": [
         "computer_science/machine_learning_model",
         "mathematics/probability",
-        "mathematics/distribution"
+        "mathematics/distribution",
+        "computer_science/knowledge"
       ],
       "level": 23,
       "question": {
@@ -13332,7 +13354,7 @@
     {
       "id": "computer_science/pretraining",
       "title": "pretraining",
-      "content": "# pretraining (pre-training)\n\n\nPretraining is a common initial phase in the [training](computer_science/training) of a\n[language model](computer_science/language_model). The\n[model](computer_science/machine_learning_model) is often [trained](computer_science/training) on a massive\n[dataset](computer_science/dataset) of text to [solve](mathematics/solution) the task of\n[next token prediction](computer_science/next_token_prediction). From its\n[training data](computer_science/training_data) it learns the regularities of the language and a wide\nrange of knowledge that is expressed in texts. After pretraining, the\n[model](computer_science/machine_learning_model) can continue any text in a plausible\nway, but it may not yet follow [instructions](mathematics/instruction) or answer questions well.\n\n---\n\nA [model](computer_science/machine_learning_model) is pretrained on a large\n[collection](mathematics/collection) of texts from the internet, books, and articles. The\n[training](computer_science/training) can run for months on many [machines](computer_science/machine).\nThe [pretrained model](computer_science/pretrained_model) continues the text `The capital of France is`\nwell. When it is given the\nquestion `What is the capital of France?`, it may answer with another question, because questions in its\n[training data](computer_science/training_data) are often followed by more\nquestions.",
+      "content": "# pretraining (pre-training)\n\n\nPretraining is a common initial phase in the [training](computer_science/training) of a\n[language model](computer_science/language_model). The\n[model](computer_science/machine_learning_model) is often [trained](computer_science/training) on a massive\n[dataset](computer_science/dataset) of text to [solve](mathematics/solution) the task of\n[next token prediction](computer_science/next_token_prediction). From its\n[training data](computer_science/training_data) it learns the regularities of the language and a wide\nrange of [knowledge](computer_science/knowledge) that is expressed in texts. After pretraining, the\n[model](computer_science/machine_learning_model) can continue any text in a plausible\nway, but it may not yet follow [instructions](mathematics/instruction) or answer questions well.\n\n---\n\nA [model](computer_science/machine_learning_model) is pretrained on a large\n[collection](mathematics/collection) of texts from the internet, books, and articles. The\n[training](computer_science/training) can run for months on many [machines](computer_science/machine).\nThe [pretrained model](computer_science/pretrained_model) continues the text `The capital of France is`\nwell. When it is given the\nquestion `What is the capital of France?`, it may answer with another question, because questions in its\n[training data](computer_science/training_data) are often followed by more\nquestions.",
       "aliases": [
         "pre-training"
       ],
@@ -13344,6 +13366,7 @@
         "mathematics/solution",
         "computer_science/next_token_prediction",
         "computer_science/training_data",
+        "computer_science/knowledge",
         "mathematics/instruction",
         "mathematics/collection",
         "computer_science/machine",
@@ -14064,7 +14087,7 @@
     {
       "id": "computer_science/multi_agent_system",
       "title": "multi_agent_system",
-      "content": "# multi-agent system (multi-agent systems)\n\n\nA multi-agent system is a [software system](computer_science/software_system) in which several\n[agents](computer_science/agent) work together on a task, each with its own [role](computer_science/role), its\nown [tools](computer_science/tool), and its own [context](computer_science/context). The\n[agents](computer_science/agent) split the task between them, for example into writing and reviewing, or into\ndifferent areas of knowledge, and they exchange the [results](mathematics/result) of their work.\nSplitting a task between several\n[agents](computer_science/agent) keeps the [context window](computer_science/context_window) of each\n[agent](computer_science/agent) small, and the separation of the [roles](computer_science/role)\noften gives better [results](mathematics/result) than one [agent](computer_science/agent)\nthat does everything.\n\n---\n\nTo write a technical article, one [agent](computer_science/agent) collects\n[information](mathematics/information) with a search\n[tool](computer_science/tool). A second [agent](computer_science/agent) writes the article from the\ncollected [information](mathematics/information). A third [agent](computer_science/agent)\nreviews the article and lists its mistakes. The\nwriter corrects the article, and the reviewer checks it again, until no mistakes are found.",
+      "content": "# multi-agent system (multi-agent systems)\n\n\nA multi-agent system is a [software system](computer_science/software_system) in which several\n[agents](computer_science/agent) work together on a task, each with its own [role](computer_science/role), its\nown [tools](computer_science/tool), and its own [context](computer_science/context). The\n[agents](computer_science/agent) split the task between them, for example into writing and reviewing, or into\ndifferent areas of [knowledge](computer_science/knowledge), and they exchange the [results](mathematics/result) of their work.\nSplitting a task between several\n[agents](computer_science/agent) keeps the [context window](computer_science/context_window) of each\n[agent](computer_science/agent) small, and the separation of the [roles](computer_science/role)\noften gives better [results](mathematics/result) than one [agent](computer_science/agent)\nthat does everything.\n\n---\n\nTo write a technical article, one [agent](computer_science/agent) collects\n[information](mathematics/information) with a search\n[tool](computer_science/tool). A second [agent](computer_science/agent) writes the article from the\ncollected [information](mathematics/information). A third [agent](computer_science/agent)\nreviews the article and lists its mistakes. The\nwriter corrects the article, and the reviewer checks it again, until no mistakes are found.",
       "aliases": [
         "multi-agent systems"
       ],
@@ -14074,6 +14097,7 @@
         "computer_science/role",
         "computer_science/tool",
         "computer_science/context",
+        "computer_science/knowledge",
         "mathematics/result",
         "computer_science/context_window",
         "mathematics/information"
@@ -14947,7 +14971,7 @@
     {
       "id": "computer_science/benchmark",
       "title": "benchmark",
-      "content": "# benchmark (model benchmark, LLM benchmark)\n\n\nA benchmark is a standard [test](computer_science/test) that is used to compare different\n[machine learning models](computer_science/machine_learning_model) or systems with each other. It has a fixed\n[dataset](computer_science/dataset) and a fixed way of scoring, and every\n[model](computer_science/machine_learning_model) is [tested](computer_science/test) in the same way. This makes it possible to rank\n[models](computer_science/machine_learning_model) with the [metrics](mathematics/metric) of the\nbenchmark, for example on knowledge, reasoning, or writing [code](computer_science/code). A benchmark measures the\nperformance on its own tasks. A high score does not guarantee that a\n[model](computer_science/machine_learning_model) performs well on a specific application. That is measured\nwith an [evaluation](computer_science/evaluation) on an\n[eval dataset](computer_science/eval_dataset).\n\n---\n\nA benchmark for general knowledge contains 500 questions from school subjects, each with one correct answer. A\n[model](computer_science/machine_learning_model) that answers 430 of them correctly gets a score of 86\npercent. A second [model](computer_science/machine_learning_model) gets 79 percent. On this benchmark, the\nfirst [model](computer_science/machine_learning_model) ranks higher, although a second benchmark about\n[code](computer_science/code) may rank the two [models](computer_science/machine_learning_model) the\nother way around.",
+      "content": "# benchmark (model benchmark, LLM benchmark)\n\n\nA benchmark is a standard [test](computer_science/test) that is used to compare different\n[machine learning models](computer_science/machine_learning_model) or systems with each other. It has a fixed\n[dataset](computer_science/dataset) and a fixed way of scoring, and every\n[model](computer_science/machine_learning_model) is [tested](computer_science/test) in the same way. This makes it possible to rank\n[models](computer_science/machine_learning_model) with the [metrics](mathematics/metric) of the\nbenchmark, for example on [knowledge](computer_science/knowledge), reasoning, or writing [code](computer_science/code). A benchmark measures the\nperformance on its own tasks. A high score does not guarantee that a\n[model](computer_science/machine_learning_model) performs well on a specific application. That is measured\nwith an [evaluation](computer_science/evaluation) on an\n[eval dataset](computer_science/eval_dataset).\n\n---\n\nA benchmark for general [knowledge](computer_science/knowledge) contains 500 questions from school subjects, each with one correct answer. A\n[model](computer_science/machine_learning_model) that answers 430 of them correctly gets a score of 86\npercent. A second [model](computer_science/machine_learning_model) gets 79 percent. On this benchmark, the\nfirst [model](computer_science/machine_learning_model) ranks higher, although a second benchmark about\n[code](computer_science/code) may rank the two [models](computer_science/machine_learning_model) the\nother way around.",
       "aliases": [
         "model benchmark",
         "LLM benchmark"
@@ -14957,6 +14981,7 @@
         "computer_science/machine_learning_model",
         "computer_science/dataset",
         "mathematics/metric",
+        "computer_science/knowledge",
         "computer_science/code",
         "computer_science/evaluation",
         "computer_science/eval_dataset"
@@ -18697,6 +18722,10 @@
       "target": "mathematics/integer"
     },
     {
+      "source": "computer_science/knowledge",
+      "target": "mathematics/information"
+    },
+    {
       "source": "computer_science/dataset",
       "target": "mathematics/set"
     },
@@ -19167,6 +19196,10 @@
     {
       "source": "mathematics/a_star_algorithm",
       "target": "mathematics/problem"
+    },
+    {
+      "source": "mathematics/a_star_algorithm",
+      "target": "computer_science/knowledge"
     },
     {
       "source": "mathematics/a_star_algorithm",
@@ -25901,6 +25934,10 @@
       "target": "mathematics/distribution"
     },
     {
+      "source": "computer_science/language_model",
+      "target": "computer_science/knowledge"
+    },
+    {
       "source": "computer_science/token",
       "target": "computer_science/language_model"
     },
@@ -27154,6 +27191,10 @@
     },
     {
       "source": "computer_science/pretraining",
+      "target": "computer_science/knowledge"
+    },
+    {
+      "source": "computer_science/pretraining",
       "target": "mathematics/instruction"
     },
     {
@@ -27951,6 +27992,10 @@
     {
       "source": "computer_science/multi_agent_system",
       "target": "computer_science/context"
+    },
+    {
+      "source": "computer_science/multi_agent_system",
+      "target": "computer_science/knowledge"
     },
     {
       "source": "computer_science/multi_agent_system",
@@ -28951,6 +28996,10 @@
     {
       "source": "computer_science/benchmark",
       "target": "mathematics/metric"
+    },
+    {
+      "source": "computer_science/benchmark",
+      "target": "computer_science/knowledge"
     },
     {
       "source": "computer_science/benchmark",

@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.knowledge import KNOWLEDGE
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.mathematics.distribution import DISTRIBUTION
 from definit_db.data.field.mathematics.probability import PROBABILITY
@@ -16,7 +17,7 @@ A language model is a {MACHINE_LEARNING_MODEL.key.get_reference(phrase="machine 
 {PROBABILITY.key.get_reference()} to a piece of text.
 Given the beginning of a text, it produces a {DISTRIBUTION.key.get_reference()} over the
 pieces of text that may come next. A language model learns the regularities of a language
-and of the knowledge expressed in texts, which lets it judge how likely a piece of text is and to continue a text in a
+and of the {KNOWLEDGE.key.get_reference()} expressed in texts, which lets it judge how likely a piece of text is and to continue a text in a
 plausible way.
 
 ---

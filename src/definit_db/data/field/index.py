@@ -84,6 +84,7 @@ from definit_db.data.field.computer_science.isomorphic_string import ISOMORPHIC_
 from definit_db.data.field.computer_science.json import JSON
 from definit_db.data.field.computer_science.kadanes_algorithm import KADANES_ALGORITHM
 from definit_db.data.field.computer_science.key import KEY
+from definit_db.data.field.computer_science.knowledge import KNOWLEDGE
 from definit_db.data.field.computer_science.levenshtein_distance import LEVENSHTEIN_DISTANCE
 from definit_db.data.field.computer_science.linked_list import LINKED_LIST
 from definit_db.data.field.computer_science.list import LIST
@@ -782,6 +783,7 @@ DEFINITIONS: list[Definition] = [
     SYMMETRY,
     COMPUTER_SCIENCE_OBJECT,
     DATA,
+    KNOWLEDGE,
     DATASET,
     DATA_STRUCTURE,
     DATA_TYPE,
