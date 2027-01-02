@@ -2,6 +2,7 @@ from definit.definition.definition import Definition
 from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
+from definit_db.data.field.computer_science.knowledge import KNOWLEDGE
 from definit_db.data.field.mathematics.admissible_heuristic import ADMISSIBLE_HEURISTIC
 from definit_db.data.field.mathematics.algorithm import ALGORITHM
 from definit_db.data.field.mathematics.computation import COMPUTATION
@@ -69,7 +70,7 @@ Assume {HEURISTIC.key.get_reference(phrase="heuristic")} estimates to E are: h(A
 These {HEURISTIC.key.get_reference(phrase="heuristic")} values are chosen only for this small worked example to
 illustrate how A* ranks {NODE.key.get_reference(phrase="nodes")}. They are not a fixed built-in
 {HEURISTIC.key.get_reference(phrase="heuristic")}; for a real {PROBLEM.key.get_reference(phrase="problem")}, the
-{HEURISTIC.key.get_reference(phrase="heuristic function")} is defined from domain knowledge (for example, geometry or
+{HEURISTIC.key.get_reference(phrase="heuristic function")} is defined from domain {KNOWLEDGE.key.get_reference()} (for example, geometry or
 other {PROBLEM.key.get_reference(phrase="problem")}-specific structure).
 
 

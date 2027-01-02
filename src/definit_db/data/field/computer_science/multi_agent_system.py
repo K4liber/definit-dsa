@@ -5,6 +5,7 @@ from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.agent import AGENT
 from definit_db.data.field.computer_science.context import CONTEXT
 from definit_db.data.field.computer_science.context_window import CONTEXT_WINDOW
+from definit_db.data.field.computer_science.knowledge import KNOWLEDGE
 from definit_db.data.field.computer_science.role import ROLE
 from definit_db.data.field.computer_science.software_system import SOFTWARE_SYSTEM
 from definit_db.data.field.computer_science.tool import TOOL
@@ -21,7 +22,7 @@ A multi-agent system is a {SOFTWARE_SYSTEM.key.get_reference(phrase="software sy
 {AGENT.key.get_reference(phrase="agents")} work together on a task, each with its own {ROLE.key.get_reference()}, its
 own {TOOL.key.get_reference(phrase="tools")}, and its own {CONTEXT.key.get_reference()}. The
 {AGENT.key.get_reference(phrase="agents")} split the task between them, for example into writing and reviewing, or into
-different areas of knowledge, and they exchange the {RESULT.key.get_reference(phrase="results")} of their work.
+different areas of {KNOWLEDGE.key.get_reference()}, and they exchange the {RESULT.key.get_reference(phrase="results")} of their work.
 Splitting a task between several
 {AGENT.key.get_reference(phrase="agents")} keeps the {CONTEXT_WINDOW.key.get_reference(phrase="context window")} of each
 {AGENT.key.get_reference(phrase="agent")} small, and the separation of the {ROLE.key.get_reference(phrase="roles")}

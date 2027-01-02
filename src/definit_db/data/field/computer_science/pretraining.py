@@ -3,6 +3,7 @@ from definit.definition.definition_key import DefinitionKey
 
 from definit_db.data.field import FieldName
 from definit_db.data.field.computer_science.dataset import DATASET
+from definit_db.data.field.computer_science.knowledge import KNOWLEDGE
 from definit_db.data.field.computer_science.language_model import LANGUAGE_MODEL
 from definit_db.data.field.computer_science.machine import MACHINE
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
@@ -27,7 +28,7 @@ Pretraining is a common initial phase in the {TRAINING.key.get_reference()} of a
 {DATASET.key.get_reference()} of text to {SOLUTION.key.get_reference(phrase="solve")} the task of
 {NEXT_TOKEN_PREDICTION.key.get_reference(phrase="next token prediction")}. From its
 {TRAINING_DATA.key.get_reference(phrase="training data")} it learns the regularities of the language and a wide
-range of knowledge that is expressed in texts. After pretraining, the
+range of {KNOWLEDGE.key.get_reference()} that is expressed in texts. After pretraining, the
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} can continue any text in a plausible
 way, but it may not yet follow {INSTRUCTION.key.get_reference(phrase="instructions")} or answer questions well.
 

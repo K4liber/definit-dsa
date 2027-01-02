@@ -6,6 +6,7 @@ from definit_db.data.field.computer_science.code import CODE
 from definit_db.data.field.computer_science.dataset import DATASET
 from definit_db.data.field.computer_science.eval_dataset import EVAL_DATASET
 from definit_db.data.field.computer_science.evaluation import EVALUATION
+from definit_db.data.field.computer_science.knowledge import KNOWLEDGE
 from definit_db.data.field.computer_science.machine_learning_model import MACHINE_LEARNING_MODEL
 from definit_db.data.field.computer_science.test import TEST
 from definit_db.data.field.mathematics.metric import METRIC
@@ -26,7 +27,7 @@ A benchmark is a standard {TEST.key.get_reference()} that is used to compare dif
 {DATASET.key.get_reference()} and a fixed way of scoring, and every
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} is {TEST.key.get_reference(phrase="tested")} in the same way. This makes it possible to rank
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="models")} with the {METRIC.key.get_reference(phrase="metrics")} of the
-benchmark, for example on knowledge, reasoning, or writing {CODE.key.get_reference()}. A benchmark measures the
+benchmark, for example on {KNOWLEDGE.key.get_reference()}, reasoning, or writing {CODE.key.get_reference()}. A benchmark measures the
 performance on its own tasks. A high score does not guarantee that a
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} performs well on a specific application. That is measured
 with an {EVALUATION.key.get_reference(phrase="evaluation")} on an
@@ -34,7 +35,7 @@ with an {EVALUATION.key.get_reference(phrase="evaluation")} on an
 
 ---
 
-A benchmark for general knowledge contains 500 questions from school subjects, each with one correct answer. A
+A benchmark for general {KNOWLEDGE.key.get_reference()} contains 500 questions from school subjects, each with one correct answer. A
 {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} that answers 430 of them correctly gets a score of 86
 percent. A second {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} gets 79 percent. On this benchmark, the
 first {MACHINE_LEARNING_MODEL.key.get_reference(phrase="model")} ranks higher, although a second benchmark about
