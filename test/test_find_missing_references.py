@@ -422,6 +422,16 @@ def test_check_reports_a_plain_mention_that_is_not_used() -> None:
     ]
 
 
+def test_check_reports_a_plain_mention_that_matches_no_definition() -> None:
+    definitions = [
+        _definition(name="matrix", content="Numbers in rows.", declared_plain_mentions=("nonexistent",)),
+    ]
+    assert _checked(definitions) == [
+        "mathematics/matrix: 'nonexistent' is declared a plain mention, but no definition has this phrase as a name,"
+        " alias or form"
+    ]
+
+
 def test_check_lets_a_reference_use_an_everyday_word_as_shorthand() -> None:
     definitions = [
         _definition(name="cache", content="It saves [time](mathematics/time_complexity)."),

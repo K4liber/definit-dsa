@@ -845,7 +845,17 @@ def _check(
     report, decided, unlisted, undeclared = _find(definitions, context, everyday_words)
     for definition in definitions:
         for wording in plain_mentions(definition):
-            if (definition.key.uid, canonical(wording)) not in decided:
+            key = canonical(wording)
+            if (
+                key[0] not in inventory.by_spaced
+                and key[1] not in inventory.by_joined
+                and key[0] not in inventory.inflected
+            ):
+                problems.append(
+                    f"{definition.key.uid}: {wording!r} is declared a plain mention,"
+                    " but no definition has this phrase as a name, alias or form"
+                )
+            elif (definition.key.uid, key) not in decided:
                 problems.append(
                     f"{definition.key.uid}: {wording!r} is declared a plain mention,"
                     " but the content has no unlinked mention of it"
