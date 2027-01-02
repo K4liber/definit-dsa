@@ -1,0 +1,57 @@
+name: docs-up-to-date
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    name: Check docs are in sync with definitions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: visualization/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          uv sync --extra dev
+          cd visualization && npm ci
+
+      - name: Regenerate docs
+        run: |
+          cd visualization
+          npm run gen:data
+          npm run build
+
+      - name: Check for diffs
+        run: |
+          cp visualization/public/defs.json docs/defs.json
+          cp visualization/dist/index.html docs/index.html
+          rm -rf docs/assets
+          cp -r visualization/dist/assets docs/assets
+          if git status --porcelain docs/ | grep -q .; then
+            echo "::error::Docs are out of sync. Run the following and commit the results:"
+            echo "  cd visualization && npm run gen:data && npm run build"
+            echo "  cp visualization/public/defs.json docs/defs.json"
+            echo "  cp visualization/dist/index.html docs/index.html"
+            echo "  rm -rf docs/assets && cp -r visualization/dist/assets docs/assets"
+            echo ""
+            echo "Changed files:"
+            git status --porcelain docs/
+            exit 1
+          fi
